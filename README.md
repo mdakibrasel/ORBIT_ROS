@@ -168,6 +168,39 @@ Manual equivalent:
 The wrapper has a bounded default timeout of 60 seconds. It prints `STARTING`, `READY`, `DISCONNECTED`, and `ERROR` diagnostics to
 stderr, leaving stdout available for MCP JSON-RPC.
 
+## Conversational voice mode
+
+Voice mode lets you speak with NAO conversationally. The Windows computer records
+your microphone, sends the audio to speech-to-text, passes the recognized text
+through the existing MCP/MetaTool safety path, and speaks the response through
+Windows text-to-speech. Voice input never bypasses validation, no-go zones, the
+stop latch, call budget, or Webots connection checks.
+
+Install the optional microphone package and configure an API key:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install sounddevice
+Copy-Item .env.example .env
+# Set GROQ_API_KEY and GROQ_MODEL in .env
+```
+
+Start conversational voice mode:
+
+```powershell
+.\.venv\Scripts\python.exe .\voice_chat.py --provider groq --mode plan
+```
+
+Say commands such as “go to the kitchen”, “what can you see?”, or “stop
+listening”. NAO speaks confirmations, refusals, connection errors, and
+clarification messages. Empty or unintelligible transcription results cause no
+robot action. Use `--no-speak` to test transcription without audio output, or
+`--dry-run` to verify microphone/transcription behavior without connecting to
+Webots.
+
+Voice mode currently uses the Windows computer microphone and speakers. Native
+NAOqi microphone/speaker integration for a physical NAO is a separate hardware
+adapter and is not claimed by this Webots implementation.
+
 ## Manual Webots and MCP commands
 
 Start only Webots:
