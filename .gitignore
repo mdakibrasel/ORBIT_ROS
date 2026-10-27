@@ -12,6 +12,7 @@ __pycache__/
 llm_cache_local/
 # MCP server audit logs
 results_mcp/
+.orbit_nao_webots.lock
 results_nao_benchmark/
 # working backups, archived experiments and isolated workspaces (recovery snapshots; not source — keep out of commits/release zips)
 _work_backup/

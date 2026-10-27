@@ -168,6 +168,16 @@ Manual equivalent:
 The wrapper has a bounded default timeout of 60 seconds. It prints `STARTING`, `READY`, `DISCONNECTED`, and `ERROR` diagnostics to
 stderr, leaving stdout available for MCP JSON-RPC.
 
+Only one live `orbit_nao` MCP controller is allowed per project checkout. If a
+second VS Code session is launched, it exits with the existing controller PID
+instead of competing for Webots port `1235`. Stop the active session before
+starting another:
+
+```powershell
+.\tools\stop_orbit.ps1
+.\tools\start_orbit_mcp.ps1
+```
+
 ## Conversational voice mode
 
 Voice mode lets you speak with NAO conversationally. The Windows computer records

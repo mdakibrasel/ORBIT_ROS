@@ -1,5 +1,5 @@
 # VS Code MCP entrypoint: start/verify one Webots house, wait for port 1235,
-# then replace this process with the persistent stdio MCP server.
+# then run the persistent stdio MCP server once.
 param(
     [int]$Port = 1235,
     [int]$TimeoutSec = 60,
@@ -10,6 +10,18 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $py = Join-Path $root ".venv\Scripts\python.exe"
 if (-not (Test-Path $py)) { [Console]::Error.WriteLine("[orbit-launch] ERROR: .venv Python not found at $py"); exit 1 }
+
+$existingMcp = Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -in @("python.exe", "pythonw.exe") -and
+    $_.CommandLine -and
+    $_.CommandLine -match [regex]::Escape((Join-Path $root "orbit_mcp_server.py"))
+}
+if ($existingMcp) {
+    $pids = ($existingMcp | ForEach-Object { $_.ProcessId }) -join ", "
+    [Console]::Error.WriteLine("[orbit-launch] ERROR: orbit_nao MCP controller already running (PID $pids).")
+    [Console]::Error.WriteLine("[orbit-launch] Stop the existing session with .\tools\stop_orbit.ps1, then launch again.")
+    exit 1
+}
 
 $listener = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue | Select-Object -First 1
 $webots = Get-Process -Name "webots-bin", "webots" -ErrorAction SilentlyContinue
@@ -26,9 +38,8 @@ while ((Get-Date) -lt $deadline) {
         [Console]::Error.WriteLine("[orbit-launch] READY: Webots port $Port is listening; starting persistent orbit_nao MCP server")
         & $py (Join-Path $root "orbit_mcp_server.py") --robot nao --sim webots --keep-alive
         $serverExit = $LASTEXITCODE
-        [Console]::Error.WriteLine("[orbit-launch] DISCONNECTED: MCP server exited with code $serverExit; retrying without launching another Webots")
-        Start-Sleep -Milliseconds $RetryIntervalMs
-        continue
+        [Console]::Error.WriteLine("[orbit-launch] STOPPED: MCP server exited with code $serverExit; not restarting automatically")
+        exit $serverExit
     } catch {
         Start-Sleep -Milliseconds $RetryIntervalMs
     } finally {

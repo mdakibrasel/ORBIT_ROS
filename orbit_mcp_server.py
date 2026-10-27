@@ -18,6 +18,51 @@ from __future__ import annotations
 import argparse, json, os, sys, time
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
+_WEBOTS_LOCK_PATH = os.path.join(ROOT, ".orbit_nao_webots.lock")
+
+
+class _WebotsControllerLock:
+    """Keep one live NAO/Webots MCP controller per project checkout."""
+    def __init__(self):
+        self._file = None
+
+    def acquire(self):
+        self._file = open(_WEBOTS_LOCK_PATH, "a+", encoding="ascii")
+        try:
+            if os.name == "nt":
+                import msvcrt
+                self._file.seek(0)
+                msvcrt.locking(self._file.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(self._file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (OSError, IOError):
+            self._file.close()
+            self._file = None
+            raise RuntimeError(
+                "another orbit_nao MCP controller is already running for this project; "
+                "stop it before starting a second Webots session"
+            ) from None
+        self._file.seek(0)
+        self._file.truncate()
+        self._file.write(f"{os.getpid()}\n")
+        self._file.flush()
+        return self
+
+    def release(self):
+        if self._file is None:
+            return
+        try:
+            if os.name == "nt":
+                import msvcrt
+                self._file.seek(0)
+                msvcrt.locking(self._file.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(self._file.fileno(), fcntl.LOCK_UN)
+        finally:
+            self._file.close()
+            self._file = None
 
 def _version():
     try: return open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
@@ -172,7 +217,11 @@ def _keep_webots_alive(s):
             return
         except (OSError, ConnectionError) as e:
             print(f"[orbit-mcp] RECONNECTING: transient Webots socket error ({type(e).__name__}: {e})", file=sys.stderr)
-            time.sleep(1.0)
+            if getattr(s, "reconnect_webots", lambda: False)():
+                nao = s.nao
+                continue
+            print("[orbit-mcp] ERROR: keep-alive could not reattach orbit_nao; stopping.", file=sys.stderr)
+            return
 
 # ---------------------------------------------------------------------------------------------------------------- self-test
 SCRIPT = [
@@ -328,6 +377,14 @@ def main(argv=None):
     if a.print_config: return print_config(a, argv)
     if a.health_check: return health_check(a)
     if a.selftest: return selftest(a, argv)
-    serve(a); return 0
+    lock = None
+    if a.robot == "nao" and a.sim == "webots":
+        lock = _WebotsControllerLock().acquire()
+    try:
+        serve(a)
+        return 0
+    finally:
+        if lock is not None:
+            lock.release()
 
 if __name__ == "__main__": sys.exit(main())

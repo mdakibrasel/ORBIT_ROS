@@ -282,6 +282,19 @@ class TestClientConfigs(unittest.TestCase):
         p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=30, cwd=ROOT)
         self.assertIn("humanoid_loaded=False", p.stdout)
 
+    def test_webots_controller_lock_rejects_duplicate_owner(self):
+        import tempfile
+        import orbit_mcp_server
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "orbit.lock")
+            with mock.patch.object(orbit_mcp_server, "_WEBOTS_LOCK_PATH", path):
+                first = orbit_mcp_server._WebotsControllerLock().acquire()
+                try:
+                    with self.assertRaisesRegex(RuntimeError, "already running"):
+                        orbit_mcp_server._WebotsControllerLock().acquire()
+                finally:
+                    first.release()
+
     def test_make_session_connects_to_webots_directly_without_bridge_or_1240(self):
         # v0.16.5: NAO + Webots builds a direct in-process HumanoidSession (extern controller on 1235). No bridge, no port 1240.
         import orbit_mcp_server
