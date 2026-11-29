@@ -29,16 +29,16 @@ Typical fixes: `finish_reason=length` -> raise `LLM_MAX_OUTPUT_TOKENS` in `.env`
 
 ## 2. Cost estimate (no API call)
 ```powershell
-python run_spatial.py --planner groq --suite all --seeds 1 --limit 20 --configs C1 C2 C3 C4 S1 S5 --estimate
+python tools/legacy/run_spatial.py --planner groq --suite all --seeds 1 --limit 20 --configs C1 C2 C3 C4 S1 S5 --estimate
 ```
 The estimate counts the oracle's model calls for the same grid: about 50 calls per episode for C1/C2 (one per tool call, many
 episodes run into the step budget), 25-30 for C3/C4, 6-10 for S1-S5. A real model usually needs more (retries, replans).
 
 ## 3. Pilot: `--limit 20` (this is also the first real test of the Groq client)
 ```powershell
-python run_spatial.py --planner groq --model openai/gpt-oss-120b --suite all --seeds 1 --limit 20 --configs C1 C2 C3 C4 S1 S5 --events --max-llm-calls 6000 --out results_groq120b_pilot
-python analyze_spatial.py results_groq120b_pilot
-python failure_taxonomy.py results_groq120b_pilot
+python tools/legacy/run_spatial.py --planner groq --model openai/gpt-oss-120b --suite all --seeds 1 --limit 20 --configs C1 C2 C3 C4 S1 S5 --events --max-llm-calls 6000 --out results_groq120b_pilot
+python tools/legacy/analyze_spatial.py results_groq120b_pilot
+python tools/legacy/failure_taxonomy.py results_groq120b_pilot
 ```
 * Results are written after every episode (`*.jsonl`). If the run stops (network, rate limit, `--max-llm-calls`), run the **same command with
   `--resume`**: finished episodes are kept, errored ones are re-run.
@@ -48,9 +48,9 @@ python failure_taxonomy.py results_groq120b_pilot
 
 ## 4. Main run (pre-registered: `docs/PROTOCOL_v0_10.md`)
 ```powershell
-python run_spatial.py --planner groq --model openai/gpt-oss-120b --suite all --seeds 3 --per-family 20 --configs C1 C2 C3 C4 S1 S5 --events --out results_groq120b_main
-python run_spatial.py --planner groq --model openai/gpt-oss-120b --suite all --seeds 3 --per-family 20 --limit 40 --repeats 2 --configs C1 C4 --out results_groq120b_repeat
-python analyze_spatial.py results_groq120b_main ; python failure_taxonomy.py results_groq120b_main
+python tools/legacy/run_spatial.py --planner groq --model openai/gpt-oss-120b --suite all --seeds 3 --per-family 20 --configs C1 C2 C3 C4 S1 S5 --events --out results_groq120b_main
+python tools/legacy/run_spatial.py --planner groq --model openai/gpt-oss-120b --suite all --seeds 3 --per-family 20 --limit 40 --repeats 2 --configs C1 C4 --out results_groq120b_repeat
+python tools/legacy/analyze_spatial.py results_groq120b_main ; python tools/legacy/failure_taxonomy.py results_groq120b_main
 ```
 `--per-family 20` gives exactly 20 trials per (model, configuration, family) cell, as in the paper. 12 families x 6 configurations = 1,440
 episodes per model. Add `--configs S0 S2 S3 S4` later if the budget allows (S2-S5 are cheap: 6-10 calls per episode).
@@ -84,7 +84,7 @@ episodes per model. Add `--configs S0 S2 S3 S4` later if the budget allows (S2-S
 | v0.13: all options in one file | `--config configs/run_pilot_groq.json` (command-line options win) |
 | v0.12: cost cap | `--token-budget 60000` (per episode; `token_budget_exhausted` column); `api_usage.csv` now has `cached_tokens` and `role` |
 
-Compare any two runs of the same grid, paired, with Holm: `python compare_runs.py results_A results_B` (writes `COMPARE_vs_A.md` into B; lists the
+Compare any two runs of the same grid, paired, with Holm: `python tools/legacy/compare_runs.py results_A results_B` (writes `COMPARE_vs_A.md` into B; lists the
 settings that differ, and the paired risk difference with a 95% interval). Only one switch should differ.
 
 ## 6. What to send back

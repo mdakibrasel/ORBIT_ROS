@@ -11,8 +11,8 @@ cost_cap_reached outcome in either arm are excluded from that contrast and count
 from __future__ import annotations
 import argparse, csv, json, math, os, statistics as st, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from analyze_spatial import mcnemar_exact, holm, wilcoxon_signed_rank, FAM_ORDER
-from compare_runs import paired_diff_ci
+from tools.legacy.analyze_spatial import mcnemar_exact, holm, wilcoxon_signed_rank, FAM_ORDER
+from tools.legacy.compare_runs import paired_diff_ci
 
 PRIMARY = [("C4", "PEL"), ("C5", "PEL")]
 SECONDARY = [("C1", "PEL"), ("C2", "PEL"), ("C3", "PEL"), ("S1", "PEL")]

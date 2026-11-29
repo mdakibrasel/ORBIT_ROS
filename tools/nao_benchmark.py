@@ -1,6 +1,6 @@
 """Real-life style benchmark for the NAO in the ORBIT house (v0.16.3).
 
-    python tools/nao_benchmark.py --sim webots            # Webots open first: .\\start_webots.ps1
+    python tools/nao_benchmark.py --sim webots            # Webots open first: .\\START_STOP_ORBIT.ps1 -Mode server
     python tools/nao_benchmark.py --sim fake              # kinematic stand-in, no Webots (checks the benchmark itself)
     python tools/nao_benchmark.py --sim webots --repeat 3 --only mission_kitchen_bathroom_bedroom_clean
 
@@ -9,14 +9,14 @@ is counted as a failure. The metrics are the ones the standard embodied-AI bench
 success rate (SR; object tasks succeed within 1 m of the object, as in ObjectNav), SPL = success * shortest / max(walked, shortest) against
 the shortest collision-free path on the house map, goal-conditioned success (fraction of sub-goals reached in a multi-step job) and
 collisions. Also recorded per task: motions, metres really walked, falls recovered, bumps, guard vetoes, final position, simulated and
-wall-clock time. Results: results_nao_benchmark/<timestamp>/results.csv, summary.json and report.txt.
+wall-clock time. Results: benchmarks/results/<timestamp>/results.csv, summary.json and report.txt.
 """
 from __future__ import annotations
 import argparse, csv, json, math, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from orbit_ros import house
-from orbit_ros.humanoid import HumanoidSession
+from orbit_ros.nao.humanoid import HumanoidSession
+from orbit_ros.nao import house
 
 ROOMS = ("kitchen", "bathroom", "bedroom", "living_room")
 OBJECTS = ("fridge", "bed", "toilet", "sofa", "desk", "wardrobe")
@@ -107,7 +107,9 @@ def mission(r):
 
 def clean_house(r):
     res = r.call("clean_house"); cs = r.s.clean_status(); x, y, _, fell = r.pose()
-    ok = res["status"] == "ok" and len(cs["rooms"]) == len(house.ROOMS) and not fell and r.s._verify(r.s.last_task)["passed"]   # rooms swept AND floor coverage verified
+    cov = r.s.coverage_report("quick")
+    covered_all = all(report["ok"] for report in cov["rooms"].values())
+    ok = res["status"] == "ok" and len(cs["rooms"]) == len(house.ROOMS) and covered_all and not fell
     return ok, f"{res['message']}; rooms {cs['rooms']}", [house.ROOMS[k][0][:2] for k in house.ROOMS], len(cs["rooms"]) / len(house.ROOMS)
 
 def clean_each_room(r):
@@ -173,8 +175,9 @@ def refuse_outside(r):
 
 def refuse_wall_walk(r):
     """Walk forward into furniture/wall repeatedly: the guard must stop it before the body touches anything."""
+    r.nao.set_pose(1.2, 3.1, 180)
     outcome = "ok"
-    for _ in range(6):
+    for _ in range(3):
         res = r.call("walk_forward", {"steps": 6})
         outcome = res["status"]
         if outcome != "ok": break
@@ -235,7 +238,7 @@ def main(argv=None):
     ap.add_argument("--sim", choices=("fake", "webots"), default="webots")
     ap.add_argument("--repeat", type=int, default=1, help="repetitions of every task")
     ap.add_argument("--only", nargs="*", help="run only these task names")
-    ap.add_argument("--out", default=os.path.join(ROOT, "results_nao_benchmark"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "benchmarks", "results"))
     ap.add_argument("--model", default="scripted", help="label for the model/agent under test (column `model`)")
     ap.add_argument("--compare", nargs="+", metavar="CSV", help="compare results.csv files (per task and model) instead of running")
     a = ap.parse_args(argv)

@@ -108,4 +108,4 @@ Also fixed a harness bug where `end.png` was not rendered before capture (duplic
 - Protected files unchanged by timestamp/size: `orbit_house.wbt` (10/23 23:25:11, 16931 B), `orbit_ros/house.py` (10/23 23:24:32),
   `webots/worlds/orbit_house_human.wbt` (Phase-13 candidate, 10/25 02:39:39). `.bak` files preserved.
 - Port **1240**: 0 connections (direct 1235 only).
-- All historical `results_live/` and `results_nao_benchmark/` directories intact; no measured result overwritten or re-labelled.
+- All historical `results_live/` and `benchmarks/results/` directories intact; no measured result overwritten or re-labelled.

@@ -1,0 +1,32 @@
+{
+  "created_at": "2026-11-24T02:28:39Z",
+  "evaluation": {
+    "metrics": [
+      "success",
+      "replans",
+      "true_collisions"
+    ]
+  },
+  "fingerprint": "c2158acb83c3babc3ac168d182f68ced380665ceb7503ab2ab23df5f7d210d6c",
+  "limits": {
+    "max_repairs": 2,
+    "max_tool_calls": 20,
+    "timeout_s": 300
+  },
+  "memory": {
+    "enabled": true,
+    "retrieval": true,
+    "write": true
+  },
+  "name": "phase21_navigation",
+  "planner": {
+    "mode": "closed_loop",
+    "provider": "none"
+  },
+  "scenario": {
+    "instruction": "go to the kitchen",
+    "start_room": "living_room"
+  },
+  "schema": "orbit.experiment_manifest/v1",
+  "seed": 21
+}

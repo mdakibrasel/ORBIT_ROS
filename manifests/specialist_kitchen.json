@@ -1,0 +1,14 @@
+{
+  "name": "specialist_kitchen",
+  "scenario": {
+    "sim": "webots",
+    "start_room": "living_room",
+    "instruction": "Go to the kitchen.",
+    "actions": [{"tool": "coordinate_agents", "args": {"instruction": "go to kitchen", "execute": true}}]
+  },
+  "planner": {"mode": "specialist_guarded", "provider": null},
+  "memory": {"enabled": false, "retrieval": false, "write": false},
+  "limits": {"max_tool_calls": 20, "max_repairs": 0, "timeout_s": 600},
+  "evaluation": {"metrics": ["success", "execution_time_s", "replans", "true_collisions", "final_pose"]},
+  "seed": 21
+}

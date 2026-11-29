@@ -14,9 +14,8 @@ Usage (Webots house already open on 1235):
     python tools/live/consecutive_live.py
 """
 import json, math, os, sys, time
-
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from orbit_ros.humanoid import HumanoidSession
+from orbit_ros.nao.humanoid import HumanoidSession
 
 
 def main():

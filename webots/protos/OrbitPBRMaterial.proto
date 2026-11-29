@@ -1,0 +1,35 @@
+#VRML_SIM R2025a utf8
+
+PROTO OrbitPBRMaterial [
+  field SFColor colorOverride 1 1 1
+  field MFString baseColorTexture []
+  field MFString roughnessTexture []
+  field MFString normalTexture []
+  field MFString occlusionTexture []
+  field SFFloat normalMapFactor 0.25
+  field SFFloat roughness 1
+  field SFFloat IBLStrength 1
+  field SFNode textureTransform NULL
+]
+{
+  PBRAppearance {
+    baseColor IS colorOverride
+    %< if (fields.baseColorTexture.value.length > 0) { >%
+      baseColorMap ImageTexture { url IS baseColorTexture }
+    %< } >%
+    roughness IS roughness
+    %< if (fields.roughnessTexture.value.length > 0) { >%
+      roughnessMap ImageTexture { url IS roughnessTexture }
+    %< } >%
+    metalness 0
+    %< if (fields.normalTexture.value.length > 0) { >%
+      normalMap ImageTexture { url IS normalTexture }
+    %< } >%
+    normalMapFactor IS normalMapFactor
+    IBLStrength IS IBLStrength
+    %< if (fields.occlusionTexture.value.length > 0) { >%
+      occlusionMap ImageTexture { url IS occlusionTexture }
+    %< } >%
+    textureTransform IS textureTransform
+  }
+}

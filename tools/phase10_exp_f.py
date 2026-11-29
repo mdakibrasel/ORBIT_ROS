@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse, json, os, sqlite3, sys, tempfile, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from orbit_ros.nao_memory import NaoMemory
+from orbit_ros.nao.nao_memory import NaoMemory
 
 ROOMS = ["kitchen", "bathroom", "bedroom", "living_room"]
 
@@ -69,7 +69,7 @@ def main(argv=None):
                                    "(tested live by test_a_broken_memory_does_not_stop_the_robot)."}
 
     # --- Unavailable memory: session with memory=False retrieves/writes nothing ---
-    from orbit_ros.humanoid import HumanoidSession, FakeNao
+    from orbit_ros.nao.humanoid import HumanoidSession, FakeNao
     s = HumanoidSession(sim="fake", log_dir=False, backend=FakeNao(), memory=False); s.load_scene("living_room")
     res["memory_disabled"] = {"task_memory_enabled": s.task_memory(instruction="go to the kitchen")["enabled"],
                               "record_episode_enabled": s.record_episode("x", {"status": "ok"})["enabled"]}

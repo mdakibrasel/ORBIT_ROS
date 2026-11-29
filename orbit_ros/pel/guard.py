@@ -14,8 +14,8 @@ stop (`--safety-gate`, World2D) is a second, independent layer that uses the sim
 range sensor), and it is a separate switch.
 """
 from __future__ import annotations
-from ..world2d import heading
-from ..navtools import MACROS, expand
+from orbit_ros.benchmark2d.world2d import heading
+from orbit_ros.benchmark2d.navtools import MACROS, expand
 
 def _walk(pose, n):
     dx, dy = heading(pose["yaw_deg"]); return [(pose["x"] + dx * k, pose["y"] + dy * k) for k in range(1, n + 1)]

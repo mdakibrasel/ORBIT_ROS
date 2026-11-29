@@ -1,6 +1,6 @@
 # ORBIT NAO — Memory Module (v0.16.6)
 
-The robot memory lives in `orbit_ros/nao_memory.py` (`NaoMemory`, SQLite). Phase 10 **extended the existing v1 event store**
+The robot memory lives in `orbit_ros/nao/nao_memory.py` (`NaoMemory`, SQLite). Phase 10 **extended the existing v1 event store**
 (it was not replaced) with episodic task memory, semantic strategy memory, schema versioning, configuration, and task-similarity
 retrieval. Memory is **advice/evidence only**: it never feeds the safety guard, the planner, or the obstacle list; live sensors and the
 `HumanoidGuard` always win.
@@ -32,7 +32,7 @@ m.clear(episodic=True, semantic=True)                # explicit reset; caller co
 NaoMemory.normalize_goal(instruction, rooms=, objects=) -> "verb:token"   # deterministic goal key (NOT an LLM call)
 ```
 
-Session-level (in `HumanoidSession`, `orbit_ros/humanoid.py`):
+Session-level (in `HumanoidSession`, `orbit_ros/nao/humanoid.py`):
 ```python
 s.task_memory(instruction=, limit=3)                 # retrieval for a NEW task (episodic+semantic), as the MCP tool `task_memory`
 s.record_episode(instruction, result, experiment=, scenario=, feedback=, provenance=)   # write-back after a verified outcome
@@ -46,7 +46,7 @@ new instruction). Total advertised NAO tools: **45**.
 
 `normalize_goal` maps an instruction to a coarse key like `go:kitchen` / `clean:bathroom` using the house's room/object vocabulary
 (passed in by the session so `nao_memory` imports nothing from the robot layer — a leaf module, enforced by
-`tests/test_pel_schema.py`). `recall_episodes` scores candidates: exact goal (+100) > same verb (+20) > same room/object token (+15) >
+`tests/pel/test_pel_schema.py`). `recall_episodes` scores candidates: exact goal (+100) > same verb (+20) > same room/object token (+15) >
 same start room (+5); ties broken by recency. This is transparent similarity, **explicitly not** semantic-vector search or model learning.
 
 ## Integration with the LLM (what makes it real learning-in-context)
@@ -91,7 +91,7 @@ Changing memory settings never alters previous benchmark records (separate db pa
 `orbit_ros/metatool/memory_view.py` gives the planner a **relevant scene subgraph and consolidated facts** instead of
 a raw event log, without any schema migration (the v2 store already carries events/episodes/strategies/meta):
 
-- `scene_subgraph(room=None)` — deterministic house→room→items hierarchy from `orbit_ros/house.py`.
+- `scene_subgraph(room=None)` — deterministic house→room→items hierarchy from `orbit_ros/nao/house.py`.
 - `short_term(memory, sim)` — most-recent observed objects, de-duplicated by label, bounded capacity (default 8),
   most-recent replacement.
 - `consolidated(memory, sim, room)` — `{scene, short_term, taught_places, brief}` for the planner prompt.
@@ -99,5 +99,5 @@ a raw event log, without any schema migration (the v2 store already carries even
 
 Invariants are unchanged: memory is advisory only; live observations and the `HumanoidGuard` always win; this module
 only READS and never migrates or writes the schema. Status: CODE-CHECK ONLY (tests in
-`tests/test_phase17_metatool.py::TestMemoryView`); live hit-rate/stale-incident metrics are BLOCKED (Webots down).
+`tests/metatool/test_phase17_metatool.py::TestMemoryView`); live hit-rate/stale-incident metrics are BLOCKED (Webots down).
 See `docs/PHASE17_RESEARCH_UPGRADES_REPORT.md` feature 10.

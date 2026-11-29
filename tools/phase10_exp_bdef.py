@@ -33,8 +33,8 @@ def ensure_webots():
 
 # --------------------------------------------------------------------------- worker: one trial, fresh process
 def worker(kind, mem_db, provider, out, tag):
-    from orbit_ros.humanoid import HumanoidSession
-    from orbit_ros.nao_memory import NaoMemory
+    from orbit_ros.nao.humanoid import HumanoidSession
+    from orbit_ros.nao.nao_memory import NaoMemory
     tr = {"kind": kind, "tag": tag, "events": [], "statuses": [], "llm_calls": 0, "llm_latency_s": 0.0, "tokens": {}}
 
     if kind == "seed_fail":
@@ -88,11 +88,11 @@ def worker(kind, mem_db, provider, out, tag):
 
 def _run_llm_goal(instruction, provider, mem_db, tr, want_room=None):
     import urllib.request, urllib.error
-    from orbit_ros.humanoid import HumanoidSession
-    from orbit_ros.nao_memory import NaoMemory
+    from orbit_ros.nao.humanoid import HumanoidSession
+    from orbit_ros.nao.nao_memory import NaoMemory
     from orbit_ros.env_config import load_env
     from orbit_ros.llm import BASE_URLS, KEY_VARS
-    from orbit_ros.mcp_server import HumanoidMcpServer
+    from orbit_ros.nao.mcp_server import HumanoidMcpServer
     load_env()
     base = dict(BASE_URLS, gemini="https://generativelanguage.googleapis.com/v1beta/openai")
     keyv = dict(KEY_VARS, gemini="GEMINI_API_KEY")

@@ -1,0 +1,31 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T173245Z_audit_camera_follow_live_after.png",
+  "timestamp": "20261124T173245Z",
+  "scenario": "audit_camera_follow_live",
+  "instruction": "keep robot in external camera view",
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "camera",
+  "execution_status": "rejected",
+  "robot_pose": {
+    "x": 4.796,
+    "y": 3.099,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 6.88,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "rejected",
+    "message": "'camera' is not a humanoid tool",
+    "data": null
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

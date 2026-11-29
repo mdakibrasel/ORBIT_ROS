@@ -9,7 +9,9 @@
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        "${workspaceFolder}/tools/start_orbit_mcp.ps1"
+        "${workspaceFolder}/START_STOP_ORBIT.ps1",
+        "-Mode",
+        "mcp"
       ]
     }
   }

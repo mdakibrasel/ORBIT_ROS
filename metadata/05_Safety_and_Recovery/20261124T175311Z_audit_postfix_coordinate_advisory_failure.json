@@ -1,0 +1,349 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\05_Safety_and_Recovery\\20261124T175311Z_audit_postfix_coordinate_advisory_failure.png",
+  "timestamp": "20261124T175311Z",
+  "scenario": "audit_postfix_coordinate_advisory",
+  "instruction": "show a coordination plan without execution",
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "coordinate_agents",
+  "execution_status": "NOT TESTED",
+  "robot_pose": {
+    "x": 4.102,
+    "y": 5.654,
+    "yaw_deg": 156.1,
+    "fallen": false,
+    "room": "kitchen"
+  },
+  "simulation_time_s": 478.72,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "ok",
+    "execute_requested": false,
+    "agents": {
+      "instruction": "inspect kitchen",
+      "perception": {
+        "pose": {
+          "x": 4.102,
+          "y": 5.654,
+          "yaw_deg": 156.1,
+          "fallen": false,
+          "room": "kitchen"
+        },
+        "visible": [
+          {
+            "label": "chair",
+            "bearing_deg": 10.7,
+            "distance_m": 1.08,
+            "x": 3.05,
+            "y": 5.9,
+            "room": "kitchen"
+          },
+          {
+            "label": "plate",
+            "bearing_deg": 14.6,
+            "distance_m": 1.52,
+            "x": 2.6,
+            "y": 5.9,
+            "room": "kitchen"
+          },
+          {
+            "label": "orange",
+            "bearing_deg": 15.4,
+            "distance_m": 1.87,
+            "x": 2.25,
+            "y": 5.93,
+            "room": "kitchen"
+          },
+          {
+            "label": "dining table",
+            "bearing_deg": 16.5,
+            "distance_m": 1.92,
+            "x": 2.2,
+            "y": 5.9,
+            "room": "kitchen"
+          },
+          {
+            "label": "fruit bowl",
+            "bearing_deg": 16.5,
+            "distance_m": 1.92,
+            "x": 2.2,
+            "y": 5.9,
+            "room": "kitchen"
+          },
+          {
+            "label": "apple",
+            "bearing_deg": 17.2,
+            "distance_m": 1.95,
+            "x": 2.16,
+            "y": 5.88,
+            "room": "kitchen"
+          },
+          {
+            "label": "plate",
+            "bearing_deg": 17.8,
+            "distance_m": 2.31,
+            "x": 1.8,
+            "y": 5.9,
+            "room": "kitchen"
+          },
+          {
+            "label": "kitchen counter",
+            "bearing_deg": -29.2,
+            "distance_m": 2.5,
+            "x": 2.6,
+            "y": 7.65,
+            "room": "kitchen"
+          },
+          {
+            "label": "sink",
+            "bearing_deg": -22.5,
+            "distance_m": 2.76,
+            "x": 2.2,
+            "y": 7.65,
+            "room": "kitchen"
+          },
+          {
+            "label": "chair",
+            "bearing_deg": 18.8,
+            "distance_m": 2.76,
+            "x": 1.35,
+            "y": 5.9,
+            "room": "kitchen"
+          },
+          {
+            "label": "clock",
+            "bearing_deg": 17.5,
+            "distance_m": 4.05,
+            "x": 0.08,
+            "y": 6.1,
+            "room": "kitchen"
+          },
+          {
+            "label": "fridge",
+            "bearing_deg": -3.6,
+            "distance_m": 4.15,
+            "x": 0.42,
+            "y": 7.57,
+            "room": "kitchen"
+          }
+        ],
+        "obstacles": {
+          "rays": [
+            {
+              "bearing_deg": -90,
+              "distance_m": null,
+              "what": null
+            },
+            {
+              "bearing_deg": -45,
+              "distance_m": 1.85,
+              "what": "kitchen counter"
+            },
+            {
+              "bearing_deg": 0,
+              "distance_m": 0.9,
+              "what": "chair"
+            },
+            {
+              "bearing_deg": 45,
+              "distance_m": null,
+              "what": null
+            },
+            {
+              "bearing_deg": 90,
+              "distance_m": 1.2000000000000002,
+              "what": "wall"
+            }
+          ],
+          "sonar_ahead_m": null,
+          "nearest": {
+            "bearing_deg": 0,
+            "distance_m": 0.9,
+            "what": "chair"
+          },
+          "unmapped_detections": [],
+          "source": "house map + bumps (rays), live sonar ahead"
+        }
+      },
+      "memory": {
+        "enabled": false,
+        "note": "memory is off (--no-memory)"
+      },
+      "navigation": {
+        "action": "go_to_room",
+        "args": {
+          "room": "kitchen"
+        }
+      },
+      "plan": {
+        "instruction": "inspect kitchen",
+        "memory_context": {
+          "enabled": false,
+          "note": "memory is off (--no-memory)"
+        },
+        "visible_context": {
+          "pose": {
+            "x": 4.102,
+            "y": 5.654,
+            "yaw_deg": 156.1,
+            "fallen": false,
+            "room": "kitchen"
+          },
+          "visible": [
+            {
+              "label": "chair",
+              "bearing_deg": 10.7,
+              "distance_m": 1.08,
+              "x": 3.05,
+              "y": 5.9,
+              "room": "kitchen"
+            },
+            {
+              "label": "plate",
+              "bearing_deg": 14.6,
+              "distance_m": 1.52,
+              "x": 2.6,
+              "y": 5.9,
+              "room": "kitchen"
+            },
+            {
+              "label": "orange",
+              "bearing_deg": 15.4,
+              "distance_m": 1.87,
+              "x": 2.25,
+              "y": 5.93,
+              "room": "kitchen"
+            },
+            {
+              "label": "dining table",
+              "bearing_deg": 16.5,
+              "distance_m": 1.92,
+              "x": 2.2,
+              "y": 5.9,
+              "room": "kitchen"
+            },
+            {
+              "label": "fruit bowl",
+              "bearing_deg": 16.5,
+              "distance_m": 1.92,
+              "x": 2.2,
+              "y": 5.9,
+              "room": "kitchen"
+            },
+            {
+              "label": "apple",
+              "bearing_deg": 17.2,
+              "distance_m": 1.95,
+              "x": 2.16,
+              "y": 5.88,
+              "room": "kitchen"
+            },
+            {
+              "label": "plate",
+              "bearing_deg": 17.8,
+              "distance_m": 2.31,
+              "x": 1.8,
+              "y": 5.9,
+              "room": "kitchen"
+            },
+            {
+              "label": "kitchen counter",
+              "bearing_deg": -29.2,
+              "distance_m": 2.5,
+              "x": 2.6,
+              "y": 7.65,
+              "room": "kitchen"
+            },
+            {
+              "label": "sink",
+              "bearing_deg": -22.5,
+              "distance_m": 2.76,
+              "x": 2.2,
+              "y": 7.65,
+              "room": "kitchen"
+            },
+            {
+              "label": "chair",
+              "bearing_deg": 18.8,
+              "distance_m": 2.76,
+              "x": 1.35,
+              "y": 5.9,
+              "room": "kitchen"
+            },
+            {
+              "label": "clock",
+              "bearing_deg": 17.5,
+              "distance_m": 4.05,
+              "x": 0.08,
+              "y": 6.1,
+              "room": "kitchen"
+            },
+            {
+              "label": "fridge",
+              "bearing_deg": -3.6,
+              "distance_m": 4.15,
+              "x": 0.42,
+              "y": 7.57,
+              "room": "kitchen"
+            }
+          ],
+          "obstacles": {
+            "rays": [
+              {
+                "bearing_deg": -90,
+                "distance_m": null,
+                "what": null
+              },
+              {
+                "bearing_deg": -45,
+                "distance_m": 1.85,
+                "what": "kitchen counter"
+              },
+              {
+                "bearing_deg": 0,
+                "distance_m": 0.9,
+                "what": "chair"
+              },
+              {
+                "bearing_deg": 45,
+                "distance_m": null,
+                "what": null
+              },
+              {
+                "bearing_deg": 90,
+                "distance_m": 1.2000000000000002,
+                "what": "wall"
+              }
+            ],
+            "sonar_ahead_m": null,
+            "nearest": {
+              "bearing_deg": 0,
+              "distance_m": 0.9,
+              "what": "chair"
+            },
+            "unmapped_detections": [],
+            "source": "house map + bumps (rays), live sonar ahead"
+          }
+        },
+        "recommended_next_step": null
+      },
+      "safety": {
+        "decision": "REJECT",
+        "action": {
+          "action": "go_to_room",
+          "args": {
+            "room": "kitchen"
+          }
+        },
+        "deterministic_guard_required": true
+      }
+    }
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

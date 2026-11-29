@@ -1,0 +1,29 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T232738534600Z_camera-overview-check_snapshot.png",
+  "timestamp": "20261124T232738534600Z",
+  "scenario": "camera-overview-check",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 4.799,
+    "y": 3.102,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 5379.9400000000005,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "camera-overview-check"
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

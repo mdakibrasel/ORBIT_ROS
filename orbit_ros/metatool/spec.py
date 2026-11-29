@@ -85,7 +85,7 @@ def fill(sym, args):
 
 def facts(session):
     """Current symbolic fact set from the live session (robot-reported state + known names). Never reads memory or LLM output for safety."""
-    from orbit_ros import house
+    from orbit_ros.nao import house
     f = set()
     try:
         p = session._pose()
@@ -138,7 +138,7 @@ def _verify_impl(kind, args, result, session):
         want = str(args.get("room"))
         return (bool(p) and p["room"] == want, f"room={None if not p else p['room']} want={want}")
     if kind == "near_object":
-        from orbit_ros import house
+        from orbit_ros.nao import house
         name = str(args.get("name")); 
         if not p: return (False, "no pose")
         gaps = [math.hypot(max(abs(p["x"]-it["x"])-it["sx"]/2, 0.0), max(abs(p["y"]-it["y"])-it["sy"]/2, 0.0))

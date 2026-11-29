@@ -35,8 +35,8 @@ from .schema import parse_plan, errors as schema_errors
 from .registry import REGISTRY, validate_call, validate_plan_calls
 from .guard import SafetyGuard
 from .state import ExecutionState, fingerprint, stale_reason, resume_blocker, no_go_of, accumulated_no_go, pending_failure
-from ..cognition import dry_run
-from ..contract_api import status_of
+from orbit_ros.benchmark2d.cognition import dry_run
+from orbit_ros.benchmark2d.contract_api import status_of
 
 # Per-instruction budgets. MAX_REPAIRS / MAX_REPLANS are the same as the S5 runtime (agent2d): up to 5 re-plans after a failure
 # (rejection, veto, failed call, verification mismatch, duplicate, no progress, stale plan) and up to 6 after the plan ran out without

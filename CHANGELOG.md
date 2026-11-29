@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+- Reorganized the repository layout. The live NAO stack moved to `orbit_ros/nao/` (`humanoid`, `house`, `mcp_server`, `mcp_bridge`, `nao_memory`,
+  `viewpoint`, `room_requests`, `robot_agents`, `evidence`, `experiment_manifest`, `screenshot`, `sim_select`, `webots_env`); the legacy 2D benchmark
+  and research modules moved to `orbit_ros/benchmark2d/`; `pel/`, `metatool/`, `env_config.py` and `llm.py` are unchanged. Imports change from
+  `orbit_ros.humanoid` to `orbit_ros.nao.humanoid` (and likewise for every moved module). Restart any running MCP server after updating.
+- Moved the legacy root scripts (`run_spatial`, `run_v08`, `run_embodiment`, `run_webots_c1`, `analyze_spatial`, `compare_runs`,
+  `failure_taxonomy`, `conformance`, `orbit_bridge`) to `tools/legacy/`; run them from the repository root, for example
+  `python tools/legacy/run_spatial.py --help`.
+- Grouped the tests into `tests/nao/`, `tests/metatool/`, `tests/pel/` and `tests/benchmark2d/`.
+- Added a GitHub Actions workflow for the non-live tests, a documentation index (`docs/README.md`), a restructured README with a contents list,
+  safety and limitations sections, and `.gitignore` entries for generated result folders.
+- Fixed `patrol_rooms` to accept omitted rooms and corrected its boolean argument schema. Updated the robot-tool manifest; the
+  omission fix was live-verified on a real-time four-room patrol starting at the living-room entry.
+- Corrected MCP coordinate and patrol schemas and validation of no-go zones, memory limits, benchmark paths, report sections,
+  coordinator instructions and plan arguments. Selected live checks passed after an MCP restart; other cases remain software-tested.
+- Added fail-closed Webots recovery: interrupted calls are marked non-retryable, the MCP process exits after returning the error, and the next launcher start attaches at the current pose with motion locked until explicit `load_scene`.
+- Added automatic, bounded MCP/Webots recovery: the launcher restarts the controller without relying on the MCP host and restarts only the matching ORBIT world if port 1235 is closed. A Webots restart resets the simulation; unrelated Webots processes are never stopped.
+- Added `connection_status` recovery diagnostics and a launcher recovery marker; no zero-drop guarantee is claimed.
+
 ## 0.16.5
 - Startup optimization (VS Code launch): `run.ps1` replaced the fixed `Start-Sleep -Seconds 8` after launching Webots with a fast
   TCP readiness poll on controller port 1235 (≈40 ms probe, 150 ms interval, 60 s budget). It returns the instant Webots is ready and

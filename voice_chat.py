@@ -16,6 +16,7 @@ import argparse
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -34,10 +35,18 @@ from orbit_chat import (
     run_turn,
     view_turn,
 )
+from orbit_ros.nao.room_requests import RoomDialog
 
 
 class VoiceError(RuntimeError):
     """A user-actionable microphone, transcription, or speech-output error."""
+
+
+def _configure_console_output():
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="backslashreplace")
 
 
 class MicrophoneRecorder:
@@ -88,9 +97,17 @@ def _wav_bytes(samples, sample_rate, channels):
 
 
 class Transcriber:
-    def __init__(self, provider, model=None, api_key=None, base_url=None, timeout=90):
+    def __init__(self, provider, model=None, api_key=None, base_url=None, timeout=90, language=None):
         if provider not in ("groq", "openai"):
             raise VoiceError("Voice transcription currently supports --transcriber groq or openai.")
+        if language is not None:
+            if not isinstance(language, str):
+                raise VoiceError("Transcription language must be a two-letter ISO-639-1 code.")
+            language = language.strip().lower()
+            if language and not re.fullmatch(r"[a-z]{2}", language):
+                raise VoiceError(
+                    "Transcription language must be a two-letter ISO-639-1 code, such as bn, tr, or hu."
+                )
         env_key = "GROQ_API_KEY" if provider == "groq" else "OPENAI_API_KEY"
         self.key = api_key or os.getenv(env_key, "")
         if not self.key:
@@ -103,12 +120,20 @@ class Transcriber:
         root = base_url or BASE_URLS[provider]
         self.url = root.rstrip("/") + "/audio/transcriptions"
         self.timeout = timeout
+        self.language = language or None
 
     def transcribe(self, audio):
         boundary = "----OrbitVoiceBoundary" + str(int(time.time() * 1000))
+        language_part = (
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n"
+            f"{self.language}\r\n"
+            if self.language
+            else ""
+        )
         body = (
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"model\"\r\n\r\n{self.model}\r\n"
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"response_format\"\r\n\r\njson\r\n"
+            f"{language_part}"
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"command.wav\"\r\n"
             "Content-Type: audio/wav\r\n\r\n"
         ).encode() + audio + f"\r\n--{boundary}--\r\n".encode()
@@ -162,6 +187,7 @@ class Speaker:
 
 
 def main(argv=None):
+    _configure_console_output()
     load_env()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--provider", default="groq", choices=sorted(BASE_URLS))
@@ -169,13 +195,22 @@ def main(argv=None):
     ap.add_argument("--mode", default="plan", choices=("stepwise", "plan"))
     ap.add_argument("--transcriber", default="groq", choices=("groq", "openai"))
     ap.add_argument("--transcriber-model", default=None)
+    ap.add_argument(
+        "--language",
+        default=None,
+        help="optional ISO-639-1 transcription hint (e.g. bn, tr, hu); omit for automatic detection",
+    )
     ap.add_argument("--max-seconds", type=int, default=30)
     ap.add_argument("--no-speak", action="store_true", help="print answers without Windows speech output")
     ap.add_argument("--dry-run", action="store_true", help="record and transcribe, but never call robot tools")
     args = ap.parse_args(argv)
     try:
         recorder = MicrophoneRecorder(max_seconds=args.max_seconds)
-        transcriber = Transcriber(args.transcriber, args.transcriber_model)
+        transcriber = Transcriber(
+            args.transcriber,
+            args.transcriber_model,
+            language=args.language,
+        )
         model = ChatModel(args.provider, args.model) if not args.dry_run else None
         mcp = McpConnection(["--robot", "nao", "--sim", "webots"]) if model else None
         speaker = Speaker()
@@ -185,6 +220,7 @@ def main(argv=None):
 
     tools = openai_tools(mcp.tools) if mcp else []
     messages = [{"role": "system", "content": mcp.instructions or "You control a robot through the given tools."}] if mcp else []
+    room_dialog = RoomDialog()
     print("[voice] READY: say a command; say 'quit' or press Ctrl+C to stop.", file=sys.stderr)
     try:
         while True:
@@ -207,10 +243,15 @@ def main(argv=None):
                 response = f"I heard: {text}"
             elif text.strip().lower().startswith(("/view", "/camera")):
                 response = view_turn(mcp, text)
-            elif args.mode == "plan":
-                response = plan_turn(mcp, text)
             else:
-                response = run_turn(model, mcp, messages, tools, text, memory=True)
+                instruction, note = room_dialog.resolve(text)
+                if instruction is None:
+                    response = note
+                elif args.mode == "plan":
+                    response = " ".join(part for part in (note, plan_turn(mcp, instruction)) if part)
+                else:
+                    response = " ".join(part for part in (
+                        note, run_turn(model, mcp, messages, tools, instruction, memory=True)) if part)
             response = response or "I understood the request, but I have no spoken response."
             print(f"NAO> {response}")
             if not args.no_speak:

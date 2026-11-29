@@ -1,4 +1,4 @@
-"""Write the Webots world of the ORBIT house (v0.16) from orbit_ros/house.py.
+"""Write the Webots world of the ORBIT house (v0.16) from orbit_ros/nao/house.py.
 
     python tools/make_house_world.py            # writes webots/worlds/orbit_house.wbt
     python tools/make_house_world.py --check    # exit 1 if the file on disk differs from what house.py gives
@@ -8,10 +8,9 @@ The world is generated so the robot's map (guard, path planner) and the picture 
 """
 from __future__ import annotations
 import argparse, os, sys
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from orbit_ros import house                                   # noqa: E402
+from orbit_ros.nao import house
 
 OUT = os.path.join(ROOT, "webots", "worlds", "orbit_house.wbt")
 
@@ -30,7 +29,7 @@ def main(argv=None) -> int:
     text = house_world()
     if a.check:
         same = os.path.exists(OUT) and open(OUT, encoding="utf-8").read() == text
-        print("orbit_house.wbt is up to date" if same else "orbit_house.wbt differs from orbit_ros/house.py: run tools/make_house_world.py")
+        print("orbit_house.wbt is up to date" if same else "orbit_house.wbt differs from orbit_ros/nao/house.py: run tools/make_house_world.py")
         return 0 if same else 1
     with open(OUT, "w", encoding="utf-8", newline="\n") as f: f.write(text)
     print(f"wrote {OUT} ({len(house.ITEMS)} items, {len(house.WALLS)} wall segments)")

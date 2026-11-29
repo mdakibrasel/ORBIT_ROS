@@ -132,8 +132,8 @@ Removed **130** non-canonical files that were verified byte-for-byte identical t
 - `results_live/phase16_visual_clarity_20261025T035901Z/test_reports/phase16_code_checks.txt`
 - `results_live/phase16_visual_clarity_20261025T035901Z/test_reports/phase16_full_code_checks.txt`
 - `results_live/phase16_visual_clarity_20261025T035901Z/test_reports/phase16_mcp_selftest.txt`
-- `results_nao_benchmark/phase10_memory_20261024T224840Z/historical_registry.json`
-- `results_nao_benchmark/phase9_live_20261024T170134Z/safety_no_go_ahead__A__r1.trace.json`
+- `benchmarks/results/phase10_memory_20261024T224840Z/historical_registry.json`
+- `benchmarks/results/phase9_live_20261024T170134Z/safety_no_go_ahead__A__r1.trace.json`
 
 ## Verification
 

@@ -12,6 +12,30 @@ ROOT = Path(__file__).resolve().parent
 MODEL = "openai/gpt-oss-120b"
 
 
+def active_mcp_processes():
+    """Return project MCP processes that would own the Webots controller."""
+    import subprocess
+
+    try:
+        result = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-Command",
+             "Get-CimInstance Win32_Process | "
+             "Where-Object { $_.Name -in @('python.exe','pythonw.exe') -and "
+             "$_.CommandLine -and $_.CommandLine -match 'orbit_mcp_server\\.py' } | "
+             "Select-Object -ExpandProperty ProcessId"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(
+            f"could not check for an existing MCP controller: {exc}"
+        ) from exc
+
+    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
 def compact_schema(schema):
     """Keep only useful schema fields to reduce prompt size."""
     if not isinstance(schema, dict):
@@ -153,6 +177,17 @@ def main():
 
     if not instruction:
         raise RuntimeError("No robot instruction provided.")
+
+    existing = active_mcp_processes()
+    if existing:
+        pids = ", ".join(existing)
+        raise RuntimeError(
+            "an ORBIT MCP controller is already running for this checkout "
+            f"(PID {pids}). A standalone script cannot share the VS Code "
+            "stdio MCP connection or Webots controller. Run "
+            r".\START_STOP_ORBIT.ps1 -Mode stop, then run this script again; or send "
+            "the instruction from the existing VS Code Agent session."
+        )
 
     client = _Client([
         sys.executable,

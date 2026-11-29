@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">ORBIT ROS system architecture</title>
+  <desc id="desc">Diagram showing MCP clients, the ORBIT server, validation and safety, the Webots NAO controller, house simulation, and optional memory.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#111d33"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity=".55"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="640" rx="28" fill="url(#bg)"/>
+  <text x="60" y="66" fill="#f8fafc" font-family="Segoe UI,Arial,sans-serif" font-size="36" font-weight="700">ORBIT ROS</text>
+  <text x="60" y="102" fill="#94a3b8" font-family="Segoe UI,Arial,sans-serif" font-size="19">Safety-gated NAO humanoid control in Webots</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="170" width="230" height="126" rx="18" fill="#172033" stroke="#334155" stroke-width="2"/>
+    <rect x="350" y="170" width="230" height="126" rx="18" fill="url(#blue)" stroke="#7dd3fc" stroke-width="2"/>
+    <rect x="640" y="170" width="230" height="126" rx="18" fill="#172033" stroke="#64748b" stroke-width="2"/>
+    <rect x="930" y="170" width="210" height="126" rx="18" fill="url(#green)" stroke="#6ee7b7" stroke-width="2"/>
+  </g>
+
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="175" y="218" fill="#f8fafc" font-size="22" font-weight="700">AI Client</text>
+    <text x="175" y="252" fill="#94a3b8" font-size="16">VS Code · chat · voice</text>
+    <text x="465" y="218" fill="#ffffff" font-size="22" font-weight="700">MCP Server</text>
+    <text x="465" y="252" fill="#dbeafe" font-size="16">stdio · typed tools · tasks</text>
+    <text x="755" y="218" fill="#f8fafc" font-size="22" font-weight="700">Safety Layer</text>
+    <text x="755" y="252" fill="#94a3b8" font-size="16">validation · guard · stop latch</text>
+    <text x="1035" y="218" fill="#ffffff" font-size="22" font-weight="700">Webots</text>
+    <text x="1035" y="252" fill="#d1fae5" font-size="16">NAO · house · camera</text>
+  </g>
+
+  <path d="M290 233 H350" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M580 233 H640" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M870 233 H930" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="350" y="410" width="230" height="126" rx="18" fill="#172033" stroke="#334155" stroke-width="2"/>
+    <rect x="640" y="410" width="230" height="126" rx="18" fill="#172033" stroke="#334155" stroke-width="2"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="465" y="458" fill="#f8fafc" font-size="22" font-weight="700">House Map</text>
+    <text x="465" y="492" fill="#94a3b8" font-size="16">rooms · furniture · no-go zones</text>
+    <text x="755" y="458" fill="#f8fafc" font-size="22" font-weight="700">Optional Memory</text>
+    <text x="755" y="492" fill="#94a3b8" font-size="16">SQLite · task experience</text>
+  </g>
+  <path d="M465 296 V410" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)"/>
+  <path d="M755 296 V410" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)"/>
+
+  <text x="60" y="600" fill="#64748b" font-family="Segoe UI,Arial,sans-serif" font-size="14">TCP external controller: 127.0.0.1:1235</text>
+</svg>
