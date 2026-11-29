@@ -8,6 +8,7 @@ may reflect the layout at the time they were written. The current package layout
 ## Start here
 
 - [Project README](../README.md): setup, commands, testing and limitations
+- [Installing ORBIT source in Webots](WEBOTS_SOURCE_INSTALL.md)
 - [Implemented versus proposed features](IMPLEMENTED_VS_PROPOSED.md)
 - [Phase history](PHASE_HISTORY.md): chronological index of phase records
 
