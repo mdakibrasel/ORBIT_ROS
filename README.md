@@ -34,6 +34,16 @@ clients, persistent task memory, experiment manifests, and evidence capture.
       <strong>Navigation after kitchen task</strong>
     </td>
   </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/01_Webots_Environment/20261124T222713301900Z_camera_target_wide_fix_target_wide.png" alt="Target camera framing in the Webots house" width="420"><br>
+      <strong>Target camera framing</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/03_Robot_Execution/20261124T174502Z_live_provider_closed_loop_kitchen_snapshot.png" alt="Provider-backed closed-loop kitchen navigation" width="420"><br>
+      <strong>Closed-loop kitchen navigation</strong>
+    </td>
+  </tr>
 </table>
 
 ## At a glance
