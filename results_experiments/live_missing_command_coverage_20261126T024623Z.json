@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-11-26T02:46:23Z",
+  "evaluation": {
+    "metrics": [
+      "success"
+    ]
+  },
+  "fingerprint": "db188edce4fd1a572cb80cab9b02e54e2464a96a0c8bf0b0a0ac3fc9fde20468",
+  "limits": {
+    "max_repairs": 0,
+    "max_tool_calls": 20,
+    "timeout_s": 60
+  },
+  "memory": {
+    "enabled": false
+  },
+  "name": "live_missing_command_coverage",
+  "planner": {
+    "mode": "scripted"
+  },
+  "scenario": {
+    "instruction": "verify missing MCP command coverage",
+    "sim": "webots",
+    "start_room": "living_room"
+  },
+  "schema": "orbit.experiment_manifest/v1",
+  "seed": 1
+}

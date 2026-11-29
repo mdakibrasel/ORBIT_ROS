@@ -3,7 +3,7 @@
 Real runtime tests only. No mocks, no placeholder results, no unverified success claims.
 
 Environment (verified 2026-10-24):
-- Webots R2025a: `C:\Program Files\Webots\msys64\mingw64\bin\webots.exe` (found via `tools/find_webots.ps1`; `WEBOTS_HOME=C:\Program Files\Webots`).
+- Webots R2025a: `C:\Program Files\Webots\msys64\mingw64\bin\webots.exe` (found by `START_STOP_ORBIT.ps1`; `WEBOTS_HOME=C:\Program Files\Webots`).
 - Python venv: `.venv\Scripts\python.exe`.
 - Git repo (root one level above this folder). Shell is PowerShell.
 
@@ -72,8 +72,8 @@ Full report: `docs/PHASE12_INTEGRATION_REPORT.md` (incl. the start-of-phase stat
 
 ## Phase 10 — Persistent memory module + LLM learning (2026-10-24) — COMPLETE
 
-Full write-up: `docs/PHASE10_MEMORY_REPORT.md`; module design: `docs/MEMORY_MODULE.md`. New data only (own dir + ids):
-`results_nao_benchmark/phase10_memory_20261024T224840Z/`. **Phase 8/9 results were NOT recomputed/overwritten** — hashed and
+Full write-up: `benchmarks/reports/PHASE10_MEMORY_REPORT.md`; module design: `docs/MEMORY_MODULE.md`. New data only (own dir + ids):
+`benchmarks/results/phase10_memory_20261024T224840Z/`. **Phase 8/9 results were NOT recomputed/overwritten** — hashed and
 verified unchanged: `HISTORICAL INTEGRITY: OK (7 files)` via `tools/phase10_registry.py`.
 
 - **Extended** (not replaced) `orbit_ros/nao_memory.py` to v2: episodic `episodes` table (per-task records) + semantic `strategies` table
@@ -97,7 +97,7 @@ verified unchanged: `HISTORICAL INTEGRITY: OK (7 files)` via `tools/phase10_regi
 - **Software tests (separate from live):** `pytest` → **519 passed, 2 skipped** (1 slow test deselected; passes in isolation), incl. 7 new
   memory tests. Pre-existing safety/memory invariants still hold (guard never reads memory; broken memory doesn't stop the robot).
 - New files: `orbit_ros/nao_memory.py` (extended), `tools/phase10_registry.py`, `tools/phase10_experiment.py`, `tools/phase10_exp_bdef.py`,
-  `tools/phase10_exp_f.py`, `docs/PHASE10_MEMORY_REPORT.md`, `docs/MEMORY_MODULE.md`. Backups: `_backups_20261025_003321\`.
+  `tools/phase10_exp_f.py`, `benchmarks/reports/PHASE10_MEMORY_REPORT.md`, `docs/MEMORY_MODULE.md`. Backups: `_backups_20261025_003321\`.
 - Remaining/blockers: Gemini unreachable (Groq used); n=1/cell (neutrality shown, not improvement — harder multi-step suite is future work);
   the two `.bak` files still flagged for approval.
 
@@ -105,8 +105,8 @@ verified unchanged: `HISTORICAL INTEGRITY: OK (7 files)` via `tools/phase10_regi
 
 ## Phase 9 — Live LLM planning & closed-loop evaluation (2026-10-24) — COMPLETE
 
-Full write-up: `docs/PHASE9_RESEARCH_REPORT.md`. Authoritative data: `results_nao_benchmark/phase9_consolidated_20261024T190219Z/`
-(+ 101 raw per-trial traces under `results_nao_benchmark/phase9_live_*/`). All live; Groq `openai/gpt-oss-120b` genuinely called;
+Full write-up: `benchmarks/reports/PHASE9_RESEARCH_REPORT.md`. Authoritative data: `benchmarks/results/phase9_consolidated_20261024T190219Z/`
+(+ 101 raw per-trial traces under `benchmarks/results/phase9_live_*/`). All live; Groq `openai/gpt-oss-120b` genuinely called;
 Webots on tcp://127.0.0.1:1235 (never 1240); one Supervisor process per trial.
 
 - Audited LLM/planner/perception/memory/guard: labelled honestly (A* and replanning are deterministic; perception is map-based, not vision;
@@ -121,7 +121,7 @@ Webots on tcp://127.0.0.1:1235 (never 1240); one Supervisor process per trial.
   bugs → fixed + strategy-aware criteria for invalid/unsafe (documented). Regression tests added:
   `tests/test_humanoid.py::TestMalformedToolArgs` (2 tests, pass).
 - New deliverables: `tools/phase9_experiment.py` (live runner), `tools/phase9_consolidate.py`, `tools/phase9_llm_check.py`,
-  `tools/phase9_conn_check.py`, `docs/PHASE9_RESEARCH_REPORT.md`.
+  `tools/phase9_conn_check.py`, `benchmarks/reports/PHASE9_RESEARCH_REPORT.md`.
 - Software tests (separate from live evidence): **512 passed, 2 skipped** (one heavy pre-existing fake-sim test,
   `test_go_to_every_room_and_object_never_bypasses_guard`, deselected for time — passes alone in ~270 s; `humanoid.py` unchanged this phase).
 - Backups: `_backups_20261024_163632\`, `_backups_20261024_172922\`.
@@ -173,7 +173,7 @@ Wired into `HumanoidMcpServer` (`H_SESSION_TOOLS` + `call_tool`); 4 regression t
 Authoritative tool count is now **44** (33 humanoid + 11 session), confirmed through the live MCP `tools/list`.
 
 ### 4. Cleanup
-See `CLEANUP_REPORT.md`. 22 root scratch files + 6 project `__pycache__` dirs + 3 live-verify captures were moved to a timestamped
+See `docs/archive/CLEANUP_REPORT.md`. 22 root scratch files + 6 project `__pycache__` dirs + 3 live-verify captures were moved to a timestamped
 quarantine folder **outside** the project. `.venv`, `.git`, `.vscode`, `.env`, source, tests, docs, configs and the house world were preserved.
 The two `.bak` files remain flagged for approval (backups — not moved).
 
@@ -181,7 +181,7 @@ The two `.bak` files remain flagged for approval (backups — not moved).
 
 ## v0.16.5 — Phase 8: reliability, reconnection, command regression, benchmarking (2026-10-24)
 
-See `docs/RELIABILITY_REPORT.md` for the full scenario-by-scenario write-up and metrics.
+See `benchmarks/reports/RELIABILITY_REPORT.md` for the full scenario-by-scenario write-up and metrics.
 
 ### Confirmed defect fixed: connection loss raised instead of returning an error
 - **Symptom (reproduced live):** on an unexpected Webots disconnect, `robot_call("walk_forward")` / `robot_call("get_pose")` raised
@@ -199,7 +199,7 @@ See `docs/RELIABILITY_REPORT.md` for the full scenario-by-scenario write-up and 
   fresh process, so this is the production model.
 
 ### Live reliability benchmark (3 trials, one process per trial)
-`results_nao_benchmark/reliability_20261024T145555Z/reliability.json`:
+`benchmarks/results/reliability_20261024T145555Z/reliability.json`:
 - Command success **18/18 (100%)**; task completion **3/3 (100%)**.
 - Turn error mean **0.9°** / max **1.1°** (tol 15°, n=9); walk displacement mean **0.142 m** (n=6).
 - Reconnections **3/3 (100%)**, mean latency **0.55 s**; **0 unexpected disconnects**; **0 safety violations** (3 correct vetoes).
@@ -210,7 +210,7 @@ See `docs/RELIABILITY_REPORT.md` for the full scenario-by-scenario write-up and 
 - Full unit suite after the fix: **511 passed, 2 skipped, 0 failed** (+5 reliability tests over the 506 baseline).
 
 ### Files changed (Phase 8)
-- `orbit_ros/humanoid.py` (defect fix), `tests/test_humanoid.py` (TestConnectionLoss), `docs/RELIABILITY_REPORT.md` (new),
+- `orbit_ros/humanoid.py` (defect fix), `tests/test_humanoid.py` (TestConnectionLoss), `benchmarks/reports/RELIABILITY_REPORT.md` (new),
   plus doc updates. Backups: `_backups_20261024_163632\`.
 
 ---
@@ -327,3 +327,44 @@ Backups: `_work_backup/phase17_20261025_150447/`. No protected file (`orbit_hous
 - [x] Full non-live suite: only pre-existing `test_world_file_matches_house` fails (world Viewpoint mismatch, §6 of the audit; not a Phase 17 regression)
 - [ ] LIVE acceptance of every feature — **BLOCKED** (Webots not running; one extern controller; hours-long). Commands in `results_live/phase17_20261025T140447Z/LIVE_STATUS.md`.
 - [ ] Measured ablation/evaluation tables (Wilson intervals, McNemar, wrong-valid-schema, etc.) — **BLOCKED** (need live provider + NAO).
+
+---
+
+## Phase 18 — Viewpoint, memory, and controller ownership verification (2026-10-27)
+
+- [x] Re-ran the focused viewpoint, camera, Webots-view, and NAO-memory regression checks: **52 passed, 0 failed**.
+- [x] Re-ran the live viewpoint check against Webots R2025a and `orbit_nao` on port **1235**:
+  overview, follow, closeup, target, demo, reset, and zoom all passed.
+- [x] Confirmed camera operations are display-only: robot pose drift was **0.0001 m**, with **0 fallbacks** and
+  **0 Supervisor resets**. The `human` mode remains correctly dependent on the separate world containing `ORBIT_HUMAN`.
+- [x] Re-ran live NAO memory verification with a temporary SQLite database:
+  memory enabled, episodic retrieval succeeded, and restart persistence retained **1** record. The project database was not modified.
+- [x] Traced the apparent two-process MCP entry:
+  the venv `python.exe` is a Windows launcher parent (PID 8268) and the actual venv runtime is its
+  `Python314\python.exe` child (PID 19944), both starting together. This is one MCP server, not two controller owners.
+- [x] Confirmed Webots owns controller port **1235**; exactly one Webots world instance is active. The duplicate-owner lock and
+  wrapper check remain required protection against a second independent MCP launch.
+- [x] A fresh `--verify-robot` probe was intentionally stopped after Webots repeatedly reported that `orbit_nao` was not
+  available in its extern-controller list while the persistent controller was already active. The non-invasive port health
+  check still passed, but this probe is **not** counted as a new robot-readiness claim.
+
+---
+
+## Phase 19 — Safe voice-command launch path (2026-11-02)
+
+- [x] Added the Windows voice launch path; the current entrypoint is `.\START_STOP_ORBIT.ps1 -Mode voice -Provider groq`.
+- [x] The current launcher forwards optional `-Language` hints (`bn`, `tr`, `hu`) and keeps automatic detection when omitted.
+- [x] Voice mode starts or reuses Webots, waits for controller port **1235**, and routes speech through
+  `voice_chat.py` → MCP `plan_and_execute` → the existing validation and safety guard.
+- [x] Added an early duplicate-controller check so voice mode refuses to start when VS Code MCP, `-Mode hold`,
+  or another MCP process already owns the NAO session.
+- [x] Updated `README.md` and `START_HERE.md` with voice setup, model selection, and one-controller instructions.
+- [x] PowerShell parser check passed; focused voice tests passed: **3 passed, 0 failed**.
+- [x] Duplicate-owner guard was exercised against the active MCP processes and correctly refused a second voice controller.
+- [x] 2026-11-25 microphone transcription was exercised once per language (`bn`, `tr`, `hu`) through Groq.
+  Turkish and Hungarian outputs were inaccurate; the Bengali text was returned but a Windows console encoding error
+  prevented display. Console output now safely escapes unsupported characters.
+- [x] A reduced-schema typed Groq tool-call probe selected `wave` for Bengali and Turkish. Hungarian needed clearer
+  wording; the clarified prompt selected `wave`. Three approved Webots wave actions completed with the robot upright.
+- [ ] Full voice-to-robot execution and multilingual spoken-response quality remain unverified; the microphone test
+  was transcription-only and the typed probe used a single-tool schema rather than the complete chat pipeline.

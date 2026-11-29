@@ -1,6 +1,6 @@
 # ORBIT Adaptive Webots Viewpoint System (Phase 12)
 
-`orbit_ros/viewpoint.py` adapts the Webots R2025a camera for clear real-time visualization of the NAO in the 3D house. **Display only:**
+`orbit_ros/nao/viewpoint.py` adapts the Webots R2025a camera for clear real-time visualization of the NAO in the 3D house. **Display only:**
 a viewpoint change never calls the LLM, never issues a robot motion command, never resets physics, and never changes the robot pose. It
 writes the Viewpoint node's fields through the **existing** `WebotsNao` Supervisor (no second Supervisor, no competing controller loop).
 
@@ -78,7 +78,7 @@ sampled the true pose throughout:
 - **robot moved 0.0006 m** across all camera changes (true-pose delta), 0 fallbacks, 0 supervisor resets — proving display-only;
 - the live MCP self-test lists **49 tools including `camera`** and passed (167 s).
 
-Code checks (no Webots): `tests/test_camera.py` (22) and `tests/test_viewpoint.py` (5) cover the geometry (angled overview, look-at,
+Code checks (no Webots): `tests/nao/test_camera.py` (22) and `tests/nao/test_viewpoint.py` (5) cover the geometry (angled overview, look-at,
 zoom dolly + clamp, smoothing), the `camera()` session side-effect contract (no motion, no memory write, safe no-op without a viewpoint),
 the MCP tool registration/dispatch, and the `/view` parser.
 

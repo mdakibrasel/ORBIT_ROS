@@ -6,7 +6,7 @@ Usage: python tools/live/p12_viewpoint_live.py <run>
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from tools.live.webots_session import LiveTrial
-from orbit_ros import house
+from orbit_ros.nao import house
 
 run = sys.argv[1] if len(sys.argv) > 1 else "p12vp"
 

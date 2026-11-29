@@ -8,9 +8,9 @@ to_legacy(parse_plan(x)) == agent2d.normalize_plan(x). Episodes are run exactly 
 wrapper does not change what the backend returns, so the episode results are those of the unwrapped backend."""
 import argparse, copy, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from orbit_ros.tasks2d import make_task, ALL_FAMILIES
-from orbit_ros.agent2d import run_episode, PRESETS, normalize_plan
-from orbit_ros.backends2d import OracleBackend
+from orbit_ros.benchmark2d.tasks2d import make_task, ALL_FAMILIES
+from orbit_ros.benchmark2d.agent2d import run_episode, PRESETS, normalize_plan
+from orbit_ros.benchmark2d.backends2d import OracleBackend
 from orbit_ros.pel.schema import parse_plan, to_legacy, errors
 
 CONFIGS = ("S1", "S2", "S3", "S4", "S5", "C2", "C3", "C4", "C5")

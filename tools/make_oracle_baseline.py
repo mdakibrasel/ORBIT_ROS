@@ -5,13 +5,12 @@ Run it only when a deliberate change to the 2D tasks or agent ladder changes the
 """
 from __future__ import annotations
 import csv, os, sys
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from orbit_ros.tasks2d import make_task, FAMILIES
-from orbit_ros.agent2d import S_LADDER, run_episode, PRESETS
-from orbit_ros.backends2d import OracleBackend
-from run_spatial import grid
+from orbit_ros.benchmark2d.tasks2d import make_task, FAMILIES
+from orbit_ros.benchmark2d.agent2d import S_LADDER, run_episode, PRESETS
+from orbit_ros.benchmark2d.backends2d import OracleBackend
+from tools.legacy.run_spatial import grid
 
 COLUMNS = ("task_id", "config", "success", "llm_calls", "env_tool_calls", "collisions", "final_x", "final_y", "final_yaw")
 

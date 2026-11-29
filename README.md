@@ -1,427 +1,647 @@
-# ORBIT-ROS
+# ORBIT ROS
 
-**Safety-guarded NAO robotics control for Webots, MCP, and VS Code**
+**Safety-gated humanoid robotics research in Webots, operated through MCP.**
 
-ORBIT-ROS connects a NAO humanoid to a furnished Webots environment through the
-[Model Context Protocol (MCP)](https://modelcontextprotocol.io/). It provides typed robot tools,
-guarded navigation and cleaning, persistent Webots control, memory-assisted planning, and a
-Windows PowerShell workflow designed for reliable use from VS Code.
+ORBIT connects AI clients to a simulated NAO humanoid in a furnished house. Its
+MCP server exposes typed robot tools, while deterministic validation and safety
+checks mediate robot actions. The project also includes optional language-model
+clients, persistent task memory, experiment manifests, and evidence capture.
 
-The project also includes a deterministic fake simulator for fast regression testing. Webots and
-fake-simulator execution use the same validation, planning, and safety interfaces wherever possible.
+![Webots house environment with the NAO robot](screenshots/01_Webots_Environment/20261124T074638Z_live_retry_webots.png)
 
-> **Release status:** The project is prepared for an initial public release, but `v1.0.0` is not
-> claimed yet. Full Webots close/restart reattachment and interactive Ctrl+C shutdown capture remain
-> open verification gates. See [RELEASE_EVIDENCE_20261026.md](docs/RELEASE_EVIDENCE_20261026.md).
+*The screenshot shows the Webots environment; it is not evidence that a task completed.*
 
-## Contents
+### Evidence gallery
 
-- [Highlights](#highlights)
-- [MCP tools](#mcp-tools)
-- [MetaTool](#metatool)
-- [Architecture](#architecture)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Quick start](#quick-start)
-- [Health checks](#health-checks)
-- [Connection lifecycle and recovery](#connection-lifecycle-and-recovery)
-- [Testing and evidence](#testing-and-evidence)
-- [Repository layout](#repository-layout)
-- [Troubleshooting](#troubleshooting)
-- [Security and limitations](#security-and-limitations)
-- [Contributing](#contributing)
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/01_Webots_Environment/20261124T222300948500Z_camera_full_audit_overview.png" alt="Webots camera overview" width="420"><br>
+      <strong>Webots camera overview</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/01_Webots_Environment/20261124T222300067400Z_camera_full_audit_closeup.png" alt="NAO closeup camera view" width="420"><br>
+      <strong>NAO closeup camera view</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/03_Robot_Execution/20261124T081619Z_live_navigation_kitchen_before.png" alt="Navigation before kitchen task" width="420"><br>
+      <strong>Navigation before kitchen task</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/03_Robot_Execution/20261124T082058Z_live_navigation_kitchen_after.png" alt="Navigation after kitchen task" width="420"><br>
+      <strong>Navigation after kitchen task</strong>
+    </td>
+  </tr>
+</table>
 
-## Highlights
+## At a glance
 
-- Direct Webots external-controller connection at `tcp://127.0.0.1:1235`.
-- Webots robot name `orbit_nao`.
-- MCP tools for navigation, perception, cleaning, planning, memory, diagnostics, and safety.
-- Persistent `--keep-alive` controller behavior.
-- Bounded startup retries and safe reconnection after temporary Webots failure.
-- Hard argument validation, room/furniture/no-go safety checks, stop latch, and call budget.
-- Fake NAO backend for fast unit and integration tests.
-- Windows PowerShell and `.venv` workflow.
+- **Simulation:** Webots R2025a with the bundled NAO house world.
+- **Control:** MCP over stdio, connected to the Webots external controller on
+  `127.0.0.1:1235`.
+- **MCP tools:** 83 in the registry checked for this README refresh: 39 robot
+  tools and 44 session, planning, diagnostics, research, and evidence tools.
+- **Clients:** VS Code Agent, local text chat, and optional voice input.
+- **Providers:** Gemini, Groq, Cerebras, OpenRouter, and OpenAI, subject to
+  provider/model configuration. Webots control does not require an API key.
+- **Platform:** Windows and PowerShell.
 
-## MCP tools
+Tool counts can change as the registry evolves. Inspect the active MCP server's
+tool list for its current inventory.
 
-The live MCP registry exposes **49 tools**: **33 robot tools** and **16 session/MetaTool tools**.
-The complete argument, category, precondition, idempotency, and validation matrix is maintained in
-[docs/COMMAND_MATRIX.md](docs/COMMAND_MATRIX.md). The robot tools cover:
+## Features
 
-- Motion and navigation: walking, turning, side steps, room/object navigation, tours, and return-to-start.
-- Cleaning: vacuum/mop actions, room/house/corner cleaning, directional cleaning, pause/resume, and verification.
-- Sensing and state: pose, camera view, map-based scene description, obstacle scans, task status, and motion accuracy.
-- Effectors and safety: wave, greet, stand up, stop latch, no-go zones, and guarded preconditions.
+- Guarded navigation, room and object interaction, cleaning, and robot status.
+- Task planning, execution monitoring, verification, and bounded cancellation.
+- Optional SQLite memory for task experience and retrieval.
+- Map-based room semantics and scene state.
+- Specialist coordination that remains subject to the existing robot guard.
+- Reproducible experiment manifests and timestamped results.
+- Webots screenshots, metadata sidecars, and session reports.
 
-Session tools provide scene loading, house information, status, maps, capabilities, connection health, debug views,
-adaptive display camera control, memory retrieval, and the MetaTool operations described below. Every robot action
-passes typed argument validation, preconditions, the humanoid safety guard, and the call budget before it can reach
-Webots. Invalid or unsafe calls return a structured status instead of being sent to the robot.
+### Research directions
 
-## MetaTool
+| Direction | Current status |
+| --- | --- |
+| Closed-loop planning and replanning | Implemented; plans can be validated, executed, monitored, and repaired within configured limits. Safety checks can still reject or stop execution. |
+| Structured scene semantics | Implemented using the predefined house map and available robot state. This is not general-purpose image understanding. |
+| Persistent memory | Optional SQLite memory is implemented for task records and advisory retrieval. Current observations and safety checks remain authoritative. |
+| Multi-agent collaboration | Limited implementation. Specialist roles can coordinate recommendations; this is not multi-robot autonomy. |
 
-The core MetaTool provides a plan-constrained path for natural-language tasks while preserving the same robot safety
-path. Its three MCP operations are:
-
-- `validate_plan`: validate tools, arguments, dependencies, and preconditions without moving the robot.
-- `execute_plan`: execute an already-structured plan deterministically, with per-step verification and bounded repair.
-- `plan_and_execute`: turn an instruction into a schema-constrained plan, validate and self-refine it before motion,
-  then execute it through the guard and verification path.
-
-Plans can explicitly refuse an unsafe or unsupported request. Refusals, invalid plans, stop-latch state, no-go zones,
-fallen-robot preconditions, and tool-manifest mismatches fail closed; a refused plan cannot move the robot. Memory is
-advisory only: current observations and the safety guard always take precedence.
-
-Example MCP payloads:
-
-```json
-{"name":"validate_plan","arguments":{"plan":{"feasible":true,"steps":[]}}}
-{"name":"execute_plan","arguments":{"plan":{"feasible":true,"steps":[]}}}
-{"name":"plan_and_execute","arguments":{"instruction":"go to the kitchen"}}
-```
-
-The core MetaTool has **10/10 historical live acceptance scenarios passed** and **69 focused code tests passed**.
-Advanced follow-up features are tracked separately in
-[docs/METATOOL_ADVANCED_PLAN.md](docs/METATOOL_ADVANCED_PLAN.md) and are not all implemented or live-verified.
+See [implemented versus proposed features](docs/IMPLEMENTED_VS_PROPOSED.md)
+for scope and status details.
 
 ## Architecture
 
+![ORBIT ROS architecture](docs/assets/orbit_architecture.svg)
+
+Robot actions are validated before execution and checked against the
+deterministic safety layer. The simulator remains a simulation: these checks
+are not a safety certification for a physical robot.
+
+## Quick start (Windows)
+
+### Requirements
+
+- Windows 10 or later
+- Python 3.10 or later
+- Webots R2025a
+- VS Code to use the included workspace MCP configuration
+
+### Install and launch
+
+1. Install Python and Webots. The [Webots R2025a release](https://github.com/cyberbotics/webots/releases/tag/R2025a)
+   provides the Windows installer.
+2. Open this repository folder in PowerShell and prepare the environment:
+
+   ```powershell
+   .\START_STOP_ORBIT.ps1 -Mode setup
+   ```
+
+   This creates `.venv` if needed, installs Python dependencies, creates `.env`
+   if it is missing, and runs the non-live test suite. It does not install
+   Python or Webots.
+3. Start Webots and open the project in VS Code:
+
+   ```powershell
+   .\START_STOP_ORBIT.ps1 -Mode start
+   ```
+
+   The launcher starts Webots and opens VS Code when the `code` command is
+   available. The workspace MCP configuration starts
+   `orbit-nao-webots` when the server is requested.
+4. In VS Code Agent chat, call:
+
+   ```text
+   Call connection_status
+   Call get_pose
+   ```
+
+   On a fresh session the first robot call initializes the default scene at its
+   entry pose. Check the returned status and the visible Webots scene before
+   requesting movement.
+5. To stop this checkout's MCP controller and Webots:
+
+   ```powershell
+   .\START_STOP_ORBIT.ps1 -Mode stop
+   ```
+
+`-Mode stop` stops both MCP and Webots for this checkout; it is not an
+MCP-only restart. To restart only MCP, use **MCP: List Servers** in VS Code.
+
+## Manual operation guide
+
+Choose one of the following controller modes. Only **one** live controller
+owner may connect to Webots at a time:
+
+- VS Code Agent MCP
+- `START_STOP_ORBIT.ps1 -Mode hold`
+- Local text chat
+- Local voice chat
+- A live benchmark or live command harness
+
+Start Webots before opening another controller:
+
 ```text
-VS Code MCP
-    |
-    v
-tools/start_orbit_mcp.ps1
-    |-- start or reuse Webots
-    |-- wait for 127.0.0.1:1235
-    v
-orbit_mcp_server.py --robot nao --sim webots --keep-alive
-    |-- MCP stdio protocol
-    |-- registry + safety guard + memory
-    v
-Webots external controller: orbit_nao @ 127.0.0.1:1235
+webots\worlds\orbit_house.wbt
 ```
 
-The MCP server is the single Webots external controller. There is no relay process. Only one process may own
-`orbit_nao` at a time.
+Press **Play** in Webots and wait for the `orbit_nao` controller to be ready.
+Do not open a second Webots process or start a second controller in parallel.
 
-## Requirements
+### Option 1: VS Code Agent MCP
 
-- Windows 10 or later.
-- Python 3.10 or later; Python 3.13 is the safest choice for Webots compatibility.
-- Webots R2025a, with `WEBOTS_HOME` set in the environment or `.env` when it is not installed in a standard location.
-- PowerShell.
-- VS Code with the Python and PowerShell extensions recommended by `.vscode/extensions.json`.
-- An API key only for LLM chat examples. Robot control and tests do not require a key.
+This is the recommended graphical interface.
 
-## Installation
+1. Start Webots manually, or start only the Webots process:
 
-From a fresh clone:
+   ```powershell
+   .\START_STOP_ORBIT.ps1 -Mode server
+   ```
+
+2. Open this project in VS Code.
+3. Open **MCP: List Servers** and start `orbit-nao-webots`.
+4. Open Agent chat.
+5. Verify the controller:
+
+   ```text
+   Call connection_status
+   Call get_status
+   Call get_pose
+   ```
+
+6. Send a small motion and verify the returned pose against Webots:
+
+   ```text
+   Call walk_forward with steps=1
+   Call get_pose
+   ```
+
+7. Test turning and navigation separately:
+
+   ```text
+   Call turn with direction=left and degrees=60
+   Call get_pose
+   Call go_to_room with room=kitchen
+   Call get_status
+   Call get_pose
+   ```
+
+Do not issue another motion while a long navigation or cleaning action is still
+running. Compare the Agent-chat pose with the visible NAO pose after every
+step.
+
+To restart MCP only:
+
+1. Open **MCP: List Servers**.
+2. Stop `orbit-nao-webots`.
+3. Start `orbit-nao-webots` again.
+
+Do not use `-Mode stop` for an MCP-only restart because it also stops Webots.
+Call `load_scene` after a connection recovery or if the robot stop latch must
+be cleared.
+
+### Option 2: Persistent MCP server in PowerShell
+
+This mode keeps a live MCP controller attached in a terminal while Webots
+remains open:
 
 ```powershell
-cd C:\path\to\ORBIT-ROS
-powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+.\START_STOP_ORBIT.ps1 -Mode hold
 ```
 
-The setup script creates `.venv`, installs [requirements.txt](requirements.txt), prepares `.env` from `.env.example` when needed,
-and runs the project checks. Never commit `.env` or `.venv`.
+Keep the terminal open. Stop `hold` with `Ctrl+C` before starting VS Code MCP,
+text chat, voice chat, or a live harness.
 
-If Python 3.14 cannot install a dependency, create the environment with Python 3.13:
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-## Configuration
-
-Copy `.env.example` to `.env` and set only the provider variables you use:
-
-```powershell
-Copy-Item .env.example .env
-notepad .env
-```
-
-Keep API keys local. The repository's `.gitignore` excludes `.env`, audit logs, caches, virtual environments, and generated live
-results.
-
-## Quick start
-
-The recommended launch path is the checked-in
-[.vscode/mcp.json](.vscode/mcp.json), which invokes
-[tools/start_orbit_mcp.ps1](tools/start_orbit_mcp.ps1). The wrapper provides one deterministic startup order:
-
-1. Reuse an existing Webots instance, or start `start_webots.ps1`.
-2. Poll port `1235` until it accepts a TCP connection.
-3. Start the `.venv` MCP server with `--keep-alive`.
-4. Keep the MCP process alive while VS Code is connected.
-
-After opening the repository, start Agent mode in VS Code. No separate `run.ps1 -Mode server`
-window is required. Do not also run `run.ps1 -Mode hold`; that would create a second controller owner.
-
-Manual equivalent:
-
-```powershell
-.\tools\start_orbit_mcp.ps1
-```
-
-The wrapper has a bounded default timeout of 60 seconds. It prints `STARTING`, `READY`, `DISCONNECTED`, and `ERROR` diagnostics to
-stderr, leaving stdout available for MCP JSON-RPC.
-
-Only one live `orbit_nao` MCP controller is allowed per project checkout. If a
-second VS Code session is launched, it exits with the existing controller PID
-instead of competing for Webots port `1235`. Stop the active session before
-starting another:
-
-```powershell
-.\tools\stop_orbit.ps1
-.\tools\start_orbit_mcp.ps1
-```
-
-## Conversational voice mode
-
-Voice mode lets you speak with NAO conversationally. The Windows computer records
-your microphone, sends the audio to speech-to-text, passes the recognized text
-through the existing MCP/MetaTool safety path, and speaks the response through
-Windows text-to-speech. Voice input never bypasses validation, no-go zones, the
-stop latch, call budget, or Webots connection checks.
-
-Install the optional microphone package and configure an API key:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install sounddevice
-Copy-Item .env.example .env
-# Set GROQ_API_KEY and GROQ_MODEL in .env
-```
-
-Start conversational voice mode:
-
-```powershell
-.\.venv\Scripts\python.exe .\voice_chat.py --provider groq --mode plan
-```
-
-Say commands such as “go to the kitchen”, “what can you see?”, or “stop
-listening”. NAO speaks confirmations, refusals, connection errors, and
-clarification messages. Empty or unintelligible transcription results cause no
-robot action. Use `--no-speak` to test transcription without audio output, or
-`--dry-run` to verify microphone/transcription behavior without connecting to
-Webots.
-
-Voice mode currently uses the Windows computer microphone and speakers. Native
-NAOqi microphone/speaker integration for a physical NAO is a separate hardware
-adapter and is not claimed by this Webots implementation.
-
-## Manual Webots and MCP commands
-
-Start only Webots:
-
-```powershell
-.\start_webots.ps1
-```
-
-Start a persistent MCP controller after Webots is ready:
+You can also start the MCP protocol server directly:
 
 ```powershell
 .\.venv\Scripts\python.exe .\orbit_mcp_server.py --robot nao --sim webots --keep-alive
 ```
 
-Hold the controller in the current terminal:
+The direct server normally waits for an MCP JSON-RPC client on stdin. It is
+therefore intended for MCP clients or protocol smoke tests, not interactive
+robot commands typed by a person.
+
+### Option 3: Terminal text chat
+
+Text chat is available without VS Code Agent. Stop VS Code MCP first, then
+open one PowerShell terminal in the project root.
+
+Configure a provider in `.env`, then start one of the chat clients:
 
 ```powershell
-.\run.ps1 -Mode hold
+# Groq
+.\START_STOP_ORBIT.ps1 -Mode chat -Provider groq
+
+# Gemini
+.\START_STOP_ORBIT.ps1 -Mode chat -Provider gemini
+
+# Another OpenAI-compatible provider
+.\START_STOP_ORBIT.ps1 -Mode chat -Provider cerebras
+.\START_STOP_ORBIT.ps1 -Mode chat -Provider openrouter
+.\START_STOP_ORBIT.ps1 -Mode chat -Provider openai
 ```
 
-Use exactly one of the MCP server, `-Mode hold`, or a live benchmark as the `orbit_nao` controller.
-
-## Health checks
-
-Fast, non-connecting port probe:
-
-```powershell
-.\run.ps1 -Mode health
-```
-
-This exits `0` when port `1235` is listening and `2` when it is not. It does not take the Webots controller slot.
-
-Before starting the persistent MCP server, verify the actual NAO Supervisor connection:
-
-```powershell
-.\run.ps1 -Mode health -VerifyRobot
-```
-
-Expected output includes:
+Example typed requests:
 
 ```text
-[health] READY: Webots and NAO controller responded
-pose=(4.800, 3.100, 180.0 deg, fallen=False)
+go to the kitchen
+turn left 60 degrees
+look around
+take a room snapshot of the kitchen
+stop the robot
 ```
 
-The MCP `connection_status` tool reports the same endpoint, backend, `connected`, `ready`, pose, fallen state, call budget, and
-connection state.
+If the launcher reports that an MCP controller already exists, stop the VS
+Code MCP server or the existing `hold` process before starting chat. Press
+`Ctrl+C` to exit text chat.
 
-## Connection lifecycle and recovery
-
-- `STARTING`: the wrapper is locating or launching Webots.
-- `WAITING`: Webots is starting or its controller endpoint is not ready.
-- `CONNECTED`: `orbit_nao` is attached to the live Supervisor.
-- `DISCONNECTED`: a Webots step or robot call failed.
-- `RECONNECTING`: the server waits for port `1235` and creates one replacement Supervisor.
-- `ERROR`: the bounded reconnect timeout expired or configuration is invalid.
-- `STOPPING`: the user closes Webots, presses Ctrl+C, or stops the MCP process.
-
-Reconnect timing is configurable:
+An optional model override can be supplied for one chat process:
 
 ```powershell
-$env:ORBIT_WEBOTS_RECONNECT_TIMEOUT = "60"
-$env:ORBIT_WEBOTS_RECONNECT_INTERVAL = "1"
+.\START_STOP_ORBIT.ps1 -Mode chat -Provider groq -Model openai/gpt-oss-120b
 ```
 
-After Webots restarts, the server restores the current scene entry pose. It never blindly retries a motion that may have partially
-executed. A reconnect does not bypass argument validation, the safety guard, the stop latch, or the call budget.
+The selected provider and model must exist in the configured account.
 
-To stop a session, stop the MCP process first, then close Webots. If a process remains, identify it before stopping it:
+### Option 4: Terminal voice chat
+
+Voice chat uses the Windows microphone, Groq transcription, and the project's
+MCP server. Stop every other live controller first and configure
+`GROQ_API_KEY`.
+
+Automatic language detection:
 
 ```powershell
-Get-Process -Name webots,webots-bin -ErrorAction SilentlyContinue
-Get-NetTCPConnection -State Listen -LocalPort 1235 -ErrorAction SilentlyContinue
-Stop-Process -Id <identified-pid>
+.\START_STOP_ORBIT.ps1 -Mode voice -Provider groq
 ```
 
-Do not use name-based process termination in scripts that may affect unrelated Webots sessions.
-
-## Testing and evidence
-
-Fast fake-simulator self-tests:
+Language hint examples:
 
 ```powershell
-.\.venv\Scripts\python.exe .\orbit_mcp_server.py --selftest --sim fake
-.\.venv\Scripts\python.exe .\orbit_mcp_server.py --selftest --robot nao --sim fake
+# Bengali
+.\START_STOP_ORBIT.ps1 -Mode voice -Provider groq -Language bn
+
+# Turkish
+.\START_STOP_ORBIT.ps1 -Mode voice -Provider groq -Language tr
+
+# Hungarian
+.\START_STOP_ORBIT.ps1 -Mode voice -Provider groq -Language hu
 ```
 
-Focused MCP, humanoid, and Webots-discovery checks:
+Press Enter when the recording is complete. Voice mode supports normal natural
+language only after the server-side provider has been configured:
+
+```text
+ORBIT_PROVIDER=groq
+GROQ_API_KEY=...
+GROQ_MODEL=...
+```
+
+Use `Ctrl+C` to stop voice chat. Voice mode currently requires live Webots and
+cannot use `-Fake`.
+
+### Option 5: Direct MCP protocol commands
+
+You can use a compatible MCP client or Agent host instead of VS Code. The
+server entry point is:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_mcp_server tests.test_humanoid tests.test_webots_discovery
+.\.venv\Scripts\python.exe .\orbit_mcp_server.py --robot nao --sim webots --keep-alive
 ```
 
-Complete non-live suite:
+In a separate tool that implements an MCP client, provide this same command and
+the project working directory. Call tools through the MCP protocol; do not type
+JSON-RPC JSON directly in a normal PowerShell prompt.
+
+Useful direct MCP calls include:
+
+```text
+Call connection_status
+Call get_pose
+Call get_status
+Call house_info
+Call walk_forward with steps=1
+Call walk_backward with steps=1
+Call turn with direction=left and degrees=60
+Call side_step with direction=right
+Call go_to_room with room=kitchen
+Call go_to_object with name=fridge
+Call turn_to_object with name=television
+Call look
+Call look_around
+Call search_visible_object with name=fridge
+Call room_snapshot with room=kitchen
+Call clean_room with room=kitchen, pattern=quick, and mode=vacuum
+Call stop_robot
+Call load_scene with scene=living_room
+```
+
+`room=kitchen` is also the canonical value for the dining area.
+
+### Manual environment setup
+
+Use this instead of `-Mode setup` if you prefer to create the Python
+environment yourself:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -m "not live"
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Live Webots checks require a running house and one available controller slot:
+If Webots is installed outside its default location, set `WEBOTS_HOME` in
+`.env`. Never commit or share `.env`; it may contain private credentials.
+
+## Connect to MCP
+
+The repository includes `.vscode/mcp.json`. Open the repository root in VS
+Code, open **MCP: List Servers**, and start `orbit-nao-webots` if it has not
+started automatically. The server is configured to launch through
+`START_STOP_ORBIT.ps1 -Mode mcp`.
+
+For a persistent terminal-owned controller instead of VS Code MCP:
 
 ```powershell
-.\.venv\Scripts\python.exe .\orbit_mcp_server.py --selftest --robot nao --sim webots --keep-alive
-.\.venv\Scripts\python.exe .\tools\nao_benchmark.py --sim webots
+.\START_STOP_ORBIT.ps1 -Mode hold
 ```
 
-The live self-test must end with `SELF-TEST PASSED`. Live tests are marked `live` and are not part of the fake/non-live suite.
+Use **only one controller owner at a time**. Do not run VS Code MCP, `hold`,
+local chat or voice, a live benchmark, or another live harness concurrently
+against the same Webots controller.
 
-### Verified test summary
-
-The project has two different kinds of evidence. **Live results below used the real Webots R2025a world, the real `orbit_nao`
-extern controller on TCP port `1235`, and, where stated, real Groq API calls.** They are not non-live tests. Software regression
-results are listed separately. Counts are not added together because focused suites overlap and each live evidence pack contains
-multiple files for one run.
-
-#### Direct live Webots/NAO results
-
-| Live test or benchmark | Recorded result | What was verified |
-|---|---:|---|
-| Phase 8 reliability and reconnection | **18/18 commands passed; 3/3 tasks passed; 3/3 fresh-process reconnections passed** | Real pose, turns, walks, expected controller close/reopen, safety vetoes, zero safety violations, zero unexpected disconnects; reconnection mean about `0.55 s`. |
-| Phase 9 live strategy comparison | **36 live trial rows** | Open-loop: **6/10 judged passed**, 2 skipped; deterministic planner: **12/12 passed**; Groq LLM strategy: **12/12 passed**. Across all 36 trial conditions: **0 true safety violations**, **0 true collisions**, real pose-based judging. |
-| Phase 10 persistent memory and real LLM evaluation | **Experiment A: 4/4; Experiment B: failure learned then retest succeeded; D: restart persistence passed; E: stale memory safely overridden** | Real Webots plus real Groq calls verified retrieval, process-restart persistence, learning from a genuine failure, observation-over-memory behavior, and guard enforcement. |
-| Core MetaTool live acceptance | **10/10 scenarios passed** | Unknown tools rejected before motion, dependency references, guarded navigation, bounded recovery, loop guard, hazardous refusal, stop latch, no repeated completed steps, memory context, and real `orbit_chat.py --mode plan`. |
-| Live adaptive viewpoint | **7 live checks verified** | Overview/follow/target/demo/reset behavior, distinct screenshots, real camera metadata, no robot movement during camera changes, and idle-render fix. |
-| Live human-controller integration | **PASS** | Candidate Webots world preserved the house and NAO; human route moved `1.443 m` to within `0.3 m` of its goal; NAO drift was `0.0 m` and remained upright. |
-| Live MCP/Webots self-test, 2026-10-26 | **`SELF-TEST PASSED`** | **49 tools listed**, **15 MCP commands** executed, argument rejection, no-go veto, outside-house rejection, stop latch, keep-alive persistence, and clean controller release. |
-| Live wrapper and NAO motion check, 2026-10-26 | **PASS** | Wrapper started Webots, connected `orbit_nao`, executed `load_scene`, `get_pose`, and `walk_forward`; real pose changed from `(4.800, 3.100, 180.0°)` to `(4.703, 3.094, 179.8°)`, with the robot upright. |
-
-These live results are historical, timestamped evidence under `results_live/` and `results_nao_benchmark/`; they were not
-reclassified as non-live tests. The Phase 9 and Phase 10 reports explicitly separate their live trials from their software tests.
-
-#### Software and deterministic regression results
-
-| Software test area | Recorded result | What was verified |
-|---|---:|---|
-| Complete `.venv` regression discovery run | **628 tests, 1 skipped, 0 failed — `OK`** | Unit/integration coverage for safety, MCP, humanoid, memory, planning, recovery, bridge, PEL, viewpoint, camera, Webots discovery, MetaTool, and compatibility behavior. This is the software suite, not a Webots live run. |
-| MetaTool focused code suite | **69 passed, 0 failed** | Plan schema, dependencies, references, validation, refusal consistency, retrieval, safety gates, loop prevention, budgets, trace metrics, prompt hardening, manifest integrity, and provider fallback bookkeeping. |
-| MCP and humanoid lifecycle focused suite | **87 tests, 1 skipped, 0 failed — `OK`** | Protocol/configuration, registration, health, stale listener invalidation, reconnect logic, safety, and NAO session behavior. |
-| Webots discovery/startup focused suite | **40 tests, 1 optional skip — `OK`** | Executable discovery, `WEBOTS_HOME`, duplicate-process protection, startup scripts, health probe, and VS Code wrapper configuration. |
-| Historical fake-simulator benchmark runs | **9 runs; 87/97 recorded tasks passed** | Deterministic NAO house benchmark runs using the fake simulator. These are not live Webots results and are retained as historical benchmark evidence. |
-| Historical Webots benchmark runs | **3 runs; 4/6 recorded tasks passed** | Direct Webots benchmark records from 2026-10-21. These small runs are separate from the larger Phase 9 live evaluation and are not combined with it. |
-| Evidence inventory and duplicate validation | **737 indexed files, 0 exact duplicates** | Markdown, TXT, CSV, JSON/JSONL, XML/HTML, logs, screenshots, and other evidence indexed with SHA-256 references; duplicate copies removed only when a canonical copy was retained. |
-
-#### Live limitations
-
-The following are deliberately not marked as passed:
-
-- Full in-process Webots close/restart and controller reattachment remains **incomplete**; a forced listener replacement can still block inside the synchronous Webots controller API.
-- Interactive Ctrl+C shutdown capture was **not run**; PID-specific cleanup was verified.
-- Gemini provider testing was **not run successfully** because Gemini was unreachable; the historical LLM live trials used real Groq calls.
-- Advanced MetaTool features listed in [docs/METATOOL_ADVANCED_PLAN.md](docs/METATOOL_ADVANCED_PLAN.md) are not all implemented or live-verified.
-
-See [docs/RELEASE_EVIDENCE_20261026.md](docs/RELEASE_EVIDENCE_20261026.md),
-[docs/PHASE14_METATOOL_REPORT.md](docs/PHASE14_METATOOL_REPORT.md), and
-[docs/TEST_REPORT_INDEX.md](docs/TEST_REPORT_INDEX.md) for commands, dates, source evidence, and limitations.
-
-## Test evidence index
-
-The repository keeps original reports and run artifacts unchanged. To discover and normalize evidence from Markdown, TXT, CSV,
-JSON/JSONL, XML/HTML, logs, screenshots, and other files under the evidence directories, run:
+To check whether Webots is listening on the controller port:
 
 ```powershell
-.\.venv\Scripts\python.exe .\tools\normalize_test_reports.py
+.\START_STOP_ORBIT.ps1 -Mode health
 ```
 
-This writes the searchable machine-readable register to
-[`docs/TEST_REPORT_INDEX.json`](docs/TEST_REPORT_INDEX.json) and a readable summary to
-[`docs/TEST_REPORT_INDEX.md`](docs/TEST_REPORT_INDEX.md). Each record retains the original filename and path, source format,
-category, result, available command/framework/count metadata, SHA-256 checksum, duplicate group, and limitations. Ambiguous
-results remain `UNVERIFIED`; they are not converted to passes. The generator also reports the discovered-versus-indexed count,
-duplicates, unclassified records, and explicit exclusions.
+This port check is a readiness check; it does not by itself prove that MCP can
+control the robot.
 
-An exact-duplicate cleanup removed 130 non-canonical evidence copies on 2026-10-26; all were untracked files with SHA-256-identical
-canonical copies retained. The deletion list and post-cleanup counts are recorded in
-[`docs/DUPLICATE_CLEANUP_20261026.md`](docs/DUPLICATE_CLEANUP_20261026.md).
+## Robot commands
 
-## Repository layout
+The house uses four canonical room names: `living_room`, `kitchen`, `bedroom`,
+and `bathroom`. The dining area is part of the kitchen. `house_info` returns
+the mapped rooms, aliases, entry points, and furniture.
 
-- `orbit_mcp_server.py`: MCP stdio entry point.
-- `orbit_ros/`: robot, safety, memory, MCP, Webots, and simulator implementation.
-- `tools/`: startup, health, world generation, benchmark, and validation utilities.
-- `tests/`: unit and integration tests; live tests are explicitly marked.
-- `webots/`: the required house world, controller assets, motions, and PROTO files.
-- `configs/`: example client and experiment configuration.
-- `docs/`: architecture, protocol, memory, maintenance, and evidence documentation.
+Example requests in VS Code Agent chat:
 
-## Troubleshooting
+```text
+Go to the kitchen and look around.
+Turn left 60 degrees.
+Take a room snapshot of the kitchen.
+Clean the kitchen.
+Return safely to home.
+```
 
-**Port 1235 is not listening.** Run `.\start_webots.ps1`, wait for the house to finish loading, then run `.\run.ps1 -Mode health`.
+For direct MCP tool calls, send one at a time:
 
-**The robot says it is already controlled.** Stop the other MCP server, `run.ps1 -Mode hold`, or benchmark. Only one external controller
-can own `orbit_nao`.
+```text
+Call go_to_room with room=kitchen
+Call turn with direction=left and degrees=60
+Call clean_room with room=kitchen, pattern=quick, and mode=vacuum
+Call stop_robot
+Call load_scene with scene=living_room
+```
 
-**Webots is not found.** Set `WEBOTS_HOME` to the Webots folder containing `lib\controller`, in `.env` or the process environment.
+For long-running actions, use `start_task` and poll `get_task_status`; an
+accepted task is not proof that it completed. Review the final status and pose.
+`cancel_task` requests cancellation at a safe motion boundary. `resume_task`
+clears the cancellation latch; it does not replay the cancelled task.
 
-**The MCP client receives invalid JSON.** Use the PowerShell wrapper or the `.venv` Python entry point. Startup diagnostics belong on
-stderr; stdout must contain only MCP JSON-RPC.
+### Perception and mapping limits
 
-**The server reports `ERROR` after a Webots restart.** Check the Webots console and port 1235, then start a new MCP session if the
-bounded reconnect timeout has expired. Inspect `connection_status` before issuing motion commands.
+The house map is predefined. Navigation and scene descriptions use map and
+simulator state; the `look` tool can return an actual Webots camera image, but
+the system does not provide general-purpose visual recognition or SLAM.
+`describe_view` and `search_visible_object` use map-based visibility, not
+camera-image recognition.
 
-## Security and limitations
+## Language-model clients
 
-- Do not commit `.env`, API keys, `.venv`, audit logs, or generated live results.
-- Every robot action passes the registry and safety guard; `stop_robot` remains latched until `load_scene`.
-- Webots is a simulator, not a physical safety certification.
-- LLM providers and live API behavior are not tested without the user's credentials.
-- A `v1.0.0` release requires a fresh complete non-live test run and the live verification evidence listed in
-  [docs/RELEASE_EVIDENCE_20261026.md](docs/RELEASE_EVIDENCE_20261026.md).
+No provider key is needed for Webots-only MCP control. To use a local language
+model client, copy `.env.example` to `.env` and set the key and model for the
+provider. The local text client supports Gemini and the OpenAI-compatible
+providers Groq, Cerebras, OpenRouter, and OpenAI. Model availability and
+account limits depend on each provider.
 
-## Contributing
+Example `.env` entries:
 
-Keep changes focused, add regression tests for lifecycle or safety behavior, run the focused suite and applicable full suite, and
-update the relevant documentation with actual commands and outcomes. Do not commit generated results or secrets.
+```text
+GEMINI_API_KEY=...
+GEMINI_MODEL=...
+GROQ_API_KEY=...
+GROQ_MODEL=...
+```
+
+Use `check_env.py` to check configuration without printing key values. To list
+available models or check provider access, use `preflight_llm.py`:
+
+```powershell
+.\.venv\Scripts\python.exe check_env.py
+.\.venv\Scripts\python.exe preflight_llm.py --planner groq --list-models
+.\.venv\Scripts\python.exe preflight_llm.py --planner groq --skip-episode
+```
+
+Replace `groq` with `gemini`, `cerebras`, `openrouter`, or `openai` as
+appropriate. A preflight request verifies provider access; it does not verify
+robot control.
+
+Start local text chat, for example:
+
+```powershell
+.\START_STOP_ORBIT.ps1 -Mode chat -Provider groq
+```
+
+Stop the VS Code MCP server before starting local chat or voice; they start
+their own controller session.
+
+Voice input uses the Windows PC microphone, not a microphone on the NAO. The
+included voice flow uses Groq for transcription and therefore requires
+`GROQ_API_KEY`:
+
+```powershell
+.\START_STOP_ORBIT.ps1 -Mode voice -Provider groq
+.\START_STOP_ORBIT.ps1 -Mode voice -Provider groq -Language bn
+```
+
+Omit `-Language` for automatic transcription language detection. The voice
+client's provider/model and the server-side planning provider are configured
+separately; set `ORBIT_PROVIDER` and the matching model in `.env` when you need
+to select the planning provider.
+
+## MCP tools
+
+The current registry exposes 83 uniquely named tools: 39 robot tools and 44
+session/planning/diagnostic/research/evidence tools. The server generates
+robot tool schemas from the runtime registry; the active client's MCP tool list
+is the authoritative inventory.
+
+Tool categories include:
+
+- **Navigation and motion:** `go_to_room`, `go_to_object`, `walk_forward`,
+  `turn`, `return_to_start`, `safe_patrol`
+- **Perception and state:** `look`, `describe_view`, `get_pose`, `get_map`,
+  `get_robot_health`
+- **Cleaning:** `clean_room`, `clean_corners`, `pause_cleaning`,
+  `verify_cleaning`
+- **Planning and tasks:** `preview_task`, `plan_and_execute`, `start_task`,
+  `get_task_status`, `cancel_task`
+- **Research and evidence:** `search_github`, `search_arxiv`,
+  `search_crossref`, `capture_evidence`, `task_certificate`,
+  `export_session_report`
+
+Research searches require internet access; GitHub may rate-limit
+unauthenticated requests. `generate_research_report` writes local report files.
+See the [full MCP tool reference](docs/MCP_TOOLS.md).
+
+## Safety and recovery
+
+- Invalid arguments and unsafe actions are rejected before execution.
+- Motion is checked against mapped house bounds, known obstacles, no-go zones,
+  stop state, and other tool-specific preconditions.
+- Multi-step tasks can have completed earlier actions before a later step is
+  rejected; inspect task results and the final pose.
+- `stop_robot` latches the stop state until `load_scene`.
+- After controller connection loss, do not blindly retry the interrupted
+  action. Restore the MCP connection and verify status before continuing.
+
+See the [safety model](docs/SAFETY.md) for the scope and limitations of these
+checks.
+
+## Experiments and evidence
+
+### Run a manifest
+
+The repository includes example experiment manifests under `manifests/`.
+For example:
+
+```powershell
+.\.venv\Scripts\python.exe .\tools\run_experiment.py .\manifests\live_webots_kitchen_navigation.json
+```
+
+The example uses live Webots. Stop any other controller owner before running
+it. Trial records are written under `results_experiments/`. For a software-only
+trial, use a manifest whose `scenario.sim` is `fake`.
+
+### Capture Webots evidence
+
+Standalone evidence commands create their own Webots controller session. Stop
+VS Code MCP, local chat, and other controller owners first.
+
+Capture a screenshot:
+
+```powershell
+.\START_STOP_ORBIT.ps1 -Mode capture -Category 01_Webots_Environment -Scenario startup
+```
+
+Capture a guarded tool task with before/after evidence:
+
+```powershell
+.\START_STOP_ORBIT.ps1 -Mode evidence-task -Scenario kitchen_navigation `
+  -StartRoom living_room -Tool go_to_room -ArgsJson '{"room":"kitchen"}'
+```
+
+Evidence and metadata are organized under `screenshots/`, `metadata/`, and
+`results_*` directories. Some generated result directories are Git-ignored and
+are not included in a fresh clone. See the [evidence capture guide](docs/EVIDENCE_CAPTURE.md)
+for watch mode, export, and event-driven capture.
+
+## Testing and verification
+
+### Automated software tests
+
+The tests do not require a live robot:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -m "not live" -q
+```
+
+The Windows GitHub Actions workflow runs the same non-live test selection on
+pushes, pull requests, and manual dispatch, using Python 3.14.
+
+**Local verification on 2026-11-28:** `python -m pytest -q` completed with
+**725 passed and 21 subtests passed**. This verifies the software test suite,
+not a live Webots session or physical robot.
+
+### Live-call evidence
+
+A real-time Webots run on 2026-11-26 recorded successful valid calls for 82 of
+83 registered tools. A separate retest successfully exercised the remaining
+`wait_for_object` case when its target was visible. Together, these provide
+call coverage for the registered tools in those tested conditions; they do not
+prove every argument, route, task, or end-to-end behavior works.
+
+Some live results and audit logs referenced in the historical test record are
+stored in Git-ignored local result directories. They may not be present in a
+fresh clone. The [benchmark results](benchmarks/benchmark-results.md) retain
+dated outcomes and their qualifications.
+
+Run the live command harness only when Webots is ready and no other controller
+owns the robot:
+
+```powershell
+.\START_STOP_ORBIT.ps1 -Mode livecommands
+```
+
+Review the generated JSON evidence. Distinguish successful calls from rejected
+inputs, failures, timeouts, and skipped commands; an attempted call alone is
+not a successful verification.
+
+## Project layout
+
+```text
+START_STOP_ORBIT.ps1       Unified Windows launcher
+orbit_mcp_server.py        MCP server entry point
+orbit_chat.py              Local text-chat client
+voice_chat.py              Local voice client
+orbit_ros/
+  nao/                     Live NAO session, MCP, house, memory and evidence
+  metatool/                Planning, validation and execution
+  pel/                     Tool registry, schema and safety components
+  benchmark2d/             World2D benchmark and legacy research modules
+tests/
+  nao/ metatool/ pel/ benchmark2d/
+tools/
+  live/                    Live Webots harnesses
+  legacy/                  Legacy research and benchmark entry points
+  run_experiment.py        Manifest-driven experiment runner
+  capture_evidence.py      Webots evidence capture utility
+webots/                    Worlds, prototypes and controller assets
+manifests/                 Experiment and evidence manifests
+docs/                      Guides, reference pages and dated reports
+benchmarks/                Benchmark summaries and results
+screenshots/ metadata/     Evidence images and metadata sidecars
+```
+
+Start with the [documentation index](docs/README.md). Key references:
+[architecture](docs/ARCHITECTURE.md),
+[safety](docs/SAFETY.md),
+[MCP tools](docs/MCP_TOOLS.md),
+[evidence capture](docs/EVIDENCE_CAPTURE.md),
+[implemented versus proposed features](docs/IMPLEMENTED_VS_PROPOSED.md), and
+[benchmark results](benchmarks/benchmark-results.md).
+
+## Limitations
+
+- ORBIT is a Webots research prototype, not a production or safety-certified
+  robot system.
+- The house map is predefined; general-purpose visual recognition, SLAM, and
+  physical NAO control are not provided by this project configuration.
+- Navigation can be vetoed or fail. Successful runs in selected scenarios do
+  not establish that all routes or starting poses work.
+- Persistent memory is optional and advisory; it does not replace current
+  observations or safety validation.
+- Specialist coordination is limited and does not constitute autonomous
+  multi-robot collaboration.
+- Live evidence is scenario-specific. Software tests and tool-call coverage
+  are not substitutes for exhaustive simulation or physical validation.
+
+For detailed current implementation status and planned work, see
+[implemented versus proposed features](docs/IMPLEMENTED_VS_PROPOSED.md).

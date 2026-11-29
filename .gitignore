@@ -13,7 +13,11 @@ llm_cache_local/
 # MCP server audit logs
 results_mcp/
 .orbit_nao_webots.lock
-results_nao_benchmark/
+benchmarks/results/
+# generated screenshot duplicates and SQLite working files
+orbit_ros/screenshots/
+orbit_ros/metadata/
+memory_comparison.db*
 # working backups, archived experiments and isolated workspaces (recovery snapshots; not source — keep out of commits/release zips)
 _work_backup/
 _backups_*/
@@ -25,6 +29,11 @@ bridge_err.log
 # large live-run artifacts (hundreds of MB of screenshots/dumps): kept on disk, excluded from the repo
 results_live/
 results_v08_quick/
+# generated local test, integration and research outputs
+results_unit/
+results_integration/
+results_quarantine/
+results_research/
 # scratch/debug timing output
 importtime.txt
 it2.txt

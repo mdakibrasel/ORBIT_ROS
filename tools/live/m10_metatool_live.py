@@ -6,7 +6,7 @@ Usage: python tools/live/m10_metatool_live.py <case> <run>
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from tools.live.webots_session import LiveTrial
-from orbit_ros.humanoid import HUMANOID_TOOLS
+from orbit_ros.nao.humanoid import HUMANOID_TOOLS
 from orbit_ros.metatool import spec as mspec
 from orbit_ros.metatool.validator import validate
 from orbit_ros.metatool.plan import Plan

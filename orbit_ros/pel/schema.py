@@ -32,8 +32,8 @@ STEP_KEYS = {"id", "tool", "args", "pre", "expect", "on_failure", "region", "not
 def default_known_tools() -> frozenset:
     """Tool names the existing runtime understands (agent tools, macro tools, and the `done` control word).
     Name-level only: argument types and ranges belong to the registry (M2)."""
-    from ..cognition import AGENT_TOOLS
-    from ..navtools import MACROS
+    from orbit_ros.benchmark2d.cognition import AGENT_TOOLS
+    from orbit_ros.benchmark2d.navtools import MACROS
     return frozenset(AGENT_TOOLS | MACROS | {"done"})
 
 @dataclass(frozen=True)
@@ -120,7 +120,7 @@ def parse_plan_json(text: str, known_tools=None) -> tuple:
     return parse_plan(obj, known_tools)
 
 def _parse_legacy(p) -> tuple:
-    from ..agent2d import normalize_plan
+    from orbit_ros.benchmark2d.agent2d import normalize_plan
     issues = []
     if not isinstance(p, (dict, list)): issues.append(Issue("schema_error", "plan", f"plan must be an object or a list, got {type(p).__name__}"))
     n = normalize_plan(p)

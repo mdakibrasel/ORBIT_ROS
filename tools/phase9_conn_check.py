@@ -1,7 +1,7 @@
 """Pre-flight connectivity: one fresh-process live Webots connect + true pose read. Permitted check, not a benchmark."""
 import sys, time
 sys.path.insert(0, ".")
-from orbit_ros.humanoid import HumanoidSession
+from orbit_ros.nao.humanoid import HumanoidSession
 t0 = time.time()
 s = HumanoidSession(sim="webots", log_dir=False, memory=False)
 s.load_scene("living_room")

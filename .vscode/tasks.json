@@ -1,8 +1,32 @@
 {
   "version": "2.0.0",
   "tasks": [
+    {
+      "label": "ORBIT: Live controller terminal",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\START_STOP_ORBIT.ps1",
+        "-Mode",
+        "logs"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": {
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false
+      }
+    },
     { "label": "Run unit tests", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m pytest tests", "group": "test", "problemMatcher": [] },
-    { "label": "Start Webots (NAO house)", "type": "shell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}/run.ps1 -Mode server", "problemMatcher": [] },
-    { "label": "NAO: live Webots benchmark", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe ${workspaceFolder}/tools/nao_benchmark.py --sim webots", "problemMatcher": [] }
+    { "label": "Start Webots (NAO house)", "type": "shell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ${workspaceFolder}/START_STOP_ORBIT.ps1 -Mode server", "problemMatcher": [] },
+    { "label": "NAO: live Webots benchmark", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe ${workspaceFolder}/tools/nao_benchmark.py --sim webots", "problemMatcher": [] },
+    { "label": "NAO: live 50-tool command test", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe ${workspaceFolder}/tools/live/all_commands_live.py", "problemMatcher": [] }
   ]
 }

@@ -20,7 +20,7 @@ SHORT_TERM_CAPACITY = 8          # bounded short-term memory (most-recent replac
 
 def scene_subgraph(room=None):
     """Deterministic house->room->items hierarchy from house.py. If room is given, return just that room's subgraph."""
-    from orbit_ros import house
+    from orbit_ros.nao import house
     rooms = {}
     for r in house.ROOMS:
         rooms[r] = {"items": []}

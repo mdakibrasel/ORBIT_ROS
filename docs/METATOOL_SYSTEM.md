@@ -17,26 +17,33 @@ the guard never reads memory or LLM output.
 | `prompts.py` | system/user/refine/repair prompts generated from the registry |
 | `guard.py` | loop guard (fingerprint = tool+args+state-digest; A-B-A-B) + budgets (60 tool / 12 LLM / 3 repair / 900 s) |
 | `executor.py` | `MetaToolAgent.run(instruction)`: plan→validate→refine→refuse-or-execute (topo order, no LLM between steps)→verify→skip/abort/repair; fall reflex = real stand_up |
-| `trace.py` | JSONL events (start/llm/validate/plan/rejected/guard/tool/verify/repair/reflex/done) + per-run metrics |
+| `trace.py` | JSONL events (including preview start/end, planning, validation, execution, repair and completion) + per-run metrics |
 
 ## Outcomes
 `done` · `refused` (feasible:false, 0 motions) · `failed` · `aborted` · `invalid_plan`. Success = every non-skipped step done AND verified
 from the true pose — a valid plan is not proof of success.
 
 ## MCP interface (verified against the live `tools/list`)
-`validate_plan(plan)` (never moves), `execute_plan(plan)`, `plan_and_execute(instruction)` — part of the 48-tool NAO surface.
-`orbit_chat.py --mode plan` drives `plan_and_execute`; `--mode stepwise` keeps the turn-by-turn behaviour.
+`validate_plan(plan)` (never moves), `preview_task(instruction)` (creates a plan and previews supported map routes without moving),
+`execute_plan(plan)`, `plan_and_execute(instruction)` — part of the MCP NAO surface. `preview_task` reports unreachable destinations
+and marks unmodeled movement patterns incomplete; it is a map estimate, not a guarantee, and execution still uses the live guard.
+`orbit_chat.py /preview <task>` invokes it without motion; `--mode plan` drives `plan_and_execute`; `--mode stepwise` keeps the
+turn-by-turn behaviour.
+
+Planning prompts ask the configured model to understand supported user languages and reply in the user's language while retaining
+canonical tool names, argument keys, enum values, room names and item labels. Language coverage depends on the selected model;
+voice transcription additionally depends on the configured speech-to-text provider.
 
 ## Known-target rule (2026-10-25)
 A plan target must be a **known room** (living_room, kitchen, bedroom, bathroom) or a **known house item** — i.e. one of the
-`known(...)` facts computed by `spec.facts()` from `orbit_ros/house.py` (rooms + item labels). There is no runtime place-teaching or
+`known(...)` facts computed by `spec.facts()` from `orbit_ros/nao/house.py` (rooms + item labels). There is no runtime place-teaching or
 object-discovery tool in this build (`nao_memory.py` has no `places` table). The system prompt (`prompts.py`) and the validator hint
 (`validator.py` `_pre_hint`) therefore instruct the model: if the request names an unknown place/object, reply `feasible:false` with a
 `refusal_reason` rather than inventing a discovery tool. Live-verified: "go to the spaceship launchpad" → refused, 0 m moved; "go to the
 kitchen" → done, true pose in kitchen. (Earlier text wrongly referenced non-existent `remember_place`/`find_object` tools.)
 
 NOT yet implemented (honest): `plan_status`, `cancel_plan`, `resume_plan`, `interrupt`, `approve`, `deny`, `answer_clarification`,
-`list_skills`, `explain_last_run`, `get_metrics`, and the advanced modules (dryrun, candidates, plan_cache, clarify, constraints,
+`list_skills`, `explain_last_run`, `get_metrics`, and the remaining advanced modules (candidates, plan_cache, clarify, constraints,
 scheduler, interrupts, skills, routing, tool_stats, explain, approval, certificate).
 
 ## Live evidence
@@ -47,5 +54,5 @@ scheduler, interrupts, skills, routing, tool_stats, explain, approval, certifica
   `start→llm→validate→plan→tool→verify→done`, 1 LLM call, 2001 tokens, 0 fallbacks).
 - Refusal before motion: `results_live/m10_20261025/walk_through_wall/` (feasible:false, 0 m moved).
 - Static reject before motion: `results_live/m10_20261025/validate_badtool/` (UNKNOWN_TOOL, 0 m moved).
-- Code checks: `tests/test_metatool_core.py`, `tests/test_metatool_runtime.py`.
+- Code checks: `tests/metatool/test_metatool_core.py`, `tests/metatool/test_metatool_runtime.py`.
 - Advanced features (dryrun/candidates/cache/clarify/…): dependency-ordered follow-up in `docs/METATOOL_ADVANCED_PLAN.md`, each with its own later live acceptance.

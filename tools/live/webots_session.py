@@ -32,11 +32,11 @@ def port_listening(port=1235, host="127.0.0.1"):
     except OSError: return False
 
 def ensure_webots(timeout_s=200):
-    """Start Webots via start_webots.ps1 if 1235 is not listening, and wait until the controller port is up."""
+    """Start Webots via START_STOP_ORBIT.ps1 if 1235 is not listening, and wait until the controller port is up."""
     if port_listening(): return True
     import subprocess
-    ps = os.path.join(ROOT, "start_webots.ps1")
-    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps], cwd=ROOT)
+    ps = os.path.join(ROOT, "START_STOP_ORBIT.ps1")
+    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps, "-Mode", "server"], cwd=ROOT)
     t0 = time.time()
     while time.time() - t0 < timeout_s:
         time.sleep(2)
@@ -63,7 +63,7 @@ class LiveTrial:
 
     # ---- lifecycle ----
     def __enter__(self):
-        from orbit_ros.humanoid import HumanoidSession
+        from orbit_ros.nao.humanoid import HumanoidSession
         self.event("start", instruction=self.instruction, start_room=self.start_room,
                    webots_up=port_listening(), pid=os.getpid())
         self.session = HumanoidSession(sim="webots", log_dir=False, memory=False)
@@ -76,7 +76,7 @@ class LiveTrial:
         self.event("connected", **{k: cs.get(k) for k in ("backend", "controller_port", "uses_port_1240")})
         # adaptive viewpoint (display only; reuses the session's Supervisor, creates nothing)
         try:
-            from orbit_ros.viewpoint import Viewpoint
+            from orbit_ros.nao.viewpoint import Viewpoint
             self.vp = Viewpoint(self.session.nao)
             self._cam_mode = "overview"
             if self.vp.available(): self.vp.overview()      # official start/end screenshots are in overview

@@ -1,7 +1,7 @@
 r"""Phase 10 — live evaluation of the persistent MEMORY module with the real LLM in the real Webots house.
 
 Transport: direct Webots extern controller on tcp://127.0.0.1:1235 (never 1240). One Supervisor process per trial.
-LLM: real provider (default groq). Memory: orbit_ros/nao_memory.py (episodic + semantic), a SQLite db shared ACROSS trials via --mem-db.
+LLM: real provider (default groq). Memory: orbit_ros/nao/nao_memory.py (episodic + semantic), a SQLite db shared ACROSS trials via --mem-db.
 
 The LLM request REALLY receives retrieved task memory (when enabled): before planning, the runner calls task_memory(instruction)
 and prepends the returned brief to the user turn. After a task it writes a verified episode + strategy. Disabled mode retrieves/writes
@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse, csv, glob, json, math, os, subprocess, sys, time, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from orbit_ros import house
+from orbit_ros.nao import house
 
 def item_gap(label, x, y):
     best = 1e9
@@ -44,8 +44,8 @@ def judge(kind, param, sess):
 # --------------------------------------------------------------------------- worker: ONE trial in its own process
 def worker(scenario, memflag, provider, mem_db, experiment):
     sc = SCN[scenario]
-    from orbit_ros.humanoid import HumanoidSession
-    from orbit_ros.nao_memory import NaoMemory
+    from orbit_ros.nao.humanoid import HumanoidSession
+    from orbit_ros.nao.nao_memory import NaoMemory
     mem_on = memflag == "on"
     memory = NaoMemory(mem_db) if mem_on else False
     sess = HumanoidSession(sim="webots", log_dir=False, memory=memory)
@@ -84,7 +84,7 @@ def _run_llm(sc, provider, sess, tr, mem_on):
     import urllib.request, urllib.error
     from orbit_ros.env_config import load_env
     from orbit_ros.llm import BASE_URLS, KEY_VARS
-    from orbit_ros.mcp_server import HumanoidMcpServer
+    from orbit_ros.nao.mcp_server import HumanoidMcpServer
     load_env()
     base = dict(BASE_URLS, gemini="https://generativelanguage.googleapis.com/v1beta/openai")
     keyv = dict(KEY_VARS, gemini="GEMINI_API_KEY")
@@ -197,7 +197,7 @@ def main(argv=None):
     ap.add_argument("--mem-db", default=None, help="shared memory db for enabled trials (default: a fresh phase10 db)")
     ap.add_argument("--out", default=None, help="phase10 output dir (default: a new one)")
     a = ap.parse_args(argv)
-    out = a.out or os.path.join(ROOT, "results_nao_benchmark", "phase10_memory_" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
+    out = a.out or os.path.join(ROOT, "benchmarks", "results", "phase10_memory_" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
     os.makedirs(out, exist_ok=True)
     mem_db = a.mem_db or os.path.join(out, "phase10_memory.db")
     trials = []

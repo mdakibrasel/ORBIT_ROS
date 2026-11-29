@@ -1,6 +1,6 @@
 # ORBIT-PEL plan schema `orbit.plan/v1` (milestone M1)
 
-Code: `orbit_ros/pel/schema.py`. Tests: `tests/test_pel_schema.py`, `tests/test_pel_v0141_fixes.py`. Read by the execution manager
+Code: `orbit_ros/pel/schema.py`. Tests: `tests/pel/test_pel_schema.py`, `tests/pel/test_pel_v0141_fixes.py`. Read by the execution manager
 (`orbit_ros/pel/manager.py`) in every PEL configuration. See "What the manager enforces" below for which fields are checked (v0.14.1).
 
 ## Plan object

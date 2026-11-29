@@ -18,10 +18,10 @@ UNVERIFIED because Webots was not running (§5), and no fake substitute was used
   `webots/motions/`.
 - Config: `configs/**` (incl. `tool_manifest.lock`), `pyproject.toml`, `requirements.txt`, `.vscode/mcp.json`, `.env`.
 - Docs: `docs/**`, `README.md`, `CHANGELOG.md`, `START_HERE.md`, `TASKS.md`.
-- Results/backups (preserved): `results_mcp/`, `results_nao_benchmark/`, `results_spatial_oracle/`, `results_live/`,
+- Results/backups (preserved): `results_mcp/`, `benchmarks/results/`, `results_spatial_oracle/`, `results_live/`,
   `_backups_*`, `_work_backup/`, `_archive_human_experiment_20261025_124510/`, `_human_workspace/`.
 
-Structure is already logical and consistent; the prior `CLEANUP_REPORT.md` established the quarantine convention. No
+Structure is already logical and consistent; the prior `docs/archive/CLEANUP_REPORT.md` established the quarantine convention. No
 reorganization was performed because moving files risks breaking imports / Webots paths / MCP config, and nothing was
 mislocated. Human isolation is **intact** (§3).
 

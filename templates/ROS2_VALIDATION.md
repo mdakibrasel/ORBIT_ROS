@@ -1,6 +1,6 @@
 # ROS 2 + Gazebo validation record
 
-> The ROS 2 bridge (`orbit_ros/ros2_adapter.py`) was written against the documentation and has NOT been run on ROS 2 by the author.
+> The ROS 2 bridge (`orbit_ros/benchmark2d/ros2_adapter.py`) was written against the documentation and has NOT been run on ROS 2 by the author.
 > Treat the first session as integration debugging. Never paste API keys or `.env` contents here.
 
 ## 1. Version matrix
@@ -42,11 +42,11 @@ ros2 service list | grep /world/
 ## 3. Commands, in order
 
 ```
-python run_webots_c1.py --sim ros2 --mode probe --ros2-config configs/ros2_jazzy_tb3.json
-python conformance.py --sim ros2 --motion grid --ros2-config configs/ros2_jazzy_tb3.json
-python run_webots_c1.py --sim ros2 --ros2-config configs/ros2_jazzy_tb3.json --limit 24 --out results_ros2_c1_<date>
-python conformance.py --sim ros2 --motion continuous --ros2-config configs/ros2_jazzy_tb3.json
-python run_webots_c1.py --sim ros2 --ros2-config configs/ros2_jazzy_tb3.json --motion continuous --limit 24 --out results_ros2_cont_<date>
+python tools/legacy/run_webots_c1.py --sim ros2 --mode probe --ros2-config configs/ros2_jazzy_tb3.json
+python tools/legacy/conformance.py --sim ros2 --motion grid --ros2-config configs/ros2_jazzy_tb3.json
+python tools/legacy/run_webots_c1.py --sim ros2 --ros2-config configs/ros2_jazzy_tb3.json --limit 24 --out results_ros2_c1_<date>
+python tools/legacy/conformance.py --sim ros2 --motion continuous --ros2-config configs/ros2_jazzy_tb3.json
+python tools/legacy/run_webots_c1.py --sim ros2 --ros2-config configs/ros2_jazzy_tb3.json --motion continuous --limit 24 --out results_ros2_cont_<date>
 ```
 
 ## 4. Probe

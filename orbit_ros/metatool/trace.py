@@ -2,7 +2,8 @@
 from __future__ import annotations
 import json, os, time
 
-EVENTS = ("start", "llm", "validate", "plan", "rejected", "guard", "tool", "verify", "repair", "reflex", "done")
+EVENTS = ("start", "preview_start", "llm", "validate", "plan", "rejected", "guard", "tool", "verify", "repair", "reflex",
+          "preview_done", "done")
 
 
 class Trace:

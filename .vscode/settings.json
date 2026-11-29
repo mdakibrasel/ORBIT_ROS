@@ -19,6 +19,7 @@
     ".env.example": "dotenv"
   },
   "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "chat.mcp.autostart": "newAndOutdated",
   "python.analysis.extraPaths": [
     "C:/Program Files/Webots/lib/controller/python",
     "${env:LOCALAPPDATA}/Programs/Webots/lib/controller/python"

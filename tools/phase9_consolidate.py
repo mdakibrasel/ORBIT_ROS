@@ -1,6 +1,6 @@
 r"""Consolidate all Phase 9 live trace files into one authoritative dataset + analysis.
 
-Reads every results_nao_benchmark/phase9_live_*/**/*.trace.json, keeps the MOST RECENT trial per (scenario, strategy)
+Reads every benchmarks/results/phase9_live_*/**/*.trace.json, keeps the MOST RECENT trial per (scenario, strategy)
 (by file mtime), and writes a consolidated directory with trials.jsonl, trials.csv, summary.json and comparison.md.
 Only real live traces are included (each trace carries connected=True and a true start/final pose).
 
@@ -9,7 +9,7 @@ Only real live traces are included (each trace carries connected=True and a true
 from __future__ import annotations
 import csv, glob, json, os, sys, time, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, "results_nao_benchmark")
+RES = os.path.join(ROOT, "benchmarks", "results")
 
 def load_latest():
     best = {}                                                       # (scenario, strategy) -> (mtime, trace, path)

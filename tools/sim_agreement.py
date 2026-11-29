@@ -11,11 +11,11 @@ collisions, odometry error). Writes <out>/sim_agreement_<sim>_<motion>.md and .j
 from __future__ import annotations
 import argparse, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from orbit_ros.tasks2d import make_task, ALL_FAMILIES
-from orbit_ros.agent2d import run_episode, config_by_name
-from orbit_ros.backends2d import OracleBackend
-from orbit_ros.sim_select import in_simulator
-from run_spatial import select_instances
+from orbit_ros.benchmark2d.tasks2d import make_task, ALL_FAMILIES
+from orbit_ros.benchmark2d.agent2d import run_episode, config_by_name
+from orbit_ros.benchmark2d.backends2d import OracleBackend
+from orbit_ros.nao.sim_select import in_simulator
+from tools.legacy.run_spatial import select_instances
 from tools.compare_rows import TIMING
 
 SIM_DIAG = ("sync_error_max", "view_calls", "view_mismatch", "contact_collisions", "odom_error_max")

@@ -35,7 +35,7 @@ def main():
         t0 = time.perf_counter()
         txt = client.complete('Return the JSON object {"ok": true, "sum": X} where X is 2+3.', "preflight")
         u = client.usage_events[-1]
-        from orbit_ros.backends2d import _extract_json
+        from orbit_ros.benchmark2d.backends2d import _extract_json
         obj = _extract_json(txt)
         good = isinstance(obj, dict) and obj.get("sum") == 5
         print(f"[2] JSON round trip: {'OK' if good else 'UNEXPECTED'} reply={txt[:120]!r} latency={time.perf_counter() - t0:.2f}s "
@@ -43,9 +43,9 @@ def main():
         if not good: return 1
     except Exception as e: print(f"[2] FAIL: {str(e)[:300]}"); return 1
     if a.skip_episode: return 0
-    from orbit_ros.tasks2d import make_task
-    from orbit_ros.agent2d import run_episode, PRESETS
-    from orbit_ros.backends2d import LLMBackend
+    from orbit_ros.benchmark2d.tasks2d import make_task
+    from orbit_ros.benchmark2d.agent2d import run_episode, PRESETS
+    from orbit_ros.benchmark2d.backends2d import LLMBackend
     ok = True
     for name in ("S1", "C4"):
         world, task = make_task("motion", 0, 90, 1, False, 1); cfg = PRESETS[name]; events = []

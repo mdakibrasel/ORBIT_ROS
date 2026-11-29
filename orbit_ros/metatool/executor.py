@@ -12,7 +12,7 @@ MetaToolAgent(session, registry, llm, memory, config).run(instruction) -> RunRes
 
 Nothing here bypasses session.robot_call. The guard never sees memory or LLM output."""
 from __future__ import annotations
-import json, time
+import json, os, time
 from dataclasses import dataclass, field
 
 from . import spec as mspec
@@ -46,6 +46,7 @@ class RunResult:
     steps: list
     said: list
     metrics: dict
+    certificate: dict = None
 
 
 class MetaToolAgent:
@@ -63,8 +64,36 @@ class MetaToolAgent:
         self._contract = None
 
     # ---- public ----
+    def preview(self, instruction) -> dict:
+        """Create and map-check a plan without executing it or writing task memory."""
+        self.tr.event("preview_start", instruction=instruction)
+        try:
+            plan = self._plan(instruction)
+            if plan is None:
+                result = {"status": "error", "ready": False, "moved": False,
+                          "message": "no valid plan could be produced"}
+            elif not plan.feasible:
+                result = {"status": "refused", "ready": False, "moved": False,
+                          "message": plan.refusal_reason or "the request was refused",
+                          "preview_status": "refused", "plan": plan.to_dict()}
+            else:
+                issues = validate(plan, self.registry, mspec.facts(self.s), check_complete=self.cfg.check_complete)
+                if issues:
+                    result = {"status": "invalid_plan", "ready": False, "moved": False,
+                              "preview_status": "invalid_plan",
+                              "issues": [i.as_dict() for i in issues], "plan": plan.to_dict()}
+                else:
+                    from .dryrun import preview_plan
+                    result = preview_plan(self.s, plan)
+                    result["plan"] = plan.to_dict()
+            self.tr.event("preview_done", status=result["status"], ready=result.get("ready", False), moved=False)
+            return result
+        finally:
+            self.tr.close()
+
     def run(self, instruction) -> RunResult:
         self.tr.event("start", instruction=instruction)
+        self._capture_event("04_Task_Execution", instruction, label="start")
         plan = self._plan(instruction)
         if plan is None:
             return self._finish(Plan(goal=instruction, feasible=False, refusal_reason="no valid plan could be produced"),
@@ -139,7 +168,8 @@ class MetaToolAgent:
         state = self._state()
         brief = self._memory_brief(instruction) if self.cfg.use_memory else ""
         sys = prompts.system_prompt(plan_registry)
-        usr = prompts.user_prompt(instruction, state, brief, facts)
+        scene = self._scene_brief()
+        usr = prompts.user_prompt(instruction, state, brief, facts, scene_brief=scene)
         messages = [{"role": "system", "content": sys}, {"role": "user", "content": usr}]
         if self.llm is None or not self.llm.available():
             self.tr.event("llm", error="no provider available"); return None
@@ -164,6 +194,8 @@ class MetaToolAgent:
             plan.feasible = False
             plan.refusal_reason = "could not form a valid plan: " + "; ".join(i.msg for i in issues[:3])
         self.tr.event("plan", plan=plan.to_dict())
+        self._capture_event("04_Task_Execution", instruction, tool="plan",
+                            result=plan.to_dict(), label="plan")
         return plan
 
     # ---- execution ----
@@ -210,6 +242,10 @@ class MetaToolAgent:
     def _run_step(self, s, plan, results):
         s.status = "running"; s.attempts += 1
         self.hud(step=f"{s.id}: {s.tool}")
+        try:
+            before_pose = self.s._pose()
+        except Exception:
+            before_pose = None
         # resolve ${refs} from ancestors
         anc = self._ancestors(plan, s.id)
         args, ref_errs = resolve_refs(s.args, results, anc)
@@ -243,8 +279,19 @@ class MetaToolAgent:
         s.result = r; results[s.id] = (r.get("data") or {}) if isinstance(r.get("data"), dict) else {"data": r.get("data")}
         results[s.id].setdefault("status", r.get("status"))
         repeated = s.attempts > 1
+        try:
+            after_pose = self.s._pose()
+        except Exception:
+            after_pose = None
         self.tr.event("tool", step=s.id, tool=s.tool, args=args, status=r.get("status"),
-                      message=str(r.get("message", ""))[:160], repeated=repeated)
+                      message=str(r.get("message", ""))[:160], repeated=repeated,
+                      before_pose=before_pose, after_pose=after_pose)
+        self._capture_event(
+            "03_Robot_Execution" if r.get("status") == "ok" else "05_Safety_and_Recovery",
+            plan.goal, tool=s.tool,
+            status="LIVE VERIFIED" if r.get("status") == "ok" else "FAILED",
+            result=r, label=f"{s.id}_{r.get('status', 'unknown')}",
+        )
         # fall reflex (the only non-plan action)
         try: fallen = self.s._pose()["fallen"]
         except Exception: fallen = False
@@ -277,7 +324,7 @@ class MetaToolAgent:
         msg = prompts.repair_prompt(plan.pseudo_code(), {"id": failed.id, "tool": failed.tool, "args": failed.args},
                                     expected="step verified", observed=failed.result, cause=cause,
                                     state=self._state(), memory_brief=self._memory_brief(instruction) if self.cfg.use_memory else "",
-                                    facts=facts, done_ids=done_ids)
+                                    facts=facts, done_ids=done_ids, scene_brief=self._scene_brief())
         messages = [{"role": "system", "content": prompts.system_prompt(self.registry)}, {"role": "user", "content": msg}]
         d, raw, mode = self.llm.plan(messages, schema)
         self.tr.event("llm", mode=mode, got_json=d is not None, repair=self._repairs)
@@ -329,6 +376,27 @@ class MetaToolAgent:
         except Exception:
             return ""
 
+    def _scene_brief(self):
+        try:
+            graph = self.s.scene_graph(include_memory=False)
+            observed = graph.get("observed", {})
+            inferred = graph.get("inferred", {})
+            unknown = graph.get("unknown", {})
+            visible = observed.get("visible_items") or []
+            lines = [
+                "Observed:",
+                f"- room={observed.get('room')}",
+                f"- visible_items={json.dumps(visible, default=str)}",
+                f"- obstacle_scan={json.dumps(observed.get('obstacle_scan'), default=str)}",
+                "Inferred:",
+                f"- room_object_relations={json.dumps(inferred.get('room_object_relations', [])[:20], default=str)}",
+                "Unknown:",
+                f"- {json.dumps(unknown, sort_keys=True, default=str)}",
+            ]
+            return "\n".join(lines)
+        except Exception:
+            return ""
+
     def _say(self, text):
         self.said.append(text)
         # prefer a real say tool if present, else just record it
@@ -344,8 +412,48 @@ class MetaToolAgent:
         m = self.tr.metrics({"status": status, "revision": plan.revision})
         if self.llm is not None: m.update(self.llm.metrics())
         self.tr.event("done", status=status, success=success, metrics=m)
+        try:
+            final_pose = self.s._pose()
+        except Exception:
+            final_pose = None
+        self._capture_event("04_Task_Execution", plan.goal, tool="metatool",
+                            status="LIVE VERIFIED" if success else status,
+                            result={"status": status, "success": success},
+                            label="complete")
+        root_causes = [e for e in self.tr.records if e.get("event") == "root_cause"]
+        certificate = {
+            "schema": "orbit.task_certificate/v1",
+            "success": bool(success),
+            "status": status,
+            "goal": plan.goal,
+            "revision": plan.revision,
+            "steps": [{"id": s.id, "tool": s.tool, "status": s.status,
+                       "result_status": (s.result or {}).get("status")} for s in plan.steps],
+            "metrics": m,
+            "root_causes": root_causes,
+            "final_pose": final_pose,
+            "safety": {"deterministic_guard_applied": True},
+        }
         self.tr.close()
         return RunResult(success=success, status=status, plan=plan.to_dict(),
                          steps=[{"id": s.id, "tool": s.tool, "status": s.status,
                                  "result_status": (s.result or {}).get("status")} for s in plan.steps],
-                         said=list(self.said), metrics=m)
+                         said=list(self.said), metrics=m, certificate=certificate)
+
+    def _capture_event(self, category, instruction, tool=None, status="NOT TESTED",
+                       result=None, label="event"):
+        """Optionally capture evidence without changing execution semantics."""
+        if os.environ.get("ORBIT_EVIDENCE_CAPTURE", "").strip().lower() not in ("1", "true", "yes", "on"):
+            return
+        try:
+            from orbit_ros.nao.screenshot import capture_session
+            capture_session(
+                self.s, category=category, scenario="metatool",
+                instruction=instruction, tool=tool, execution_status=status,
+                result=result, label=label,
+                llm_provider=getattr(self.llm, "provider", None),
+                llm_model=getattr(self.llm, "model", None),
+            )
+        except (OSError, RuntimeError, ValueError) as exc:
+            self.tr.event("evidence_capture", status="NOT TESTED",
+                          category=category, message=f"{type(exc).__name__}: {exc}")

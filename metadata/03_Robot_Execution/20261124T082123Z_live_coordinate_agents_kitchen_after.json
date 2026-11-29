@@ -1,0 +1,31 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T082123Z_live_coordinate_agents_kitchen_after.png",
+  "timestamp": "20261124T082123Z",
+  "scenario": "live_coordinate_agents_kitchen",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "coordinate_agents",
+  "execution_status": "rejected",
+  "robot_pose": {
+    "x": 4.8,
+    "y": 3.101,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 270.28000000000003,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "rejected",
+    "message": "'coordinate_agents' is not a humanoid tool",
+    "data": null
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

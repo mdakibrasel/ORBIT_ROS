@@ -9,10 +9,10 @@ configuration (README Part G). Then you type, for example, "drive to the blue bo
     python orbit_mcp_server.py --selftest [--sim ...]         # check it works WITHOUT an AI client (starts the server and talks MCP to it)
     .venv\Scripts\python.exe orbit_mcp_server.py --print-config   # the block to paste into claude_desktop_config.json
     python orbit_mcp_server.py --robot nao                   # NAO in Webots (default): direct extern controller on 127.0.0.1:1235
-    python orbit_mcp_server.py --robot nao --sim webots      # NAO in Webots: open webots/worlds/orbit_house.wbt first (start_webots.ps1 -Humanoid)
+    python orbit_mcp_server.py --robot nao --sim webots      # NAO in Webots: open it first with START_STOP_ORBIT.ps1 -Mode server
 
 stdout carries the MCP protocol and nothing else: everything else (Webots messages, warnings) goes to stderr, and every robot call is
-written to results_mcp/session_*.jsonl. Every robot call passes the PEL tool registry and safety guard (orbit_ros/mcp_bridge.py).
+written to results_mcp/session_*.jsonl. Every robot call passes the PEL tool registry and safety guard (orbit_ros/nao/mcp_bridge.py).
 """
 from __future__ import annotations
 import argparse, json, os, sys, time
@@ -69,7 +69,7 @@ def _version():
     except OSError: return "0"
 
 def build_parser():
-    from orbit_ros.sim_select import SIMS
+    from orbit_ros.nao.sim_select import SIMS
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--robot", choices=("turtlebot", "nao"), default="nao", help="nao (default, PEL registry tools) or turtlebot "
                     "(humanoid in the furnished house, v0.16)")
@@ -92,6 +92,8 @@ def build_parser():
     ap.add_argument("--direct", action="store_true", help="NAO + Webots: deprecated no-op; the server always connects to Webots directly on 127.0.0.1:1235")
     ap.add_argument("--bridge-only", action="store_true", help="NAO + Webots: deprecated alias kept for old MCP configs; now connects directly on 127.0.0.1:1235 (no bridge, no port 1240)")
     ap.add_argument("--keep-alive", action="store_true", help="NAO + Webots: stay connected (Webots keeps running) after the client or self-test ends")
+    ap.add_argument("--attach-existing", action="store_true",
+                    help="NAO + Webots recovery: attach at the current pose and lock motion until load_scene is explicitly called")
     ap.add_argument("--selftest", action="store_true", help="start the server as the AI client would and run a short scripted session")
     ap.add_argument("--print-config", action="store_true", help="print the Claude Desktop / Gemini CLI configuration block for THIS folder and "
                     "THIS Python (run it with the .venv Python), then exit")
@@ -129,10 +131,12 @@ def resolve(a):
         a.sim = a.sim or "webots"; a.scene = a.scene or "living_room"
         if a.sim not in ("fake", "webots"): 
             raise SystemExit(f"--robot nao runs with --sim fake or --sim webots, not {a.sim}")
-        from orbit_ros import house
+        from orbit_ros.nao import house
         if a.scene not in house.ROOMS: raise SystemExit(f"--robot nao: --scene must be one of {', '.join(house.ROOMS)}")
     else:
         a.sim = a.sim or "world2d"; a.scene = a.scene or "demo"
+    if a.attach_existing and (a.robot != "nao" or a.sim != "webots"):
+        raise SystemExit("--attach-existing requires --robot nao --sim webots")
     if a.bridge_only and (a.robot != "nao" or a.sim != "webots"):
         raise SystemExit("--bridge-only requires --robot nao --sim webots")
     # --bridge-only and --direct are both deprecated and now mean the same thing (direct 1235), so they may coexist.
@@ -149,8 +153,8 @@ def make_session(a):
                 print("[orbit-mcp] note: --bridge-only is deprecated; the server now connects to Webots directly on "
                       "127.0.0.1:1235 (no bridge, no port 1240).", file=sys.stderr)
             print("[orbit-mcp] connecting to Webots directly on 127.0.0.1:1235 (extern controller 'orbit_nao')", file=sys.stderr)
-        from orbit_ros.humanoid import HumanoidSession
-        from orbit_ros.nao_memory import NaoMemory
+        from orbit_ros.nao.humanoid import HumanoidSession
+        from orbit_ros.nao.nao_memory import NaoMemory
         mem = False
         if not a.no_memory:
             if a.memory_db:
@@ -158,7 +162,8 @@ def make_session(a):
                                 retrieval_enabled=not a.no_memory_retrieval, write_after_task=not a.no_memory_write)
             else:
                 mem = None   # None = session builds the default results_mcp/nao_memory.db; apply retrieval/write config to it below
-        s = HumanoidSession(sim=a.sim, max_calls=a.max_calls, log_dir=a.log_dir, default_scene=a.scene, memory=mem)
+        s = HumanoidSession(sim=a.sim, max_calls=a.max_calls, log_dir=a.log_dir, default_scene=a.scene, memory=mem,
+                            attach_existing=getattr(a, "attach_existing", False))
         if mem is None and s.memory is not None:                 # the session built the default db: push the config flags onto it
             s.memory.retrieval_enabled = not a.no_memory_retrieval
             s.memory.write_after_task = not a.no_memory_write
@@ -167,7 +172,7 @@ def make_session(a):
                  f"write_after_task={getattr(s.memory,'write_after_task',None)}, max_records={getattr(s.memory,'max_records',None)})" if s.memory else "off")
         print(f"[orbit-mcp] memory: {mdesc}", file=sys.stderr)
         return s
-    from orbit_ros.mcp_bridge import OrbitMcpSession
+    from orbit_ros.nao.mcp_bridge import OrbitMcpSession
     s = OrbitMcpSession(sim=a.sim, motion=a.motion, perception=a.perception, nav_tools=not a.no_nav_tools, localizer=a.localizer,
                         max_calls=a.max_calls, log_dir=a.log_dir, ros2_config=a.ros2_config, default_scene=a.scene)
     return s
@@ -179,12 +184,14 @@ def serve(a):
     # The protocol owns the real stdout. fd 1 is pointed at stderr so that nothing else (print, Webots' C library) can corrupt it.
     proto_out = os.fdopen(os.dup(1), "wb", buffering=0)
     os.dup2(2, 1); sys.stdout = sys.stderr
-    from orbit_ros.mcp_server import McpServer, HumanoidMcpServer
+    from orbit_ros.nao.mcp_server import McpServer, HumanoidMcpServer
     s = make_session(a)
     print(f"[orbit-mcp] ORBIT ROS {_version()} MCP server on stdio: robot={a.robot} sim={a.sim} motion={a.motion}; audit log {s.log_path}", file=sys.stderr)
-    (HumanoidMcpServer if a.robot == "nao" else McpServer)(s, _version()).serve(sys.stdin.buffer, proto_out)
-    if a.keep_alive and a.robot == "nao" and a.sim == "webots":
+    server = (HumanoidMcpServer if a.robot == "nao" else McpServer)(s, _version())
+    server.serve(sys.stdin.buffer, proto_out)
+    if a.keep_alive and a.robot == "nao" and a.sim == "webots" and not s.restart_required:
         _keep_webots_alive(s)
+    return 75 if s.restart_required else 0
 
 def _keep_webots_alive(s):
     """Hold the Webots extern controller after the MCP client (or self-test) disconnects.
@@ -210,17 +217,13 @@ def _keep_webots_alive(s):
             return
         except RuntimeError as e:                       # WebotsNao.step raises this when sup.step() == -1 or Webots reloads.
             print(f"[orbit-mcp] DISCONNECTED: keep-alive lost Webots ({e})", file=sys.stderr)
-            if getattr(s, "reconnect_webots", lambda: False)():
-                nao = s.nao
-                continue
-            print("[orbit-mcp] ERROR: keep-alive could not reattach orbit_nao; stopping.", file=sys.stderr)
+            s._require_process_restart(e)
+            print("[orbit-mcp] RESTART_REQUIRED: release this controller and start a fresh MCP process.", file=sys.stderr)
             return
         except (OSError, ConnectionError) as e:
-            print(f"[orbit-mcp] RECONNECTING: transient Webots socket error ({type(e).__name__}: {e})", file=sys.stderr)
-            if getattr(s, "reconnect_webots", lambda: False)():
-                nao = s.nao
-                continue
-            print("[orbit-mcp] ERROR: keep-alive could not reattach orbit_nao; stopping.", file=sys.stderr)
+            print(f"[orbit-mcp] DISCONNECTED: Webots socket error ({type(e).__name__}: {e})", file=sys.stderr)
+            s._require_process_restart(e)
+            print("[orbit-mcp] RESTART_REQUIRED: release this controller and start a fresh MCP process.", file=sys.stderr)
             return
 
 # ---------------------------------------------------------------------------------------------------------------- self-test
@@ -286,7 +289,7 @@ def selftest(a, argv):
     except (RuntimeError, OSError, ValueError) as e:
         print(f"\nSELF-TEST FAILED: {e}", file=sys.stderr)
         if a.robot == "nao" and a.sim == "webots":
-            print("The NAO server needs the live Webots house. Run `.\\run.ps1 -Mode server` (keep its window open) "
+            print("The NAO server needs the live Webots house. Run `.\\START_STOP_ORBIT.ps1 -Mode server` (keep its window open) "
                   "and stop any other orbit-nao-webots / benchmark process, then try again.", file=sys.stderr)
         c = holder.get("client")
         if c is not None and c.p.poll() is None:   # reap a server that is still running
@@ -331,32 +334,47 @@ def _selftest(a, argv, holder):
     return 0 if ok else 1
 
 def health_check(a):
-    """Fast, non-connecting readiness probe for NAO + Webots.
+    """Fast readiness probe for NAO + Webots.
 
-    It does NOT build the extern controller (that would take the single controller slot away from the running server/AI client);
-    it only checks whether Webots is listening on the controller port 1235. Prints one line and returns an exit code:
-    0 = ready (port open), 2 = not ready. For --sim fake there is no port, so it reports the in-process backend as ready.
+    Normally this only checks whether Webots is listening on port 1235. With
+    --verify-robot it briefly takes the project controller lock and reads the
+    live pose. Returns 0 when ready and 2 when not ready. For --sim fake there
+    is no controller port, so it reports the in-process backend as ready.
     """
     import socket
     if a.robot == "nao" and a.sim == "webots":
         host, port = "127.0.0.1", 1235
+        lock = None
         try:
+            if getattr(a, "verify_robot", False):
+                lock = _WebotsControllerLock().acquire()
             with socket.create_connection((host, port), timeout=1.0):
-                url = "tcp://127.0.0.1:1235/orbit_nao"
-                if getattr(a, "verify_robot", False):
-                    from orbit_ros.humanoid import HumanoidSession
-                    session = HumanoidSession(sim="webots", log_dir=False, memory=False, default_scene=a.scene)
-                    pose = session.nao.pose()
-                    print(f"[health] READY: Webots and NAO controller responded at {url}; pose=({pose[0]:.3f}, {pose[1]:.3f}, "
-                          f"{pose[2]:.1f} deg, fallen={bool(pose[3])})")
-                    return 0
-                print(f"[health] READY: Webots controller port {port} is listening ({url}); the MCP server can own the "
-                      f"'orbit_nao' extern controller.")
+                pass
+            url = "tcp://127.0.0.1:1235/orbit_nao"
+            if getattr(a, "verify_robot", False):
+                from orbit_ros.nao.humanoid import HumanoidSession
+                session = HumanoidSession(sim="webots", log_dir=False, memory=False, default_scene=a.scene)
+                pose = session.nao.pose()
+                print(f"[health] READY: Webots and NAO controller responded at {url}; pose=({pose[0]:.3f}, {pose[1]:.3f}, "
+                      f"{pose[2]:.1f} deg, fallen={bool(pose[3])})")
                 return 0
-        except OSError:
-            print(f"[health] NOT READY: nothing is listening on {host}:{port}. Start Webots with .\\start_webots.ps1 "
-                  f"(the house must be open before the MCP server connects).", file=sys.stderr)
+            print(f"[health] READY: Webots controller port {port} is listening ({url}); the MCP server can own the "
+                  f"'orbit_nao' extern controller.")
+            return 0
+        except RuntimeError as e:
+            print(f"[health] NOT READY: {e}", file=sys.stderr)
             return 2
+        except OSError as e:
+            print(f"[health] NOT READY: nothing is listening on {host}:{port} "
+                  f"({type(e).__name__}: {e}). Run .\\START_STOP_ORBIT.ps1 -Mode server "
+                  "(the house must be open before the MCP server connects).", file=sys.stderr)
+            return 2
+        except (ImportError, ValueError) as e:
+            print(f"[health] NOT READY: Webots controller check failed ({type(e).__name__}: {e}).", file=sys.stderr)
+            return 2
+        finally:
+            if lock is not None:
+                lock.release()
     print(f"[health] READY: robot={a.robot} sim={a.sim} uses an in-process backend (no controller port).")
     return 0
 
@@ -381,8 +399,7 @@ def main(argv=None):
     if a.robot == "nao" and a.sim == "webots":
         lock = _WebotsControllerLock().acquire()
     try:
-        serve(a)
-        return 0
+        return serve(a)
     finally:
         if lock is not None:
             lock.release()

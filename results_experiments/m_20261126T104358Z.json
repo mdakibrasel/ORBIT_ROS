@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-11-26T10:43:58Z",
+  "evaluation": {
+    "metrics": [
+      "success",
+      "goal_conditioned_success",
+      "spl",
+      "true_collisions",
+      "execution_time_s",
+      "replans"
+    ]
+  },
+  "fingerprint": "aef7fb253a209ed3d306e2ad57d46acd7ad759997b91803e55842471229c9ad7",
+  "limits": {
+    "max_repairs": 3,
+    "max_tool_calls": 500,
+    "timeout_s": 900
+  },
+  "memory": {
+    "enabled": false
+  },
+  "name": "m",
+  "planner": {
+    "mode": "scripted"
+  },
+  "scenario": {
+    "sim": "fake"
+  },
+  "schema": "orbit.experiment_manifest/v1",
+  "seed": null
+}

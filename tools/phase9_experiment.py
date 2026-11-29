@@ -13,13 +13,13 @@ Usage (run from project root, with Webots house already open on 1235):
     .venv\Scripts\python.exe tools\phase9_experiment.py --strategies A B C --provider groq --repeat 1
     .venv\Scripts\python.exe tools\phase9_experiment.py --worker <scenario_id> <strategy> <provider>   # internal: one trial
 
-Output: results_nao_benchmark/phase9_live_<UTC>/  (trials.jsonl, trials.csv, summary.json, and per-trial *.trace.json)
+Output: benchmarks/results/phase9_live_<UTC>/  (trials.jsonl, trials.csv, summary.json, and per-trial *.trace.json)
 """
 from __future__ import annotations
 import argparse, csv, json, math, os, subprocess, sys, time, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from orbit_ros import house
+from orbit_ros.nao import house
 
 # --------------------------------------------------------------------------- scenarios (deterministic initial conditions)
 # Each scenario fixes: start room+orientation, the natural-language instruction (for C), the equivalent macro (for B),
@@ -124,7 +124,7 @@ def judge(kind, param, sess, trace):
 # --------------------------------------------------------------------------- worker: ONE trial in its own process
 def worker(scenario_id, strategy, provider):
     sc = SCEN[scenario_id]
-    from orbit_ros.humanoid import HumanoidSession
+    from orbit_ros.nao.humanoid import HumanoidSession
     trace = {"scenario": scenario_id, "strategy": strategy, "provider": provider if strategy == "C" else None,
              "events": [], "statuses": [], "any_rejected": False, "any_vetoed": False, "actions": 0,
              "replans": 0, "vetoes": 0, "failed_actions": 0, "llm_calls": 0, "llm_latency_s": 0.0, "tokens": {}}
@@ -173,7 +173,7 @@ def _run_llm(sc, provider, sess, trace, record):
     import urllib.request, urllib.error
     from orbit_ros.env_config import load_env
     from orbit_ros.llm import BASE_URLS, KEY_VARS
-    from orbit_ros.mcp_server import HumanoidMcpServer, H_SESSION_TOOLS, humanoid_tool_def
+    from orbit_ros.nao.mcp_server import HumanoidMcpServer, H_SESSION_TOOLS, humanoid_tool_def
     load_env()
     base = dict(BASE_URLS, gemini="https://generativelanguage.googleapis.com/v1beta/openai")
     keyv = dict(KEY_VARS, gemini="GEMINI_API_KEY")
@@ -276,7 +276,7 @@ def ensure_webots():
     return False
 
 def parent(strategies, provider, repeat, only):
-    out = os.path.join(ROOT, "results_nao_benchmark", "phase9_live_" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
+    out = os.path.join(ROOT, "benchmarks", "results", "phase9_live_" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
     os.makedirs(out, exist_ok=True)
     scen_ids = [s["id"] for s in SCENARIOS if not only or s["id"] in only]
     rows, trials = [], []

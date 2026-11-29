@@ -27,7 +27,7 @@ def _pose_tuple(session):
 
 def run(run_name, start_room="living_room"):
     if not port_listening():
-        print("ABORT: Webots controller port 1235 is not listening. Start Webots (start_webots.ps1) first.", file=sys.stderr)
+        print("ABORT: Webots controller port 1235 is not listening. Run START_STOP_ORBIT.ps1 -Mode server first.", file=sys.stderr)
         return 2
 
     results = {"run": run_name, "camera": {}, "human": {}, "robot_moved_during_camera": None, "world": {}}

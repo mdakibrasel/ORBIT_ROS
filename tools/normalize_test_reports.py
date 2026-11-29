@@ -17,9 +17,12 @@ REPORT_EXTENSIONS = {
 }
 EVIDENCE_ROOTS = (
     "docs",
+    "benchmarks",
     "results_live",
+    "results_unit",
+    "results_integration",
+    "results_quarantine",
     "results_mcp",
-    "results_nao_benchmark",
     "results_spatial_oracle",
 )
 ROOT_REPORT_NAMES = re.compile(
@@ -69,11 +72,17 @@ def status_for(text: str) -> tuple[str, str]:
 
 def category_for(path: Path, text: str) -> tuple[str, str]:
     path_value = str(path).lower().replace("\\", "/")
+    if path_value.startswith("results_unit/"):
+        return "unit", "source is under results_unit"
+    if path_value.startswith("results_integration/"):
+        return "integration", "source is under results_integration"
+    if path_value.startswith("results_quarantine/"):
+        return "quarantined", "source is under results_quarantine"
     if path_value.startswith("results_live/"):
         return "webots_live", "source is under results_live"
     if path_value.startswith("results_mcp/"):
         return "mcp", "source is under results_mcp"
-    if path_value.startswith("results_nao_benchmark/") or path_value.startswith("results_spatial_oracle/"):
+    if path_value.startswith("benchmarks/results/") or path_value.startswith("results_spatial_oracle/"):
         return "performance", "source is under a benchmark/oracle results root"
     value = path_value + "\n" + text[:20_000].lower()
     rules = (

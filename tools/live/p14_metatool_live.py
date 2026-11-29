@@ -7,7 +7,7 @@ Usage: python tools/live/p14_metatool_live.py <case> <run>
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from tools.live.webots_session import LiveTrial
-from orbit_ros.humanoid import HUMANOID_TOOLS
+from orbit_ros.nao.humanoid import HUMANOID_TOOLS
 from orbit_ros.metatool import spec as mspec
 from orbit_ros.metatool.validator import validate
 from orbit_ros.metatool.plan import Plan
@@ -22,7 +22,7 @@ def motion(t):
     return sum(((b[1]-a[1])**2 + (b[2]-a[2])**2) ** 0.5 for a, b in zip(t._poses, t._poses[1:]))
 
 def _server(t):
-    from orbit_ros.mcp_server import HumanoidMcpServer
+    from orbit_ros.nao.mcp_server import HumanoidMcpServer
     return HumanoidMcpServer(t.session, "p14")
 
 case = sys.argv[1]; run = sys.argv[2] if len(sys.argv) > 2 else "p14"
@@ -102,7 +102,7 @@ if case in ("blocked_recovery", "no_repeat", "memory_context"):
             instr = "Go to the kitchen, then wave."
         else:  # memory_context
             # enable memory on this session (the harness defaults memory off); seed one prior episode so retrieval has context
-            from orbit_ros.nao_memory import NaoMemory
+            from orbit_ros.nao.nao_memory import NaoMemory
             mem = NaoMemory(os.path.join(t.dir, "p14_mem.db"))
             mem.add_episode("Go to the kitchen.", goal="go:kitchen", sim="webots", success=True,
                             start={"room": "living_room"}, executed=[{"tool": "go_to_room", "status": "ok"}],

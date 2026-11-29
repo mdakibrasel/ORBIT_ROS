@@ -4,10 +4,9 @@ which is the correct isolated condition for each. Proves they succeed when not s
 Usage (Webots on 1235):  python tools/live/retest_nav_clean.py
 """
 import glob, json, math, os, sys, time
-
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from orbit_ros.humanoid import HumanoidSession
-from orbit_ros.mcp_server import HumanoidMcpServer
+from orbit_ros.nao.humanoid import HumanoidSession
+from orbit_ros.nao.mcp_server import HumanoidMcpServer
 
 OUT = os.path.join("results_live", "retest_" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
 os.makedirs(OUT, exist_ok=True)

@@ -9,13 +9,13 @@ API (spawn objects, teleport or drive the robot, read its pose, read the camera'
 registry, the guard or the execution manager changes. Full guide: docs/PEL_ADAPTER_GUIDE.md.
 
 This example keeps its whole "simulator" in a few Python variables (a grid with teleporting robot), so it needs no install.
-Grid motion only: continuous motion also needs `plant()` (wheels, encoders, lidar, contacts); see orbit_ros/continuous.py.
+Grid motion only: continuous motion also needs `plant()` (wheels, encoders, lidar, contacts); see orbit_ros/benchmark2d/continuous.py.
 """
 from __future__ import annotations
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from orbit_ros.webots_adapter import SimBackend
-from orbit_ros.world2d import to_robot_frame
+from orbit_ros.benchmark2d.webots_adapter import SimBackend
+from orbit_ros.benchmark2d.world2d import to_robot_frame
 
 class MinimalSim(SimBackend):
     """Units: metres and degrees. Map frame: x right, y up, yaw 0 = facing +x, counter-clockwise positive (REP-103). 1 cell = 1 m."""
@@ -46,12 +46,12 @@ class MinimalSim(SimBackend):
         return out
 
 def main():
-    from orbit_ros.contract_api import sim_adapter
-    from orbit_ros.conformance import run_suite
-    from orbit_ros.tasks2d import make_task
-    from orbit_ros.agent2d import run_episode, PRESETS
-    from orbit_ros.backends2d import OracleBackend
-    from orbit_ros.sim_select import in_simulator
+    from orbit_ros.benchmark2d.contract_api import sim_adapter
+    from orbit_ros.benchmark2d.conformance import run_suite
+    from orbit_ros.benchmark2d.tasks2d import make_task
+    from orbit_ros.benchmark2d.agent2d import run_episode, PRESETS
+    from orbit_ros.benchmark2d.backends2d import OracleBackend
+    from orbit_ros.nao.sim_select import in_simulator
     from tools.sim_agreement import compare
     print("1) Conformance suite on MinimalSim (grid):")
     res = run_suite(sim_adapter(MinimalSim(), "grid", "minimal"))

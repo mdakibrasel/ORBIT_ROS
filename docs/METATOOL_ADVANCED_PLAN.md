@@ -5,11 +5,15 @@ is implemented and live-verified (`docs/PHASE14_METATOOL_REPORT.md`, all 10 sect
 deliberately NOT in the core phase. Each below is independently configurable (its own switch) and has its own live acceptance check in a
 later phase; none may bypass validation, the guard, the stop-latch, the call budget or verification.
 
-Legend: deps = what must exist first.
+Legend: deps = what must exist first. `dryrun.py` has a first implementation; its map-preview unit tests pass, but its live acceptance
+check is still pending.
 
 ## Tier 1 — pure, no new live risk (do first)
-1. `dryrun.py` — map A* reachability + pre-motion guard check from the live pose. **deps:** `house.plan_path`, `guard`, `spec`. Live
-   acceptance: a target behind a no-go zone is rejected before motion (0 m). Enables earlier/cheaper rejection than execution.
+1. `dryrun.py` — **implemented (live acceptance pending):** `preview_task(instruction)` builds a plan, previews supported A* routes from
+   the current pose, reports no-go/unreachable destinations, and never moves the robot. Some movement patterns (for example cleaning
+   sweeps) are explicitly marked incomplete. The preview is a map estimate, not a substitute for the live per-motion guard.
+   **deps:** `house.plan_path`, current obstacle/no-go map. Live acceptance: a target behind a no-go zone is reported blocked before
+   motion (0 m).
 2. `tool_stats.py` — reliability stats from verified live executions (trace-derived). **deps:** `trace`. Live: stats match the trace.
 3. `explain.py` — evidence-grounded explanation with step ids traceable to execution records. **deps:** `trace`. Live: ids resolve.
 4. `certificate.py` — SHA-256 execution certificate + verification over an evidence pack. **deps:** evidence pipeline. Live: tamper detected.
@@ -30,6 +34,7 @@ Legend: deps = what must exist first.
 13. `routing.py` — small/large model cascade when both providers are genuinely configured and reachable. **deps:** `llm_io`. BLOCKED today: only Groq is reachable from this machine (Gemini times out), so the cascade cannot be live-verified until a second provider works.
 
 ## Extended MCP interface (added alongside the modules above)
+`preview_task(instruction)` (implemented; read-only route estimate; live acceptance pending),
 `plan_status`, `cancel_plan`, `resume_plan`, `interrupt(text,priority)`, `approve(step_id)`, `deny(step_id)`, `answer_clarification(text)`,
 `list_skills`, `explain_last_run(level)`, `get_metrics`. Each wires to its module; `get_metrics`/`explain_last_run` are the cheapest
 (trace-derived, no new live risk) and are good first additions.

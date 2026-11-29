@@ -1,0 +1,140 @@
+"""v0.14.2: `--sim webots` finds Webots by itself (sim_select.ensure_webots_controller). No Webots is installed here: a stand-in Webots
+folder with a stub `controller` module checks that the module is found and loaded; nothing here shows that the real Webots works."""
+import json, os, sys, tempfile, unittest
+from unittest import mock
+from orbit_ros.nao import sim_select, webots_env
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+class WebotsDiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.path0, self.mods0 = list(sys.path), dict(sys.modules)
+        sys.modules.pop("controller", None)
+    def tearDown(self):
+        sys.path[:] = self.path0
+        for k in set(sys.modules) - set(self.mods0): sys.modules.pop(k, None)
+
+    def fake_webots(self):
+        temp_home = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_home.cleanup)
+        home = temp_home.name; py = os.path.join(home, "lib", "controller", "python"); os.makedirs(py)
+        with open(os.path.join(py, "controller.py"), "w") as f: f.write("class Supervisor:\n    STUB = True\n")
+        return home
+
+    def test_finds_webots_from_webots_home(self):
+        home = self.fake_webots()
+        with mock.patch.dict(os.environ, {"WEBOTS_HOME": home}), mock.patch("orbit_ros.env_config.load_env", lambda *a, **k: []):
+            self.assertEqual(sim_select.ensure_webots_controller(), home)
+            import controller
+            self.assertTrue(controller.Supervisor.STUB)
+
+    def test_nothing_to_do_inside_webots(self):
+        sys.modules["controller"] = type(sys)("controller")
+        self.assertIsNone(sim_select.ensure_webots_controller())
+
+    def test_clear_error_without_webots(self):
+        with mock.patch("orbit_ros.nao.webots_env.find_webots_home", lambda env=None: None), \
+             mock.patch("orbit_ros.env_config.load_env", lambda *a, **k: []):
+            with self.assertRaises(RuntimeError) as cm: sim_select.ensure_webots_controller()
+        self.assertIn("WEBOTS_HOME", str(cm.exception))
+
+    def test_finds_webots_installed_anywhere(self):
+        """v0.16.2: without WEBOTS_HOME, Webots is found from the list of installed programs, the PATH, or a folder on another drive."""
+        none = dict(defaults=lambda env: [], registry=lambda: [], which=lambda name: None, drives=lambda env: [])   # the real Webots of this PC is not looked at
+        self.assertIsNone(webots_env.find_webots_home({}, **none))
+        home = self.fake_webots()
+        self.assertEqual(webots_env.find_webots_home({}, **dict(none, registry=lambda: [home])), home)
+        self.assertEqual(webots_env.find_webots_home({}, **dict(none, drives=lambda env: ["/nowhere", home])), home)
+        exe = os.path.join(home, "msys64", "mingw64", "bin", "webots.exe"); os.makedirs(os.path.dirname(exe)); open(exe, "w").close()
+        self.assertEqual(webots_env.find_webots_home({}, **dict(none, which=lambda name: exe)), home)
+        self.assertEqual(webots_env.find_webots_home({"WEBOTS_HOME": home}, **none), home)
+
+    def test_webots_finder_is_merged_into_start_launcher(self):
+        with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn("function Find-WebotsExe", src)
+        self.assertNotIn(r"tools\find_webots.ps1", src)
+        for needle in ("Uninstall", "Get-Command", "Get-PSDrive", "WEBOTS_HOME"): self.assertIn(needle, src)
+        self.assertIn("$Matches[1].Trim().Trim('\"')", src)
+
+    def test_voice_launcher_forwards_language_and_checks_controller_owner(self):
+        with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn('[string]$Language = ""', src)
+        self.assertIn('if ($Language) { $voiceArgs += @("--language", $Language) }', src)
+        self.assertIn("Assert-NoExistingMcpController", src)
+        self.assertIn('if ($Mode -eq "voice" -and $Fake)', src)
+        self.assertIn("function Stop-Orbit", src)
+        self.assertNotIn(r"tools\stop_orbit.ps1", src)
+
+    def test_one_click_start_prepares_environment_then_starts_webots(self):
+        with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn(r".venv\Scripts\python.exe", src)
+        self.assertIn('if ($Mode -eq "start")', src)
+        self.assertIn("function Invoke-OrbitSetup", src)
+        self.assertIn("function Start-OrbitWebots", src)
+        self.assertIn('Get-Command code', src)
+        self.assertIn('--new-window $root', src)
+        self.assertIn('function Show-OrbitMenu', src)
+
+    def test_workspace_enables_mcp_autostart(self):
+        with open(os.path.join(ROOT, ".vscode", "settings.json"), encoding="utf-8") as fh:
+            settings = json.load(fh)
+        self.assertEqual(settings["chat.mcp.autostart"], "newAndOutdated")
+
+    def test_workspace_opens_live_controller_terminal(self):
+        with open(os.path.join(ROOT, ".vscode", "tasks.json"), encoding="utf-8") as fh:
+            tasks = json.load(fh)["tasks"]
+        task = next(t for t in tasks if t["label"] == "ORBIT: Live controller terminal")
+        self.assertEqual(task["runOptions"]["runOn"], "folderOpen")
+        self.assertTrue(task["isBackground"])
+        self.assertEqual(task["presentation"]["reveal"], "always")
+        self.assertIn("-Mode", task["args"])
+        self.assertIn("logs", task["args"])
+        with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn('"logs"', src.split("[ValidateSet(", 1)[1].split(")]", 1)[0])
+        self.assertIn("function Show-OrbitLiveTerminal", src)
+        self.assertIn("[LIVE]", src)
+        self.assertIn("$Entry.call.tool", src)
+        self.assertIn('$Entry.event -eq "motion"', src)
+        self.assertIn("[MOTION]", src)
+        self.assertIn("(?i)-Mode\\s+logs", src)
+
+    def test_one_click_stop_is_in_the_same_launcher(self):
+        with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn('if ($Mode -eq "stop")', src)
+        self.assertIn("function Stop-Orbit", src)
+        self.assertIn("Get-NetTCPConnection -State Listen -LocalPort 1235", src)
+
+    def test_mcp_launcher_is_merged_and_retains_recovery_behavior(self):
+        path = os.path.join(ROOT, "START_STOP_ORBIT.ps1")
+        with open(path, encoding="utf-8") as fh: src = fh.read()
+        self.assertLess(src.index("$probe.Close()"), src.index('$serverStarted = Get-Date'))
+        self.assertIn(".orbit_attach_existing", src)
+        self.assertIn('"--attach-existing"', src)
+        self.assertIn("function Restart-OrbitWebotsForRecovery", src)
+        self.assertIn("Test-OrbitWebotsProcess", src)
+        self.assertIn("if ($serverExit -ne 75)", src)
+        self.assertIn("$maxRecoveryRestarts = 3", src)
+        self.assertIn("Set-Content -LiteralPath $recoveryMarker", src)
+        self.assertIn("Stop-Process -Id $current.ProcessId -Force", src)
+        for obsolete in (
+            "orbit.ps1",
+            "STOP_ORBIT.ps1",
+            os.path.join("tools", "find_webots.ps1"),
+            os.path.join("tools", "health_check.ps1"),
+            os.path.join("tools", "stop_orbit.ps1"),
+            os.path.join("tools", "start_orbit_mcp.ps1"),
+        ):
+            self.assertFalse(os.path.exists(os.path.join(ROOT, obsolete)), obsolete)
+
+    def test_vscode_has_no_turtlebot_webots_entries(self):
+        with open(os.path.join(ROOT, ".vscode", "launch.json"), encoding="utf-8") as f: confs = json.load(f)["configurations"]
+        for c in confs: self.assertNotIn("run_extern.py", c.get("program", ""), c["name"])
+        for c in confs:
+            if "program" in c: self.assertTrue(os.path.isfile(c["program"].replace("${workspaceFolder}", ROOT)), c["name"])
+
+if __name__ == "__main__": unittest.main()

@@ -6,14 +6,14 @@
 |---|---|---|
 | MCP client | Claude Desktop / VS Code Agent / Gemini CLI / `orbit_chat.py` | Spawns the MCP server over **stdio** and keeps it alive for the whole session. |
 | MCP server | `orbit_mcp_server.py` | Entry point. Parses args, sets up the stdio JSON-RPC transport, builds the session, serves tools. |
-| JSON-RPC / tools layer | `orbit_ros/mcp_server.py` (`HumanoidMcpServer`) | MCP `initialize`/`tools/list`/`tools/call`. Maps tool names to session methods; builds tool schemas from the registry. |
-| Session (core logic) | `orbit_ros/humanoid.py` (`HumanoidSession`) | The single path to the robot: call budget -> argument validation -> preconditions -> safety guard -> motion. Owns pose, cleaning, memory, planning. |
+| JSON-RPC / tools layer | `orbit_ros/nao/mcp_server.py` (`HumanoidMcpServer`) | MCP `initialize`/`tools/list`/`tools/call`. Maps tool names to session methods; builds tool schemas from the registry. |
+| Session (core logic) | `orbit_ros/nao/humanoid.py` (`HumanoidSession`) | The single path to the robot: call budget -> argument validation -> preconditions -> safety guard -> motion. Owns pose, cleaning, memory, planning. |
 | Tool registry | `orbit_ros/pel/registry.py` + `HUMANOID_TOOLS` | Authoritative list of robot tools with typed `Arg`/`ToolSpec` definitions; re-checks every argument. |
 | Safety guard | `HumanoidGuard` (in `humanoid.py`) | Vetoes any motion that would hit a wall/furniture/bumped obstacle or enter a no-go zone, predicted from the **reported** pose. Cannot be switched off. |
 | Robot backend | `WebotsNao` / `FakeNao` (in `humanoid.py`) | `WebotsNao` is a Webots R2025a extern **Supervisor** controller; `FakeNao` is a kinematic stand-in for unit tests. |
-| House model | `orbit_ros/house.py` | Single source of truth for rooms, furniture, the robot's map and the A* planner. `tools/make_house_world.py` writes the `.wbt` from it. |
+| House model | `orbit_ros/nao/house.py` | Single source of truth for rooms, furniture, the robot's map and the A* planner. `tools/make_house_world.py` writes the `.wbt` from it. |
 | Webots world | `webots/worlds/orbit_house.wbt` | The furnished one-floor house (kitchen, bathroom, bedroom, living room). The NAO is an `<extern>` controller named `orbit_nao`. |
-| Memory | `orbit_ros/nao_memory.py` | Advisory SQLite store (`recall_memory`); live sensors + guard always win. v2 (Phase 10) adds episodic task memory + semantic strategies + `task_memory` retrieval — still evidence-only. See `docs/MEMORY_MODULE.md`. |
+| Memory | `orbit_ros/nao/nao_memory.py` | Advisory SQLite store (`recall_memory`); live sensors + guard always win. v2 (Phase 10) adds episodic task memory + semantic strategies + `task_memory` retrieval — still evidence-only. See `docs/MEMORY_MODULE.md`. |
 
 ## Transport (v0.16.5 — port 1235 only)
 
@@ -28,7 +28,7 @@
 - The MCP server **is** the single Webots extern controller. It connects in-process via `WEBOTS_CONTROLLER_URL = tcp://127.0.0.1:1235/orbit_nao`.
 - The MCP client keeps that one server process alive for the whole session, so the controller stays connected (Webots drops an extern
   controller only when its process ends). `--keep-alive` keeps Webots connected after a one-shot self-test ends.
-- **No TCP port 1240 and no relay process exist anywhere.** The former `orbit_bridge.py` relay (port 1240) is retired; `orbit_ros/remote.py`
+- **No TCP port 1240 and no relay process exist anywhere.** The former `tools/legacy/orbit_bridge.py` relay (port 1240) is retired; `orbit_ros/benchmark2d/remote.py`
   survives only as the serialization library for a unit test and uses `PORT = 0` (disabled).
 - Only **one** extern controller can own the NAO at a time (Webots limitation). Run either the live MCP server or the standalone
   `tools/nao_benchmark.py` — not both simultaneously.
@@ -57,7 +57,7 @@ tools/call (name, args)
 
 ## Startup
 
-1. `.\start_webots.ps1` (or `.\run.ps1 -Mode server`) opens `orbit_house.wbt` in realtime mode on controller port 1235; the NAO waits
+1. `.\START_STOP_ORBIT.ps1 -Mode server` opens `orbit_house.wbt` in realtime mode on controller port 1235; the NAO waits
    for its extern controller.
 2. The MCP client launches `orbit_mcp_server.py --robot nao --sim webots` (over stdio); the server connects directly on 1235 and the NAO
    starts responding. `--keep-alive` keeps Webots connected after a self-test.
@@ -67,7 +67,7 @@ tools/call (name, args)
 - A transient `WebotsNao.step() == -1` (world paused/reloaded) raises `RuntimeError("Webots simulation ended")`; `robot_call` surfaces it as
   a `{status: error}` result rather than crashing the server, so the agent can retry. (Reliability-hardened in v0.16.5: the pose read used
   for validation and the `_trace` audit path are both resilient to a dead backend, so a lost connection never raises out of `robot_call`;
-  the stop-latch and argument validation still fire. See `docs/RELIABILITY_REPORT.md`.)
+  the stop-latch and argument validation still fire. See `benchmarks/reports/RELIABILITY_REPORT.md`.)
 - `connection_status` reports whether the controller is actually connected (real `sup.getSelf()`), not merely whether a port is open.
 - `look`/camera and perception are computed from the house map (not image recognition), so a missing Webots furniture PROTO only removes
   that item from the picture; the map and guard are unaffected.
@@ -76,12 +76,14 @@ tools/call (name, args)
 - The extern controller **exits at the end of each MCP session**; it is not resident. Webots keeps the robot/world and, on controller exit,
   returns port 1235 to LISTENING and re-accepts the next controller.
 - **Reconnection = a new process.** Webots allows only one `Robot`/`Supervisor` per controller process
-  (`Error: only one Robot instance can be created per controller process.`), so a session never re-instantiates `WebotsNao` in-process;
-  a fresh MCP session (fresh process) reconnects. Measured reconnect latency ~0.5–0.6 s (3/3 in the Phase 8 benchmark).
+  (`Error: only one Robot instance can be created per controller process.`), so a session never re-instantiates `WebotsNao` in-process.
+  After a detected fault, the MCP server replies without replaying the interrupted action and exits; the launcher records recovery state.
+  A fresh process attaches without resetting pose and locks motion until `load_scene`. The host must restart the MCP process.
+  The historical Phase 8 fresh-process reconnect latency was ~0.5–0.6 s (3/3 trials).
 
 ## Memory layer (Phase 10, v0.16.6)
 
-`orbit_ros/nao_memory.py` (`NaoMemory`, SQLite) is a **leaf module** (imports nothing from the robot/planner layers; the session passes it
+`orbit_ros/nao/nao_memory.py` (`NaoMemory`, SQLite) is a **leaf module** (imports nothing from the robot/planner layers; the session passes it
 the house vocabulary). Full design: `docs/MEMORY_MODULE.md`.
 
 - **Working memory**: session fields (`last_task`, `_dbg`, `replans`, live `_pose()`) — current process only.
@@ -103,7 +105,7 @@ startup (`[orbit-mcp] memory: ...`). Two read-only MCP tools expose memory to th
 
 ## Adaptive viewpoint (Phase 12, v0.16.5)
 
-`orbit_ros/viewpoint.py` adapts the Webots camera for visualization — **display only**, wired into the live harness, never affecting
+`orbit_ros/nao/viewpoint.py` adapts the Webots camera for visualization — **display only**, wired into the live harness, never affecting
 physics, navigation, planning or outcomes. Modes: overview (top-down, default start/reset), follow (built-in Viewpoint `follow`/
 `followType`/`followSmoothness`), target (frames NAO + target via a copied `look_at_rotation`), demo (follow + HUD). It uses the one
 existing `WebotsNao` Supervisor (no second controller); a viewpoint change is rendered by advancing the existing controller a few frames

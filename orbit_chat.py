@@ -5,7 +5,8 @@ every tool call the model asks for through the real MCP server. Keys come from .
 
     .venv\Scripts\python.exe orbit_chat.py --provider gemini                     # NAO in live Webots via the bridge
     .venv\Scripts\python.exe orbit_chat.py --provider groq --once "go to the kitchen and stand in front of the fridge"
-    .\run.ps1 -Mode server                                                       # open the house and start its bridge first
+    .venv\Scripts\python.exe orbit_chat.py --provider groq --once "/preview go to the kitchen"
+    .\START_STOP_ORBIT.ps1 -Mode server                                               # open the house first
 
 Providers: gemini, groq, cerebras, openrouter, openai (all through their OpenAI-compatible chat endpoint, standard library only).
 Model: --model, else <PROVIDER>_MODEL from .env. Type "quit" to leave. Keys are never printed or logged.
@@ -16,6 +17,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 from orbit_ros.env_config import load_env
 from orbit_ros.llm import BASE_URLS, KEY_VARS
+from orbit_ros.nao.room_requests import RoomDialog, needs_room, selected_room
 
 BASE_URLS = dict(BASE_URLS, gemini="https://generativelanguage.googleapis.com/v1beta/openai")
 KEY_VARS = dict(KEY_VARS, gemini="GEMINI_API_KEY")
@@ -202,13 +204,30 @@ def main(argv=None):
     tools = openai_tools(mcp.tools)
     use_memory = any(t["name"] == "recall_memory" for t in mcp.tools)
     messages = [{"role": "system", "content": mcp.instructions or "You control a robot through the given tools."}]
+    room_dialog = RoomDialog()
+    preview_pending = False
 
     def handle(text):
+        nonlocal preview_pending
         if text.strip().lower() == "/view" or text.strip().lower().startswith(("/view ", "/camera")):
             return view_turn(mcp, text)
-        if a.mode == "plan":
-            return plan_turn(mcp, text)
-        return run_turn(model, mcp, messages, tools, text, memory=use_memory)
+        if text.strip().lower() == "/preview" or text.strip().lower().startswith("/preview "):
+            preview_instruction = text.strip()[len("/preview"):].strip()
+            preview_pending = needs_room(preview_instruction)
+            room_dialog.pending = preview_pending
+            return preview_turn(mcp, text)
+        preview_selection = preview_pending and selected_room(text)[0] is not None
+        instruction, note = room_dialog.resolve(text)
+        if instruction is None:
+            return note
+        preview_pending = False
+        if preview_selection:
+            answer = preview_turn(mcp, "/preview " + instruction)
+        elif a.mode == "plan":
+            answer = plan_turn(mcp, instruction)
+        else:
+            answer = run_turn(model, mcp, messages, tools, instruction, memory=use_memory)
+        return " ".join(part for part in (note, answer) if part)
 
     try:
         if a.once: print(handle(a.once)); return 0
@@ -228,6 +247,11 @@ def plan_turn(mcp, text):
     try: payload = json.loads(raw)
     except (ValueError, TypeError): return raw
     res = payload.get("result") or {}
+    said = " ".join(res.get("said") or [])
+    if payload.get("status") == "deferred":
+        return payload.get("message") or said or "Please clarify the request."
+    if payload.get("status") in ("error", "rejected") and payload.get("message"):
+        return f"{payload['status']}: {payload['message']}"
     plan = res.get("plan") or {}
     if not plan.get("feasible", True):
         print(f"  [plan] REFUSED: {plan.get('refusal_reason')}")
@@ -237,7 +261,37 @@ def plan_turn(mcp, text):
     m = res.get("metrics") or {}
     print(f"  [plan] status={res.get('status')} success={res.get('success')} "
           f"tool_calls={m.get('tool_calls')} repairs={m.get('repairs')} llm_calls={m.get('llm_calls')}")
-    said = " ".join(res.get("said") or [])
-    return said or f"{res.get('status')} (success={res.get('success')})"
+    answer = said or f"{res.get('status')} (success={res.get('success')})"
+    if not res.get("success") and said:
+        answer = f"{res.get('status', payload.get('status', 'failed'))}: {said}"
+    return " ".join(part for part in (payload.get("note"), answer) if part)
+
+
+def preview_turn(mcp, text):
+    """Preview a natural-language task without executing any robot action."""
+    instruction = text.strip()[len("/preview"):].strip()
+    if not instruction:
+        return "usage: /preview <task>"
+    raw = mcp.call("preview_task", {"instruction": instruction})
+    try:
+        result = json.loads(raw)
+    except (ValueError, TypeError):
+        return raw
+    if result.get("status") in ("error", "refused", "invalid_plan", "deferred"):
+        return f"preview {result['status']}: {result.get('message') or result.get('issues') or 'unable to preview'}"
+    for step in result.get("steps", []):
+        print(f"  [preview] {step.get('step')}: {step.get('tool')} -> {step.get('status')}")
+        for segment in step.get("segments", []):
+            if segment.get("status") == "reachable":
+                print(f"  [preview]   {segment.get('target')}: {segment.get('distance_m')} m, "
+                      f"{len(segment.get('path', []))} waypoints")
+            else:
+                print(f"  [preview]   {segment.get('target')}: {segment.get('reason')}")
+        if step.get("reason"):
+            print(f"  [preview]   {step['reason']}")
+    answer = (f"preview {result.get('preview_status', result.get('status'))}; estimated walking distance "
+              f"{result.get('estimated_walk_m', 0)} m; no movement occurred.")
+    return " ".join(part for part in (result.get("note"), answer) if part)
+
 
 if __name__ == "__main__": sys.exit(main())
