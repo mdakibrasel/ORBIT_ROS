@@ -100,6 +100,77 @@ are not a safety certification for a physical robot.
 - Webots R2025a
 - VS Code to use the included workspace MCP configuration
 
+## Get the source and install
+
+The ORBIT source is a Git repository containing the NAO house world,
+Python/MCP controller, custom Webots PROTOs, launch scripts, tests, and
+documentation. It is **not** a copy of the Webots application or the full
+Webots engine source tree.
+
+### Option A: download a release
+
+1. Open the [GitHub Releases page](https://github.com/mdakibrasel/ORBIT_ROS/releases).
+2. Download the latest source archive (`Source code (zip)` or the ORBIT release
+   ZIP if one is attached).
+3. Extract the archive to a normal local folder, for example:
+
+   ```text
+   C:\Users\your-name\Projects\ORBIT_ROS
+   ```
+
+4. Do not run ORBIT from an archive without extracting it, or from
+   `C:\Windows`, `C:\Program Files`, or another protected folder.
+
+### Option B: clone with Git
+
+```powershell
+git clone https://github.com/mdakibrasel/ORBIT_ROS.git
+cd ORBIT_ROS
+```
+
+Git is only needed for cloning and updates. You do not need to clone or install
+the Webots engine source under `C:\Users\...\Webots_R2025a_source`.
+
+### Install Webots and ORBIT
+
+1. Install [Webots R2025a](https://github.com/cyberbotics/webots/releases/tag/R2025a)
+   for Windows.
+2. Install Python 3.10 or later and add Python to `PATH`.
+3. Open the extracted/cloned ORBIT folder in PowerShell.
+4. Run:
+
+   ```powershell
+   .\START_STOP_ORBIT.ps1 -Mode setup
+   ```
+
+   Setup creates `.venv`, installs `requirements.txt`, creates `.env` from
+   `.env.example`, discovers Webots, and runs the non-live test suite.
+5. Start:
+
+   ```powershell
+   .\START_STOP_ORBIT.ps1 -Mode start
+   ```
+
+The first Webots world in this project is:
+
+```text
+webots\worlds\orbit_house.wbt
+```
+
+You can open it manually in Webots, or let `-Mode start` open the configured
+world. Custom project assets are in:
+
+```text
+webots\protos\OrbitPBRMaterial.proto
+webots\protos\CleaningBrush.proto
+webots\controllers\
+webots\motions\
+```
+
+The standard Webots installation already supplies the NAO PROTO and the
+furnished-object PROTOs referenced by `orbit_house.wbt`. No separate
+`Webots_R2025a_source` checkout is required.
+
 ### Install and launch
 
 1. Install Python and Webots. The [Webots R2025a release](https://github.com/cyberbotics/webots/releases/tag/R2025a)
