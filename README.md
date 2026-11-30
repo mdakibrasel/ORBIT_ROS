@@ -221,8 +221,28 @@ For a new controller, create a matching directory and source file:
 webots\controllers\<controller_name>\<controller_name>.py
 ```
 
-For a C controller, use `<controller_name>.c` and a `Makefile` that includes
-Webots' `resources/Makefile.include`, following the existing
+For example, `webots\controllers\my_controller\my_controller.py` can start
+with this Python controller loop:
+
+```python
+from controller import Robot
+
+robot = Robot()
+time_step = int(robot.getBasicTimeStep())
+
+# Use device names defined by this robot's model.
+# motor = robot.getDevice("motor_name")
+# motor.setPosition(float("inf"))
+# motor.setVelocity(1.0)
+
+while robot.step(time_step) != -1:
+    # Read sensors and update actuators here.
+    pass
+```
+
+For a C controller, use
+`webots\controllers\<controller_name>\<controller_name>.c` and a `Makefile`
+that includes Webots' `resources/Makefile.include`, following the existing
 `television_switch_on` or `laptop_switch_on` examples. Keep any images or other
 files the controller loads in that controller directory.
 
@@ -237,10 +257,20 @@ Robot {
 }
 ```
 
-Build C controllers with Webots' **Build** command, then run the world and
-check the Webots console for controller startup errors. Prefer querying the
-world's basic time step (`wb_robot_get_basic_time_step()` in C or
-`getBasicTimeStep()` in Python) over hard-coding a period.
+Replace the example controller name with the directory name. `controllerArgs`
+is optional; use it only to pass arguments to the controller. Set
+`supervisor TRUE` only if the source uses Webots' `Supervisor` API. For C,
+build with Webots' **Build** command. Run the world and check the Webots
+console for controller startup errors. Prefer querying the world's basic time
+step (`wb_robot_get_basic_time_step()` in C or `getBasicTimeStep()` in Python)
+over hard-coding a period.
+When using the Supervisor API in Python, import and instantiate `Supervisor()`
+instead of `Robot()`.
+
+In this repository, `orbit_house.wbt` is generated from
+`orbit_ros\nao\house.py`. If changing the generated world, edit the generator
+and run `python .\tools\make_house_world.py`; do not edit the generated world
+directly.
 
 ### ORBIT NAO uses an external controller
 
