@@ -212,6 +212,47 @@ furnished-object PROTOs referenced by `orbit_house.wbt`. No separate
 `-Mode stop` stops both MCP and Webots for this checkout; it is not an
 MCP-only restart. To restart only MCP, use **MCP: List Servers** in VS Code.
 
+## Creating a Webots controller
+
+A Webots `controller` field names a controller directory, not a source file.
+For a new controller, create a matching directory and source file:
+
+```text
+webots\controllers\<controller_name>\<controller_name>.py
+```
+
+For a C controller, use `<controller_name>.c` and a `Makefile` that includes
+Webots' `resources/Makefile.include`, following the existing
+`television_switch_on` or `laptop_switch_on` examples. Keep any images or other
+files the controller loads in that controller directory.
+
+Assign the controller on the relevant `Robot` node or PROTO:
+
+```vrml
+Robot {
+  name "example_robot"
+  controller "<controller_name>"
+  # controllerArgs [ "optional" "arguments" ]
+  # supervisor TRUE  # only when the controller needs Supervisor access
+}
+```
+
+Build C controllers with Webots' **Build** command, then run the world and
+check the Webots console for controller startup errors. Prefer querying the
+world's basic time step (`wb_robot_get_basic_time_step()` in C or
+`getBasicTimeStep()` in Python) over hard-coding a period.
+
+### ORBIT NAO uses an external controller
+
+The main NAO is intentionally different: the generated
+`webots\worlds\orbit_house.wbt` sets `controller "<extern>"` and
+`supervisor TRUE`. Its controller code is the Python MCP server and
+`WebotsNao` backend in this repository; it is not a source file under
+`webots\controllers`. Keep this setting and start Webots with
+`.\START_STOP_ORBIT.ps1 -Mode server`, then connect one MCP client. Do not
+assign a second controller to the NAO; Webots permits only one external
+controller owner at a time.
+
 ## Manual operation guide
 
 Choose one of the following controller modes. Only **one** live controller
