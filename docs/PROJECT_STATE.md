@@ -10,8 +10,8 @@ NOT IMPLEMENTED, KNOWN LIMITATION.
   Language Models to Control Robots in a Simulation Environment" (BME VIK template, English). Author: Md Akib Rasel.
 - Robot: simulated NAO humanoid in a furnished house, Webots **R2027a** only (no physical robot). ROS 2 is not used at
   run time for the NAO.
-- Project folder: `C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.00_RUN` (renamed from
-  `ORBIT_ROS_v0.16.2_RUN`; see section 6).
+- Project folder: `C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN` (earlier `ORBIT_ROS_v0.16.2_RUN`).
+  Planned name `ORBIT_ROS_v1.00_RUN`: not yet renamed, see section 6.
 
 ## 2. Architecture (short)
 
@@ -97,7 +97,23 @@ Previous complete single-run sweep: `results_live/allcmds_20261205T162126Z` (5 D
 
 ## 6. Release: GitHub, website, folder, backup
 
-PENDING.
+- GitHub: commit `2f8df9c` pushed to https://github.com/mdakibrasel/ORBIT_ROS (main) on 7 Dec. A fresh clone has the same
+  tree hash (`36883b97...`), contains the complete `webots/controllers/orbit_station/` folder and passed 597 of 597
+  tests. Not in the public repo (author's decision): `docs/report/` (unsubmitted thesis) and `docs/archive/ai_declaration/`
+  (listed in `.git/info/exclude`); `.env` (API keys) is git-ignored.
+- Website: https://mdakibrasel.github.io/orbit-ros.html, commit `1501ffd` (Webots R2027a on all pages, dashboard, sweep and
+  test cards, `dateModified` 2026-12-07); GitHub Pages built it and the served page equals the pushed file.
+- Folder rename to `ORBIT_ROS_v1.00_RUN`: NOT DONE. Windows refused it ("access denied") while VS Code and the agent
+  session had the folder open. The project has no absolute path to its own folder name, so the rename is safe:
+  close VS Code, then run `..\RENAME_TO_ORBIT_ROS_v1.00_RUN.ps1` (checks for running processes, renames, tests the venv).
+- Report backup: `..\ORBIT_ROS_report_backup_20261207T222433Z` (+ `.zip`, SHA-256 `d9297833...`): 689 files in
+  MANIFEST.txt; the folder and the zip were checked against every manifest hash, the PDF is identical to
+  `docs/report/thesis.pdf`, all 27 result paths cited in the thesis are present, no AI-declaration file or text.
+- Full-project archive: `..\ORBIT_ROS_v1.00_full_archive_20261207T222744Z\` (zip SHA-256 `0159d4e1...`, 9358 files,
+  5,093,745,392 bytes, with `.git`; excluded: `.venv`, caches, lock files and `.env`). Independent check
+  (`VERIFICATION.json`): archive hash, CRC of every entry, every entry hash against `SHA256SUMS.txt`, originals unchanged,
+  no project file missing, full restore with all 9358 files re-hashed: passed. Contains the private AI-declaration
+  archive (author's copy). Snapshot taken before this section was written.
 
 ## 7. Known bugs and limitations
 
