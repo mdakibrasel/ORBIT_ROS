@@ -1,0 +1,36 @@
+{
+ "experiment_id": "matrix_before_grasp_fix_20261205T060708Z",
+ "task_id": "T008_return_chocolate_box_green",
+ "stage": "after_ok",
+ "timestamp_utc": "20261205T073111Z",
+ "simulation_time_s": 4122.84,
+ "robot_pose": {
+  "x": 3.656,
+  "y": 5.079,
+  "yaw_deg": 268.9,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "returned the green box of table 3 to its original position on table 3",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.256,
+  5.048,
+  1.5
+ ],
+ "look_at": [
+  3.656,
+  5.079,
+  0.32
+ ],
+ "distance_m": 1.6,
+ "bearing_deg": 358.9,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

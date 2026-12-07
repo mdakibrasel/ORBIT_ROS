@@ -48,7 +48,9 @@ class GeminiClient:
                 r = self.client.models.generate_content(model=self.model_id, contents=contents, config=self.types.GenerateContentConfig(**kw)); break
             except Exception as e:                       # google-genai raises errors.APIError with .code; retry rate limits and server errors
                 last, code = e, getattr(e, "code", None)
-                if code in (429, 500, 502, 503, 504) and attempt < self.max_retries: time.sleep(min(60, 2 ** attempt)); continue
+                retry = code in (429, 500, 502, 503, 504) and attempt < self.max_retries
+                _quota_error("gemini", self.model_id, code, str(e)[:400], None, retry)
+                if retry: time.sleep(min(60, 2 ** attempt)); continue
                 raise RuntimeError(f"gemini error {code}: {str(e)[:300]}") from None
         else: raise RuntimeError(f"gemini failed after retries: {last}")
         u = getattr(r, "usage_metadata", None)
@@ -59,6 +61,7 @@ class GeminiClient:
             "output_tokens": getattr(u, "candidates_token_count", None), "reasoning_tokens": getattr(u, "thoughts_token_count", None),
             "cached_tokens": getattr(u, "cached_content_token_count", None), "images": len(images or []),
             "latency_s": round(time.perf_counter() - t0, 4), "finish_reason": fr, "attempts": attempt + 1})
+        _quota_record("gemini", self.model_id, self.usage_events[-1], None)
         if not getattr(r, "text", None): raise RuntimeError(f"empty model response (finish_reason={fr})")
         return r.text
     def list_models(self):
@@ -83,7 +86,7 @@ class ScriptedClient:
 # ----------------------------------------------------------------------------------------------------------------------------------
 # OpenAI-compatible chat-completions client: Groq (the paper's GPT-OSS-20B/120B and Kimi-K2 runs used the Groq API), Cerebras, OpenRouter, OpenAI.
 # Standard library only. The HTTP layer is tested against a local fake server (tests/test_llm_openai_compat.py); it has NOT been run against
-# the live services by the author. `python preflight_llm.py --planner groq` is the first live test.
+# the live services by the author. `python tools/llm_check.py --provider groq` is the first live test.
 BASE_URLS = {"groq": "https://api.groq.com/openai/v1", "cerebras": "https://api.cerebras.ai/v1",
              "openrouter": "https://openrouter.ai/api/v1", "openai": "https://api.openai.com/v1"}
 KEY_VARS = {"groq": "GROQ_API_KEY", "cerebras": "CEREBRAS_API_KEY", "openrouter": "OPENROUTER_API_KEY", "openai": "OPENAI_API_KEY"}
@@ -100,8 +103,10 @@ class OpenAICompatClient:
         # Reasoning models (gpt-oss) spend completion tokens on reasoning before the answer: keep this generous.
         self.max_tokens = int(max_output_tokens or _env_float("LLM_MAX_OUTPUT_TOKENS", 8192))
         self.base_url = (base_url or os.getenv(provider.upper() + "_BASE_URL") or BASE_URLS[provider]).rstrip("/")
-        self.key = api_key if api_key is not None else os.getenv(KEY_VARS[provider], "")
-        if not self.key: raise RuntimeError(f"Set {KEY_VARS[provider]} in the environment or in .env")
+        from .keyring import KeyRing
+        self.keys = KeyRing(provider, KEY_VARS[provider], keys=[api_key] if api_key is not None else None, model=model_id)
+        if not len(self.keys): raise RuntimeError(f"Set {KEY_VARS[provider]} in the environment or in .env")
+        self._slot = self.keys.current()
         self.timeout, self.max_retries, self.json_mode = timeout, max_retries, json_mode
         self.reasoning_effort = reasoning_effort if reasoning_effort is not None else (os.getenv("LLM_REASONING_EFFORT") or None)
         self.pacer = _Pacer(_env_float("LLM_MIN_INTERVAL", 0) if min_interval is None else min_interval)
@@ -110,10 +115,18 @@ class OpenAICompatClient:
                                 "reasoning_effort": self.reasoning_effort, "max_retries": self.max_retries, "timeout_s": self.timeout,
                                 "min_interval_s": self.pacer.min_interval}
 
+    @property
+    def key(self): return self._slot["key"]
+
+    @property
+    def key_id(self): return self._slot["id"]
+
     def _request(self, path, body=None):
         req = urllib.request.Request(self.base_url + path, data=None if body is None else json.dumps(body).encode(), method="GET" if body is None else "POST",
                                      headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json", "User-Agent": "orbit-ros/0.10"})
-        with urllib.request.urlopen(req, timeout=self.timeout) as r: return json.loads(r.read().decode())
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            self._last_headers = dict(r.headers)
+            return json.loads(r.read().decode())
 
     @staticmethod
     def _retry_delay(e, attempt):
@@ -131,21 +144,39 @@ class OpenAICompatClient:
         if self.json_mode: body["response_format"] = {"type": "json_object"}
         if self.reasoning_effort: body["reasoning_effort"] = self.reasoning_effort
         t0, last, attempt = time.perf_counter(), None, 0
-        for attempt in range(self.max_retries + 1):
+        for attempt in range(self.max_retries + len(self.keys)):        # a change of key does not use up a retry
             self.pacer.wait()
             try:
-                data = self._request("/chat/completions", body); break
+                self._slot = self.keys.current()
+            except Exception as e:                                       # keyring.AllKeysBlocked: every key resting
+                raise RuntimeError(str(e)) from None
+            try:
+                data = self._request("/chat/completions", body); self.keys.ok(self._slot); break
             except urllib.error.HTTPError as e:
-                last = e; detail = e.read().decode(errors="replace")[:300]
+                last = e; detail = e.read().decode(errors="replace")[:600]
+                if e.code in (401, 403, 408, 409, 429, 500, 502, 503, 504):
+                    from orbit_ros import quota
+                    info = quota.classify_error(e.code, detail, dict(e.headers or {}))
+                    decision = self.keys.report(self._slot, info)
+                    _quota_error(self.provider, self.model_id, e.code, detail, dict(e.headers or {}),
+                                 decision["action"] != "fail", self._slot["id"])
+                    if decision["action"] == "switch": continue
+                    if decision["action"] == "wait": time.sleep(decision["wait_s"]); continue
+                    if decision["action"] == "retry" and attempt < self.max_retries:
+                        time.sleep(self._retry_delay(e, attempt)); continue
+                    raise RuntimeError(f"{self.provider} HTTP {e.code}: {decision.get('error') or detail[:300]}") from None
+                if e.code != 400: _quota_error(self.provider, self.model_id, e.code, detail, dict(e.headers or {}), False, self._slot["id"])
                 if e.code == 400 and "response_format" in body and ("response_format" in detail or "json" in detail.lower()):
                     body.pop("response_format"); self.json_mode = False; continue        # model without JSON mode: plain text from now on
                 if e.code == 400 and "json_validate_failed" in detail and attempt < self.max_retries:
                     continue                                                              # Groq: the model produced invalid JSON in JSON mode
-                if e.code in (408, 409, 429, 500, 502, 503, 504) and attempt < self.max_retries:
-                    time.sleep(self._retry_delay(e, attempt)); continue
-                raise RuntimeError(f"{self.provider} HTTP {e.code}: {detail}") from None
+                raise RuntimeError(f"{self.provider} HTTP {e.code}: {detail[:300]}") from None
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 last = e
+                from orbit_ros import quota
+                decision = self.keys.report(self._slot, quota.classify_error(None, str(e)))
+                _quota_error(self.provider, self.model_id, None, str(e), None, attempt < self.max_retries, self._slot["id"])
+                if decision["action"] == "switch": continue
                 if attempt < self.max_retries: time.sleep(min(60, 2 ** attempt)); continue
                 raise RuntimeError(f"{self.provider} request failed: {e}") from None
         else: raise RuntimeError(f"{self.provider} failed after retries: {last}")
@@ -156,12 +187,37 @@ class OpenAICompatClient:
                                   "reasoning_tokens": details.get("reasoning_tokens"),
                                   "cached_tokens": (u.get("prompt_tokens_details") or {}).get("cached_tokens"), "images": len(images or []), "latency_s": round(time.perf_counter() - t0, 4),
                                   "finish_reason": choice.get("finish_reason"), "attempts": attempt + 1})
+        self.usage_events[-1]["key_id"] = self._slot["id"]
+        _quota_record(self.provider, self.model_id, self.usage_events[-1], getattr(self, "_last_headers", None), self._slot["id"])
         text = (choice.get("message") or {}).get("content")
         if not text: raise RuntimeError(f"empty model response (finish_reason={choice.get('finish_reason')}); raise LLM_MAX_OUTPUT_TOKENS or lower --reasoning-effort")
         return text
 
     def list_models(self):
         return sorted(m.get("id", "") for m in self._request("/models").get("data", []))
+
+def _quota_record(provider, model, event, headers, key_id=None):
+    """Usage of one planner request into the shared quota store (orbit_ros.quota); never fails the request."""
+    try:
+        from orbit_ros import monitor
+        monitor.stats.count("llm_calls")
+    except Exception:
+        pass
+    try:
+        from orbit_ros import quota
+        quota.record(provider, model, event.get("input_tokens"), event.get("output_tokens"), None, event.get("latency_s"),
+                     headers, operation="planner", key_id=key_id)
+    except Exception:
+        pass
+
+
+def _quota_error(provider, model, code, detail, headers, retrying, key_id=None):
+    try:
+        from orbit_ros import quota
+        quota.record_error(provider, model, code, detail, headers, retrying=retrying, operation="planner", key_id=key_id)
+    except Exception:
+        pass
+
 
 def make_client(provider: str, model_id: str, temperature: float = 0.0, reasoning_effort=None, max_output_tokens=None):
     if provider == "gemini": return GeminiClient(model_id, temperature, max_output_tokens)

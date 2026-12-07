@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T019_clean_house",
+ "stage": "before",
+ "timestamp_utc": "20261204T122507Z",
+ "simulation_time_s": 599.18,
+ "robot_pose": {
+  "x": 1.697,
+  "y": 1.916,
+  "yaw_deg": 194.9,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": null,
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  0.538,
+  0.539,
+  1.4
+ ],
+ "look_at": [
+  1.697,
+  1.916,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 229.9,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

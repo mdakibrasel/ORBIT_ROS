@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T009_room_snapshot_kitchen",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T122047Z",
+ "simulation_time_s": 393.6,
+ "robot_pose": {
+  "x": 3.94,
+  "y": 6.027,
+  "yaw_deg": 281.8,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "snapshot captured in kitchen",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.258,
+  4.793,
+  1.4
+ ],
+ "look_at": [
+  3.946,
+  6.025,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 316.8,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

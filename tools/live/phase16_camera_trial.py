@@ -1,6 +1,6 @@
 r"""Phase-16 LIVE validation: adaptive camera (7 modes + zoom) and the realistic human actor, against the real Webots NAO house.
 
-Run this inside ONE fresh worker process while Webots is running (port 1235 listening), with the NAO controller free. It drives the
+Run this inside ONE fresh worker process while Webots is running (controller port listening), with the NAO controller free. It drives the
 one live HumanoidSession, exercises every camera mode and a zoom through the SAME display-only Viewpoint the MCP camera() tool uses,
 captures a native Webots screenshot per mode via sup.exportImage, samples the TRUE pose throughout to prove the robot never moved while
 the camera changed, and records which world/human is loaded. All evidence lands under results_live/<run>/camera/ and .../human_model/.
@@ -8,7 +8,7 @@ the camera changed, and records which world/human is loaded. All evidence lands 
     .venv\Scripts\python.exe tools\live\phase16_camera_trial.py --run phase16_visual_clarity_<ts>
 
 This is a LIVE check: no fake backend, no scripted LLM, no teleport (the only pose write is load_scene at the start). It refuses to run
-if 1235 is not listening or the controller connection is not ours.
+if the controller port is not listening or the controller connection is not ours.
 """
 from __future__ import annotations
 import argparse, json, os, sys, time
@@ -27,7 +27,7 @@ def _pose_tuple(session):
 
 def run(run_name, start_room="living_room"):
     if not port_listening():
-        print("ABORT: Webots controller port 1235 is not listening. Run START_STOP_ORBIT.ps1 -Mode server first.", file=sys.stderr)
+        print("ABORT: the Webots controller port is not listening. Run START_STOP_ORBIT.ps1 -Mode server first.", file=sys.stderr)
         return 2
 
     results = {"run": run_name, "camera": {}, "human": {}, "robot_moved_during_camera": None, "world": {}}
@@ -35,7 +35,6 @@ def run(run_name, start_room="living_room"):
                    start_room=start_room) as t:
         cs = t.session.connection_status()
         results["world"]["controller_port"] = cs.get("controller_port")
-        results["world"]["uses_port_1240"] = cs.get("uses_port_1240")
         # detect the loaded world's human node through the live Supervisor
         human_node = None
         try:

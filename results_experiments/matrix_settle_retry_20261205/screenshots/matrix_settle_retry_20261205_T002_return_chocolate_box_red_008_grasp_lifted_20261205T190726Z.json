@@ -1,0 +1,39 @@
+{
+ "experiment_id": "matrix_settle_retry_20261205",
+ "task_id": "T002_return_chocolate_box_red",
+ "stage": "grasp_lifted",
+ "timestamp_utc": "20261205T190726Z",
+ "simulation_time_s": 604.06,
+ "robot_pose": {
+  "x": 3.309,
+  "y": 4.857,
+  "yaw_deg": 268.1,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "chocolate box gripped from both sides, locked to the hand and lifted",
+ "table": 3,
+ "focus": [
+  3.180114389269595,
+  4.639923491998076
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "table 3",
+ "camera": [
+  4.696,
+  4.75,
+  1.3
+ ],
+ "look_at": [
+  3.245,
+  4.748,
+  0.42
+ ],
+ "distance_m": 1.45,
+ "bearing_deg": 335,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

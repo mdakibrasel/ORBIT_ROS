@@ -1,4 +1,6 @@
-# ORBIT ROS NAO — System Architecture & Execution Flow (v0.16.5)
+# ORBIT ROS NAO — System Architecture & Execution Flow (v1.00)
+
+Section headings that name an older version (v0.16.x) record when that part was introduced.
 
 ## Components
 
@@ -8,28 +10,35 @@
 | MCP server | `orbit_mcp_server.py` | Entry point. Parses args, sets up the stdio JSON-RPC transport, builds the session, serves tools. |
 | JSON-RPC / tools layer | `orbit_ros/nao/mcp_server.py` (`HumanoidMcpServer`) | MCP `initialize`/`tools/list`/`tools/call`. Maps tool names to session methods; builds tool schemas from the registry. |
 | Session (core logic) | `orbit_ros/nao/humanoid.py` (`HumanoidSession`) | The single path to the robot: call budget -> argument validation -> preconditions -> safety guard -> motion. Owns pose, cleaning, memory, planning. |
-| Tool registry | `orbit_ros/pel/registry.py` + `HUMANOID_TOOLS` | Authoritative list of robot tools with typed `Arg`/`ToolSpec` definitions; re-checks every argument. |
+| Tool registry | `orbit_ros/nao/toolspec.py` + `HUMANOID_TOOLS` | Authoritative list of robot tools with typed `Arg`/`ToolSpec` definitions; re-checks every argument. |
 | Safety guard | `HumanoidGuard` (in `humanoid.py`) | Vetoes any motion that would hit a wall/furniture/bumped obstacle or enter a no-go zone, predicted from the **reported** pose. Cannot be switched off. |
-| Robot backend | `WebotsNao` / `FakeNao` (in `humanoid.py`) | `WebotsNao` is a Webots R2025a extern **Supervisor** controller; `FakeNao` is a kinematic stand-in for unit tests. |
+| Robot backend | `WebotsNao` / `FakeNao` (in `humanoid.py`) | `WebotsNao` is a Webots R2027a extern **Supervisor** controller; `FakeNao` is a kinematic stand-in for unit tests. |
 | House model | `orbit_ros/nao/house.py` | Single source of truth for rooms, furniture, the robot's map and the A* planner. `tools/make_house_world.py` writes the `.wbt` from it. |
 | Webots world | `webots/worlds/orbit_house.wbt` | The furnished one-floor house (kitchen, bathroom, bedroom, living room). The NAO is an `<extern>` controller named `orbit_nao`. |
 | Memory | `orbit_ros/nao/nao_memory.py` | Advisory SQLite store (`recall_memory`); live sensors + guard always win. v2 (Phase 10) adds episodic task memory + semantic strategies + `task_memory` retrieval — still evidence-only. See `docs/MEMORY_MODULE.md`. |
 
-## Transport (v0.16.5 — port 1235 only)
+## Transport (default port 21235; any port through `WEBOTS_CONTROLLER_URL`)
 
 ```
-+-------------+   stdio (JSON-RPC 2.0)   +----------------------+   tcp://127.0.0.1:1235   +------------------+
-| MCP client  | <----------------------> |  orbit_mcp_server.py | <----------------------> |  Webots R2025a   |
++-------------+   stdio (JSON-RPC 2.0)   +----------------------+  tcp://127.0.0.1:21235   +------------------+
+| MCP client  | <----------------------> |  orbit_mcp_server.py | <----------------------> |  Webots R2027a   |
 | (LLM agent) |   newline-delimited      |  = HumanoidSession   |   extern controller      |  orbit_house.wbt |
 |             |                          |    = WebotsNao       |   'orbit_nao'            |  (NAO + house)   |
 +-------------+                          +----------------------+                          +------------------+
 ```
 
-- The MCP server **is** the single Webots extern controller. It connects in-process via `WEBOTS_CONTROLLER_URL = tcp://127.0.0.1:1235/orbit_nao`.
+- The MCP server **is** the single Webots extern controller. It connects in-process to the port Webots was started on (`orbit_ros/ports.py`: `WEBOTS_CONTROLLER_URL`, else `.orbit_runtime.json`, else the default 21235).
+- Why 21235: until 6 December 2026 the default was 1235. That port lies inside the dynamic (ephemeral) port range of the
+  development machine (1024-15000; the Windows default range is 49152-65535), and the system gives ports of that range to
+  any program that opens a listener without naming a port. Webots asked for a port another program listens on silently
+  listens on the next one (measured live, `results_experiments/port_collision_*`), and the launcher then waited on the
+  wrong port.
+  21235 is outside the dynamic ranges of Windows, Linux (32768-60999) and macOS. The launchers (`orbit_webots.py`,
+  `START_STOP_ORBIT.ps1`) check the port Webots really listens on and start again on a free port if it moved
+  (fix log #69-#71, `tools/live/port_isolation_live.py`).
 - The MCP client keeps that one server process alive for the whole session, so the controller stays connected (Webots drops an extern
   controller only when its process ends). `--keep-alive` keeps Webots connected after a one-shot self-test ends.
-- **No TCP port 1240 and no relay process exist anywhere.** The former `tools/legacy/orbit_bridge.py` relay (port 1240) is retired; `orbit_ros/benchmark2d/remote.py`
-  survives only as the serialization library for a unit test and uses `PORT = 0` (disabled).
+- There is no relay process: the MCP server connects to Webots directly.
 - Only **one** extern controller can own the NAO at a time (Webots limitation). Run either the live MCP server or the standalone
   `tools/nao_benchmark.py` — not both simultaneously.
 
@@ -57,9 +66,9 @@ tools/call (name, args)
 
 ## Startup
 
-1. `.\START_STOP_ORBIT.ps1 -Mode server` opens `orbit_house.wbt` in realtime mode on controller port 1235; the NAO waits
+1. `.\START_STOP_ORBIT.ps1 -Mode server` opens `orbit_house.wbt` in realtime mode on controller port 21235 (or the next free one, recorded in `.orbit_runtime.json`); the NAO waits
    for its extern controller.
-2. The MCP client launches `orbit_mcp_server.py --robot nao --sim webots` (over stdio); the server connects directly on 1235 and the NAO
+2. The MCP client launches `orbit_mcp_server.py --robot nao --sim webots` (over stdio); the server finds the port through `orbit_ros/ports.py`, connects directly and the NAO
    starts responding. `--keep-alive` keeps Webots connected after a self-test.
 
 ## Failure handling
@@ -74,7 +83,7 @@ tools/call (name, args)
 
 ## Controller lifecycle (confirmed Phase 8)
 - The extern controller **exits at the end of each MCP session**; it is not resident. Webots keeps the robot/world and, on controller exit,
-  returns port 1235 to LISTENING and re-accepts the next controller.
+  keeps its controller port listening and re-accepts the next controller.
 - **Reconnection = a new process.** Webots allows only one `Robot`/`Supervisor` per controller process
   (`Error: only one Robot instance can be created per controller process.`), so a session never re-instantiates `WebotsNao` in-process.
   After a detected fault, the MCP server replies without replaying the interrupted action and exits; the launcher records recovery state.
@@ -110,7 +119,7 @@ physics, navigation, planning or outcomes. Modes: overview (top-down, default st
 `followType`/`followSmoothness`), target (frames NAO + target via a copied `look_at_rotation`), demo (follow + HUD). It uses the one
 existing `WebotsNao` Supervisor (no second controller); a viewpoint change is rendered by advancing the existing controller a few frames
 (`Viewpoint.render`), which does not command robot motion. Full design + live evidence: `docs/VIEWPOINT_SYSTEM.md`,
-`docs/PHASE12_INTEGRATION_REPORT.md`. The NAO runtime does NOT import the TurtleBot/World2D legacy `webots_adapter` (the look-at math is copied).
+`docs/PHASE12_INTEGRATION_REPORT.md`.
 
 
 
@@ -136,3 +145,22 @@ configuration switch, defaults to the prior behaviour, and does **not** bypass `
 | `clarify.py` | calibrated clarification (falls back to deterministic triggers with no dataset) | — | CODE-CHECK; calibration data BLOCKED |
 
 Live acceptance for all of the above is BLOCKED this session (Webots not running); see the report's limitations.
+
+## December 2026 additions
+
+- **Webots R2027a.** All live results since December 2026 come from R2027a (`C:\Program Files\Webots`, ucrt64 build), port 1235 until 6 December 2026 and 21235 from then on.
+- **Conversation modes** (`orbit_ros/nao/conversation.py`, used by `orbit_chat.py`, `voice_chat.py`, `START_STOP_ORBIT.ps1`):
+  `stepwise` (ReAct-style: the model calls tools one by one), `plan` (one `plan_and_execute` call), and `auto` (default):
+  a routing step sends small talk to a plain reply, questions to the read-only sensing tools only, and physical
+  instructions to `plan_and_execute`.
+- **Planner execution memory** (`orbit_ros/metatool/scratchpad.py`, `executor.py`): the plan, every step's observation and
+  every replan are written to `results_mcp/scratchpad_latest.json` after each step. After each completed step the remaining
+  steps are re-validated against live facts and replanned when an observation invalidates them; a repair that changes the
+  goal is rejected (drift guard); identical read-only calls in an unchanged state reuse the earlier observation.
+- **Cost instrumentation**: `orbit_chat.ChatModel.usage` (provider token counts, latency, rate-limit waits), planner token
+  metrics in `plan_and_execute`, dated prices in `configs/pricing.json`, and `tools/cost_experiment.py`.
+- **Experiment screenshots** (`orbit_ros/nao/experiment_shots.py`): with `ORBIT_EXPERIMENT_SHOTS=<experiment id>`, every
+  macro or effector tool call is photographed before, during (stage events: at source table, grasp lifted/failed, at
+  destination table, entering a room) and after, with unedited Supervisor exports and JSON sidecars in
+  `results_experiments/<experiment id>/screenshots/`. Capture never changes or stops a task.
+- **Fix log**: `docs/FIX_LOG_20261204.md` lists every December bug with root cause, change, evidence and status.

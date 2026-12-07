@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T033_lie_down",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T130200Z",
+ "simulation_time_s": 2301.6,
+ "robot_pose": {
+  "x": 1.62,
+  "y": 3.268,
+  "yaw_deg": 274.5,
+  "fallen": true,
+  "room": "living_room"
+ },
+ "note": "lie_down complete",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  2.765,
+  1.879,
+  1.4
+ ],
+ "look_at": [
+  1.62,
+  3.268,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 309.5,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

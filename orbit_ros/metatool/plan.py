@@ -38,12 +38,16 @@ class Plan:
     revision: int = 0
 
     @staticmethod
-    def from_dict(d: dict) -> "Plan":
+    def from_dict(d: dict, keep_progress: bool = False) -> "Plan":
+        """Build a plan from JSON. keep_progress=True (resuming an interrupted run) keeps steps marked done/skipped;
+        every other step, including one that was running when the run stopped, starts again as pending."""
         steps = []
         for s in d.get("steps", []) or []:
+            status = str(s.get("status", "pending")) if keep_progress else "pending"
             steps.append(Step(id=str(s.get("id", "")), tool=str(s.get("tool", "")), args=dict(s.get("args", {}) or {}),
                               after=list(s.get("after", []) or []), on_fail=str(s.get("on_fail", "repair")),
-                              why=str(s.get("why", ""))))
+                              why=str(s.get("why", "")),
+                              status=status if status in ("done", "skipped") else "pending"))
         return Plan(goal=str(d.get("goal", "")), goal_struct=dict(d.get("goal_struct", {}) or {}),
                     feasible=bool(d.get("feasible", True)), refusal_reason=str(d.get("refusal_reason", "")),
                     steps=steps, done_when=str(d.get("done_when", "")), revision=int(d.get("revision", 0)))

@@ -1,4 +1,4 @@
-r"""ORBIT chat: test the MCP server in natural language with YOUR API key, without Claude Desktop or VS Code (v0.16.1).
+r"""ORBIT chat: test the MCP server in natural language with YOUR API key, without Claude Desktop or VS Code (ORBIT ROS v1.00).
 
 It starts orbit_mcp_server.py exactly as an AI client does (MCP over stdio), gives the server's tools to a language model, and runs
 every tool call the model asks for through the real MCP server. Keys come from .env (copy .env.example to .env and paste one key).
@@ -15,6 +15,8 @@ from __future__ import annotations
 import argparse, json, os, sys, time, urllib.error, urllib.request
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
+from orbit_ros import monitor, quota
+from orbit_ros.keyring import AllKeysBlocked, KeyRing
 from orbit_ros.env_config import load_env
 from orbit_ros.llm import BASE_URLS, KEY_VARS
 from orbit_ros.nao.room_requests import RoomDialog, needs_room, selected_room
@@ -34,34 +36,132 @@ class McpConnection:
         self.c.notify("notifications/initialized")
         self.tools = self.c.request("tools/list")["result"]["tools"]
     def call(self, name, arguments):
+        t0 = time.perf_counter()
         r = self.c.request("tools/call", {"name": name, "arguments": arguments})
-        if "error" in r: return json.dumps({"status": "error", "message": r["error"].get("message", "")})
-        return "\n".join(c.get("text", "") for c in r["result"]["content"])
+        dt = time.perf_counter() - t0
+        monitor.stats.count("tool_calls"); monitor.stats.timing("tool_call", dt)
+        log = monitor.get("mcp")
+        if "error" in r:
+            log.error("tool %s -> protocol error %s (%.2f s)", name, r["error"].get("message", ""), dt)
+            return json.dumps({"status": "error", "message": r["error"].get("message", "")})
+        text = "\n".join(c.get("text", "") for c in r["result"]["content"])
+        try: status = json.loads(text).get("status", "ok")
+        except (ValueError, AttributeError): status = "ok"
+        if r["result"].get("isError"):
+            monitor.stats.count("tool_errors"); log.warning("tool %s -> %s (%.2f s)", name, status, dt)
+        else:
+            log.debug("tool %s -> %s (%.2f s)", name, status, dt)
+        return text
     def close(self): self.c.close()
 
 class ChatModel:
     """OpenAI-compatible chat completions with tool calling."""
     def __init__(self, provider, model, base_url=None, api_key=None, timeout=120, max_retries=4):
         if provider not in BASE_URLS: raise ValueError(f"unknown provider {provider}; choose from {sorted(BASE_URLS)}")
-        self.key = api_key or os.getenv(KEY_VARS[provider], "")
-        if not self.key: raise RuntimeError(f"Set {KEY_VARS[provider]} in .env (copy .env.example to .env first)")
         self.model = model or os.getenv(provider.upper() + "_MODEL", "")
+        self.keys = KeyRing(provider, KEY_VARS[provider], keys=[api_key] if api_key else None, model=self.model)
+        if not len(self.keys): raise RuntimeError(f"Set {KEY_VARS[provider]} in .env (copy .env.example to .env first)")
+        self._slot = self.keys.current()
         if not self.model: raise RuntimeError(f"Set {provider.upper()}_MODEL in .env or pass --model")
         self.provider, self.timeout, self.max_retries = provider, timeout, max_retries
         self.url = (base_url or os.getenv(provider.upper() + "_BASE_URL") or BASE_URLS[provider]).rstrip("/") + "/chat/completions"
+        self.reset_usage()
+
+    def switch(self, provider, model, reason):
+        """Change provider/model; every change is recorded and shown (it changes what later results mean)."""
+        if provider not in BASE_URLS: raise ValueError(f"unknown provider {provider}")
+        keys = KeyRing(provider, KEY_VARS[provider], model=model)
+        if not len(keys): raise RuntimeError(f"{KEY_VARS[provider]} is not set")
+        quota.record_switch(self.provider, self.model, provider, model, reason)
+        self.provider, self.model, self.keys = provider, model, keys
+        self._slot = keys.current()
+        self.url = (os.getenv(provider.upper() + "_BASE_URL") or BASE_URLS[provider]).rstrip("/") + "/chat/completions"
+
+    @property
+    def key(self): return self._slot["key"]
+
+    @property
+    def key_id(self): return self._slot["id"]
+
+    def reset_usage(self):
+        """Measured, never estimated: the provider's own `usage` counts, request latency, and the time spent waiting on
+        rate limits (kept apart, so a free-tier per-minute limit is not reported as model latency)."""
+        self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "latency_s": 0.0,
+                      "rate_limit_wait_s": 0.0, "retries": 0, "request_bytes": 0}
+
     def ask(self, messages, tools):
         body = json.dumps({"model": self.model, "messages": messages, "tools": tools, "temperature": 0}).encode()
-        for attempt in range(self.max_retries + 1):
+        attempt, tries = 0, 0
+        while True:
+            tries += 1
+            try: self._slot = self.keys.current()
+            except AllKeysBlocked as e: raise RuntimeError(str(e)) from None
             req = urllib.request.Request(self.url, data=body, method="POST", headers={"Authorization": "Bearer " + self.key,
                                          "Content-Type": "application/json", "User-Agent": "orbit-chat/0.16"})
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as r: return json.loads(r.read().decode())["choices"][0]["message"]
+                t0 = time.perf_counter()
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    reply = json.loads(r.read().decode()); headers = dict(r.headers)
+                u, used = self.usage, reply.get("usage") or {}
+                dt = time.perf_counter() - t0
+                u["calls"] += 1; u["latency_s"] += dt; u["request_bytes"] += len(body)
+                for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                    u[k] += int(used.get(k) or 0)
+                monitor.stats.count("llm_calls"); monitor.stats.timing("llm_call", dt)
+                estimated = not used
+                if estimated:                                   # provider sent no usage: rough local estimate, marked as such
+                    used = {"prompt_tokens": len(body) // 4, "completion_tokens": len(json.dumps(reply)) // 4}
+                self.keys.ok(self._slot)
+                snap = quota.record(self.provider, self.model, used.get("prompt_tokens"), used.get("completion_tokens"),
+                                    used.get("total_tokens"), dt, headers, estimated=estimated, operation="chat",
+                                    key_id=self.key_id if len(self.keys) > 1 else None)
+                monitor.get("llm").info("%s/%s%s %.2f s, tokens in %s out %s%s | %s", self.provider, self.model,
+                                        f" [{self.key_id}]" if len(self.keys) > 1 else "", dt,
+                                        used.get("prompt_tokens", "?"), used.get("completion_tokens", "?"),
+                                        " (estimated)" if estimated else "", quota.short_status(self.provider, self.model, snap))
+                return reply["choices"][0]["message"]
             except urllib.error.HTTPError as e:
-                detail = e.read().decode(errors="replace")[:400]
-                if e.code in (429, 500, 502, 503, 504) and attempt < self.max_retries: time.sleep(min(30, 2 ** attempt)); continue
+                detail = e.read().decode(errors="replace")[:600]
+                kid = self.key_id if len(self.keys) > 1 else None
+                if e.code in (401, 403, 429, 500, 502, 503, 504) and len(self.keys) > 1 and tries <= self.max_retries + len(self.keys):
+                    info = quota.classify_error(e.code, detail, dict(e.headers or {}))
+                    decision = self.keys.report(self._slot, info)
+                    quota.record_error(self.provider, self.model, e.code, detail, dict(e.headers or {}),
+                                       retrying=decision["action"] != "fail", operation="chat", key_id=kid)
+                    if decision["action"] == "switch": continue          # next key at once: no waiting, no retry used
+                    if decision["action"] == "wait":
+                        self.usage["rate_limit_wait_s"] += decision["wait_s"]; time.sleep(decision["wait_s"]); continue
+                    if decision["action"] == "fail": raise RuntimeError(f"{self.provider} HTTP {e.code}: {decision['error']}") from None
+                retryable = (e.code in (429, 500, 502, 503, 504) or (e.code == 400 and "tool_use_failed" in detail)) and attempt < self.max_retries
+                if (e.code != 400 or not retryable) and not (e.code in (401, 403, 429, 500, 502, 503, 504) and len(self.keys) > 1):
+                    quota.record_error(self.provider, self.model, e.code, detail, dict(e.headers or {}), retrying=retryable, operation="chat", key_id=kid)
+                if e.code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
+                    attempt += 1
+                    # honour the provider's Retry-After (per-minute token limits reset within a minute)
+                    try: wait = float(e.headers.get("retry-after") or 0)
+                    except (TypeError, ValueError): wait = 0
+                    pause = min(65, max(wait, 2 ** attempt * (5 if e.code == 429 else 1)))
+                    self.usage["retries"] += 1; self.usage["rate_limit_wait_s"] += pause
+                    monitor.stats.count("retries")
+                    monitor.get("llm").info("retry %d/%d in %.0f s", attempt, self.max_retries, pause)
+                    time.sleep(pause); continue
+                if e.code == 400 and "tool_use_failed" in detail and attempt < self.max_retries:
+                    # Groq rejects a generation it cannot parse as a call to one of request.tools (live 2026-12-05: a
+                    # Bengali "go to the kitchen" call to go_to_room, which was in the list). The request itself is valid:
+                    # sampling again is the documented remedy.
+                    attempt += 1; self.usage["retries"] += 1; monitor.stats.count("retries")
+                    monitor.get("llm").warning("%s rejected a tool call it could not parse (tool_use_failed), sampling again", self.provider)
+                    time.sleep(1); continue
                 raise RuntimeError(f"{self.provider} HTTP {e.code}: {detail}") from None
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-                if attempt < self.max_retries: time.sleep(min(30, 2 ** attempt)); continue
+                quota.record_error(self.provider, self.model, None, str(e), retrying=attempt < self.max_retries, operation="chat",
+                                   key_id=self.key_id if len(self.keys) > 1 else None)
+                if len(self.keys) > 1 and self.keys.report(self._slot, quota.classify_error(None, str(e)))["action"] == "switch":
+                    continue
+                if attempt < self.max_retries:
+                    attempt += 1
+                    monitor.stats.count("retries")
+                    time.sleep(min(30, 2 ** attempt)); continue
                 raise RuntimeError(f"{self.provider} request failed: {e}") from None
 
 def openai_tools(mcp_tools):
@@ -72,8 +172,9 @@ def parse_view_command(text):
     """Parse a '/view ...' chat command into camera() MCP args, or return None if `text` is not a view command.
 
     Forms:  /view                    -> overview
-            /view overview|follow|closeup|target|human|demo|reset
+            /view overview|follow|closeup|target|human|demo|reset|free   (free: move the view with the mouse in Webots)
             /view zoom in | /view zoom out | /view zoom <positive number>
+            /view zoom in|out|<n> at X Y [Z]   -> zoom toward that point, keeping it in place on screen
             /view target X Y          -> frame the robot and point (X, Y)
             /view <mode> zoom in|out|<n>   -> a framing mode plus a dolly
     Returns (args_dict, error_message). On a parse error, args_dict is None and error_message explains it.
@@ -82,7 +183,7 @@ def parse_view_command(text):
     if not (s == "/view" or s.lower().startswith("/view ") or s.lower().startswith("/camera")):
         return None
     parts = s.split()[1:]                       # drop the leading /view (or /camera)
-    MODES = ("overview", "follow", "closeup", "target", "human", "demo", "reset")
+    MODES = ("overview", "follow", "closeup", "target", "human", "demo", "reset", "free")
     args = {"mode": "overview"}
     if not parts:
         return args, None
@@ -96,6 +197,11 @@ def parse_view_command(text):
         args["zoom"] = _parse_zoom_amount(parts[1])
         if args["zoom"] is None:
             return None, f"invalid zoom amount {parts[1]!r}: use in, out or a positive number"
+        if len(parts) > 2:
+            if parts[2].lower() != "at" or len(parts) not in (5, 6):
+                return None, "usage: /view zoom in | out | <n> [at X Y [Z]]"
+            try: args["at"] = [float(v) for v in parts[3:]]
+            except ValueError: return None, f"the zoom point needs numbers, got {parts[3:]}"
         return args, None
     if first in MODES:
         args["mode"] = first; i = 1
@@ -191,24 +297,44 @@ def main(argv=None):
     ap.add_argument("--model", default=None)
     ap.add_argument("--base-url", default=None, help=argparse.SUPPRESS)
     ap.add_argument("--once", default=None, help="send one message, print the answer, exit")
-    ap.add_argument("--mode", default="stepwise", choices=("stepwise", "plan"),
-                    help="stepwise: the model calls tools turn by turn (current behaviour); plan: the server-side meta-tool loop "
+    ap.add_argument("--mode", default="auto", choices=("auto", "stepwise", "plan"),
+                    help="auto (default): talk, read-only questions, and plan-conditioned actions (meta-tool); stepwise: the model calls tools turn by turn (ReAct-style baseline); plan: every message goes to the meta-tool loop "
                          "(schema-constrained plan -> validate -> execute with guard + verify + repair) via plan_and_execute")
     a = ap.parse_args(argv)
     load_env()
+    monitor.setup("chat")
+    log = monitor.get("chat")
     try: model = ChatModel(a.provider, a.model, a.base_url)
-    except (RuntimeError, ValueError) as e: print(e, file=sys.stderr); return 2
-    mcp = McpConnection(server_args)
+    except (RuntimeError, ValueError) as e: monitor.error("chat", str(e)); return 2
+    try:
+        with monitor.timed("mcp", "MCP server start", level=20):
+            mcp = McpConnection(server_args)
+    except Exception as e:
+        monitor.error("mcp", "could not start or reach the MCP server", exc=e, cause=f"{type(e).__name__}: {e}")
+        return 1
     print(f"MCP connected: {mcp.server_info['name']} {mcp.server_info['version']}, {len(mcp.tools)} tools "
           f"({' '.join(server_args)}). Model: {a.provider} {model.model}. Mode: {a.mode}")
+    try: in_use = [s["id"] for s in model.keys.slots] or None
+    except (AttributeError, TypeError): in_use = None
+    for line in quota.status_lines(model.provider, model.model, keys=in_use): log.info(line)
     tools = openai_tools(mcp.tools)
     use_memory = any(t["name"] == "recall_memory" for t in mcp.tools)
-    messages = [{"role": "system", "content": mcp.instructions or "You control a robot through the given tools."}]
+    from orbit_ros.nao.conversation import Conversation
+    conversation = Conversation(model, mcp, tools, mode=a.mode, memory=use_memory)    # the same pipeline voice_chat.py uses
     room_dialog = RoomDialog()
     preview_pending = False
 
     def handle(text):
         nonlocal preview_pending
+        if text.strip().lower() == "/quota":
+            return "\n".join(quota.report_lines())
+        if text.strip().lower().startswith("/provider"):
+            parts = text.split()[1:]
+            if len(parts) != 2: return "usage: /provider <provider> <model>   configured alternatives: " + \
+                (", ".join(f"{p}/{m}" for p, m in quota.alternatives(model.provider, model.model)) or "none (ORBIT_LLM_FALLBACKS)")
+            try: model.switch(parts[0], parts[1], "chosen by the user (/provider)")
+            except (ValueError, RuntimeError) as e: return f"not switched: {e}"
+            return f"now using {model.provider}/{model.model}"
         if text.strip().lower() == "/view" or text.strip().lower().startswith(("/view ", "/camera")):
             return view_turn(mcp, text)
         if text.strip().lower() == "/preview" or text.strip().lower().startswith("/preview "):
@@ -223,20 +349,46 @@ def main(argv=None):
         preview_pending = False
         if preview_selection:
             answer = preview_turn(mcp, "/preview " + instruction)
-        elif a.mode == "plan":
-            answer = plan_turn(mcp, instruction)
         else:
-            answer = run_turn(model, mcp, messages, tools, instruction, memory=use_memory)
+            answer, language = conversation.handle(instruction, source="text")
+            answer = f"[{language}] {answer}"
         return " ".join(part for part in (note, answer) if part)
 
+    def timed_handle(text):
+        t0 = time.perf_counter()
+        try:
+            with quota.attribute(task=f"chat-{int(time.time())}"):
+                try:
+                    answer = handle(text)
+                except RuntimeError as e:
+                    alt = quota.alternatives(model.provider, model.model)
+                    exhausted = "HTTP 429" in str(e) or "HTTP 5" in str(e) or "request failed" in str(e)
+                    policy = quota.switch_policy()
+                    if not (exhausted and alt and policy != "off"):
+                        if exhausted and alt:
+                            log.warning("alternative configured: %s/%s; switch with /provider %s %s", alt[0][0], alt[0][1], alt[0][0], alt[0][1])
+                        raise
+                    if policy == "ask":
+                        try: ok = input(f"\n{model.provider}/{model.model} failed. Switch to {alt[0][0]}/{alt[0][1]} and retry? [y/N] ").strip().lower() == "y"
+                        except EOFError: ok = False
+                        if not ok: raise
+                    model.switch(alt[0][0], alt[0][1], f"{'auto' if policy == 'auto' else 'user-confirmed'} after: {str(e)[:120]}")
+                    answer = handle(text)
+        except Exception:
+            monitor.stats.count("tasks_failed"); raise
+        dt = time.perf_counter() - t0
+        monitor.stats.count("tasks_ok"); monitor.stats.timing("request", dt)
+        log.info("request done in %.1f s", dt)
+        return answer
+
     try:
-        if a.once: print(handle(a.once)); return 0
+        if a.once: print(timed_handle(a.once)); return 0
         while True:
             try: text = input("\nyou> ").strip()
             except EOFError: break
             if text.lower() in ("quit", "exit", "q"): break
-            if text: print("robot> " + handle(text))
-    except RuntimeError as e: print(e, file=sys.stderr); return 1
+            if text: print("robot> " + timed_handle(text))
+    except RuntimeError as e: monitor.error("chat", "request failed", exc=e, cause=str(e)); return 1
     finally: mcp.close()
     return 0
 

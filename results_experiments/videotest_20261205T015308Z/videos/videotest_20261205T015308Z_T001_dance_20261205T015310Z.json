@@ -1,0 +1,11 @@
+{
+ "path": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\results_experiments\\videotest_20261205T015308Z\\videos\\videotest_20261205T015308Z_T001_dance_20261205T015310Z.mp4",
+ "task_id": "T001_dance",
+ "sim_start_s": 6494.48,
+ "timestamp_utc": "20261205T015310Z",
+ "status_of_task": "ok",
+ "sim_end_s": 6520.44,
+ "written": true,
+ "bytes": 12926758,
+ "source": "Webots Supervisor.movieStartRecording (unedited)"
+}

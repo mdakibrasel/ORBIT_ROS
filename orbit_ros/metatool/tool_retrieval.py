@@ -25,10 +25,10 @@ ESSENTIAL_CANDIDATES = ("stop_robot", "stand_up", "ask_user", "get_status", "say
 # A light category hint per intent keyword, to bias retrieval toward the right family.
 _CATEGORY_KEYWORDS = {
     "motion": ("go", "walk", "move", "turn", "step", "navigate", "approach", "forward", "backward", "side"),
-    "effector": ("clean", "vacuum", "mop", "sweep", "wipe", "wave", "greet", "dust"),
+    "effector": ("clean", "vacuum", "mop", "sweep", "wipe", "wave", "greet", "dust", "dance", "tai", "chi", "sit", "lie", "rest"),
     "sensing": ("look", "see", "describe", "view", "scan", "pose", "where", "camera", "check", "verify"),
     "macro": ("tour", "house", "room", "corner", "plan", "return", "join", "each", "all"),
-    "safety": ("stop", "halt", "stand", "up", "recover", "fallen"),
+    "safety": ("stop", "halt", "stand", "up", "get", "recover", "fallen"),
 }
 
 _WORD = re.compile(r"[a-z0-9]+")

@@ -12,7 +12,10 @@
         "${workspaceFolder}/START_STOP_ORBIT.ps1",
         "-Mode",
         "mcp"
-      ]
+      ],
+      "env": {
+        "WEBOTS_HOME": "${env:ProgramFiles}\\Webots"
+      }
     }
   }
 }

@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-12-04T22:22:22Z",
+  "evaluation": {
+    "metrics": [
+      "success",
+      "goal_conditioned_success",
+      "spl",
+      "true_collisions",
+      "execution_time_s",
+      "replans"
+    ]
+  },
+  "fingerprint": "0238a068bec48d796594133e0020b6593646ea61ba9e209e9e2d50b06c6d45ae",
+  "limits": {
+    "max_repairs": 3,
+    "max_tool_calls": 500,
+    "timeout_s": 900
+  },
+  "memory": {
+    "enabled": false
+  },
+  "name": "live-command-test",
+  "planner": {
+    "mode": "scripted"
+  },
+  "scenario": {
+    "sim": "webots"
+  },
+  "schema": "orbit.experiment_manifest/v1",
+  "seed": null
+}

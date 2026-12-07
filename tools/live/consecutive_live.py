@@ -1,7 +1,7 @@
 """Live consecutive-command / persistent-connection / Home-Base verification for the real Webots NAO.
 
 Mandatory live test (steering 2026-10-25): ONE persistent HumanoidSession (single extern-controller connection on
-127.0.0.1:1235) issues >=5 consecutive commands WITHOUT restarting Webots or reloading the scene between them, and
+the ORBIT controller port) issues >=5 consecutive commands WITHOUT restarting Webots or reloading the scene between them, and
 records the robot's TRUE supervisor pose, the kinematic-fallback count, and any supervisor resets after each step.
 
 It proves: (a) the connection stays alive across commands; (b) pose is preserved between commands (no reset);
@@ -10,7 +10,7 @@ run_plan with finish:start returns to base in one sequence. No teleport/physics-
 fallback; the only supervisor nudges are the counted compensation for the known Webots motion-player quirk and are
 reported as `fallbacks`.
 
-Usage (Webots house already open on 1235):
+Usage (Webots house already open, e.g. python orbit_webots.py start):
     python tools/live/consecutive_live.py
 """
 import json, math, os, sys, time
@@ -31,7 +31,7 @@ def main():
 
     # ONE session = ONE persistent connection, held for the whole sequence (no reconnect, no reload between commands).
     s = HumanoidSession(sim="webots")
-    rec("connect", note="single HumanoidSession on 127.0.0.1:1235")
+    rec("connect", note="single HumanoidSession on the ORBIT controller port")
     s.load_scene("living_room")                        # scene start = the only place a start/Home pose is set
     home = dict(s._pose())
     base_fallbacks = getattr(getattr(s, "nao", None), "fallbacks", 0)

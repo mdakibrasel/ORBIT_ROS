@@ -1,6 +1,6 @@
 r"""Phase 10 — live evaluation of the persistent MEMORY module with the real LLM in the real Webots house.
 
-Transport: direct Webots extern controller on tcp://127.0.0.1:1235 (never 1240). One Supervisor process per trial.
+Transport: direct Webots extern controller on the ORBIT controller port (orbit_ros.ports, default 21235). One Supervisor process per trial.
 LLM: real provider (default groq). Memory: orbit_ros/nao/nao_memory.py (episodic + semantic), a SQLite db shared ACROSS trials via --mem-db.
 
 The LLM request REALLY receives retrieved task memory (when enabled): before planning, the runner calls task_memory(instruction)
@@ -154,20 +154,17 @@ def _run_llm(sc, provider, sess, tr, mem_on):
             messages.append({"role": "tool", "tool_call_id": tc.get("id", name), "content": json.dumps(payload, default=str)[:2000]})
 
 # --------------------------------------------------------------------------- parent orchestration
-WEBOTS = r"C:\Program Files\Webots\msys64\mingw64\bin\webots.exe"
-def _port_up(port=1235):
-    import socket
-    try:
-        with socket.create_connection(("127.0.0.1", port), timeout=1): return True
-    except OSError: return False
 def ensure_webots():
-    if _port_up(): return True
-    world = os.path.join(ROOT, "webots", "worlds", "orbit_house.wbt")
-    subprocess.Popen([WEBOTS, "--mode=realtime", "--minimize", "--batch", "--port=1235", world])
-    for _ in range(90):
-        time.sleep(2)
-        if _port_up(): time.sleep(3); return True
-    return False
+    """The project's Webots (orbit_webots.py: finds Webots, takes the default port 21235 or a free one, records it).
+    Worker processes find the port through the runtime record (orbit_ros.ports)."""
+    import orbit_webots
+    from orbit_ros import ports
+    try:
+        info = orbit_webots.start(minimize=True)
+    except SystemExit as e:
+        print(f"Webots start failed: {e}"); return False
+    os.environ["WEBOTS_CONTROLLER_URL"] = info["url"]
+    return ports.listening(info["port"])
 
 def run_trial(scenario, memflag, provider, mem_db, experiment, out):
     if not ensure_webots(): return {"scenario": scenario, "memory": memflag, "error": "webots down", "success": None}

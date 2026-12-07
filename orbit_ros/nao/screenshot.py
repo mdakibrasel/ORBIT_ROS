@@ -12,7 +12,7 @@ import time
 import binascii
 import uuid
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repository root (was orbit_ros/, 2026-12-04)
 CATEGORIES = (
     "01_Webots_Environment",
     "02_System_Architecture",

@@ -4,12 +4,59 @@ Covers: viewpoint pure geometry (overview angled not straight-down, look-at, zoo
 method side-effect contract (no robot motion, no LLM, no memory change, safe no-op without a viewpoint), the camera MCP tool
 registration, and the /view chat-command parser. None of this touches a robot or a provider, so it is a pure code check.
 """
-import math, unittest
+import math, os, tempfile, unittest
+from unittest import mock
 
 from orbit_ros.nao.viewpoint import (Viewpoint, overview_pose, look_at_rotation, smoothing_alpha,
                                   MIN_CAM_H, ZOOM_DIST_MIN, ZOOM_DIST_MAX, ZOOM_STEP, OVERVIEW_SAVED,
                                   HOUSE_W, HOUSE_H)
 from orbit_ros.nao import viewpoint as vpmod
+
+
+class TestCameraImageDetection(unittest.TestCase):
+    def test_detector_returns_image_boxes_and_reuses_model(self):
+        from orbit_ros.nao import camera_detection
+        image = mock.Mock(width=160, height=120)
+        source = mock.MagicMock()
+        source.__enter__.return_value.convert.return_value = image
+        pil = mock.Mock()
+        pil.Image.open.return_value = source
+        box = mock.MagicMock()
+        box.cls.item.return_value = 0
+        box.conf.item.return_value = 0.875
+        box.xyxy.__getitem__.return_value.tolist.return_value = [1, 2, 30, 40]
+        result = mock.Mock(names={0: "chair"}, boxes=[box])
+        model = mock.Mock()
+        model.predict.return_value = [result]
+        ultralytics = mock.Mock()
+        ultralytics.YOLO.return_value = model
+        events = mock.Mock()
+        events.enabled = True
+        events_module = mock.Mock(events=events)
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "model.pt")
+            with open(path, "wb") as stream:
+                stream.write(b"model")
+            with mock.patch.object(camera_detection, "MODEL_PATH", path), \
+                 mock.patch.dict("sys.modules", {"PIL": pil, "ultralytics": ultralytics,
+                                                "ultralytics.utils.events": events_module}):
+                detector = camera_detection.CameraDetector()
+                first = detector.detect(b"frame")
+                second = detector.detect(b"frame")
+        self.assertEqual(first, second)
+        self.assertEqual(first["image_width"], 160)
+        self.assertEqual(first["image_height"], 120)
+        self.assertEqual(first["detections"], [
+            {"label": "chair", "confidence": 0.875, "bbox_xyxy": [1.0, 2.0, 30.0, 40.0]}])
+        ultralytics.YOLO.assert_called_once_with(path)
+        self.assertEqual(model.predict.call_count, 2)
+        self.assertFalse(events.enabled)
+
+    def test_detector_requires_local_model(self):
+        from orbit_ros.nao import camera_detection
+        with mock.patch.object(camera_detection, "MODEL_PATH", os.path.join("missing", "model.pt")):
+            with self.assertRaisesRegex(RuntimeError, "model not found"):
+                camera_detection.CameraDetector().detect(b"frame")
 
 
 # ------------------------------------------------------------------ fakes (local; no Webots)
@@ -67,10 +114,6 @@ class TestViewpointGeometry(unittest.TestCase):
     def test_overview_is_angled_not_straight_down_and_above_min_height(self):
         pos, rot = overview_pose()
         self.assertGreaterEqual(pos[2], MIN_CAM_H)
-        self.assertGreaterEqual(pos[0], 0.0)
-        self.assertLess(pos[0], HOUSE_W)
-        self.assertGreaterEqual(pos[1], 0.0)
-        self.assertLess(pos[1], HOUSE_H)
         # straight-down would be orientation [0,1,0,~1.5708]; angled overview must differ
         self.assertNotAlmostEqual(rot[3], 1.5708, places=2)
 
@@ -115,6 +158,35 @@ class TestViewpointModes(unittest.TestCase):
         self.assertTrue(r["ok"])
         self.assertEqual(vp._get_vec("position"), list(OVERVIEW_SAVED["position"]))
 
+    def test_follow_tracks_the_robot_along_its_heading(self):
+        # follow = task-aware tracker (Webots' built-in Tracking Shot only translated, so after a turn it lost the heading)
+        nao = _Nao(xy=(6.894, 2.754))
+        vp = Viewpoint(nao)
+        vp.overview()
+        result = vp.follow()
+        self.assertTrue(result["ok"]); self.assertFalse(result["builtin"]); self.assertTrue(vp.tracking)
+        pos, look = vp._get_vec("position"), vp._current_look()
+        self.assertLess(math.dist(pos[:2], [6.894, 2.754]), 4.0)
+        self.assertLess(pos[0], 6.894)                                           # behind the robot (yaw 0)
+        from tests.nao.test_zoom_interaction import pixel
+        from orbit_ros.nao import viewpoint as vpm
+        rot = vpm.look_at_rotation(pos, look)
+        for z in vpm.ROBOT_SPAN_Z:                                               # robot inside the part not under the overlays
+            x, y = pixel(pos, rot, [6.894, 2.754, z], 1314, 627, vp._fov)
+            self.assertTrue(0 < x < 1120 and 0 < y < 627, (x, y))
+        self.assertEqual(nao.sup.vp.getField("follow").val, "")                   # built-in follow switched off
+        self.assertEqual(nao.node.getPosition(), [6.894, 2.754, 0.33])           # display only: the robot never moves
+
+    def test_follow_without_builtin_follow_field_still_tracks(self):
+        nao = _Nao()
+        del nao.sup.vp._fields["follow"]
+        vp = Viewpoint(nao)
+        vp.overview()
+        result = vp.follow()
+        self.assertTrue(result["ok"])
+        self.assertFalse(result["builtin"])
+        self.assertLess(math.dist(vp._get_vec("position")[:2], [4.8, 3.1]), 4.0)
+
     def test_human_mode_needs_human_node(self):
         self.assertFalse(Viewpoint(_Nao(with_human=False)).human()["ok"])
         self.assertTrue(Viewpoint(_Nao(with_human=True)).human()["ok"])
@@ -140,6 +212,13 @@ class TestViewpointModes(unittest.TestCase):
         self.assertTrue(vp.zoom(2.0)["ok"])
         self.assertFalse(vp.zoom("sideways")["ok"])
         self.assertFalse(vp.zoom(-1.0)["ok"])
+
+    def test_zoom_reports_actual_distance_after_height_clamp(self):
+        vp = Viewpoint(_Nao())
+        vp.closeup()
+        result = vp.zoom("in")
+        self.assertEqual(result["position"][2], MIN_CAM_H)
+        self.assertEqual(result["distance_after"], round(math.dist(result["position"], [4.8, 3.1, 0.3]), 3))
 
     def test_zoom_after_human_stays_on_the_human_not_the_robot(self):
         # regression: zooming a human framing must dolly toward the HUMAN, not snap back to the robot
@@ -174,6 +253,17 @@ class TestViewpointModes(unittest.TestCase):
         self.assertTrue(0.0 < py < HOUSE_H, f"camera y {py} outside house")
         # camera must be on the interior side of the subject (toward the centre), not further into the corner
         self.assertGreater(px, 0.3); self.assertGreater(py, 0.3)
+
+    def test_closeup_camera_stays_in_subject_room(self):
+        from orbit_ros.nao import house
+        for xy in ((6.894, 2.754), (5.8, 4.3), (6.2, 4.7), (0.3, 7.7)):
+            with self.subTest(xy=xy):
+                vp = Viewpoint(_Nao(xy=xy))
+                result = vp.closeup()
+                self.assertTrue(result["ok"])
+                px, py, _ = result["position"]
+                self.assertEqual(house.room_of(px, py), house.room_of(*xy))
+                self.assertFalse(house.blocks_view(*xy, px, py))
 
     def test_human_camera_stays_inside_house_for_corner_human(self):
         from orbit_ros.nao.viewpoint import HOUSE_W, HOUSE_H

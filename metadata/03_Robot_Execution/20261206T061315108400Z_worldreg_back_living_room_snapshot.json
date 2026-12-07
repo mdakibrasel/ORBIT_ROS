@@ -1,0 +1,30 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261206T061315108400Z_worldreg_back_living_room_snapshot.png",
+  "timestamp": "20261206T061315108400Z",
+  "experiment_id": "world_regression_20261206T053807Z",
+  "scenario": "worldreg_back_living_room",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 5.198,
+    "y": 3.458,
+    "yaw_deg": 24.3,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 1099.06,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "worldreg_back_living_room"
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "pattern": "full",
+ "sim": "fake",
+ "label": "probe",
+ "rooms": {
+  "kitchen": {
+   "status": "ok",
+   "message": "swept the kitchen (95% floor coverage; requires 90%)",
+   "wall_s": 10.7,
+   "sim_s": null,
+   "motions": null,
+   "house_coverage": 0.281,
+   "skipped_sweep_points": 162,
+   "this_room": {
+    "reachable_cells": 350,
+    "cleaned_cells": 334,
+    "coverage": 0.9543,
+    "cleaned_m2": 13.36,
+    "missed_m2": 0.64
+   }
+  }
+ }
+}

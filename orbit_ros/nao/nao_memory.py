@@ -13,7 +13,7 @@ from __future__ import annotations
 import json, math, os, sqlite3, threading, time
 
 KINDS = ("action", "observation", "obstacle", "position")
-SCHEMA_VERSION = 2                                 # v1 = events only; v2 adds episodes (episodic) + strategies (semantic) + meta
+SCHEMA_VERSION = 4                                 # v1 = events only; v2 adds episodes (episodic) + strategies (semantic) + meta; v3 adds objects; v4 adds objects.dest_table
 SCHEMA = """CREATE TABLE IF NOT EXISTS events(
     id INTEGER PRIMARY KEY AUTOINCREMENT, t REAL NOT NULL, sim TEXT NOT NULL, kind TEXT NOT NULL, tool TEXT, args TEXT, status TEXT,
     room TEXT, x REAL, y REAL, yaw REAL, label TEXT, note TEXT);
@@ -30,6 +30,13 @@ CREATE TABLE IF NOT EXISTS strategies(
     id INTEGER PRIMARY KEY AUTOINCREMENT, t REAL NOT NULL, sim TEXT NOT NULL, goal TEXT NOT NULL, tool TEXT, args TEXT,
     verified INTEGER NOT NULL DEFAULT 0, successes INTEGER NOT NULL DEFAULT 0, failures INTEGER NOT NULL DEFAULT 0,
     confidence REAL, note TEXT, provenance TEXT, UNIQUE(sim, goal, tool, args))"""
+# v3 object locations: one row per movable object (no duplicates). `home_*` is where the object was first seen before the
+# robot ever moved it and is never overwritten; `prev_*` is where it stood before the latest pickup; `cur_*` is the last
+# MEASURED position (written only after the simulator confirmed the pickup or placement).
+SCHEMA_V3 = """CREATE TABLE IF NOT EXISTS objects(
+    sim TEXT NOT NULL, object TEXT NOT NULL, home_table INTEGER, home_x REAL, home_y REAL,
+    prev_table INTEGER, prev_x REAL, prev_y REAL, cur_table INTEGER, cur_x REAL, cur_y REAL,
+    status TEXT NOT NULL, moves INTEGER NOT NULL DEFAULT 0, t REAL NOT NULL, PRIMARY KEY(sim, object))"""
 MAX_ROWS = 5000                                   # the oldest rows are dropped beyond this: the memory stays small and quick
 
 def age_text(seconds: float) -> str:
@@ -56,6 +63,9 @@ class NaoMemory:
             except sqlite3.Error: pass
             for stmt in SCHEMA.split(";\n"): self.db.execute(stmt)
             for stmt in SCHEMA_V2.split(";\n"): self.db.execute(stmt)           # migration: v1 dbs gain episodes/strategies/meta in place
+            self.db.execute(SCHEMA_V3)                                           # migration: v2 dbs gain the objects table
+            if "dest_table" not in [r[1] for r in self.db.execute("PRAGMA table_info(objects)")]:
+                self.db.execute("ALTER TABLE objects ADD COLUMN dest_table INTEGER")   # migration: v3 dbs gain the destination
             self.db.execute("INSERT OR REPLACE INTO meta(key, value) VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),))
             self.db.commit()
 
@@ -86,7 +96,43 @@ class NaoMemory:
             self.db.execute("DELETE FROM events")
             if episodic: self.db.execute("DELETE FROM episodes")
             if semantic: self.db.execute("DELETE FROM strategies")
+            if episodic: self.db.execute("DELETE FROM objects")
             self.db.commit()
+
+    # object locations ---------------------------------------------------------------------------------------------------
+    OBJECT_STATUSES = ("on_table", "held", "unverified")
+
+    def object_get(self, obj, sim="fake"):
+        rows = self._rows("SELECT * FROM objects WHERE sim=? AND object=?", (sim, obj))
+        return rows[0] if rows else None
+
+    def objects(self, sim="fake"):
+        return self._rows("SELECT * FROM objects WHERE sim=? ORDER BY object", (sim,))
+
+    def object_record(self, obj, status, sim="fake", table=None, x=None, y=None, picked_from=None, dest_table=None):
+        """Upsert one object's location. `picked_from` = (table, x, y) measured just before a pickup: it becomes prev_*,
+        and home_* too when the object has no record yet. home_* is never overwritten afterwards. `dest_table` is the
+        table the current/last transfer is taking it to (kept after placement; None leaves it unchanged)."""
+        if status not in self.OBJECT_STATUSES: raise ValueError(f"status must be one of {self.OBJECT_STATUSES}")
+        now = time.time()
+        with self.lock:
+            row = self.db.execute("SELECT * FROM objects WHERE sim=? AND object=?", (sim, obj)).fetchone()
+            if row is None:
+                home = picked_from or (table, x, y)
+                self.db.execute("INSERT INTO objects(sim, object, home_table, home_x, home_y, prev_table, prev_x, prev_y, cur_table,"
+                                " cur_x, cur_y, status, moves, t) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                (sim, obj, home[0], _f(home[1]), _f(home[2]), *(picked_from or (None, None, None)),
+                                 table, _f(x), _f(y), status, 0, now))
+            else:
+                prev = picked_from or (row["prev_table"], row["prev_x"], row["prev_y"])
+                moves = row["moves"] + (1 if status == "on_table" and row["status"] == "held" else 0)
+                self.db.execute("UPDATE objects SET prev_table=?, prev_x=?, prev_y=?, cur_table=?, cur_x=?, cur_y=?, status=?,"
+                                " moves=?, t=? WHERE sim=? AND object=?",
+                                (prev[0], _f(prev[1]), _f(prev[2]), table, _f(x), _f(y), status, moves, now, sim, obj))
+            if dest_table is not None:
+                self.db.execute("UPDATE objects SET dest_table=? WHERE sim=? AND object=?", (dest_table, sim, obj))
+            self.db.commit()
+        return self.object_get(obj, sim)
 
     def close(self):
         with self.lock: self.db.close()

@@ -1,6 +1,6 @@
 """v0.14.2: `--sim webots` finds Webots by itself (sim_select.ensure_webots_controller). No Webots is installed here: a stand-in Webots
 folder with a stub `controller` module checks that the module is found and loaded; nothing here shows that the real Webots works."""
-import json, os, sys, tempfile, unittest
+import json, os, re, sys, tempfile, unittest
 from unittest import mock
 from orbit_ros.nao import sim_select, webots_env
 
@@ -27,6 +27,42 @@ class WebotsDiscoveryTests(unittest.TestCase):
             self.assertEqual(sim_select.ensure_webots_controller(), home)
             import controller
             self.assertTrue(controller.Supervisor.STUB)
+
+    def test_ucrt_runtime_precedes_legacy_mingw_on_path(self):
+        home = self.fake_webots()
+        with mock.patch.dict(os.environ, {"PATH": "existing"}):
+            webots_env.setup_webots(home)
+            path = os.environ["PATH"].split(os.pathsep)
+        ucrt = os.path.join(home, "msys64", "ucrt64", "bin")
+        mingw = os.path.join(home, "msys64", "mingw64", "bin")
+        self.assertLess(path.index(ucrt), path.index(mingw))
+
+    def test_house_texture_maps_are_bundled_with_the_custom_proto(self):
+        world_path = os.path.join(ROOT, "webots", "worlds", "orbit_house.wbt")
+        with open(world_path, encoding="utf-8") as fh:
+            world = fh.read()
+        textures = set(re.findall(r'"\.\./protos/textures/([^"]+)"', world))
+        texture_root = os.path.join(ROOT, "webots", "protos", "textures")
+        missing = [path for path in textures if not os.path.isfile(os.path.join(texture_root, path))]
+        self.assertTrue(textures)
+        self.assertEqual(missing, [])
+        self.assertTrue(os.path.isfile(os.path.join(texture_root, "LICENSE")))
+        self.assertNotIn("webots://projects/appearances/protos/textures/", world)
+
+    def test_house_uses_pinned_r2027a_asset_urls(self):
+        world_path = os.path.join(ROOT, "webots", "worlds", "orbit_house.wbt")
+        with open(world_path, encoding="utf-8") as fh:
+            world = fh.read()
+        self.assertIn("#VRML_SIM R2027a utf8", world)
+        self.assertIn("https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/", world)
+        self.assertNotIn("webots://projects/", world)
+
+    def test_custom_material_maps_use_high_quality_filtering(self):
+        material_path = os.path.join(ROOT, "webots", "protos", "OrbitPBRMaterial.proto")
+        with open(material_path, encoding="utf-8") as fh:
+            material = fh.read()
+        self.assertEqual(material.count("ImageTexture { url IS"), 4)
+        self.assertEqual(material.count("filtering 5"), 4)
 
     def test_nothing_to_do_inside_webots(self):
         sys.modules["controller"] = type(sys)("controller")
@@ -56,6 +92,8 @@ class WebotsDiscoveryTests(unittest.TestCase):
         self.assertNotIn(r"tools\find_webots.ps1", src)
         for needle in ("Uninstall", "Get-Command", "Get-PSDrive", "WEBOTS_HOME"): self.assertIn(needle, src)
         self.assertIn("$Matches[1].Trim().Trim('\"')", src)
+        self.assertIn(r"\msys64\ucrt64\bin\webots.exe", src)
+        self.assertIn(r"\msys64\mingw64\bin\webots.exe", src)
 
     def test_voice_launcher_forwards_language_and_checks_controller_owner(self):
         with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
@@ -107,7 +145,23 @@ class WebotsDiscoveryTests(unittest.TestCase):
             src = fh.read()
         self.assertIn('if ($Mode -eq "stop")', src)
         self.assertIn("function Stop-Orbit", src)
-        self.assertIn("Get-NetTCPConnection -State Listen -LocalPort 1235", src)
+        # v1.00 (fix log #53): the stop check follows the configured controller port, not a hard-coded one
+        self.assertIn("Get-NetTCPConnection -State Listen -LocalPort $Port", src)
+        self.assertNotIn("-LocalPort 1235", src)
+
+    def test_launcher_port_follows_parameter_or_controller_url(self):
+        with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn("[int]$Port = 0,", src)                       # resolved at run time
+        self.assertIn('$PSBoundParameters.ContainsKey("Port")', src)
+        self.assertIn("ORBIT_WEBOTS_PORT", src)
+        self.assertIn(".orbit_runtime.json", src)                   # the selected port is recorded for discovery
+        self.assertIn("Get-FreePort ($Port + 1)", src)              # busy port: next free one, nothing is stopped
+        self.assertIn('$env:WEBOTS_CONTROLLER_URL = "tcp://127.0.0.1:$SelectedPort/orbit_nao"', src)
+        self.assertIn('"--port=$Port"', src)                        # Webots is started on the same port
+        body = src.split("function Invoke-OrbitHealth", 1)[1].split("\nfunction ", 1)[0]
+        self.assertIn('Connect("127.0.0.1", $Port)', body)
+        self.assertNotIn("1235", body)
 
     def test_mcp_launcher_is_merged_and_retains_recovery_behavior(self):
         path = os.path.join(ROOT, "START_STOP_ORBIT.ps1")
@@ -131,9 +185,8 @@ class WebotsDiscoveryTests(unittest.TestCase):
         ):
             self.assertFalse(os.path.exists(os.path.join(ROOT, obsolete)), obsolete)
 
-    def test_vscode_has_no_turtlebot_webots_entries(self):
+    def test_vscode_entries_point_to_existing_programs(self):
         with open(os.path.join(ROOT, ".vscode", "launch.json"), encoding="utf-8") as f: confs = json.load(f)["configurations"]
-        for c in confs: self.assertNotIn("run_extern.py", c.get("program", ""), c["name"])
         for c in confs:
             if "program" in c: self.assertTrue(os.path.isfile(c["program"].replace("${workspaceFolder}", ROOT)), c["name"])
 

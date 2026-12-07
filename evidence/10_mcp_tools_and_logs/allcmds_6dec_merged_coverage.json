@@ -1,0 +1,26 @@
+{
+ "runs": [
+  "allcmds_20261206T035752Z",
+  "allcmds_resume_20261207T192526Z"
+ ],
+ "rows": 141,
+ "total_commands": 103,
+ "commands_tested": 103,
+ "commands_with_successful_valid_call": 101,
+ "without_successful_valid_call": [
+  "recover_missing_boxes",
+  "return_chocolate_box"
+ ],
+ "missing": [],
+ "failed_verify_checks": [],
+ "call_failures_exceptions": [
+  [
+   "allcmds_20261206T035752Z",
+   "load_scene"
+  ],
+  [
+   "allcmds_resume_20261207T192526Z",
+   "set_no_go_zone"
+  ]
+ ]
+}

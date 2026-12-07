@@ -1,0 +1,36 @@
+{
+ "phase": "after",
+ "started_utc": "20261204T145703Z",
+ "overlay_layout_wbproj": [
+  "television_6:display;1;0.5;0.88;0.42",
+  "laptop_31:display;1;0.29;0.857;0.68",
+  "orbit_nao:CameraBottom;1;0.28;0.857;0.29",
+  "orbit_nao:CameraTop;1;0.28;0.857;0.06",
+  "television_6:display;1;0.35;0.857;0.52"
+ ],
+ "head_cameras_live": {
+  "CameraTop": 200,
+  "CameraBottom": 160
+ },
+ "television": {
+  "controller": "orbit_television",
+  "display_px": [
+   512,
+   256
+  ],
+  "burst_s": 1.0,
+  "picture_changes": 6,
+  "picture_changes_per_s": 6.1,
+  "mean_change_when_changing": 3.03
+ },
+ "turn": "ok",
+ "walk": "ok",
+ "screenshots": {
+  "scene_standing": "overlay_after_scene_standing.png",
+  "window_standing": "window_after_standing.png",
+  "scene_after_turn": "overlay_after_scene_after_turn.png",
+  "window_after_turn": "window_after_after_turn.png",
+  "scene_after_walk": "overlay_after_scene_after_walk.png"
+ },
+ "tv_closeup": "tv_after_burst_00.png"
+}

@@ -61,11 +61,12 @@ class ChatTests(unittest.TestCase):
 
     def test_missing_key_is_reported(self):
         import os
-        old = os.environ.pop("GROQ_API_KEY", None)
+        from orbit_ros.keyring import key_vars
+        old = {v: os.environ.pop(v) for v in key_vars("GROQ_API_KEY") if v in os.environ}   # GROQ_API_KEY, _2 ... _9
         try:
             with self.assertRaises(RuntimeError) as e: orbit_chat.ChatModel("groq", "m", api_key="")
             self.assertIn("GROQ_API_KEY", str(e.exception))
         finally:
-            if old is not None: os.environ["GROQ_API_KEY"] = old
+            os.environ.update(old)
 
 if __name__ == "__main__": unittest.main()

@@ -5,7 +5,7 @@ A trial opens a HumanoidSession(sim="webots") (the only simulator), reads the TR
 shows a HUD via setLabel, and writes an evidence pack to results_live/<run>/<trial>/.
 
 It never teleports the robot during a task; the only pose write is load_scene at the scene start. If another extern controller is
-already connected (port 1235 in use by someone else) the trial refuses to run.
+already connected (controller port in use by someone else) the trial refuses to run.
 
 Usage (inside a per-trial worker process):
 
@@ -26,22 +26,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path: sys.path.insert(0, ROOT)
 RESULTS = os.path.join(ROOT, "results_live")
 
-def port_listening(port=1235, host="127.0.0.1"):
-    try:
-        with socket.create_connection((host, port), timeout=1): return True
-    except OSError: return False
+def port_listening(port=None, host=None):
+    from orbit_ros import ports
+    h, p, _ = ports.endpoint()
+    return ports.listening(port or p, host or h or ports.HOST, timeout=1)
 
 def ensure_webots(timeout_s=200):
-    """Start Webots via START_STOP_ORBIT.ps1 if 1235 is not listening, and wait until the controller port is up."""
+    """Start this project's Webots (orbit_webots.py) unless the controller endpoint is already up."""
     if port_listening(): return True
-    import subprocess
-    ps = os.path.join(ROOT, "START_STOP_ORBIT.ps1")
-    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps, "-Mode", "server"], cwd=ROOT)
-    t0 = time.time()
-    while time.time() - t0 < timeout_s:
-        time.sleep(2)
-        if port_listening(): time.sleep(3); return True
-    return False
+    from orbit_ros import ports
+    import orbit_webots
+    started = orbit_webots.start(timeout=timeout_s)
+    os.environ["WEBOTS_CONTROLLER_URL"] = ports.url_for(started["port"])
+    time.sleep(3)
+    return port_listening()
 
 
 class LiveTrial:
@@ -73,7 +71,7 @@ class LiveTrial:
         if not cs.get("connected"):
             self._invalid_reason = "no live controller connection"
             raise RuntimeError("LiveTrial: not connected to the live Webots controller")
-        self.event("connected", **{k: cs.get(k) for k in ("backend", "controller_port", "uses_port_1240")})
+        self.event("connected", **{k: cs.get(k) for k in ("backend", "controller_port", "controller_url")})
         # adaptive viewpoint (display only; reuses the session's Supervisor, creates nothing)
         try:
             from orbit_ros.nao.viewpoint import Viewpoint

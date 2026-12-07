@@ -1,0 +1,36 @@
+{
+ "experiment_id": "matrix_settle_retry_20261205",
+ "task_id": "T004_return_chocolate_box_red",
+ "stage": "after_failed",
+ "timestamp_utc": "20261205T192940Z",
+ "simulation_time_s": 1369.1,
+ "robot_pose": {
+  "x": 3.295,
+  "y": 5.106,
+  "yaw_deg": 275.4,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "camera could not confirm the red box on table 3: no visible red chocolate box was detected on table 3",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  4.888,
+  5.257,
+  1.5
+ ],
+ "look_at": [
+  3.295,
+  5.106,
+  0.32
+ ],
+ "distance_m": 1.6,
+ "bearing_deg": 5.4,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

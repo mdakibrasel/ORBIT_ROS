@@ -1,0 +1,39 @@
+﻿start 2026-12-06 04:43:19Z
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+python.exe : The Webots simulation world is not yet ready, pending until loading is done...
+At C:\Users\mdaki\AppData\Local\Temp\claude\445c36934425d17f\54b9b8c9-7292-4a7e-a362-0c111cad854b\scratchpad\world_chec
+k_run.ps1:8 char:1
++ & $py -u tools\live\dock_led_anim_live.py 2>&1 | Out-File $log -Appen ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (The Webots simu...ding is done...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+nodes {'ST_LED_0': True, 'ST_LED_47': True, 'ST_OLED_0': True, 'ST_OLED_47': True, 'ST_ILED_0': True, 'ST_ILED_31': True, 'ST_CORE': True, 'ST_HALO': True, 'ST_RING_LIGHT': True}
+standby animated True max step 0.0165
+charging animated True max step 0.0985
+full animated True max step 0.028
+error animated True max step 0.0248
+task_received animated True max step 0.1114
+returning animated True max step 0.0714
+offline -> standby max step 0.0194 core peak 0.205 at 0.58
+standby -> charging max step 0.1226 core peak 0.824 at 3.34
+charging -> full max step 0.0861 core peak 0.801 at 0.94
+full -> error max step 0.1081 core peak 0.796 at 3.54
+error -> standby max step 0.0938 core peak 0.656 at 0.0
+films {'charging': {'frames': 40, 'sim_interval_s': 0.06, 'gif': 'film_charging.gif'}, 'full_after_charging': {'frames': 40, 'sim_interval_s': 0.06, 'gif': 'film_full.gif'}, 'error': {'frames': 30, 'sim_interval_s': 0.06, 'gif': 'film_error.gif'}, 'standby': {'frames': 30, 'sim_interval_s': 0.12, 'gif': 'film_standby.gif'}}
+real dock {'docked': {'state': 'charging', 'published': 'charging|62.6|140||'}, 'left': {'state': 'undocked', 'published': 'standby|63.1|||', 'inner': [0.023726730484569667, 0.07156328541593164, 0.19804042343407166]}}
+reset {'customData_after': 'standby|63.1|||', 'max_step_delta_after': 0.0193, 'animated_after': True, 'inner_after': [0.0085, 0.0256, 0.071], 'outer_after': [0.0146, 0.0437, 0.1213], 'before_inner': [0.0129, 0.0386, 0.1071], 'session_alive': True}
+C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_experiments\dock_led_anim_20261206T044322Z
+dock_led_anim exit 0
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+05:47:18 PASS every DEF node of the world file is loaded {"defs": 150, "missing": []}
+05:47:18 PASS fill lights loaded with quadratic attenuation and their intensity {"fills": [[0.0, 0.0, 0.185, 1.4], [0.0, 0.0, 0.185, 1.4], [0.0, 0.0, 0.199, 1.4], [0.0, 0.0, 0.199, 1.4], [0.0, 0.0, 0.221, 2.2], [0.0, 0.0, 0.242, 2.0]]}
+05:47:18 PASS frying pan present {"names": ["frying_pan_17"]}
+05:47:22 load_scene None
+05:49:08 PASS go_to_room kitchen {"status": "ok", "pose": [4.119, 5.612, 159.161]}
+05:59:27 FAIL transfer red box table 1 -> 3 {"status": "failed", "detail": "opposing finger contacts with the chocolate box were not detected (after 2 attempts)"}
+06:05:30 PASS return red box {"status": "ok", "detail": "returned the red box of table 1 to its original position on table 1"}
+06:08:11 PASS back to the living room, upright {"pose": [5.21, 3.416, 18.937]}
+06:08:12 RESULT: 6/7 checks passed | C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_experiments\world_regression_20261206T044717Z
+world_regression exit 0
+WORLD CHECK DONE 2026-12-06 05:08:12Z

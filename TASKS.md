@@ -2,6 +2,10 @@
 
 Real runtime tests only. No mocks, no placeholder results, no unverified success claims.
 
+> Historical log (October-November 2026). Ports, paths and Webots versions below are those of the time: the controller
+> port was 1235 until 6 December 2026 and is 21235 since then; Webots is R2027a (ucrt64). Current state:
+> `docs/PROJECT_STATE.md`; fixes since 4 December: `docs/FIX_LOG_20261204.md`.
+
 Environment (verified 2026-10-24):
 - Webots R2025a: `C:\Program Files\Webots\msys64\mingw64\bin\webots.exe` (found by `START_STOP_ORBIT.ps1`; `WEBOTS_HOME=C:\Program Files\Webots`).
 - Python venv: `.venv\Scripts\python.exe`.
@@ -53,8 +57,7 @@ Full report: `docs/PHASE12_INTEGRATION_REPORT.md` (incl. the start-of-phase stat
 `results_live/p12vp_20261025b/` (viewpoint), referencing `results_live/m10_20261025/` (MetaTool, prior turn). Protected files untouched.
 
 - **Adaptive viewpoint (`orbit_ros/viewpoint.py`) — VERIFIED LIVE.** overview/follow/target/demo/reset; built-in Webots `follow`/
-  `followType`="Tracking Shot"/`followSmoothness` (confirmed `builtin=True` live); `look_at_rotation` copied (not imported) so the NAO
-  runtime stays free of the TurtleBot/World2D legacy `webots_adapter`. Display only — never moves the robot / resets physics / calls the LLM.
+  `followType`="Tracking Shot"/`followSmoothness` (confirmed `builtin=True` live); self-contained `look_at_rotation`. Display only — never moves the robot / resets physics / calls the LLM.
 - **Evidence pipeline integration — VERIFIED LIVE.** `tools/live/webots_session.py`: `camera(mode)`, per-screenshot `screenshots.json`
   metadata recording the REAL active mode, start/end forced to overview. Live check `p12vp_20261025b`: reached kitchen (true pose),
   5 distinct mode-tagged screenshots, 0 fallbacks/resets.

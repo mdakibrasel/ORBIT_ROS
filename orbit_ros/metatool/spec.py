@@ -1,6 +1,6 @@
 """Meta-tool tool contracts (section 4.1): symbolic requires/effects + a measured verifier per tool, plus facts(session).
 
-Wraps the existing frozen ToolSpec (orbit_ros.pel.registry / HUMANOID_TOOLS) rather than replacing it, so pel/ and run_plan keep working.
+Wraps the existing frozen ToolSpec (orbit_ros.nao.toolspec / HUMANOID_TOOLS) rather than replacing it, so run_plan keeps working.
 Symbolic facts: 'upright'/'fallen', 'not_stopped', 'known(x)' for rooms/objects/taught places, 'near(x)' within NEAR_M. '!' negates;
 '{name}' is filled from the step's args; '*' is a wildcard in an effect removal ('-near(*)')."""
 from __future__ import annotations
@@ -56,10 +56,17 @@ _SPECS = {
     "pause_cleaning": MetaSpec("pause_cleaning", [], [], "low", True, verify_kind="status_ok"),
     "resume_cleaning": MetaSpec("resume_cleaning", [], [], "low", True, verify_kind="status_ok"),
     "return_to_start": MetaSpec("return_to_start", ["upright", "not_stopped"], ["-near(*)"], "medium", True, verify_kind="status_ok"),
+    "dock_status":    MetaSpec("dock_status", [], [], "low", True, verify_kind="status_ok"),
+    "go_to_station":  MetaSpec("go_to_station", ["upright", "not_stopped"], ["-near(*)"], "medium", True, verify_kind="status_ok"),
     "tour_house":     MetaSpec("tour_house", ["upright", "not_stopped"], ["-near(*)"], "high", True, timeout_s=900, verify_kind="status_ok"),
     "plan_tasks":     MetaSpec("plan_tasks", ["not_stopped"], [], "low", True, verify_kind="status_ok"),
     "run_plan":       MetaSpec("run_plan", ["upright", "not_stopped"], ["-near(*)"], "high", True, timeout_s=900, verify_kind="status_ok"),
     "stand_up":       MetaSpec("stand_up", ["not_stopped"], ["upright"], "medium", True, verify_kind="upright"),
+    "visit_tables":   MetaSpec("visit_tables", ["upright", "not_stopped"], ["-near(*)"], "medium", True, timeout_s=1800, verify_kind="status_ok"),
+    "dance":          MetaSpec("dance", ["upright", "not_stopped"], [], "medium", True, verify_kind="status_ok"),
+    "tai_chi":        MetaSpec("tai_chi", ["upright", "not_stopped"], [], "medium", True, timeout_s=180, verify_kind="status_ok"),
+    "sit_down":       MetaSpec("sit_down", ["upright", "not_stopped"], [], "medium", True, verify_kind="status_ok"),
+    "lie_down":       MetaSpec("lie_down", ["not_stopped"], [], "medium", True, verify_kind="status_ok"),
     "stop_robot":     MetaSpec("stop_robot", [], ["!not_stopped"], "low", True, verify_kind="status_ok"),
 }
 

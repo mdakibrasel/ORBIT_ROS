@@ -25,17 +25,25 @@ class LlmClient:
         base, keyv = _provider_cfg()
         if provider not in base: raise ValueError(f"unknown provider {provider}")
         self.provider = provider
-        self.key = os.getenv(keyv[provider], "")
         self.model = model or os.getenv(provider.upper() + "_MODEL", "")
+        from orbit_ros.keyring import KeyRing
+        self.keys = KeyRing(provider, keyv[provider], model=self.model)
+        self.key_id = None
         self.url = (os.getenv(provider.upper() + "_BASE_URL") or base[provider]).rstrip("/") + "/chat/completions"
         self.temperature, self.max_tokens, self.timeout, self.max_retries = temperature, max_tokens, timeout, max_retries
         self.calls = 0
         self.tokens = {}
         self.latency_s = 0.0
         self.retries = 0
+        self.wait_s = 0.0                # time slept on rate limits / transient errors (not model latency)
+
+    @property
+    def key(self):
+        try: return self.keys.current()["key"]
+        except Exception: return ""
 
     def available(self):
-        return bool(self.key) and bool(self.model)
+        return len(self.keys) > 0 and bool(self.model)
 
     def _modes(self, schema):
         key = (self.provider, self.model)
@@ -56,24 +64,55 @@ class LlmClient:
         return b
 
     def _post(self, body):
+        from orbit_ros import monitor, quota
+        from orbit_ros.keyring import AllKeysBlocked
         data = json.dumps(body).encode()
-        for attempt in range(self.max_retries + 1):
+        multi = len(self.keys) > 1
+        attempt, switches = 0, 0
+        while True:
+            try: slot = self.keys.current()
+            except AllKeysBlocked as e: raise RuntimeError(str(e)) from None
+            self.key_id = slot["id"]
             req = urllib.request.Request(self.url, data=data, method="POST",
-                                        headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json",
+                                        headers={"Authorization": "Bearer " + slot["key"], "Content-Type": "application/json",
                                                  "User-Agent": "orbit-metatool/1"})
             t = time.time()
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                    out = json.loads(r.read().decode())
+                    out = json.loads(r.read().decode()); headers = dict(r.headers)
             except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors="replace")[:600]
+                e.detail = detail
+                if e.code in (401, 403, 429, 500, 502, 503, 504) and multi and switches < 2 * len(self.keys):
+                    info = quota.classify_error(e.code, detail, dict(e.headers or {}))
+                    decision = self.keys.report(slot, info)
+                    quota.record_error(self.provider, self.model, e.code, detail, dict(e.headers or {}),
+                                       retrying=decision["action"] != "fail", operation="metatool", key_id=slot["id"])
+                    if decision["action"] == "switch": switches += 1; continue
+                    if decision["action"] == "wait":
+                        self.wait_s += decision["wait_s"]; time.sleep(decision["wait_s"]); switches += 1; continue
+                elif e.code in (403, 429, 500, 502, 503, 504):
+                    quota.record_error(self.provider, self.model, e.code, detail, dict(e.headers or {}),
+                                       retrying=attempt < self.max_retries, operation="metatool")
                 if e.code in (403, 429, 500, 502, 503, 504) and attempt < self.max_retries:
+                    attempt += 1
                     ra = e.headers.get("retry-after") if hasattr(e, "headers") else None
                     self.retries += 1
-                    time.sleep(float(ra) if ra and str(ra).replace(".", "", 1).isdigit() else min(30, 2 ** attempt)); continue
+                    pause = float(ra) if ra and str(ra).replace(".", "", 1).isdigit() else min(30, 2 ** attempt)
+                    self.wait_s += pause
+                    time.sleep(pause); continue
                 raise
+            self.keys.ok(slot)
             self.calls += 1; self.latency_s += time.time() - t
             for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
                 if k in (out.get("usage") or {}): self.tokens[k] = self.tokens.get(k, 0) + out["usage"][k]
+            u = out.get("usage") or {}
+            try:
+                monitor.stats.count("llm_calls")
+                quota.record(self.provider, self.model, u.get("prompt_tokens"), u.get("completion_tokens"), u.get("total_tokens"),
+                             time.time() - t, headers, operation="metatool", key_id=slot["id"] if multi else None)
+            except Exception:
+                pass
             return out
 
     def plan(self, messages, schema, tools=None):
@@ -104,4 +143,5 @@ class LlmClient:
 
     def metrics(self):
         return {"llm_calls": self.calls, "llm_tokens": dict(self.tokens), "llm_latency_s": round(self.latency_s, 2),
-                "llm_retries": self.retries, "provider": self.provider, "model": self.model}
+                "llm_retries": self.retries, "llm_wait_s": round(self.wait_s, 1), "provider": self.provider, "model": self.model,
+                "key_id": self.key_id}

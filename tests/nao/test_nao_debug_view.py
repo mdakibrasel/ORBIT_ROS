@@ -86,7 +86,9 @@ class TestDebugView(unittest.TestCase):
         nao = WebotsNao.__new__(WebotsNao)
         nao.sup = LabelSupervisor()
         nao.show(["current task"])
-        self.assertEqual(nao.sup.labels, {0: "current task", **{i: "" for i in range(1, 6)}})
+        # every text line has a shadow label (HUD_SHADOW_ID + line) drawn under it; unused lines and shadows are cleared
+        text = {0: "current task", **{i: "" for i in range(1, 6)}}
+        self.assertEqual(nao.sup.labels, {**text, **{WebotsNao.HUD_SHADOW_ID + i: t for i, t in text.items()}})
 
     def test_mcp_tool(self):
         srv = HumanoidMcpServer(session(), "t")

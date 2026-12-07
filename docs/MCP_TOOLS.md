@@ -1,8 +1,8 @@
 # MCP Tool Reference
 
-The current registry contains **83 tools**:
+The current registry contains **103 tools**:
 
-- 39 robot and humanoid tools
+- 59 robot and humanoid tools
 - 44 session, planning, diagnostics, research and evidence tools
 
 Counts are generated from `HUMANOID_TOOLS` and `H_SESSION_TOOLS`.
@@ -23,6 +23,8 @@ MCP schema.
 | `look_at_point` | Turn toward an exact point |
 | `safe_home` | Return to the session start position |
 | `return_to_start` | Return to the scene start |
+| `go_to_station` | Walk to the NAO home station and park on its ring (living room, east wall) |
+| `dock_status` | Home dock state, simulated battery level, docked or not |
 | `tour_house` | Visit the house rooms |
 | `patrol_rooms` | Visit rooms and collect observations |
 
@@ -40,6 +42,8 @@ MCP schema.
 | `motion_accuracy` | Turn error and walking drift |
 | `verify_task` | Verify the last task from independent checks |
 | `motion_stop_status` | Stop, fall and last-veto status |
+| `detect_objects` | Image-based object detection on the NAO camera |
+| `get_joint_positions` | Measured joint angles and limits |
 
 ### Gestures and human interaction
 
@@ -50,6 +54,42 @@ MCP schema.
 | `join_tv_watching` | Approach the sofa-side TV position |
 | `human_await` | Stop and enter a bounded wait state |
 | `speak_status` | Prepare status text for an external speech adapter |
+
+### Whole-body motion
+
+| Tool | Purpose |
+|---|---|
+| `dance` | 12 s dance: arms, head, knee bounces and hip sway, feet planted; balance-monitored, ends standing |
+| `tai_chi` | Cyberbotics' 50 s recorded tai chi as one continuous motion; balance-monitored, ends standing |
+| `sit_down` | Crouch/rest sit (knees fully bent, balance-checked); standing actions are refused until `stand_up`. Live: 3.2 s, CoM margin 5.8 cm, tilt 0.1° |
+| `lie_down` | **Experimental** (`experimental=true`): crouch, roll back, lie on the back. Live: reaches the back reliably; getting up from the back is **not** solved yet |
+| `stand_up` | Real motions from the measured posture. Live-verified from the crouch (stands in ~1 s sim). From the back or front it attempts a get-up and reports failure honestly when the body is still down |
+
+All routines check the motors' real position and velocity limits before moving, and watch the
+centre of mass against the support polygon of the loaded feet, torso tilt and joint tracking while
+moving; a violation freezes the body and returns it to its start pose.
+
+### Tables and objects (Webots)
+
+| Tool | Purpose |
+|---|---|
+| `go_to_table` | Walk to the front of a numbered table and face it |
+| `visit_tables` | Walk to tables in any order with repeats, e.g. `route=[1, 3, 1, 4, 1, 2, 1]` |
+| `choose_box_colour` | Find a box of any colour on a table with the NAO camera |
+| `transfer_chocolate_box` | Pick a box up and place it on a free slot of another table (experimental) |
+| `return_chocolate_box` | Put a box back at its remembered original position, only if free (experimental) |
+| `object_locations` | Measured vs remembered box positions (original, previous, current, destination table); free and occupied slots per table |
+| `recover_missing_boxes` | Check one table for missing boxes (measured position **and** the robot's camera picture must agree), fetch each from the table it really stands on and put it back on its original position or the nearest free slot there (experimental) |
+
+### Joint-level control (experimental)
+
+| Tool | Purpose |
+|---|---|
+| `smooth_motion` | Play a recorded motion with smooth blending |
+| `move_joints` | Guarded joint trajectory to target angles |
+| `reach_point` | Right-arm reach to a point |
+| `test_grasp` | Grasp test on a temporary prop |
+| `set_led` | Set chest, eye, ear or foot LEDs |
 
 ### Cleaning
 
@@ -69,7 +109,7 @@ MCP schema.
 |---|---|
 | `plan_tasks` | Plan a route without moving |
 | `run_plan` | Execute an ordered guarded plan |
-| `stand_up` | Restore standing position after a fall |
+| `stand_up` | Stand up / get up with real motions from sitting, lying or a fall (no teleport) |
 | `stop_robot` | Latch all motion |
 | `start_task` | Start a robot motion/macro asynchronously and return a task ID |
 | `get_task_status` | Poll task state, latest motion/pose progress and final result |
@@ -116,7 +156,11 @@ the goal). Evidence:
 - `get_robot_health`
 - `robot_diagnostics`
 - `debug_view`
-- `camera`
+- `camera`: display view of the Webots window. Modes `follow` (tracks the robot, keeps it left of the
+  device overlays), `overview`, `closeup`, `target`, `human`, `demo`, `reset`, `zoom` (`zoom: "in"|"out"|factor`, optional
+  `at: [x, y, z]` keeps that point under the cursor) and `free` (ORBIT stops moving the view; the Webots
+  mouse controls pan with a right drag, rotate with a left drag and zoom with the wheel). `follow` returns
+  to tracking. Live check: `tools/live/camera_free_live.py`.
 
 ### Safety and planning
 

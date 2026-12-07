@@ -1,0 +1,23 @@
+{
+ "pattern": "full",
+ "sim": "webots",
+ "label": "after_live",
+ "rooms": {
+  "living_room": {
+   "status": "ok",
+   "message": "swept the living room (98% floor coverage; requires 90%)",
+   "wall_s": 5937.7,
+   "sim_s": 5363.4,
+   "motions": null,
+   "house_coverage": 0.352,
+   "skipped_sweep_points": 211,
+   "this_room": {
+    "reachable_cells": 422,
+    "cleaned_cells": 413,
+    "coverage": 0.9787,
+    "cleaned_m2": 16.52,
+    "missed_m2": 0.36
+   }
+  }
+ }
+}

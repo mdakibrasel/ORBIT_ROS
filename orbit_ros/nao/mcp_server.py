@@ -1,49 +1,20 @@
-"""Model Context Protocol (MCP) server for ORBIT ROS (v0.15), standard library only.
-
-    python orbit_mcp_server.py --sim world2d        # started by the AI client (Claude Desktop, VS Code, Gemini CLI, ...)
+"""Model Context Protocol (MCP) server for the ORBIT ROS NAO, standard library only.
 
 Transport: stdio, newline-delimited JSON-RPC 2.0, as the MCP specification defines it. Implemented: initialize (protocol versions
-2024-11-05 to 2025-11-25), notifications/initialized, ping, tools/list, tools/call. This is the "tools" part of MCP, which is all an AI
-client needs to drive the robot. Written without the `mcp` package on purpose: ORBIT keeps running on the standard library + numpy, and
-nothing extra has to be installed for the AI client to start the server. tests/test_mcp_server.py checks it against the official MCP
-Python SDK client when that package is installed.
+2024-11-05 to 2025-11-25), notifications/initialized, ping, tools/list, tools/call. Written without the `mcp` package on purpose,
+so nothing extra has to be installed for an AI client to start the server; tests/nao/test_mcp_server.py checks it against the
+official MCP Python SDK client when that package is installed.
 
-The robot tools are generated from the PEL tool registry (orbit_ros/pel/registry.py), and every one of them is executed by
-OrbitMcpSession.robot_call, i.e. through the registry and the safety guard (see orbit_ros/nao/mcp_bridge.py). The JSON schemas below only help
-the AI client form a call; the registry is the authority and re-checks every argument.
+The robot tools are the NAO tools of orbit_ros/nao/humanoid.py (HUMANOID_TOOLS); every call goes through the session's argument
+check, safety guard and audit log. The JSON schemas below only help the AI client form a call; the session re-checks every argument.
 """
 from __future__ import annotations
-import json, sys, threading, time, traceback, uuid
-from orbit_ros.pel.registry import REGISTRY
-from orbit_ros.nao.mcp_bridge import OrbitMcpSession, scene_list
+import json, sys, threading, time, uuid
+from orbit_ros import monitor
 from . import house
 
 SERVER_NAME = "orbit-ros"
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")     # newest first
-
-INSTRUCTIONS = """You control ORBIT, a TurtleBot3 robot in a simulated room (World2D, or Webots when the server was started with --sim webots).
-Map: grid of 1 m cells, x to the right, y up. yaw 0 = facing +x, 90 = +y, 180 = -x, 270 = -y. Turning LEFT adds 90 degrees, RIGHT subtracts.
-move_forward moves along the current heading. Objects occupy one cell; the robot cannot enter them or leave the room.
-Typical loop for a request in natural language: get_pose and describe_view (objects come with an estimated world cell), decide, then use
-move_forward / turn, or goto_cell for a target cell; check the result and observe again. Use set_no_go_cells when the person says to keep
-away from somewhere. Every robot call is checked by the ORBIT tool registry and safety guard: a call that is "rejected" (invalid) or
-"vetoed" (unsafe) did NOT move the robot; read the message and choose another action. stop_robot halts the robot; only load_scene restarts it.
-"""
-
-ROBOT_DOC = {
-    "move_forward": "Drive straight ahead along the current heading by a whole number of 1 m cells (0..12).",
-    "turn": "Turn on the spot. LEFT = counter-clockwise (+90 deg per quarter turn), RIGHT = clockwise.",
-    "clean": "Clean the cell the robot is standing on.",
-    "describe_view": "Camera: objects in view with label, image_x (-1 left edge .. +1 right edge), apparent_size, bearing_deg (left positive), "
-                     "distance_m and the estimated world cell world_xy.",
-    "get_pose": "The robot's reported pose: x, y (cell), yaw_deg (0/90/180/270), room_w, room_h.",
-    "localize": "Map-based localiser: corrects the pose estimate after odometry drift.",
-    "report": "State an answer to a question the person asked (for example how many boxes are in the room).",
-    "stop_robot": "Emergency stop. The robot refuses every motion afterwards until load_scene.",
-    "goto_cell": "Drive to map cell (x, y) on a shortest path through cells not believed blocked (many robot actions, each one checked).",
-    "cover_region": "Clean every reachable cell of one half of the room (halves relative to the heading at the start of the scene); "
-                    "avoid = cells never to enter.",
-}
 
 def _arg_schema(a) -> dict:
     d = {"description": a.doc} if a.doc else {}
@@ -60,69 +31,17 @@ def _arg_schema(a) -> dict:
         d.update(type="string")
     return d
 
-def robot_tool_def(name: str) -> dict:
-    s = REGISTRY[name]
-    schema = {"type": "object", "properties": {k: _arg_schema(a) for k, a in s.args.items()},
-              "required": [k for k, a in s.args.items() if a.required]}
-    ann = {"title": name.replace("_", " "), "readOnlyHint": s.category == "sensing", "destructiveHint": False,
-           "idempotentHint": bool(s.retry_safe), "openWorldHint": False}
-    return {"name": name, "description": ROBOT_DOC.get(name, name) + " Checked by the ORBIT registry and safety guard before it is sent.",
-            "inputSchema": schema, "annotations": ann}
-
 _RO = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
-SESSION_TOOLS = {
-    "list_scenes": ("List the rooms that load_scene can build (demo, empty, and benchmark task families task:<family>).",
-                    {"type": "object", "properties": {}}, _RO),
-    "load_scene": ("Build a room in the simulator and place the robot at its start (also the only way to restart after stop_robot). "
-                   "scene: demo | empty | task:<family>; seed, yaw (0/90/180/270), n_objects and level apply to task scenes.",
-                   {"type": "object", "properties": {"scene": {"type": "string", "default": "demo"}, "seed": {"type": "integer", "default": 0},
-                                                     "yaw": {"type": "integer", "enum": [0, 90, 180, 270], "default": 0},
-                                                     "n_objects": {"type": "integer", "minimum": 1, "maximum": 5, "default": 1},
-                                                     "level": {"type": "integer", "minimum": 1, "maximum": 4, "default": 1}}},
-                   {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": False}),
-    "get_status": ("Session status: pose, stop state, believed obstacles, no-go cells, cleaned cells, call counts, last safety veto.",
-                   {"type": "object", "properties": {}}, _RO),
-    "get_map": ("ASCII map of what the robot believes about the room (not the simulator's ground truth).", {"type": "object", "properties": {}}, _RO),
-    "set_no_go_cells": ("Declare cells the robot must never enter, e.g. around an object the person said to keep away from. The safety guard "
-                        "enforces them until the next load_scene.",
-                        {"type": "object", "properties": {"cells": {"type": "array", "items": {"type": "array", "items": {"type": "integer"},
-                                                                                              "minItems": 2, "maxItems": 2}}},
-                         "required": ["cells"]},
-                        {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}),
-    "get_capabilities": ("The robot, the simulator and every robot tool with its argument limits and preconditions (from the PEL registry).",
-                         {"type": "object", "properties": {}}, _RO),
-    "check_task": ("Evaluator score of the current task:<family> scene (uses ground truth; for checking a run, not for steering).",
-                   {"type": "object", "properties": {}}, _RO),
-}
-
 class McpServer:
-    instructions = INSTRUCTIONS
-    def __init__(self, session: OrbitMcpSession, version: str = "0"):
+    """JSON-RPC/MCP plumbing; HumanoidMcpServer supplies the tools (tool_defs, call_tool) and the instructions."""
+    instructions = ""
+
+    def __init__(self, session, version: str = "0"):
         self.s, self.version = session, version
         self.protocol = None
 
-    # ------------------------------------------------------------------------------------------------------------ tools
-    def tool_defs(self) -> list:
-        out = [robot_tool_def(t) for t in self.s.robot_tools()]
-        for name, (desc, schema, ann) in SESSION_TOOLS.items():
-            out.append({"name": name, "description": desc, "inputSchema": schema, "annotations": {"title": name.replace("_", " "), **ann}})
-        return out
-
-    def call_tool(self, name: str, args: dict):
-        """-> (payload, is_error). Robot tools go to OrbitMcpSession.robot_call and nowhere else."""
-        if name in self.s.robot_tools():
-            r = self.s.robot_call(name, args)
-            return r, r["status"] != "ok"
-        if name == "list_scenes": return scene_list(), False
-        if name == "load_scene":
-            return self.s.load_scene(str(args.get("scene", "demo")), int(args.get("seed", 0)), int(args.get("yaw", 0)),
-                                     int(args.get("n_objects", 1)), int(args.get("level", 1))), False
-        if name == "get_status": return self.s.status(), False
-        if name == "get_map": return self.s.believed_map(), False
-        if name == "set_no_go_cells": return self.s.set_no_go(args.get("cells") or []), False
-        if name == "get_capabilities": return self.s.capabilities(), False
-        if name == "check_task": return self.s.check_task(), False
-        raise KeyError(name)
+    def tool_defs(self) -> list: raise NotImplementedError
+    def call_tool(self, name: str, args: dict): raise NotImplementedError
 
     # ------------------------------------------------------------------------------------------------------------ JSON-RPC
     def handle(self, msg):
@@ -140,7 +59,8 @@ class McpServer:
         except _RpcError as e:
             return None if notification else _err(mid, e.code, e.message)
         except Exception as e:                                       # never let one bad request kill the server
-            print(traceback.format_exc(), file=sys.stderr)
+            monitor.error("mcp", f"internal error in {method}", exc=e, cause=f"{type(e).__name__}: {e}",
+                          recovery="error reply sent, server keeps serving")
             return None if notification else _err(mid, -32603, f"Internal error: {type(e).__name__}: {e}")
         if notification: return None
         return {"jsonrpc": "2.0", "id": mid, "result": result}
@@ -150,7 +70,7 @@ class McpServer:
             want = params.get("protocolVersion")
             self.protocol = want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0]
             return {"protocolVersion": self.protocol, "capabilities": {"tools": {"listChanged": False}},
-                    "serverInfo": {"name": SERVER_NAME, "title": "ORBIT ROS robot (TurtleBot3 or NAO humanoid, World2D / Webots)", "version": self.version},
+                    "serverInfo": {"name": SERVER_NAME, "title": "ORBIT ROS NAO humanoid (Webots)", "version": self.version},
                     "instructions": self.instructions}
         if method.startswith("notifications/"): return None
         if method == "ping": return {}
@@ -160,13 +80,24 @@ class McpServer:
             if not isinstance(args, dict): raise _RpcError(-32602, "arguments must be an object")
             known = {t["name"] for t in self.tool_defs()}
             if name not in known: raise _RpcError(-32602, f"Unknown tool: {name}")
+            t0 = time.perf_counter()
             try:
                 payload, is_error = self.call_tool(name, args)
             except (ValueError, TypeError) as e:
                 payload, is_error = {"status": "error", "message": str(e)}, True
             except Exception as e:                                   # simulator failure: report to the model, keep serving
-                print(traceback.format_exc(), file=sys.stderr)
+                monitor.error("tool", f"{name} raised", exc=e, cause=f"{type(e).__name__}: {e}",
+                              recovery="error result returned to the client, server keeps serving")
                 payload, is_error = {"status": "error", "message": f"{type(e).__name__}: {e}"}, True
+            dt = time.perf_counter() - t0
+            monitor.stats.count("tool_calls"); monitor.stats.timing("tool_call", dt)
+            status = payload.get("status", "error" if is_error else "ok") if isinstance(payload, dict) else "ok"
+            if is_error:
+                monitor.stats.count("tool_errors")
+                monitor.get("tool").warning("%s -> %s (%.2f s) %s", name, status, dt,
+                                            str(payload.get("message", ""))[:160] if isinstance(payload, dict) else "")
+            else:
+                monitor.get("tool").info("%s -> %s (%.2f s)", name, status, dt)
             content = []
             if isinstance(payload, dict) and payload.get("_image"):            # v0.16: camera picture for the AI client to look at
                 content.append({"type": "image", "data": payload["_image"], "mimeType": payload.get("_mime", "image/png")})
@@ -221,8 +152,12 @@ HUMANOID_INSTRUCTIONS = """You control a NAO humanoid robot (0.58 m tall, walks 
 Use go_to_room/go_to_object for destinations; these plan guarded routes. Coordinates are metres (x east, y north); yaw 0 faces +x,
 90 faces +y. Every motion is checked against walls, furniture and no-go zones; rejected/vetoed means no motion occurred. If fallen,
 call stand_up. stop_robot requires load_scene to resume.
-Use clean(mode="vacuum"|"mop") to select the visible attachment; cleaning mode persists until changed or scene reload. Use verify_cleaning
-to check brush placement and estimated coverage, verify_task for task completion. Coverage is simulated, not sensed dirt.
+Choose tools based on the user's actual intent: clean_house for cleaning the house, patrol_rooms for patrolling it, and detect_objects
+for identifying an object in the top-camera image. Do not clean, vacuum or mop for a patrol, navigation or identification request.
+Only use cleaning actions when the user requested cleaning; the selected cleaning mode persists but its attachment is visible only during
+cleaning. Use verify_cleaning to check brush placement and estimated coverage, verify_task for task completion. Coverage is simulated, not sensed dirt.
+For object identification, report image detections as uncertain predictions, not facts. If there are multiple possible objects, ask which one;
+if none is detected or image detection is unavailable, say so. Do not substitute map-estimated objects for image recognition.
 For multiple destinations/actions, call run_plan once; preserve the user's order only when specified. Prefer one relevant tool call at a time,
 avoid redundant status reads, and keep replies concise. Consult house_info/describe_view/scan_obstacles only when needed; memory is advisory,
 while live pose/sensors and the safety guard take precedence. greet waves without speech; join_tv_watching approaches the sofa safely.
@@ -236,6 +171,15 @@ For long-running movement, cleaning or natural-language planning, use start_task
 arguments, then poll get_task_status. Do not start a second task while one is active. cancel_task or stop_robot requests a stop at the
 next safe motion boundary; the current motion may finish first.
 After cancellation, call resume_task to clear the stop latch; the cancelled task is not replayed automatically.
+resume_task with continue_plan=true also continues a cancelled or interrupted execute_plan/plan_and_execute run from its first
+unfinished step (completed steps are not repeated; the remaining steps are re-checked against the live state first).
+Experimental smooth_motion, move_joints and reach_point are simulation-only, require explicit user intent and experimental=true, and do not
+guarantee balance, arm clearance or collision avoidance. Do not use them as a substitute for normal guarded navigation.
+reach_point only moves the right hand to a world coordinate; it does not identify, grasp, or carry an object.
+When reaching near the TV remote, pass protect_object="TV remote" to stop on robot contact or remote displacement.
+transfer_chocolate_box is experimental and requires Webots plus experimental=true. Use it only for an explicitly requested table-to-table transfer; it verifies camera identification, opposing finger contact, lift, carry and supported release, and refuses unsafe or unreachable poses.
+A transferred box stays where it was placed; nothing moves it back automatically. return_chocolate_box (experimental=true) only on an explicit request to put a box back: it reads the original position from object memory and refuses if that spot is occupied. object_locations shows measured vs remembered box positions and each table's free slots.
+For cleaning use clean_room/clean_house (systematic row coverage; pattern="full" adds a gap-fill pass for edges, corners and spaces beside furniture); for fetching or carrying objects use the point-to-point tools, never the cleaning sweep.
 If Webots connection recovery is required, do not retry the interrupted action. A fresh MCP process attaches at the current pose in
 motion-lock mode; call load_scene only after explaining that it resets the robot to the selected room entry.
 """
@@ -256,24 +200,39 @@ HUMANOID_DOC = {
     "go_to": "Walk to the point (x, y) in metres of the house: plans a path around walls and furniture, then walks it one checked motion at a time.",
     "go_to_room": "Synchronous: walk into a room of the house (living_room, kitchen, bedroom, bathroom) along a planned path through the doorways. For long routes, use start_task with tool='go_to_room' and poll get_task_status; direct calls may exceed the MCP client timeout.",
     "go_to_object": "Walk next to a named house item (e.g. fridge, sofa, bed) and turn to face it.",
+    "visit_tables": "Walk to the numbered tables in the given order, e.g. route=[1, 3, 1, 4, 1, 2, 1]; any order and repeats are allowed. Each leg is a guarded walk; stops at the first leg that fails and reports completed legs.",
+    "go_to_table": "Walk naturally, without teleporting, to the numbered table and face it. Set from_table to walk there first if needed; the route uses guarded navigation.",
+    "choose_box_colour": "Use the NAO top-camera image to detect a chocolate box by colour, then associate it with a visible numbered table. Optionally require a specific table. This identifies the box but does not grasp or pick it up; move or turn to bring the table into view first.",
     "turn_to_object": "Turn in place to face a named house item without walking to it.",
     "look_at_point": "Turn in place to face an exact house coordinate (x, y), within house bounds.",
     "room_snapshot": "Safely navigate to a room and return live pose, visible items and obstacle scan.",
-    "search_visible_object": "Search the current camera view for a named object, or list every visible object.",
+    "search_visible_object": "Search the map-estimated current view for a named object, or list visible mapped objects; not image recognition.",
     "safe_home": "Return to the session start position through a guarded collision-free path.",
     "motion_stop_status": "Report whether motion is stopped, the robot is fallen, and the last safety veto.",
     "look_around": "Turn in place through a full circle and report every house item seen at any heading (one describe_view only covers a 61 degree cone). Returns to the starting heading; does not walk.",
     "wave": "Wave a hand (HandWave motion).",
+    "smooth_motion": "Experimental Webots-only playback of one existing motion with minimum-jerk interpolation. Requires explicit consent; can fall and does not guarantee balance. No kinematic fallback is used.",
+    "move_joints": "Experimental Webots-only minimum-jerk joint targets in radians. Each joint change is limited to 0.35 rad; motor limits and velocity are checked. Requires clearance and explicit consent; balance and collisions are not guaranteed.",
+    "reach_point": "Experimental Webots-only right-hand reach to world coordinates in metres, with wrist feedback. Optionally protect the TV remote by stopping on contact or displacement. Requires explicit consent and clear space; it does not grasp objects or guarantee balance or collision avoidance.",
+    "test_grasp": "Experimental Webots-only right-hand physics test with a temporary floor-supported prop. Checks finger contact and lift, then removes the prop. Requires explicit consent and clear space; it does not grasp household objects.",
+    "transfer_chocolate_box": "Experimental Webots-only task for any numbered table: visually identify the requested colour on from_table, physically grasp it with the NAO right hand, walk while holding it, and place it at a clear position on to_table. Requires explicit consent and rejects unreachable or obstructed manipulation poses.",
     "greet": "Greet the person with the NAO's supported hand-wave motion (no spoken audio).",
     "join_tv_watching": "Safely navigate to a clear place beside the sofa and turn toward the television.",
     "get_pose": "Position x, y (m), heading yaw_deg, the room the robot is in, and whether it has fallen.",
-    "describe_view": "House items in front of the robot (61 degree view, 5 m, walls hide what is behind them): label, bearing_deg (left positive), distance_m, x, y, room.",
+    "get_joint_positions": "Read the 38 simulated hand, arm and leg joint sensors and motor limits in radians. Available only in Webots.",
+    "describe_view": "Map-estimated house items in front of the robot (61 degree view, 5 m, walls hide what is behind them); not image recognition.",
     "look": "The picture from the NAO's top camera (Webots only), so you can see the scene yourself.",
-    "stand_up": "Put the robot back on its feet at the same place after a fall (simulator reset).",
+    "detect_objects": "Detect common objects in the actual NAO top-camera image using optional local YOLO. Returns image bounding boxes and confidence; does not move the robot or change the safety map.",
+    "set_led": "Set one NAO LED: RGB devices accept 0xRRGGBB as an integer, ears accept blue brightness 0..255. This does not move the robot.",
+    "stand_up": "Stand up / get up with real motions from sitting, lying down or a fall (face down: StandUpFromFront; on the back: sit up, then stand). Already standing: no motion.",
+    "dance": "Dance: a 12 s routine with coordinated arms, head, knee bounces and hip sway, both feet planted; balance-monitored, ends standing where it started.",
+    "tai_chi": "Perform tai chi: Cyberbotics' 50 s recorded whole-body tai chi, played as one continuous slow motion with balance monitoring; ends standing.",
+    "sit_down": "Sit down into NAO's crouch/rest posture (knees fully bent, balance-checked). Walking and other standing actions are refused until stand_up.",
+    "lie_down": "EXPERIMENTAL (experimental=true): lie down on the back (crouches first if standing). Getting up from the back is not verified: stand_up may fail and report the robot still lying.",
     "stop_robot": "Emergency stop: every motion is refused until load_scene.",
-    "clean": "Use the Webots floor attachment for one pass. mode selects the visible vacuum or mop head; the selection persists until changed or the scene reloads.",
+    "clean": "Use the Webots floor attachment for one pass. mode selects vacuum or mop; the head is visible only during cleaning, while the selection persists until changed or the scene reloads.",
     "clean_room": "Navigate safely to the selected room, sweep with the selected floor attachment and report measured coverage. pattern quick or full; mode optionally selects vacuum or mop.",
-    "clean_house": "Sweep every room with the selected floor attachment (pattern quick = rows 1 m apart, full = 0.34 m apart), replanning around obstacles; reports floor coverage. mode optionally selects vacuum or mop.",
+    "clean_house": "Sweep every room with the selected floor attachment (pattern quick = rows 1 m apart, full = 0.34 m apart), replanning around obstacles; if measured coverage is short, add offset rows in that room. Reports floor coverage. mode optionally selects vacuum or mop.",
     "clean_corners": "Clean every corner of one room or of the whole house (room = all): walks diagonally into each reachable corner and uses the selected floor attachment. Lists corners blocked by furniture.",
     "clean_direction": "Clean while moving with the selected floor attachment: direction forward, backward, left or right (left/right are side steps), steps 1..6 (backward 1..3); mode optionally selects vacuum or mop.",
     "scan_obstacles": "Distances to the nearest wall, furniture or bumped obstacle at five bearings (left positive) plus the live sonar reading ahead and any unmapped obstacles the sonar found.",
@@ -281,10 +240,15 @@ HUMANOID_DOC = {
     "motion_accuracy": "Measured turn error and walking heading drift of all motions so far, with pass/fail against the tolerances.",
     "verify_cleaning": "Check the brush position against where it should be and report the share of each room's free floor the brush has covered.",
     "verify_task": "Independently check the last task: robot upright, at its goal (within 0.45 m), rooms covered, brush in place.",
+    "recover_missing_boxes": "Experimental Webots-only task: check one table for boxes missing from it (measured position of each box + the robot's own camera picture of the table must agree), then fetch each confirmed missing box from the table it really stands on and put it back on its original position (or the nearest free slot there). Moves nothing else; memory is updated only after the placement is measured. Only on an explicit user request.",
+    "return_chocolate_box": "Experimental Webots-only task: carry the chosen box back to the exact position it was first seen at, read from the robot's object memory. Refuses when that position is occupied; never displaces another object. Only on an explicit user request.",
+    "object_locations": "List every chocolate box's measured position (table, x, y, held) next to its remembered original, previous and current position, plus each table's occupied positions and free slots.",
     "clean_status": "Report cleaning mode, paused state, rooms visited and cleaning progress.",
     "pause_cleaning": "Pause the cleaning job without moving the robot.",
     "resume_cleaning": "Resume a paused cleaning job.",
     "return_to_start": "Return to the room entry point where the current scene started.",
+    "dock_status": "Home dock state: charging, full or undocked, the battery level (simulated, charged only while the measured pose is on the station ring), whether the robot is docked and how long it has been idle.",
+    "go_to_station": "Walk to the NAO home station (living room, against the east wall) on a guarded path and park on its ring facing into the room, ready for the next command. Never teleports.",
     "tour_house": "Visit each of the four rooms in sequence using guarded paths. finish=start returns to the session start point; finish=stay leaves the NAO in the last room.",
     "plan_tasks": "Plan several targets without moving: " + PLAN_DOC,
     "run_plan": "Plan several targets, then run them in order and check each step's completion condition: " + PLAN_DOC,
@@ -295,17 +259,32 @@ def humanoid_tool_def(name):
     s = HUMANOID_TOOLS[name]
     props = {}
     for k, a in s.args.items():
-        props[k] = {"type": "number", "description": a.doc} if name in ("go_to", "look_at_point") else _arg_schema(a)
+        props[k] = {"type": "number", "description": a.doc} if name in ("go_to", "look_at_point", "reach_point") and k in ("x", "y", "z") else _arg_schema(a)
         if name == "patrol_rooms" and k == "rooms":
             room_enum = {"type": "string", "enum": sorted(house.ROOMS)}
             props[k] = {"description": a.doc, "oneOf": [room_enum, {"type": "array", "items": room_enum, "minItems": 1, "maxItems": 4}]}
+        if name == "move_joints" and k == "targets":
+            from orbit_ros.nao.humanoid import JOINT_NAMES
+            props[k] = {"type": "object", "minProperties": 1, "additionalProperties": False,
+                        "properties": {joint: {"type": "number"} for joint in JOINT_NAMES},
+                        "description": a.doc}
+        if name == "move_joints" and k == "duration_s":
+            props[k] = {"type": "number", "minimum": 1, "maximum": 10, "description": a.doc}
+        if k == "route" and name == "visit_tables":
+            props[k] = {"type": "array", "minItems": 1, "maxItems": 20, "description": a.doc,
+                        "items": {"type": "integer", "minimum": 1, "maximum": len(house.TABLES)}}
         if k == "steps" and name in ("plan_tasks", "run_plan"): props[k] = {"type": "array", "minItems": 1, "maxItems": 12, "description": PLAN_STEPS_DOC, "items": {
             "type": "object", "additionalProperties": False, "properties": {
                 "room": {"type": "string", "enum": sorted(house.ROOMS)}, "object": {"type": "string", "description": "furniture name, see house_info"},
                 "x": {"type": "number"}, "y": {"type": "number"}, "do": {"type": "string", "enum": ["visit", "clean", "wave"], "default": "visit"}}}}
     ann = {"title": name.replace("_", " "), "readOnlyHint": s.category == "sensing", "destructiveHint": False,
            "idempotentHint": bool(s.retry_safe), "openWorldHint": False}
-    return {"name": name, "description": HUMANOID_DOC[name] + " Checked by the ORBIT argument check and humanoid safety guard.",
+    suffix = (" Experimental Webots transfer; motion is guarded and box placement is physically verified."
+              if name in ("transfer_chocolate_box", "return_chocolate_box", "recover_missing_boxes") else
+              " Experimental joint motion is not checked for balance or arm collisions."
+              if name in ("move_joints", "smooth_motion", "reach_point", "test_grasp") else
+              " Checked by the ORBIT argument check and humanoid safety guard.")
+    return {"name": name, "description": HUMANOID_DOC[name] + suffix,
             "inputSchema": {"type": "object", "properties": props, "required": [k for k, a in s.args.items() if a.required]}, "annotations": ann}
 
 H_SESSION_TOOLS = {
@@ -322,7 +301,7 @@ H_SESSION_TOOLS = {
                         "required": ["x", "y"]}, {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}),
     "get_capabilities": ("The robot, its tools with argument limits, and the rooms.", {"type": "object", "properties": {}}, _RO),
     "connection_status": ("Transport and simulator health (read-only, never moves the robot): which backend is live, whether the Webots "
-                          "extern controller is actually connected on tcp://127.0.0.1:1235, the robot's ready/stopped state, pose when live, "
+                          "extern controller is actually connected, on which controller URL and port, the robot's ready/stopped state, pose when live, "
                           "and whether a fresh MCP process is required after connection loss.",
                           {"type": "object", "properties": {}}, _RO),
     "system_diagnostics": ("Unified non-moving system health: direct socket, controller state, pose, stop/fall state, safety veto, "
@@ -358,8 +337,10 @@ H_SESSION_TOOLS = {
     "cancel_task": ("Request cancellation of the active asynchronous task at the next safe motion boundary, latch motion, and save resumable state.",
                     {"type": "object", "properties": {}},
                     {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": False}),
-    "resume_task": ("Clear the stop latch after cancellation. The cancelled task is not replayed automatically.",
-                    {"type": "object", "properties": {}},
+    "resume_task": ("Clear the stop latch after cancellation. With continue_plan=true, also continue the last cancelled or "
+                    "interrupted guarded plan from its first unfinished step (asynchronously; poll get_task_status).",
+                    {"type": "object", "properties": {"continue_plan": {"type": "boolean", "default": False,
+                                                       "description": "Continue the interrupted plan; completed steps are not repeated."}}},
                     {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}),
     "capture_evidence": ("Save timestamped evidence and a genuine Webots screenshot linked to an experiment ID and optional LLM provider/model.",
                          {"type": "object", "properties": {
@@ -381,7 +362,7 @@ H_SESSION_TOOLS = {
     "human_await": ("Stop safely and enter a bounded human-wait state without accepting motion calls.",
                     {"type": "object", "properties": {"timeout_seconds": {"type": "number", "minimum": 1, "maximum": 120, "default": 10}}},
                     {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": False}),
-    "benchmark_compare": ("Compare timestamped live benchmark summary JSON files and return aggregate success, goal-conditioned success, SPL and collision metrics.",
+    "benchmark_compare": ("Compare benchmark summary JSON files or directories containing them and return aggregate success, goal-conditioned success, SPL and collision metrics.",
                           {"type": "object", "properties": {"paths": {"type": "array", "items": {"type": "string"}}}},
                           {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}),
     "task_certificate": ("Create a timestamped JSON certificate for the last verified task, including pose, verification checks and motion accuracy.",
@@ -408,14 +389,18 @@ H_SESSION_TOOLS = {
                    {"type": "object", "properties": {}}, _RO),
     "camera": ("Adaptive display camera for the live Webots view (DISPLAY ONLY: never moves the robot, never calls the LLM, never changes "
                "memory). Choose a framing mode and optionally dolly the view. mode: overview (angled bird's-eye of the whole house) | "
-               "follow (keep the walking robot centred) | closeup (tight shot of the NAO) | target (frame the robot and a point x,y together) "
+               "follow (default after load_scene: task-aware tracking from inside the robot's room, behind it looking along its heading while it "
+               "walks, beside it framing the hand, box and table while it works; smooth, tilt-limited) | closeup (tight shot of the NAO) | target (frame the robot and a point x,y together) "
                "| human (frame the animated human actor if present) | demo (follow for a walkthrough) | reset (restore the saved overview). "
-               "zoom: 'in', 'out' or a positive number to dolly closer/further (clamped). For mode 'target' pass target:[x,y]. "
+               "zoom: 'in', 'out' or a positive number to dolly closer/further (clamped; while following it scales the tracking distance "
+               "0.6-1.8x). at:[x,y] or [x,y,z] zooms toward that point and keeps it where it is in the image (view direction unchanged). "
+               "For mode 'target' pass target:[x,y]. "
                "In --sim fake or without a Webots viewpoint this is a safe no-op (available:false).",
                {"type": "object", "properties": {
-                   "mode": {"type": "string", "enum": ["overview", "follow", "closeup", "target", "human", "demo", "reset", "zoom"], "default": "overview"},
+                   "mode": {"type": "string", "enum": ["overview", "follow", "closeup", "target", "human", "demo", "reset", "free", "zoom"], "description": "omit with zoom to keep the current framing; otherwise overview. free: ORBIT stops moving the view so the Webots mouse navigation (drag, pan, wheel) has it, until another mode is chosen"},
                    "zoom": {"description": "dolly amount: 'in', 'out' or a positive number", "oneOf": [{"type": "string", "enum": ["in", "out"]}, {"type": "number", "exclusiveMinimum": 0}]},
-                   "target": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "[x, y] for mode 'target'"}}},
+                   "target": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "[x, y] for mode 'target'"},
+                   "at": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3, "description": "[x, y] or [x, y, z]: zoom toward this point, keeping it in place on screen"}}},
                _RO),
     "validate_plan": ("Statically validate a plan JSON (tools, args, dependencies, preconditions) WITHOUT moving the robot. Returns the list "
                       "of issues (empty = admissible). A plan with feasible:false and a refusal_reason is valid (an explicit refusal).",
@@ -483,6 +468,10 @@ class HumanoidMcpServer(McpServer):
         self._active_task_id = None
         self._latest_task_id = None
         self._metatool_config = metatool_config
+        try:                                   # the station monitor lists exactly the tools this server offers
+            session.mcp_tool_names = [d["name"] for d in self.tool_defs()]
+        except Exception:
+            pass
 
     def tool_defs(self) -> list:
         out = [humanoid_tool_def(t) for t in self.s.robot_tools()]
@@ -491,6 +480,10 @@ class HumanoidMcpServer(McpServer):
         return out
 
     def serve(self, rfile, wfile):
+        try:
+            self.s.nao
+        except (RuntimeError, OSError, ConnectionError, ImportError) as exc:
+            print(f"[orbit-mcp] command eye LEDs could not be initialized yet: {exc}", file=sys.stderr)
         try:
             return super().serve(rfile, wfile)
         finally:
@@ -555,12 +548,14 @@ class HumanoidMcpServer(McpServer):
                 task["progress"] = {"phase": "cancel_requested" if task["cancel_requested"] else
                                     "planning" if name == "plan_and_execute" else "running",
                                     "motions_completed": self.s.motions}
-            if name in self.s.robot_tools():
-                result, is_error = self._execute_robot_tool(name, args)
-            else:
-                result, is_error = self._metatool(name, args)
+            def execute():
+                if name in self.s.robot_tools():
+                    return self._execute_robot_tool(name, args)
+                return self._metatool(name, args)
+            result, is_error = self.s.command_activity(execute)
         except Exception as exc:
-            print(traceback.format_exc(), file=sys.stderr)
+            monitor.error("task", f"background task {name} failed", exc=exc, cause=f"{type(exc).__name__}: {exc}",
+                          recovery="task marked as error")
             result = {"status": "error", "message": f"{type(exc).__name__}: {exc}"}
             is_error = True
         finally:
@@ -640,6 +635,29 @@ class HumanoidMcpServer(McpServer):
         return {"status": "accepted", "task_id": task_id, "tool": name,
                 "message": "task started; poll get_task_status for progress and completion"}, False
 
+    def _resume(self, continue_plan):
+        """resume_task: clear the latch; optionally continue the interrupted plan saved in the executor scratchpad."""
+        snapshot = None
+        if continue_plan:
+            import os
+            from orbit_ros.metatool import scratchpad
+            log = getattr(self.s, "log_path", None)
+            path = (self._metatool_config.scratchpad_path if self._metatool_config and self._metatool_config.scratchpad_path
+                    else os.path.join(os.path.dirname(log), "scratchpad_latest.json") if log else None)
+            snapshot = scratchpad.resumable(scratchpad.load(path)) if path else None
+            if snapshot is None:
+                return {"status": "rejected", "message": "no cancelled or interrupted plan to continue"}, True
+        r = self.s.resume_task()
+        if snapshot is None:
+            return r, r["status"] != "ok"
+        if r["status"] != "ok" and self.s.stopped:
+            return r, True
+        started, err = self._start_async_task({"tool": "execute_plan",
+                                               "arguments": {"plan": snapshot["plan"], "results": snapshot["results"],
+                                                             "instruction": snapshot["instruction"], "resume": True}})
+        started["resumed_steps"] = [st["id"] for st in snapshot["plan"]["steps"] if st["status"] not in ("done", "skipped")]
+        return started, err
+
     def _cancel_async_task(self):
         with self._task_lock:
             task_id = self._active_task_id
@@ -682,6 +700,30 @@ class HumanoidMcpServer(McpServer):
         return self._manifest_reason
 
     def call_tool(self, name, args):
+        dock = getattr(self.s, "dock", None)
+        if dock is None or name in ("start_task", "get_task_status", "cancel_task"):
+            return self._call_tool_led(name, args)
+        token = dock.before_call(name, moves=self._is_active_command(name, args), args=args)
+        try:
+            return self._call_tool_led(name, args)
+        finally:
+            dock.after_call(token)
+
+    def _call_tool_led(self, name, args):
+        if self._is_active_command(name, args):
+            return self.s.command_activity(lambda: self._call_tool(name, args))
+        return self._call_tool(name, args)
+
+    def _is_active_command(self, name, args):
+        from orbit_ros.nao.humanoid import HUMANOID_TOOLS
+        tool = HUMANOID_TOOLS.get(name)
+        if tool is not None and tool.category in ("motion", "macro", "effector", "safety"):
+            return True
+        if name in ("load_scene", "follow_object", "safe_patrol", "execute_plan", "plan_and_execute"):
+            return True
+        return name == "coordinate_agents" and args.get("execute") is True
+
+    def _call_tool(self, name, args):
         if name == "start_task":
             return self._start_async_task(args)
         if name == "get_task_status":
@@ -733,8 +775,7 @@ class HumanoidMcpServer(McpServer):
             return r, r["status"] != "ok"
         if name == "speak_status": return self.s.speak_status(str(args.get("language", "en"))), False
         if name == "resume_task":
-            r = self.s.resume_task()
-            return r, r["status"] != "ok"
+            return self._resume(bool(args.get("continue_plan", False)))
         if name == "capture_evidence":
             r = self.s.capture_evidence(
                 str(args.get("label", "live-evidence")),
@@ -803,7 +844,8 @@ class HumanoidMcpServer(McpServer):
             return r, r.get("status") == "error"
         if name == "debug_view": return self.s.debug_view(), False
         if name == "camera":
-            r = self.s.camera(mode=args.get("mode", "overview"), zoom=args.get("zoom"), target=args.get("target"))
+            mode = args.get("mode") or ("zoom" if args.get("zoom") is not None else "overview")   # zoom alone keeps the current framing
+            r = self.s.camera(mode=mode, zoom=args.get("zoom"), target=args.get("target"), at=args.get("at"))
             return r, r.get("status") == "error"
         if name in ("validate_plan", "preview_task", "execute_plan", "plan_and_execute"):
             return self._metatool(name, args)
@@ -851,6 +893,10 @@ class HumanoidMcpServer(McpServer):
             result = agent.preview(instruction)
             if dining: result["note"] = DINING_NOTE
             return result, result["status"] == "error"
+        if name == "execute_plan" and args.get("resume"):
+            rr = agent.resume({"plan": args.get("plan"), "results": args.get("results"),
+                               "instruction": args.get("instruction", "")})
+            return {"status": "ok" if rr.success else rr.status, "result": _runresult_dict(rr)}, not rr.success
         if name == "execute_plan":
             plan = Plan.from_dict(args.get("plan") or {})
             issues = validate(plan, HUMANOID_TOOLS, mspec.facts(self.s))

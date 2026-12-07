@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T007_turn_to_object",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T121850Z",
+ "simulation_time_s": 298.34,
+ "robot_pose": {
+  "x": 1.513,
+  "y": 6.953,
+  "yaw_deg": 48.1,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "turned to face sink",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.267,
+  7.361,
+  1.4
+ ],
+ "look_at": [
+  1.514,
+  6.953,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 13.1,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

@@ -1,6 +1,44 @@
 # Changelog
 
 ## Unreleased
+- NAO-only cleanup: removed the World2D/TurtleBot benchmark (`orbit_ros/benchmark2d`), the PEL package (`orbit_ros/pel`; pricing is now
+  `orbit_ros/pricing.py`, the tool-argument types `orbit_ros/nao/toolspec.py`), `orbit_ros/nao/mcp_bridge.py`, `tools/legacy`, `examples/`,
+  `preflight_llm.py` (use `tools/llm_check.py`), their tests, configs and docs. `orbit_mcp_server.py --robot` accepts only `nao`.
+- Terminal and file monitoring (`orbit_ros/monitor.py`), a five-status test report (`orbit_ros/test_report.py`), LLM token and quota
+  tracking (`orbit_ros/quota.py`, `python -m orbit_ros.quota`), port selection with fallback and discovery (`orbit_ros/ports.py`).
+- 3D-view zoom: the user's own zoom/pan is respected while tracking, `camera(zoom, at=[x, y, z])` zooms toward a point and keeps it under
+  the cursor, a zoom without a mode keeps the current framing (fix log #56-#58).
+- Display camera: the tracked robot is centred in the part of the view left of the device overlays (#61); `camera {mode: "free"}`
+  hands the view to the Webots mouse controls (right drag pan, left drag rotate, wheel zoom) and ORBIT stops moving it, also
+  across commands and `load_scene`; `follow` resumes tracking (#62). Live check `tools/live/camera_free_live.py`.
+- Several API keys per provider (`GROQ_API_KEY`, `_2` ... `_9`, `orbit_ros/keyring.py`) with automatic failover on a rejected key,
+  an exhausted daily quota (all keys of the same account rest), a rate limit or a provider error; usage and limits are stored
+  per key and every key change is logged (#63). `tools/llm_check.py --all-keys` and `--failover` check them.
+- Monitoring: the quota alarm names the key and the other configured keys; the start-up quota list shows only configured keys;
+  planner LLM calls and key changes are counted in the run summary (#64).
+- `orbit_webots.py start --port N` no longer returns or replaces an ORBIT Webots running on another port (#65).
+- World file loads without errors or warnings: the unsupported `solid` field is no longer written into IndexedFaceSets
+  (frying pan, dock rings; geometry unchanged) and the six fill lights use quadratic attenuation fitted to their former
+  look (#67, #68). `tools/webots_console_log.py` records Webots' own console output while the world loads.
+- `tools/cost_table.py` builds the report's cost table from the cost-experiment folders.
+- **Default controller port is now 21235** (was 1235, which lies in this machine's dynamic port range 1024-15000; Webots
+  silently moves to the next port when another program listens on the one asked for). The launchers check the port Webots
+  really listens on and restart on a free one if it moved; `port_risk` warns about a risky configured port; the experiment
+  runners use `orbit_webots.start`; `uses_port_1240` was removed from `connection_status`. A session whose Webots closed
+  now reports RESTART_REQUIRED instead of hanging (#69-#71). Live check `tools/live/port_isolation_live.py` (27/27),
+  occupation study `tools/live/port_collision_live.py`. Set `WEBOTS_CONTROLLER_URL` or `ORBIT_WEBOTS_PORT` only to override.
+- Lighting: the bedroom and bathroom fill lights sat 0.35 m above the ceiling lights and washed out their shadows; removed,
+  ceiling intensities raised (bedroom shadow depth 0.193 -> 0.411, bathroom ~0 -> 0.318; `tools/live/shadow_probe_live.py`, #72).
+- Charging dock redesigned (gunmetal base, three angled modules, segmented RGB arc rings, black contact disc with gold pins);
+  the RGB glows in every state, including standby and before a session connects; the NAO chest LED glows cyan when idle (#73).
+- Station dashboard (#74, #75): the monitor keeps its original size (0.40 x 0.25 m, 512 x 320 px; #74 had enlarged it, #75
+  restored it; the layout is drawn at 768 x 480 and reduced 1.5x) and shows a robot operations dashboard built only from real state: battery and charging, dock link heartbeat, the MCP server's tools, the
+  command with its arguments, elapsed time and measured progress, the returned result and message, and the latest full test
+  run with the tests naming the tool (`orbit_ros/nao/regression.py`). Faults are shown only when measured (robot fallen, dock
+  service exception, no update from the session while simulated time runs); a clean shutdown shows "session closed".
+  Live check `tools/live/dashboard_live.py` (15/15 on the restored screen, `dashboard_20261207T191957Z`).
+- Home dock: the station no longer shows `task_received` while the robot is idle (#55); the MCP server says plainly when the dock service is
+  off (`ORBIT_HOME_DOCK=0`).
 - Reorganized the repository layout. The live NAO stack moved to `orbit_ros/nao/` (`humanoid`, `house`, `mcp_server`, `mcp_bridge`, `nao_memory`,
   `viewpoint`, `room_requests`, `robot_agents`, `evidence`, `experiment_manifest`, `screenshot`, `sim_select`, `webots_env`); the legacy 2D benchmark
   and research modules moved to `orbit_ros/benchmark2d/`; `pel/`, `metatool/`, `env_config.py` and `llm.py` are unchanged. Imports change from

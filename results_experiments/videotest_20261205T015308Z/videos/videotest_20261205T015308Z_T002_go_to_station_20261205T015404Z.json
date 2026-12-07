@@ -1,0 +1,11 @@
+{
+ "path": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\results_experiments\\videotest_20261205T015308Z\\videos\\videotest_20261205T015308Z_T002_go_to_station_20261205T015404Z.mp4",
+ "task_id": "T002_go_to_station",
+ "sim_start_s": 6520.56,
+ "timestamp_utc": "20261205T015404Z",
+ "status_of_task": "ok",
+ "sim_end_s": 6608.52,
+ "written": true,
+ "bytes": 52975534,
+ "source": "Webots Supervisor.movieStartRecording (unedited)"
+}

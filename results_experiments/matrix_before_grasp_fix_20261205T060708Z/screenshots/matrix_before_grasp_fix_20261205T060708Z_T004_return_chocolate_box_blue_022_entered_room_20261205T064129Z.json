@@ -1,0 +1,39 @@
+{
+ "experiment_id": "matrix_before_grasp_fix_20261205T060708Z",
+ "task_id": "T004_return_chocolate_box_blue",
+ "stage": "entered_room",
+ "timestamp_utc": "20261205T064129Z",
+ "simulation_time_s": 1604.44,
+ "robot_pose": {
+  "x": 5.912,
+  "y": 6.402,
+  "yaw_deg": 181.8,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "room kitchen",
+ "table": null,
+ "focus": [
+  5.909,
+  6.398
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  4.468,
+  5.32,
+  1.4
+ ],
+ "look_at": [
+  5.909,
+  6.398,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 216.8,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

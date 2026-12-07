@@ -4,7 +4,7 @@ import json, math, os, subprocess, sys, tempfile, threading, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 from unittest import mock
-from orbit_ros.nao.humanoid import (HUMANOID_TOOLS, REACH, FakeNao, HumanoidGuard, HumanoidSession, WebotsNao, validate_humanoid_call)
+from orbit_ros.nao.humanoid import (HUMANOID_TOOLS, JOINT_NAMES, REACH, SWEEP_SPACING, FakeNao, HumanoidGuard, HumanoidSession, WebotsNao, validate_humanoid_call)
 from orbit_ros.nao.mcp_server import HumanoidMcpServer
 from orbit_ros.nao import house
 
@@ -57,19 +57,532 @@ class TestHouse(unittest.TestCase):
         self.assertNotIn("nan", shipped.lower().replace("nao", "").replace("ornament", ""))
         for part in (text, shipped):
             self.assertIn('controller "<extern>"', part); self.assertIn("DEF ORBIT_VIEW Viewpoint", part)
-            self.assertIn(f"position {house.W / 2:.3f} {house.H / 2:.3f} 30.000", part)
+            self.assertIn(f"position {house.W / 2:.3f} {house.H / 2:.3f} 24.000", part)
             self.assertEqual(part.count("Nao {"), 1)
             self.assertNotIn("ResidentSitting", part)
             self.assertIn('EXTERNPROTO "../protos/CleaningBrush.proto"', part)
             self.assertIn('EXTERNPROTO "../protos/OrbitPBRMaterial.proto"', part)
             self.assertIn("OrbitPBRMaterial {", part)
             self.assertNotIn('name "resident_', part)
-            self.assertIn('mode "vacuum"', part)
+            self.assertIn('mode "off"', part)
             self.assertIn('DEF NAO_CLEANING_BRUSH CleaningBrush', part)
             for k, it in enumerate(house.ITEMS): self.assertIn(f'name "{it["label"].replace(" ", "_")}_{k}"', part)
-            for p in {it["proto"] for it in house.ITEMS if it["proto"]}: self.assertIn(f'EXTERNPROTO "{house.PROTOS[p]}"', part)
+            for number, _, _, _ in house.TABLES: self.assertIn(f"DEF TABLE_NUMBER_{number} Pose", part)
+            for p in {it["proto"] for it in house.ITEMS if it["proto"] and it["proto"] not in house.MODELLED}:
+                self.assertIn(f'EXTERNPROTO "{house.PROTOS[p]}"', part)
+            self.assertIn('name "frying_pan_', part); self.assertNotIn("Cookware {", part)      # the modelled pan, not the pot
         with open(os.path.join(ROOT, "webots", "protos", "OrbitPBRMaterial.proto"), encoding="utf-8") as f:
-            self.assertIn("field SFFloat normalMapFactor 0.25", f.read())
+            self.assertIn("field SFFloat normalMapFactor 0.2", f.read())
+
+    def test_house_lighting_is_warm_even_and_shadow_casting(self):
+        from collections import Counter
+        self.assertEqual(Counter(house.room_of(x, y) for x, y, _, _ in house.LIGHTS),
+                         Counter(house.ROOMS.keys()))
+        for _, _, color, intensity in house.LIGHTS:
+            red, green, blue = map(float, color.split())
+            self.assertGreaterEqual(intensity, 6.0)
+            self.assertGreater(red, green)
+            self.assertGreater(green, blue)
+        # no shadowless fill may hang near a ceiling light: it fills in exactly that light's shadows and overexposes the
+        # bulb (bedroom/bathroom before 6 Dec 2026, fix log #72)
+        import math
+        for fx, fy, _, _ in house.FILL_LIGHTS:
+            for lx, ly, _, _ in house.LIGHTS:
+                self.assertGreaterEqual(math.hypot(fx - lx, fy - ly), 1.0, (fx, fy, lx, ly))
+
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import make_house_world
+        with open(make_house_world.OUT, encoding="utf-8") as f:
+            shipped = f.read()
+        for world in (make_house_world.house_world(), shipped):
+            ceiling_lights = [line for line in world.splitlines() if line.startswith("CeilingLight {")]
+            self.assertEqual(len(ceiling_lights), len(house.ROOMS))
+            for line in ceiling_lights:
+                self.assertGreaterEqual(float(line.split("pointLightIntensity ")[1].split()[0]), 6.0)
+                self.assertIn("pointLightRadius 8", line)
+                self.assertIn("pointLightCastShadows TRUE", line)
+                # The proto's light sits inside its own bulb sphere; the fixture must not cast shadows.
+                self.assertIn("castShadows FALSE", line)
+            self.assertIn("pointLightIntensity 0.5 pointLightRadius 4 pointLightCastShadows TRUE", world)
+            self.assertIn('luminosity 0.85', world)
+            fills = [line for line in world.splitlines() if "DEF FILL_LIGHT_" in line]
+            self.assertEqual(len(fills), len(house.FILL_LIGHTS))
+            for line in fills:
+                self.assertIn("castShadows FALSE", line)
+            # Webots warns about any light whose attenuation is not purely quadratic, and about fields a node does not
+            # have (IndexedFaceSet has no `solid`): the generated world must load without either warning
+            import re
+            for att in re.findall(r"attenuation ([\d.]+) ([\d.]+) ([\d.]+)", world):
+                self.assertEqual((float(att[0]), float(att[1])), (0.0, 0.0), att)
+                self.assertGreater(float(att[2]), 0.0)
+            self.assertNotRegex(world, r"IndexedFaceSet \{[^{}]*(\{[^{}]*\}[^{}]*)*\bsolid\b")
+            self.assertNotIn(" solid FALSE", world); self.assertNotIn(" solid TRUE", world)
+
+    def test_remote_has_physics_and_body_collision_in_generated_and_shipped_world(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import make_house_world
+        with open(make_house_world.OUT, encoding="utf-8") as f:
+            shipped = f.read()
+        for world in (make_house_world.house_world(), shipped):
+            remote = next(line for line in world.splitlines() if 'name "TV_remote_3"' in line)
+            self.assertIn("boundingObject Pose { translation 0 0 0.4125", remote)
+            self.assertIn("Box { size 0.18 0.07 0.025 }", remote)
+            self.assertIn("physics Physics { density -1 mass 0.06 }", remote)
+
+    def test_standalone_candy_box_and_stand_are_removed(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import make_house_world
+        labels = {item["label"] for item in house.ITEMS}
+        self.assertNotIn("candy box stand", labels)
+        self.assertNotIn("candy box", labels)
+        self.assertEqual(len(house.CHOCOLATE_BOXES), 24)
+        with open(make_house_world.OUT, encoding="utf-8") as f:
+            shipped = f.read()
+        for world in (make_house_world.house_world(), shipped):
+            self.assertNotIn('name "candy_box_stand_', world)
+            self.assertNotIn('name "candy_box_', world)
+
+    def test_chocolate_boxes_rest_on_the_table_surface(self):
+        self.assertAlmostEqual(house.CHOCOLATE_BOX_CENTER_Z,
+                               house.TABLE_SURFACE_Z + house.CHOCOLATE_BOX_HEIGHT / 2)
+        for box in house.CHOCOLATE_BOXES:
+            item = next(item for item in house.ITEMS
+                        if item["label"] == f"{box['colour']} chocolate box"
+                        and math.isclose(item["x"], box["x"]) and math.isclose(item["y"], box["y"]))
+            self.assertAlmostEqual(item["z"], house.TABLE_SURFACE_Z)
+            self.assertAlmostEqual(box["z"], house.CHOCOLATE_BOX_CENTER_Z)
+
+    def test_numbered_tables_have_distinct_colours_and_reachable_standing_spots(self):
+        from collections import Counter
+        self.assertEqual(Counter(room for _, room, _, _ in house.TABLES),
+                         {"living_room": 1, "kitchen": 1, "bedroom": 1, "bathroom": 1})
+        self.assertEqual(len(house.CHOCOLATE_BOXES), 6 * len(house.TABLES))
+        table_items = {item["label"]: item for item in house.ITEMS if item["label"].startswith("table ")}
+        self.assertEqual(set(table_items), {f"table {number}" for number in range(1, 5)})
+        obstacles = [item for item in house.obstacles() if not item["label"].startswith("table ")]
+        for number, room, x, y in house.TABLES:
+            table_item = table_items[f"table {number}"]
+            self.assertEqual(house.room_of(x, y), room)
+            self.assertAlmostEqual(table_item["x"], x)
+            self.assertAlmostEqual(table_item["y"], y)
+            sx, sy = house.aligned_size(house.TABLE_WIDTH, house.TABLE_DEPTH, table_item["rot"])
+            self.assertAlmostEqual(table_item["sx"], sx)
+            self.assertAlmostEqual(table_item["sy"], sy)
+            for obstacle in obstacles:              # flush against a wall means touching it, never overlapping
+                overlaps = (abs(x - obstacle["x"]) < (sx + obstacle["sx"]) / 2 - 1e-6
+                            and abs(y - obstacle["y"]) < (sy + obstacle["sy"]) / 2 - 1e-6)
+                self.assertFalse(overlaps, (number, obstacle["label"]))
+        s = session("living_room")
+        for number, room, _, _ in house.TABLES:
+            boxes = [box for box in house.CHOCOLATE_BOXES if box["table"] == number]
+            self.assertEqual({box["colour"] for box in boxes}, set(house.CHOCOLATE_COLOURS))
+            self.assertTrue(all(box["room"] == room for box in boxes))
+            self.assertIsNotNone(s._object_spot(f"table {number}"), f"table {number} has no reachable standing spot")
+        for first in range(1, len(house.TABLES) + 1):
+            for second in range(first + 1, len(house.TABLES) + 1):
+                a, b = table_items[f"table {first}"], table_items[f"table {second}"]
+                if house.room_of(a["x"], a["y"]) == house.room_of(b["x"], b["y"]):
+                    self.assertGreaterEqual(abs(a["x"] - b["x"]), 0.4, (first, second))
+                    self.assertGreaterEqual(abs(a["y"] - b["y"]), 0.4, (first, second))
+                    self.assertGreaterEqual(math.hypot(a["x"] - b["x"], a["y"] - b["y"]),
+                                            1.8, (first, second))
+
+    def test_transfer_placement_slots_leave_two_spots_free_after_initial_boxes(self):
+        from orbit_ros.nao.table_manipulation import free_table_spots
+
+        table_item = next(item for item in house.ITEMS if item["label"] == "table 1")
+        bsx, bsy = house.box_world_size(table_item)
+        occupied = [{"x": box["x"], "y": box["y"], "sx": bsx, "sy": bsy}
+                    for box in house.CHOCOLATE_BOXES if box["table"] == 1]
+        spots = free_table_spots(table_item, occupied)
+        self.assertEqual(len(spots), 2)
+        self.assertEqual([round(x - table_item["x"], 3) for x, _ in spots], [0.27, 0.36])
+
+    def test_all_table_boxes_and_placement_slots_have_safe_approaches(self):
+        from orbit_ros.nao.reach_kinematics import ARM_JOINTS
+        from orbit_ros.nao.table_manipulation import GRASP_HEIGHT_OFFSET, find_approach, free_table_spots
+
+        limits = [(-2.08567, 2.08567), (-1.32645, 0.314159),
+                  (-2.08567, 2.08567), (0, 1.54462), (-1.82387, 1.82387)]
+        positions = {
+            name: {"position_rad": value, "min_rad": low, "max_rad": high}
+            for name, value, (low, high) in zip(ARM_JOINTS, (1.4, 0.0, 0.0, 0.5, 0.0), limits)
+        }
+        obstacles = house.obstacles()
+        tables = {item["label"]: item for item in house.ITEMS if item["label"].startswith("table ")}
+
+        def approach(target, table, start):
+            return find_approach(target, table, obstacles, start, positions, limits, HumanoidSession.CLEAR_TIGHT,
+                                 robot_z=0.3057)
+
+        source_approaches = {}
+        for box in house.CHOCOLATE_BOXES:
+            result = approach((box["x"], box["y"], box["z"]), tables[f"table {box['table']}"],
+                              house.ROOMS[box["room"]][0][:2])
+            self.assertIsNotNone(result, (box["table"], box["colour"]))
+            self.assertAlmostEqual(result.target[2], box["z"] + GRASP_HEIGHT_OFFSET)
+            source_approaches[(box["table"], box["colour"])] = result
+
+        for number, room, x, y in house.TABLES:
+            for offset in house.TABLE_BOX_SLOTS:
+                result = approach((*house.table_slot_xy(tables[f"table {number}"], offset), house.CHOCOLATE_BOX_CENTER_Z),
+                                  tables[f"table {number}"], house.ROOMS[room][0][:2])
+                self.assertIsNotNone(result, (number, offset))
+
+        for first in range(1, len(house.TABLES) + 1):
+            start = source_approaches[(first, "red")].preposition
+            for second in range(first + 1, len(house.TABLES) + 1):
+                goal = source_approaches[(second, "red")].preposition
+                self.assertIsNotNone(house.plan_path(start, goal, obstacles, HumanoidSession.CLEAR_TIGHT),
+                                     (first, second))
+
+        destination = tables["table 1"]
+        bsx, bsy = house.box_world_size(destination)
+        occupied = [{"x": box["x"], "y": box["y"], "sx": bsx, "sy": bsy}
+                    for box in house.CHOCOLATE_BOXES if box["table"] == 1]
+        last_table = max(number for number, _, _, _ in house.TABLES)
+        for spot in free_table_spots(destination, occupied):
+            result = approach((*spot, house.CHOCOLATE_BOX_CENTER_Z), destination,
+                              source_approaches[(last_table, "red")].base)
+            self.assertIsNotNone(result, (f"table {last_table} red", "table 1", spot))
+
+class TestJointTrajectories(unittest.TestCase):
+    class Motor:
+        def __init__(self):
+            self.value = 0.0
+            self.commands = []
+        def getName(self): return "test"
+        def getPositionSensor(self): return self
+        def enable(self, dt): pass
+        def getValue(self): return self.value
+        def getMinPosition(self): return -1
+        def getMaxPosition(self): return 1
+        def getMaxVelocity(self): return 2
+        def setPosition(self, value):
+            self.commands.append(value)
+            self.value = value
+
+    def nao(self):
+        nao = object.__new__(WebotsNao)
+        nao.dt = 100
+        nao.node = mock.Mock()
+        nao.node.getOrientation.return_value = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+        nao.step = mock.Mock()
+        return nao
+
+    def test_minimum_jerk_starts_slowly_and_reaches_target(self):
+        motor = self.Motor()
+        result = self.nao()._trajectory([motor], [(1.0, [0.3])], lambda: False, max_delta=0.35)
+        self.assertEqual(result["status"], "ok")
+        self.assertAlmostEqual(motor.commands[-1], 0.3)
+        self.assertLess(motor.commands[0], 0.03)
+        self.assertGreater(motor.commands[5] - motor.commands[4], motor.commands[1] - motor.commands[0])
+
+    def test_invalid_target_or_velocity_never_commands_motor(self):
+        for duration, target in ((1.0, 0.4), (0.01, 0.3), (1.0, 2.0)):
+            motor = self.Motor()
+            with self.assertRaises(ValueError):
+                self.nao()._trajectory([motor], [(duration, [target])], lambda: False, max_delta=0.35)
+            self.assertEqual(motor.commands, [])
+
+    def test_cancel_holds_current_position(self):
+        motor = self.Motor()
+        checks = iter([False, False, True, True])
+        result = self.nao()._trajectory([motor], [(1.0, [0.3])], lambda: next(checks))
+        self.assertEqual(result["status"], "cancelled")
+        self.assertLess(motor.value, 0.3)
+        self.assertEqual(motor.commands[-1], motor.commands[-2])
+
+    def test_smooth_playback_interpolates_motion_keyframes(self):
+        nao = self.nao()
+        motor = self.Motor()
+        nao._motions = {"wave": ([motor], [(0, [0.0]), (200, [0.2]), (400, [0.0])])}
+        result = nao.play_smooth("wave", lambda: False)
+        self.assertEqual(result["status"], "ok")
+        self.assertTrue(any(0 < angle < 0.2 for angle in motor.commands))
+        self.assertAlmostEqual(motor.value, 0.0)
+
+    def test_smooth_wave_merges_linear_samples_but_keeps_turns_and_holds(self):
+        nao = self.nao()
+        motor = self.Motor()
+        nao._motions = {"wave": ([motor], [(0, [0.0]), (40, [0.1]), (80, [0.2]),
+                                           (120, [0.3]), (160, [0.3]), (200, [0.2]),
+                                           (240, [0.1])])}
+        nao._trajectory = mock.Mock(return_value={"status": "ok"})
+        nao.play_smooth("wave", lambda: False)
+        frames = nao._trajectory.call_args.args[1]
+        self.assertEqual([values for _, values in frames], [[0.0], [0.3], [0.3], [0.1]])
+        for (duration, _), expected in zip(frames, (3.0, 0.36, 0.12, 0.24)):
+            self.assertAlmostEqual(duration, expected)
+
+    def test_smooth_walking_keeps_original_keyframes(self):
+        nao = self.nao()
+        motor = self.Motor()
+        nao._motions = {"forward": ([motor], [(0, [0.0]), (40, [0.1]), (80, [0.2])])}
+        nao._trajectory = mock.Mock(return_value={"status": "ok"})
+        nao.play_smooth("forward", lambda: False)
+        self.assertEqual(len(nao._trajectory.call_args.args[1]), 3)
+
+    def test_fall_stops_trajectory(self):
+        nao = self.nao()
+        nao.node.getOrientation.return_value = [1, 0, 0, 0, 1, 0, 0, 0, 0]
+        motor = self.Motor()
+        result = nao._trajectory([motor], [(1.0, [0.3])], lambda: False)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(motor.value, 0.0)
+
+    def test_blocked_joint_holds_measured_position_after_failure(self):
+        class BlockedMotor(self.Motor):
+            def setPosition(self, target):
+                self.commands.append(target)
+                self.value = min(target, 0.05)
+
+        motor = BlockedMotor()
+        result = self.nao()._trajectory([motor], [(1.0, [0.3])], lambda: False)
+        self.assertEqual(result["status"], "failed")
+        self.assertAlmostEqual(motor.commands[-1], 0.05)
+
+    def test_monitored_trajectory_stops_and_holds_on_contact(self):
+        motor = self.Motor()
+        checks = iter((None, None, "robot contacted the protected TV remote; approach stopped"))
+        result = self.nao()._trajectory([motor], [(1.0, [0.3])], lambda: False,
+                                        monitor=lambda: next(checks))
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("protected TV remote", result["message"])
+        self.assertLess(motor.value, 0.3)
+        self.assertEqual(motor.commands[-1], motor.commands[-2])
+
+    def test_monitor_checks_after_final_settling_step(self):
+        nao = self.nao()
+        motor = self.Motor()
+        checks = iter([None] * 15 + ["contact after settling"])
+        result = nao._trajectory([motor], [(1.0, [0.3])], lambda: False,
+                                 monitor=lambda: next(checks))
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["message"], "contact after settling")
+        self.assertEqual(motor.commands[-1], motor.value)
+
+    def test_protected_object_stops_on_matching_contact_or_displacement(self):
+        nao = self.nao()
+        nao.sup = mock.Mock()
+        children = nao.sup.getRoot.return_value.getField.return_value
+        remote = mock.Mock()
+        children.getCount.return_value = 1
+        children.getMFNode.return_value = remote
+        name, physics, bounding = mock.Mock(), mock.Mock(), mock.Mock()
+        name.getSFString.return_value = "TV_remote_3"
+        remote.getField.side_effect = lambda field: {"name": name, "physics": physics, "boundingObject": bounding}[field]
+        remote.getPosition.return_value = [1.0, 2.0, 3.0]
+        remote.getContactPoints.return_value = [mock.Mock(point=[1, 2, 3])]
+        nao.node.getContactPoints.return_value = []
+        monitor = nao.protect_object("TV remote")
+        self.assertIsNone(monitor())
+        nao.node.getContactPoints.return_value = [mock.Mock(point=[1, 2, 3])]
+        self.assertIn("contacted", monitor())
+        nao.node.getContactPoints.return_value = []
+        remote.getPosition.return_value = [1.006, 2, 3]
+        self.assertIn("moved", monitor())
+        physics.getSFNode.return_value = None
+        with self.assertRaisesRegex(ValueError, "physics"):
+            nao.protect_object("TV remote")
+        physics.getSFNode.return_value = mock.Mock()
+        children.getCount.return_value = 0
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            nao.protect_object("TV remote")
+        children.getCount.return_value = 2
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            nao.protect_object("TV remote")
+
+    def test_joint_validation_and_schema(self):
+        server = HumanoidMcpServer(session())
+        tool = next(t for t in server.tool_defs() if t["name"] == "move_joints")
+        self.assertEqual(set(tool["inputSchema"]["properties"]["targets"]["properties"]), set(JOINT_NAMES))
+        self.assertFalse(validate_humanoid_call("move_joints", {"targets": {"LPhalanx1": 0.1}, "duration_s": 2, "experimental": True}, False, False))
+        for args in ({"targets": {"bad": 0.1}, "duration_s": 2, "experimental": True},
+                     {"targets": {"LHipPitch": float("nan")}, "duration_s": 2, "experimental": True},
+                     {"targets": {"LHipPitch": 0.1}, "duration_s": 2, "experimental": 1}):
+            self.assertTrue(validate_humanoid_call("move_joints", args, False, False))
+
+    def test_positions_fail_if_any_device_is_missing(self):
+        nao = self.nao()
+        nao.sup = mock.Mock()
+        nao.sup.getDevice.return_value = None
+        with self.assertRaisesRegex(ValueError, "unavailable"):
+            nao.joint_positions()
+
+    def test_fake_backend_does_not_claim_to_move_joints(self):
+        result = session().robot_call("move_joints", {
+            "targets": {"LShoulderPitch": 0.1}, "duration_s": 2, "experimental": True})
+        self.assertEqual(result["status"], "rejected")
+
+    def test_reach_requires_explicit_consent_webots_and_clearance(self):
+        args = {"x": 1.0, "y": 2.0, "z": 0.3, "experimental": True}
+        self.assertTrue(validate_humanoid_call("reach_point", {**args, "experimental": 1}, False, False))
+        self.assertTrue(validate_humanoid_call("reach_point", {**args, "z": float("nan")}, False, False))
+        self.assertEqual(session().robot_call("reach_point", args)["status"], "rejected")
+        s = session()
+        s.sim = "webots"
+        s.nao.reach_point = mock.Mock()
+        s._boxes = mock.Mock(return_value=[{"x": s.nao.x, "y": s.nao.y, "sx": 0.1, "sy": 0.1}])
+        self.assertEqual(s._t_reach_point(**args)["status"], "vetoed")
+        s.nao.reach_point.assert_not_called()
+        tool = next(t for t in HumanoidMcpServer(session()).tool_defs() if t["name"] == "reach_point")
+        self.assertEqual(tool["inputSchema"]["properties"]["z"]["type"], "number")
+
+    def test_reach_checks_wrist_feedback_before_and_after_motion(self):
+        from orbit_ros.nao.reach_kinematics import ARM_JOINTS, grasp_center
+
+        nao = self.nao()
+        nao.node.getPosition.return_value = [0, 0, 0]
+        nao.node.getOrientation.return_value = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+        angles = dict(zip(ARM_JOINTS, [1.4, 0, 0, 0, 0]))
+        limits = [(-2.08567, 2.08567), (-1.32645, 0.314159),
+                  (-2.08567, 2.08567), (0, 1.54462), (-1.82387, 1.82387)]
+        def positions():
+            return {name: {"position_rad": angles[name], "min_rad": lo, "max_rad": hi}
+                    for name, (lo, hi) in zip(ARM_JOINTS, limits)}
+        nao.joint_positions = mock.Mock(side_effect=positions)
+        nao._right_grasp_center = mock.Mock(side_effect=lambda: grasp_center(list(angles.values())).tolist())
+        def move(targets, duration, stopped):
+            angles.update(targets)
+            return {"status": "ok"}
+        nao.move_joints = mock.Mock(side_effect=move)
+        target = grasp_center([0.8, 0, 0, 0, 0]).tolist()
+        result = nao.reach_point(target, lambda: False)
+        self.assertEqual(result["status"], "ok")
+        self.assertLessEqual(result["data"]["error_m"], 0.02)
+        self.assertGreater(nao.move_joints.call_count, 0)
+        nao.move_joints.reset_mock()
+        nao._right_grasp_center = mock.Mock(return_value=[5, 5, 5])
+        self.assertEqual(nao.reach_point(target, lambda: False)["status"], "rejected")
+        nao.move_joints.assert_not_called()
+
+    def test_reach_rejects_unreachable_point_without_motion(self):
+        from orbit_ros.nao.reach_kinematics import solve_grasp_center
+        limits = [(-2.08567, 2.08567), (-1.32645, 0.314159),
+                  (-2.08567, 2.08567), (0, 1.54462), (-1.82387, 1.82387)]
+        self.assertIsNone(solve_grasp_center([2, 0, 0], [1.4, 0, 0, 0, 0], limits))
+
+    def test_reach_uses_planned_arm_seed_when_current_configuration_stalls(self):
+        from orbit_ros.nao.reach_kinematics import ARM_JOINTS, grasp_center, solve_grasp_center
+
+        nao = self.nao()
+        nao.node.getPosition.return_value = [0.0, 0.0, 0.0]
+        angles = dict(zip(ARM_JOINTS, (1.4, 0.0, 0.0, 0.5, 0.0)))
+        limits = [(-2.08567, 2.08567), (-1.32645, 0.314159),
+                  (-2.08567, 2.08567), (0, 1.54462), (-1.82387, 1.82387)]
+        target = [-0.040750073, -0.311559676, 0.041]
+        arm_seed = [2.08567, -1.26685045, -0.41999680, 0.36029278, 0.68066276]
+
+        def positions():
+            return {name: {"position_rad": angles[name], "min_rad": low, "max_rad": high}
+                    for name, (low, high) in zip(ARM_JOINTS, limits)}
+
+        self.assertIsNone(solve_grasp_center(target, [angles[name] for name in ARM_JOINTS], limits))
+        self.assertIsNotNone(solve_grasp_center(target, arm_seed, limits))
+        nao.joint_positions = mock.Mock(side_effect=positions)
+        nao._right_grasp_center = mock.Mock(
+            side_effect=lambda: grasp_center([angles[name] for name in ARM_JOINTS]).tolist())
+        nao.move_joints = mock.Mock(side_effect=lambda targets, duration, stopped:
+                                    (angles.update(targets) or {"status": "ok"}))
+
+        result = nao.reach_point(target, lambda: False, arm_seed=arm_seed)
+
+        self.assertEqual(result["status"], "ok", result["message"])
+        self.assertGreater(nao.move_joints.call_count, 0)
+
+    def test_reach_model_matches_recorded_standing_wrist(self):
+        from orbit_ros.nao.reach_kinematics import grasp_center
+        local = grasp_center([0.8, 0, 0, 0, 0])
+        world = [4.8 - local[0], 3.1 - local[1], 0.334 + local[2]]
+        recorded = [4.6523146201, 3.2129736938, 0.2592325932]
+        self.assertLess(math.dist(world, recorded), 0.005)
+
+    def test_grasp_requires_webots_and_explicit_consent(self):
+        self.assertTrue(validate_humanoid_call("test_grasp", {"experimental": 1}, False, False))
+        self.assertEqual(session().robot_call("test_grasp", {"experimental": True})["status"], "rejected")
+        tool = next(t for t in HumanoidMcpServer(session()).tool_defs() if t["name"] == "test_grasp")
+        self.assertIn("experimental", tool["inputSchema"]["required"])
+
+    def test_grasp_does_not_bypass_clearance(self):
+        s = session()
+        s.sim = "webots"
+        s.nao.test_grasp = mock.Mock()
+        s._boxes = mock.Mock(return_value=[{"x": s.nao.x, "y": s.nao.y, "sx": 0.1, "sy": 0.1}])
+        self.assertEqual(s._t_test_grasp(True)["status"], "vetoed")
+        s.nao.test_grasp.assert_not_called()
+
+    def test_removed_candy_pickup_tool_is_not_offered(self):
+        self.assertNotIn("pick_up_candy_box", HUMANOID_TOOLS)
+        self.assertNotIn("pick_up_candy_box", [t["name"] for t in HumanoidMcpServer(session()).tool_defs()])
+
+    def test_awake_physics_restores_sleep_setting_even_on_failure(self):
+        nao = self.nao()
+        nao.sup = mock.Mock()
+        children = nao.sup.getRoot.return_value.getField.return_value
+        children.getCount.return_value = 1
+        world = children.getMFNode.return_value
+        world.getTypeName.return_value = "WorldInfo"
+        sleep = world.getField.return_value
+        sleep.getSFFloat.return_value = 1.0
+        with self.assertRaisesRegex(RuntimeError, "test failure"):
+            nao._with_awake_physics(mock.Mock(side_effect=RuntimeError("test failure")))
+        self.assertEqual(sleep.setSFFloat.call_args_list, [mock.call(10.0), mock.call(1.0)])
+
+    def test_grasp_contact_matches_prop_and_finger(self):
+        nao = self.nao()
+        nao.sup = mock.Mock()
+        prop = mock.Mock()
+        prop.getContactPoints.return_value = [mock.Mock(point=[1, 2, 3])]
+        nao.node.getContactPoints.return_value = [
+            mock.Mock(point=[1, 2, 3], node_id=1),
+            mock.Mock(point=[1, 2, 3.1], node_id=2),
+            mock.Mock(point=[1, 2, 3], node_id=3)]
+        self.assertEqual(nao._grasp_contacts(prop, {1: "RPhalanx1", 2: "RPhalanx2"}), ["RPhalanx1"])
+
+    def test_grasp_rejects_duplicate_contact_nodes(self):
+        nao = self.nao()
+        nao.sup = mock.Mock()
+        endpoint = nao.sup.getFromDevice.return_value.getParentNode.return_value.getField.return_value.getSFNode.return_value
+        endpoint.getId.return_value = 42
+        with self.assertRaisesRegex(ValueError, "not distinct"):
+            nao._finger_node_ids(["RPhalanx1", "RPhalanx7"])
+
+    def test_grasp_requires_contact_and_lift_and_removes_test_prop(self):
+        for contact, lift, expected in (([], 0.03, "failed"), (["RPhalanx1"], 0.03, "failed"),
+                                        (["RPhalanx1", "RPhalanx7"], 0.0, "failed"),
+                                        (["RPhalanx1", "RPhalanx7"], 0.03, "ok")):
+            with self.subTest(contact=contact, lift=lift):
+                nao = self.nao()
+                nao.sup = mock.Mock()
+                nao.node.getPosition.return_value = [4.8, 3.1, 0.334]
+                prop = mock.Mock()
+                stand = mock.Mock()
+                prop.getPosition.side_effect = lambda: [4.617, 3.1, 0.185 + (lift if positions["RShoulderPitch"] < 0.6 else 0)]
+                nao.sup.getFromDef.side_effect = [None, None, stand, prop]
+                wrist = nao.sup.getFromDevice.return_value.getParentNode.return_value.getField.return_value.getSFNode.return_value
+                wrist.getPosition.return_value = [4.55, 3.1, 0.2]
+                wrist.getOrientation.return_value = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+                positions = {name: 0.0 for name in JOINT_NAMES}
+                positions["RShoulderPitch"] = 1.4
+                nao.joint_positions = mock.Mock(side_effect=lambda: {
+                    name: {"position_rad": value} for name, value in positions.items()})
+                def move(targets, duration, stopped, allow_contact_stop=False):
+                    positions.update(targets)
+                    return {"status": "ok"}
+                nao.move_joints = mock.Mock(side_effect=move)
+                nao._finger_node_ids = mock.Mock(return_value={1: "RPhalanx1", 2: "RPhalanx7"})
+                nao._grasp_contacts = mock.Mock(return_value=contact)
+                nao._grasp_contact_debug = mock.Mock(return_value={})
+                result = nao.test_grasp(lambda: False)
+                self.assertEqual(result["status"], expected)
+                prop.remove.assert_called_once()
+                stand.remove.assert_called_once()
+                if expected == "ok":
+                    closing_calls = [call for call in nao.move_joints.call_args_list
+                                     if call.kwargs.get("allow_contact_stop")]
+                    self.assertEqual(len(closing_calls), 1)
+
 
 class TestMotionAudit(unittest.TestCase):
     def test_low_level_motion_is_logged_with_status_and_pose(self):
@@ -87,6 +600,231 @@ class TestMotionAudit(unittest.TestCase):
         self.assertEqual(motions[0]["pose"], result["data"])
 
 
+class TestBenchmarkCompare(unittest.TestCase):
+    def test_explicit_summary_files_and_directory_are_compared(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = []
+            for index, rate in enumerate((0.5, 1.0)):
+                run = os.path.join(directory, str(index))
+                os.mkdir(run)
+                path = os.path.join(run, "summary.json")
+                with open(path, "w", encoding="utf-8") as stream:
+                    json.dump({"success_rate": rate, "goal_conditioned_success": rate,
+                               "spl": rate, "true_collisions": index}, stream)
+                paths.append(path)
+            s = HumanoidSession(sim="fake", log_dir=False, memory=False)
+            srv = HumanoidMcpServer(s, "test")
+            for inputs in (paths, [directory]):
+                result, is_error = srv.call_tool("benchmark_compare", {"paths": inputs})
+                self.assertFalse(is_error)
+                self.assertEqual(result["aggregate"]["runs"], 2)
+                self.assertEqual(result["aggregate"]["success_rate"], 0.75)
+                self.assertEqual(result["aggregate"]["true_collisions"], 1)
+
+
+class TestCameraDetection(unittest.TestCase):
+    def test_colour_segmentation_finds_all_chocolate_colours_in_camera_pixels(self):
+        import io
+        from PIL import Image, ImageDraw
+        from orbit_ros.nao.camera_detection import CameraDetector
+        image = Image.new("RGB", (160, 120), (90, 90, 90))
+        draw = ImageDraw.Draw(image)
+        for index, rgb in enumerate(house.CHOCOLATE_COLOURS.values()):
+            x = 8 + index * 24
+            draw.rectangle((x, 45, x + 14, 55), fill=tuple(round(channel * 255) for channel in rgb))
+        buffer = io.BytesIO()
+        image.save(buffer, format="PNG")
+        result = CameraDetector().detect_box_colours(buffer.getvalue(), tuple(house.CHOCOLATE_COLOURS))
+        self.assertEqual({detection["colour"] for detection in result["detections"]}, set(house.CHOCOLATE_COLOURS))
+        self.assertEqual(result["perception"], "image")
+
+    def test_colour_segmentation_rejects_floor_sized_colour_patches(self):
+        import io
+        from PIL import Image, ImageDraw
+        from orbit_ros.nao.camera_detection import CameraDetector
+        image = Image.new("RGB", (160, 120), (90, 90, 90))
+        draw = ImageDraw.Draw(image)
+        orange = tuple(round(channel * 255) for channel in house.CHOCOLATE_COLOURS["orange"])
+        draw.polygon(((0, 65), (35, 65), (35, 95), (18, 88), (0, 95)), fill=orange)
+        draw.rectangle((70, 45, 80, 55), fill=orange)
+        draw.rectangle((130, 10, 132, 12), fill=orange)
+        buffer = io.BytesIO()
+        image.save(buffer, format="PNG")
+        result = CameraDetector().detect_box_colours(buffer.getvalue(), ("orange",))
+        self.assertEqual(len(result["detections"]), 1)
+        self.assertEqual(result["detections"][0]["bbox_xyxy"], [70, 45, 81, 56])
+
+    def test_colour_segmentation_tolerates_camera_gaps_in_box_pixels(self):
+        import io
+        from PIL import Image
+        from orbit_ros.nao.camera_detection import CameraDetector
+        image = Image.new("RGB", (160, 120), (90, 90, 90))
+        red = tuple(round(channel * 255) for channel in house.CHOCOLATE_COLOURS["red"])
+        for y in range(45, 60):
+            for x in range(50, 70):
+                if (x + y) % 3:
+                    image.putpixel((x, y), red)
+        buffer = io.BytesIO()
+        image.save(buffer, format="PNG")
+
+        result = CameraDetector().detect_box_colours(buffer.getvalue(), ("red",))
+
+        self.assertEqual(len(result["detections"]), 1)
+        self.assertEqual(result["detections"][0]["bbox_xyxy"], [50, 45, 70, 60])
+
+    def test_detect_objects_uses_camera_image_without_moving(self):
+        s = session(sim="fake")
+        before = s.nao.pose()
+        data = {"source": "nao_top_camera", "perception": "image", "model": "yolov8n",
+                "image_width": 160, "image_height": 120,
+                "detections": [{"label": "chair", "confidence": 0.9, "bbox_xyxy": [1, 2, 30, 40]}]}
+        with mock.patch.object(s.nao, "camera_png", return_value=b"camera frame"), \
+             mock.patch("orbit_ros.nao.camera_detection.CameraDetector.detect", return_value=data) as detect:
+            result, is_error = HumanoidMcpServer(s, "test").call_tool("detect_objects", {})
+        self.assertFalse(is_error)
+        self.assertEqual(result["data"], data)
+        detect.assert_called_once_with(b"camera frame")
+        self.assertEqual(s.nao.pose(), before)
+
+    def test_detect_objects_reports_missing_camera_and_detector_failure(self):
+        s = session(sim="fake")
+        self.assertEqual(s.robot_call("detect_objects", {})["status"], "failed")
+        with mock.patch.object(s.nao, "camera_png", return_value=b"frame"), \
+             mock.patch("orbit_ros.nao.camera_detection.CameraDetector.detect", side_effect=RuntimeError("model missing")):
+            result = s.robot_call("detect_objects", {})
+        self.assertEqual(result["status"], "error")
+        self.assertIn("model missing", result["message"])
+        self.assertFalse(s.restart_required)
+
+    def test_detect_objects_obeys_stop_latch(self):
+        s = session(sim="fake")
+        s.robot_call("stop_robot", {})
+        self.assertEqual(s.robot_call("detect_objects", {})["status"], "rejected")
+
+
+class TestLedControl(unittest.TestCase):
+    def test_server_initializes_idle_eyes_when_backend_is_lazy(self):
+        s = HumanoidSession(sim="fake", log_dir=False, memory=False)
+        srv = HumanoidMcpServer(s, "test")
+        with mock.patch("orbit_ros.nao.mcp_server.McpServer.serve", return_value="served"):
+            self.assertEqual(srv.serve(None, None), "served")
+        self.assertEqual((s.nao.leds["Face/Led/Left"], s.nao.leds["Face/Led/Right"]), (0xFF0000, 0xFF0000))
+        self.assertNotIn("Ears/Led/Left", s.nao.leds)
+        self.assertNotIn("Ears/Led/Right", s.nao.leds)
+
+    def test_command_turns_on_all_leds_and_restores_their_prior_state(self):
+        nao = FakeNao()
+        s = HumanoidSession(sim="fake", log_dir=False, memory=False, backend=nao)
+        s.load_scene("living_room")
+        aux_leds = ("ChestBoard/Led", "LFoot/Led", "RFoot/Led")
+        original_aux = (0x123456, 0x000000, 0x0000FF)
+        for device, value in zip(aux_leds, original_aux):
+            nao.set_led(device, value)
+        ear_leds = ("Ears/Led/Left", "Ears/Led/Right")
+        original_ears = (173, 211)
+        for device, value in zip(ear_leds, original_ears):
+            nao.set_led(device, value)
+        srv = HumanoidMcpServer(s, "test")
+        eye_leds = ("Face/Led/Left", "Face/Led/Right")
+        self.assertEqual(tuple(nao.leds[name] for name in eye_leds), (0xFF0000, 0xFF0000))
+
+        observed = []
+        outcome = {"status": "ok", "message": "done"}
+        def execute_walk(steps):
+            observed.append(tuple(nao.leds[name] for name in (*eye_leds, *aux_leds, *ear_leds)))
+            return outcome.copy()
+        s._t_walk_forward = execute_walk
+
+        for status in ("ok", "failed", "error"):
+            with self.subTest(status=status):
+                outcome["status"] = status
+                result, is_error = srv.call_tool("walk_forward", {"steps": 1})
+                self.assertEqual(result["status"], status)
+                self.assertEqual(is_error, status != "ok")
+                self.assertEqual(tuple(nao.leds[name] for name in eye_leds), (0xFF0000, 0xFF0000))
+                self.assertEqual(tuple(nao.leds[name] for name in aux_leds), original_aux)
+        self.assertEqual(observed, [(0x00FF00, 0x00FF00, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 255, 255)] * 3)
+        self.assertEqual(tuple(nao.leds[name] for name in ear_leds), original_ears)
+
+    def test_chest_glows_when_idle_and_a_user_value_is_kept(self):
+        from orbit_ros.nao.humanoid import CHEST_IDLE_GLOW
+        nao = FakeNao()
+        s = HumanoidSession(sim="fake", log_dir=False, memory=False, backend=nao)
+        self.assertEqual(nao.leds["ChestBoard/Led"], CHEST_IDLE_GLOW)          # dark chest -> idle glow on connect
+        s.command_activity(lambda: self.assertEqual(nao.leds["ChestBoard/Led"], 0xFFFFFF))
+        self.assertEqual(nao.leds["ChestBoard/Led"], CHEST_IDLE_GLOW)          # restored after a command
+        nao.set_led("ChestBoard/Led", 0xFF0080)
+        s.command_activity(lambda: None)
+        self.assertEqual(nao.leds["ChestBoard/Led"], 0xFF0080)                # the user's colour is not overwritten
+
+    def test_partial_command_led_failure_restores_prior_state_and_skips_action(self):
+        nao = FakeNao()
+        s = HumanoidSession(sim="fake", log_dir=False, memory=False, backend=nao)
+        aux_leds = ("ChestBoard/Led", "LFoot/Led", "RFoot/Led")
+        original_aux = (0x123456, 0x000000, 0x0000FF)
+        for device, value in zip(aux_leds, original_aux):
+            nao.set_led(device, value)
+        original_set_led = nao.set_led
+
+        def fail_right_foot_during_activation(device, value):
+            if device == "RFoot/Led" and value == 0xFFFFFF:
+                return False
+            return original_set_led(device, value)
+
+        with mock.patch.object(nao, "set_led", side_effect=fail_right_foot_during_activation):
+            with self.assertRaisesRegex(RuntimeError, "RFoot/Led"):
+                s.command_activity(lambda: self.fail("command must not run when LEDs cannot activate"))
+
+        self.assertEqual((nao.leds["Face/Led/Left"], nao.leds["Face/Led/Right"]), (0xFF0000, 0xFF0000))
+        self.assertEqual(tuple(nao.leds[name] for name in aux_leds), original_aux)
+
+    def test_led_calls_accept_rgb_and_blue_brightness_without_motion(self):
+        s = session(sim="fake")
+        before = s.nao.pose()
+        srv = HumanoidMcpServer(s, "test")
+        for device, value in (("ChestBoard/Led", 0xFF0080), ("Face/Led/Left", 0x00FF00),
+                              ("Face/Led/Right", 0), ("Ears/Led/Left", 255),
+                              ("Ears/Led/Right", 0), ("LFoot/Led", 0x0000FF),
+                              ("RFoot/Led", 0xFFFFFF)):
+            result, error = srv.call_tool("set_led", {"device": device, "value": value})
+            self.assertFalse(error)
+            self.assertEqual(result["data"]["value"], value)
+            self.assertEqual(s.nao.leds[device], value)
+        self.assertEqual(s.nao.pose(), before)
+
+    def test_led_rejects_invalid_values_and_devices(self):
+        s = session(sim="fake")
+        for device, value in (("unknown", 1), ("ChestBoard/Led", -1),
+                              ("ChestBoard/Led", 0x1000000), ("ChestBoard/Led", True),
+                              ("Ears/Led/Left", 256)):
+            self.assertEqual(s.robot_call("set_led", {"device": device, "value": value})["status"], "rejected")
+        self.assertEqual(s.nao.leds, {"Face/Led/Left": 0xFF0000, "Face/Led/Right": 0xFF0000,
+                                      "ChestBoard/Led": 0x00B4FF})            # idle chest glow, unchanged
+
+    def test_webots_led_uses_device_and_reports_missing_device(self):
+        nao = WebotsNao.__new__(WebotsNao)
+        nao.sup = mock.Mock()
+        nao.step = mock.Mock()
+        led = mock.Mock()
+        nao.sup.getDevice.return_value = led
+        self.assertTrue(nao.set_led("ChestBoard/Led", 0xFF0000))
+        led.set.assert_called_once_with(0xFF0000)
+        nao.step.assert_called_once_with()
+        led.get.return_value = 0x123456
+        self.assertEqual(nao.get_led("ChestBoard/Led"), 0x123456)
+        led.get.assert_called_once_with()
+        nao.sup.getDevice.return_value = None
+        self.assertFalse(nao.set_led("ChestBoard/Led", 0))
+        self.assertIsNone(nao.get_led("ChestBoard/Led"))
+
+    def test_missing_led_is_a_failure_not_connection_loss(self):
+        s = session(sim="fake")
+        with mock.patch.object(s.nao, "set_led", return_value=False):
+            result = s.robot_call("set_led", {"device": "ChestBoard/Led", "value": 0})
+        self.assertEqual(result["status"], "failed")
+        self.assertFalse(s.restart_required)
+
+
 class TestValidationAndGuard(unittest.TestCase):
     def test_argument_check(self):
         ok = lambda t, a: validate_humanoid_call(t, a, False, False)
@@ -100,6 +838,113 @@ class TestValidationAndGuard(unittest.TestCase):
         self.assertIn("stopped", " ".join(validate_humanoid_call("wave", {}, True, False)))
         self.assertIn("fallen", " ".join(validate_humanoid_call("walk_forward", {"steps": 1}, False, True)))
         self.assertEqual(validate_humanoid_call("stand_up", {}, False, True), [])
+
+    def test_transfer_requires_explicit_consent_distinct_tables_and_webots(self):
+        good = {"colour": "red", "from_table": 4, "to_table": 1, "experimental": True}
+        self.assertEqual(validate_humanoid_call("transfer_chocolate_box", good, False, False), [])
+        out_of_range = len(house.TABLES) + 1
+        for field in ("from_table", "to_table"):
+            self.assertTrue(validate_humanoid_call(
+                "transfer_chocolate_box", {**good, field: out_of_range}, False, False))
+        self.assertIn("experimental", " ".join(validate_humanoid_call(
+            "transfer_chocolate_box", {k: v for k, v in good.items() if k != "experimental"}, False, False)))
+        self.assertIn("different", " ".join(validate_humanoid_call(
+            "transfer_chocolate_box", {**good, "to_table": 4}, False, False)))
+        self.assertTrue(validate_humanoid_call("transfer_chocolate_box", {**good, "colour": "cyan"}, False, False))
+        s = session(sim="fake")
+        result = s.robot_call("transfer_chocolate_box", good)
+        self.assertEqual(result["status"], "rejected")
+        self.assertIn("Webots", result["message"])
+
+    def test_settle_plan_lands_inside_the_pinch_reach(self):
+        from orbit_ros.nao.table_manipulation import NOMINAL_F, NOMINAL_LY, SETTLE_STEPS, _robust, plan_settle
+
+        limits = [(-2.08567, 2.08567), (-1.32645, 0.314159), (-2.08567, 2.08567), (0, 1.54462), (-1.82387, 1.82387)]
+        z = house.CHOCOLATE_BOX_CENTER_Z + 0.024 - 0.306
+        self.assertEqual(plan_settle(NOMINAL_F, NOMINAL_LY, z, limits), [])
+        for f, ly in ((0.30, -0.10), (0.27, -0.07), (0.25, -0.15), (0.20, -0.10), (0.33, -0.04)):
+            plan = plan_settle(f, ly, z, limits)
+            self.assertTrue(plan, (f, ly))
+            for motion in plan:
+                df, dl = SETTLE_STEPS[motion]
+                f, ly = f - df, ly - dl
+            self.assertTrue(_robust(f, ly, z, limits), plan)
+
+    def test_settle_front_takes_planned_short_steps_until_the_box_is_reachable(self):
+        from orbit_ros.nao.table_manipulation import NOMINAL_F, NOMINAL_LY, SETTLE_STEPS, TableApproach
+
+        s = session(sim="fake")
+        target = (8.0, 4.36, 0.399)
+        pose = {"x": 8.0 + NOMINAL_LY - 0.03, "y": 4.36 - NOMINAL_F - 0.06, "yaw_deg": 90.0}
+        s._pose = mock.Mock(side_effect=lambda: dict(pose))
+        s.nao._arm_limits = mock.Mock(return_value=[(-2.08567, 2.08567), (-1.32645, 0.314159), (-2.08567, 2.08567),
+                                                    (0, 1.54462), (-1.82387, 1.82387)])
+        s.nao.node = mock.Mock(getPosition=mock.Mock(return_value=[0, 0, 0.306]))
+
+        def step(motion, **kwargs):
+            df, dl = SETTLE_STEPS[motion]            # facing +y: forward is +y, left is -x
+            pose["y"] += df
+            pose["x"] -= dl
+            return {"status": "ok"}
+
+        s._motion = mock.Mock(side_effect=step)
+        approach = TableApproach(target, (0, 0), (0, 0), 90, (), (), "forward")
+        result = s._settle_front(approach, "table 4")
+        self.assertEqual(result["status"], "ok", result)
+        self.assertLessEqual(s._motion.call_count, 3)
+        self.assertTrue(all(c.kwargs["reach_overrides"] is s.TABLE_SETTLE_REACH for c in s._motion.call_args_list))
+
+    def test_settle_front_flags_exhaustion_when_short_side_steps_cycle(self):
+        # Live sweep 2026-12-05, table 1: from (0.22, -0.128) the plan [side_left_short, side_right_short] expects a 4 mm
+        # net shift, but both short side steps landed 43-44 mm, so the robot cycled between ly -0.128 and -0.171 until
+        # the 16-step limit. The failure must say so, so that the transfer can retry from a fresh approach.
+        from orbit_ros.nao.table_manipulation import SETTLE_STEPS, TableApproach
+
+        s = session(sim="fake")
+        target = (8.0, 4.36, 0.399)
+        pose = {"x": 8.0 - 0.128, "y": 4.36 - 0.22, "yaw_deg": 90.0}
+        s._pose = mock.Mock(side_effect=lambda: dict(pose))
+        s.nao._arm_limits = mock.Mock(return_value=[(-2.08567, 2.08567), (-1.32645, 0.314159), (-2.08567, 2.08567),
+                                                    (0, 1.54462), (-1.82387, 1.82387)])
+        s.nao.node = mock.Mock(getPosition=mock.Mock(return_value=[0, 0, 0.306]))
+        live = {**SETTLE_STEPS, "side_left_short": (0.0, 0.043), "side_right_short": (0.0, -0.043)}
+
+        def step(motion, **kwargs):
+            df, dl = live[motion]
+            pose["y"] += df
+            pose["x"] -= dl
+            return {"status": "ok"}
+
+        s._motion = mock.Mock(side_effect=step)
+        result = s._settle_front(TableApproach(target, (0, 0), (0, 0), 90, (), (), "forward"), "table 1")
+        self.assertEqual(result["status"], "failed", result)
+        self.assertTrue(result["data"]["settle_exhausted"])
+        self.assertEqual(len(result["data"]["settle_trace"]), 16)
+
+    def test_table_side_step_guard_uses_measured_motion_distance(self):
+        s = session(sim="fake")
+        obstacles = s.known_obstacles()
+        zones = s.zones
+        clearance = {"table 4": 0.24, "wall": 0.2}
+        # beside table 4's east end, facing the north wall: a measured 6.5 cm side step left (toward the table end)
+        # is unsafe only when it would end within the 0.24 m table clearance
+        unsafe = s.guard.check("side_left", (8.70, 4.1, 90), s.room, obstacles, zones,
+                               clearance, {"side_left": (0.0, 0.065)})
+        safe = s.guard.check("side_left", (8.76, 4.1, 90), s.room, obstacles, zones,
+                             clearance, {"side_left": (0.0, 0.065)})
+
+        self.assertIn("table 4", unsafe)
+        self.assertIsNone(safe)
+
+    def test_follow_fails_when_a_blocked_final_waypoint_is_outside_tolerance(self):
+        s = session(sim="fake")
+        s._pose = mock.Mock(return_value={"x": 4.0, "y": 3.1, "yaw_deg": 0.0, "fallen": False})
+        s.guard.check = mock.Mock(return_value="would come too close to the table")
+
+        result = s._follow([(4.2, 3.1)], [], max_motions=10, arrival_tolerance=0.05)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("cannot safely reach the final waypoint", result["message"])
 
     def test_guard(self):
         g, room, obs = HumanoidGuard(), (house.W, house.H), house.obstacles()
@@ -153,6 +998,28 @@ class TestSession(unittest.TestCase):
 
         self.assertEqual(result["status"], "failed")
         reach.assert_not_called()
+
+    def test_walk_path_replans_without_reducing_motion_budget_below_used_motions(self):
+        s = session("kitchen", sim="fake", memory=False)
+        pose = s._pose()
+        goal = (pose["x"] + 0.5, pose["y"])
+        path = [(pose["x"], pose["y"]), goal]
+        limits = []
+
+        def follow(waypoints, trail, **kwargs):
+            limits.append(kwargs["max_motions"])
+            if len(limits) == 1:
+                trail.extend(["forward"] * 124)
+                return {"status": "failed", "message": "blocked"}
+            return None
+
+        with mock.patch.object(s, "_plan", return_value=path), \
+             mock.patch.object(s, "_follow", side_effect=follow):
+            result = s._walk_path(goal, "test target")
+
+        self.assertEqual(result["status"], "ok", result)
+        self.assertEqual(limits[0], 120)
+        self.assertGreaterEqual(limits[1], 124 + 120)
 
     def test_wait_for_object_polls_until_visible(self):
         s = session("living_room", sim="fake", memory=False)
@@ -285,7 +1152,7 @@ class TestSession(unittest.TestCase):
     def test_bedroom_route_from_near_armchair_uses_guarded_steering(self):
         nao = SpyNao(self); s = HumanoidSession(log_dir=False, backend=nao)
         s.load_scene("living_room"); nao.session = s
-        nao.set_pose(4.910, 0.840, 68.5)
+        nao.set_pose(4.900, 1.100, 68.5)            # between the armchair corner and table 2
         result = s.robot_call("go_to_room", {"room": "bedroom"})
         self.assertEqual(result["status"], "ok", result["message"])
         self.assertEqual(result["data"]["room"], "bedroom")
@@ -298,6 +1165,63 @@ class TestSession(unittest.TestCase):
         self.assertLess(math.hypot(p["x"] - fridge["x"], p["y"] - fridge["y"]), 1.6)
         b = (math.degrees(math.atan2(fridge["y"] - p["y"], fridge["x"] - p["x"])) - p["yaw_deg"] + 180) % 360 - 180
         self.assertLessEqual(abs(b), 10.5)
+
+    def test_go_to_table_walks_from_source_table_to_target(self):
+        nao = SpyNao(self); s = HumanoidSession(log_dir=False, backend=nao)
+        s.load_scene("living_room"); nao.session = s
+        result = s.robot_call("go_to_table", {"table": 3, "from_table": 2})
+        self.assertEqual(result["status"], "ok", result["message"])
+        self.assertIn("from table 2 to the front of table 3", result["message"])
+        self.assertTrue(nao.played)
+        target = next(item for item in house.TABLES if item[0] == 3)
+        self.assertLess(math.hypot(nao.x - target[2], nao.y - target[3]), 1.6)
+
+    def test_living_room_table_keeps_cross_house_bookshelf_route_open(self):
+        s = session("bathroom")
+        result = s.robot_call("go_to_object", {"name": "bookshelf"})
+        self.assertEqual(result["status"], "ok", result["message"])
+        self.assertEqual(result["data"]["room"], "living_room")
+
+    def test_choose_box_colour_uses_camera_pixels_and_visible_table_bearing(self):
+        s = session("living_room")
+        _, _, tx, ty = next(t for t in house.TABLES if t[0] == 2)
+        s.nao.set_pose(tx - 1.1, ty, 0)            # 1.1 m west of table 2, facing it (bearing 0)
+        image = {"source": "nao_top_camera", "perception": "image", "method": "colour segmentation",
+                 "image_width": 160, "image_height": 120,
+                 "detections": [{"colour": "red", "bbox_xyxy": [74, 54, 86, 66],
+                                 "pixel_area": 144, "fill_ratio": 1.0}]}
+        with mock.patch.object(s.nao, "camera_png", return_value=b"camera frame"), \
+             mock.patch("orbit_ros.nao.camera_detection.CameraDetector.detect_box_colours", return_value=image) as detect:
+            result = s.robot_call("choose_box_colour", {"colour": "red", "table": 2})
+        detect.assert_called_once_with(b"camera frame", ("red",))
+        self.assertEqual(result["status"], "ok", result["message"])
+        self.assertEqual(result["data"]["selected"]["colour"], "red")
+        self.assertEqual(result["data"]["selected"]["table"], 2)
+        self.assertEqual(result["data"]["perception"], "image")
+        self.assertEqual(result["data"]["selected"]["bbox_xyxy"], [74, 54, 86, 66])
+        self.assertEqual(s.selected_box, result["data"]["selected"])
+
+    def test_load_scene_after_stop_releases_a_held_box_instead_of_locking(self):
+        s = session("living_room")
+        s._carry_state, s._carry_monitor = {"record": {}, "colour": "red", "from_table": 1}, lambda: None
+        self.assertEqual(s.load_scene("kitchen")["status"], "rejected")      # still held and retryable: refuse
+        s.robot_call("stop_robot", {})
+        out = s.load_scene("kitchen")                                          # stopped: reset is the only way out
+        self.assertNotIn("status", out)
+        self.assertIsNone(s._carry_state); self.assertIsNone(s._carry_monitor)
+
+    def test_choose_box_colour_requires_a_visible_camera_detection(self):
+        s = session("living_room")
+        self.assertEqual(s.robot_call("choose_box_colour", {"colour": "red"})["status"], "failed")
+        _, _, tx, ty = next(t for t in house.TABLES if t[0] == 2)
+        s.nao.set_pose(tx - 1.1, ty, 0)            # 1.1 m west of table 2, facing it (bearing 0)
+        empty = {"image_width": 160, "image_height": 120, "method": "colour segmentation", "detections": []}
+        with mock.patch.object(s.nao, "camera_png", return_value=b"camera frame"), \
+             mock.patch("orbit_ros.nao.camera_detection.CameraDetector.detect_box_colours", return_value=empty):
+            result = s.robot_call("choose_box_colour", {"colour": "red", "table": 2})
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("no visible red", result["message"])
+        self.assertIsNone(s.selected_box)
 
     def test_greet_uses_guarded_hand_wave(self):
         nao = SpyNao(self); s = HumanoidSession(log_dir=False, backend=nao); s.load_scene("living_room"); nao.session = s
@@ -339,10 +1263,24 @@ class TestSession(unittest.TestCase):
         r = s.robot_call("clean_room", {"room": "kitchen", "pattern": "quick", "mode": "mop"})
         self.assertEqual(r["status"], "ok", r["message"])
         self.assertEqual(s._pose()["room"], "kitchen")
-        self.assertEqual(s.nao.brush_mode, "mop")
+        self.assertEqual(s.nao.brush_mode, "off")
         self.assertEqual(s.cleaning["mode"], "mop")
         self.assertIn("kitchen", s.clean_status()["rooms"])
         self.assertIn("coverage", r["data"])
+        self.assertTrue(s._verify(s.last_task)["passed"])
+
+    def test_quick_house_cleaning_adds_offset_rows_until_tables_meet_coverage(self):
+        s = session("living_room")
+        result = s.robot_call("clean_house", {"pattern": "quick"})
+        self.assertEqual(result["status"], "ok", result["message"])
+        self.assertTrue(all(report["ok"] for report in result["data"]["coverage"]["rooms"].values()))
+        self.assertTrue(s._verify(s.last_task)["passed"])
+
+    def test_full_house_cleaning_adds_offset_rows_until_tables_meet_coverage(self):
+        s = session("living_room")
+        result = s.robot_call("clean_house", {"pattern": "full"})
+        self.assertEqual(result["status"], "ok", result["message"])
+        self.assertTrue(all(report["ok"] for report in result["data"]["coverage"]["rooms"].values()))
         self.assertTrue(s._verify(s.last_task)["passed"])
 
     def test_clean_switches_between_physical_vacuum_and_mop_modes(self):
@@ -350,14 +1288,54 @@ class TestSession(unittest.TestCase):
         vacuum = s.robot_call("clean", {"mode": "vacuum"})
         self.assertEqual(vacuum["status"], "ok")
         self.assertIn("vacuum brush", vacuum["message"])
-        self.assertEqual(s.nao.brush_mode, "vacuum")
+        self.assertEqual(s.nao.brush_mode, "off")
         self.assertEqual(s.nao.played, [])
         mop = s.robot_call("clean", {"mode": "mop"})
         self.assertEqual(mop["status"], "ok")
         self.assertIn("mop brush", mop["message"])
-        self.assertEqual(s.nao.brush_mode, "mop")
+        self.assertEqual(s.nao.brush_mode, "off")
         self.assertEqual(s.clean_status()["mode"], "mop")
         self.assertEqual(s.nao.played, [])
+
+    def test_attachment_active_only_during_cleaning_and_not_patrol(self):
+        s = session()
+        self.assertEqual(s.nao.brush_mode, "off")
+        observed = []
+        def sweep(room, pattern):
+            observed.append((s.nao.brush_mode, s.cleaning["active"]))
+            return {"status": "failed", "message": "test interruption"}
+        with mock.patch.object(s, "_sweep_room", side_effect=sweep):
+            result = s.robot_call("clean_house", {"mode": "vacuum"})
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(observed, [("vacuum", True)])
+        self.assertEqual(s.nao.brush_mode, "off")
+        self.assertFalse(s.cleaning["active"])
+        with mock.patch.object(s.nao, "set_brush_mode", wraps=s.nao.set_brush_mode) as set_mode:
+            patrol = s.robot_call("patrol_rooms", {"rooms": ["living_room"]})
+        self.assertEqual(patrol["status"], "ok")
+        self.assertEqual(s.nao.brush_mode, "off")
+        set_mode.assert_not_called()
+
+    def test_attachment_is_hidden_on_cleaning_exception(self):
+        s = session()
+        with mock.patch.object(s, "_brush_pass", side_effect=RuntimeError("test failure")):
+            result = s.robot_call("clean", {"mode": "mop"})
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(s.nao.brush_mode, "off")
+        self.assertFalse(s.cleaning["active"])
+
+    def test_planned_cleaning_activates_and_hides_attachment(self):
+        s = session()
+        node = s._node(1, {"room": "living_room", "do": "clean"}, "quick", s._pose())
+        with mock.patch.object(s, "_sweep_room") as sweep:
+            sweep.side_effect = lambda room, pattern: (
+                self.assertEqual(s.nao.brush_mode, "vacuum") or
+                {"status": "failed", "message": "test interruption"}
+            )
+            result = s._do_step(node)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(s.nao.brush_mode, "off")
+        self.assertFalse(s.cleaning["active"])
 
     def test_run_plan_keeps_cleaning_inactive_when_room_is_already_swept(self):
         s = session()
@@ -375,15 +1353,25 @@ class TestSession(unittest.TestCase):
         self.assertEqual(r["status"], "rejected")
         self.assertEqual(s.nao.pose(), before)
 
-    def test_clean_room_repeats_quick_sweep_when_full_coverage_is_requested(self):
+    def test_full_clean_is_one_row_pass_then_edge_pass_then_gap_fill(self):
+        # Full rows are one plate width apart: another offset row pass would add nothing; what rows leave is along the
+        # walls (edge pass) and beside furniture (gap fill). The quick pattern still adds offset passes until its target.
         s = session("kitchen")
         s.cleaning.setdefault("swept", []).append("kitchen")
-        calls = []
+        calls, order = [], []
         s._t_go_to_room = lambda room: {"status": "ok", "message": "already in room"}
-        s._sweep_room = lambda room, pattern: calls.append((room, pattern))
+        s._sweep_room = lambda room, pattern, offset=0.0: calls.append((room, pattern, offset))
+        s._edge_pass = lambda room: order.append(("edge", room))
+        s._fill_gaps = lambda room: order.append(("gaps", room))
         r = s.robot_call("clean_room", {"room": "kitchen", "pattern": "full"})
-        self.assertEqual(r["status"], "failed")
-        self.assertEqual(calls, [("kitchen", "full")])
+        self.assertEqual(r["status"], "failed")                        # nothing really swept by the stand-ins
+        self.assertEqual(calls, [("kitchen", "full", 0.0)])
+        self.assertEqual(order, [("edge", "kitchen"), ("gaps", "kitchen")])
+        calls.clear(); order.clear()
+        s.robot_call("clean_room", {"room": "kitchen", "pattern": "quick"})
+        self.assertEqual([call[2] for call in calls],
+                         [0.0, *(SWEEP_SPACING["quick"] * fraction for fraction in (0.5, 0.25, 0.875, 0.375))])
+        self.assertEqual(order, [])
 
     def test_rejected_and_vetoed_do_not_move(self):
         s = session("bedroom"); s.nao.set_pose(7.0, 1.9, 0)                     # facing the bed
@@ -410,12 +1398,12 @@ class TestSession(unittest.TestCase):
         with self.assertRaises(ValueError): s.set_no_go_zone(1, 1, 10)
 
     def test_unknown_obstacle_is_bumped_and_avoided(self):
-        box = {"label": "box", "x": 4.65, "y": 6.0, "sx": 0.3, "sy": 0.3}         # in the kitchen, not on the map
+        box = {"label": "box", "x": 4.7, "y": 5.9, "sx": 0.3, "sy": 0.3}         # in the kitchen, not on the map
         nao = SpyNao(self, extra_obstacles=[box]); s = HumanoidSession(log_dir=False, backend=nao); s.load_scene("kitchen"); nao.session = s
-        s.nao.set_pose(3.9, 5.2, 40)
+        s.nao.set_pose(3.6, 5.5, 40)
         r = s.robot_call("go_to", {"x": 5.4, "y": 6.8})
         self.assertEqual(r["status"], "ok", r["message"]); self.assertTrue(s.bumps or s.sonar_obs)
-        self.assertTrue(all(abs(b["x"] - 4.65) < 0.5 and abs(b["y"] - 6.0) < 0.5 for b in s.bumps + s.sonar_obs))
+        self.assertTrue(all(abs(b["x"] - 4.7) < 0.5 and abs(b["y"] - 5.9) < 0.5 for b in s.bumps + s.sonar_obs))
 
     def test_fall_and_stand_up(self):
         s = session(); s.nao.fall_on = {"forward"}
@@ -467,6 +1455,13 @@ class TestMcp(unittest.TestCase):
         self.assertIn("fridge", tools["go_to_object"]["inputSchema"]["properties"]["name"]["enum"])
         self.assertNotIn("resident", tools["go_to_object"]["inputSchema"]["properties"]["name"]["enum"])
         self.assertIn("turn_to_object", tools)
+        self.assertEqual(set(tools["go_to_table"]["inputSchema"]["properties"]["table"].keys()), {"type", "minimum", "maximum", "description"})
+        self.assertEqual(set(tools["choose_box_colour"]["inputSchema"]["properties"]["colour"]["enum"]), set(house.CHOCOLATE_COLOURS))
+        self.assertIn("top-camera image", tools["choose_box_colour"]["description"])
+        transfer = tools["transfer_chocolate_box"]
+        self.assertEqual(set(transfer["inputSchema"]["properties"]["colour"]["enum"]), set(house.CHOCOLATE_COLOURS))
+        self.assertIn("experimental", transfer["inputSchema"]["required"])
+        self.assertIn("physically grasp", transfer["description"])
         self.assertEqual(tools["load_scene"]["inputSchema"]["properties"]["scene"]["enum"], sorted(house.ROOMS))
         self.assertEqual(set(tools["tour_house"]["inputSchema"]["properties"]["finish"]["enum"]), {"stay", "start"})
         self.assertEqual(set(tools["clean_room"]["inputSchema"]["properties"]["room"]["enum"]), set(house.ROOMS))
@@ -537,9 +1532,9 @@ class TestMcp(unittest.TestCase):
                            capture_output=True, text=True, timeout=300, cwd=ROOT)
         self.assertEqual(p.returncode, 0, p.stdout[-3000:] + p.stderr[-3000:]); self.assertIn("SELF-TEST PASSED", p.stdout)
 
-    def test_bad_robot_sim_combination(self):
-        p = subprocess.run([sys.executable, SERVER, "--robot", "nao", "--sim", "world2d", "--print-config"], capture_output=True, text=True, timeout=60, cwd=ROOT)
-        self.assertNotEqual(p.returncode, 0); self.assertIn("--sim fake or --sim webots", p.stderr)
+    def test_unknown_sim_is_rejected(self):
+        p = subprocess.run([sys.executable, SERVER, "--robot", "nao", "--sim", "unknown", "--print-config"], capture_output=True, text=True, timeout=60, cwd=ROOT)
+        self.assertNotEqual(p.returncode, 0); self.assertIn("invalid choice", p.stderr)
 
     def test_print_config_nao(self):
         p = subprocess.run([sys.executable, SERVER, "--robot", "nao", "--print-config"], capture_output=True, text=True, timeout=60, cwd=ROOT)
@@ -554,12 +1549,11 @@ class TestMcp(unittest.TestCase):
 
 
 class TestConnectionStatus(unittest.TestCase):
-    """v0.16.5 diagnostic tool: reports the direct-1235 transport and simulator health, read-only."""
-    def test_reports_direct_transport_and_no_1240(self):
+    """Diagnostic tool: reports the direct transport, the controller endpoint and simulator health, read-only."""
+    def test_reports_direct_transport(self):
         s = HumanoidSession(sim="fake", log_dir=False)
         cs = s.connection_status()
         self.assertEqual(cs["transport"], "in-process (direct)")
-        self.assertFalse(cs["uses_port_1240"])
         self.assertEqual(cs["simulator"], "fake")
         self.assertEqual(cs["call_budget"]["remaining"], cs["call_budget"]["max"])
 
@@ -616,12 +1610,47 @@ class TestConnectionStatus(unittest.TestCase):
 
     def test_webots_url_reported_without_connecting(self):
         # sim=webots but we never call the robot, so no Webots is contacted; the controller endpoint is still reported.
-        s = HumanoidSession(sim="webots", log_dir=False)
-        cs = s.connection_status()
-        self.assertEqual(cs["controller_port"], 1235)
-        self.assertIn("1235", cs["controller_url"]); self.assertFalse(cs["uses_port_1240"])
+        from orbit_ros import ports
+        with mock.patch.dict(os.environ, {}, clear=False), mock.patch.object(ports, "read_runtime", return_value=None):
+            os.environ.pop("WEBOTS_CONTROLLER_URL", None); os.environ.pop("ORBIT_WEBOTS_PORT", None)
+            s = HumanoidSession(sim="webots", log_dir=False)
+            cs = s.connection_status()
+        self.assertEqual(cs["controller_port"], 21235)
+        self.assertIn(":21235/", cs["controller_url"])
         self.assertFalse(cs["connected"])                        # backend not built, so not connected
         self.assertIsNone(s._backend)                            # a status read must never trigger a Webots connection
+
+    def test_webots_status_and_watchdog_follow_the_configured_controller_port(self):
+        # An experiment Webots on port 1238 must be watched and reported on 1238, not on the default 21235 (where another
+        # Webots may be restarted without affecting this session).
+        from orbit_ros.nao import humanoid
+        with mock.patch.dict(os.environ, {"WEBOTS_CONTROLLER_URL": "tcp://127.0.0.1:1238/orbit_nao"}):
+            s = HumanoidSession(sim="webots", log_dir=False)
+            cs = s.connection_status()
+            self.assertEqual(cs["controller_port"], 1238)
+            self.assertIn(":1238/", cs["controller_url"])
+            netstat = ("  TCP    0.0.0.0:21235  0.0.0.0:0   LISTENING   111\n"
+                       "  TCP    0.0.0.0:1238   0.0.0.0:0   LISTENING   222\n")
+            with mock.patch("subprocess.run", return_value=mock.Mock(stdout=netstat)), \
+                 mock.patch.object(humanoid.os, "name", "nt"):
+                self.assertEqual(humanoid.HumanoidSession._controller_owner_pid(), 222)
+                self.assertEqual(humanoid.HumanoidSession._controller_owner_pid(21235), 111)
+
+    def test_closed_webots_requires_a_fresh_process_instead_of_a_blocking_call(self):
+        # Live 6 Dec 2026 (port_isolation_live): Webots was closed, nobody listened on the port any more and the old
+        # check returned early; the next status read called into the controller library, which waited for ever.
+        from orbit_ros.nao import humanoid
+        s = HumanoidSession(sim="webots", log_dir=False, memory=False)
+        s._backend = mock.Mock(); s._webots_owner_pid = 4242
+        with mock.patch.object(humanoid.HumanoidSession, "_controller_owner_pid", return_value=None),              mock.patch("psutil.pid_exists", return_value=False):
+            cs = s.connection_status()
+        self.assertTrue(cs["recovery_required"]); self.assertFalse(cs["connected"])
+        self.assertIn("Webots closed", cs["detail"])
+        s2 = HumanoidSession(sim="webots", log_dir=False, memory=False)
+        s2._backend = mock.Mock(); s2._webots_owner_pid = 4242
+        with mock.patch.object(humanoid.HumanoidSession, "_controller_owner_pid", return_value=None),              mock.patch("psutil.pid_exists", return_value=True):        # e.g. netstat failed once: Webots still there
+            s2._refresh_webots_owner()
+        self.assertFalse(s2.restart_required)
 
     def test_webots_owner_change_invalidates_backend_before_next_call(self):
         s = HumanoidSession(sim="webots", log_dir=False, memory=False)
@@ -637,7 +1666,9 @@ class TestConnectionStatus(unittest.TestCase):
         s = HumanoidSession(sim="webots", log_dir=False, memory=False)
         s._backend = mock.Mock(name="stale_webots")
         s._webots_owner_pid = 101
-        with mock.patch.object(s, "_controller_owner_pid", return_value=None):
+        # the lookup failed while the attached Webots still runs (its closing is covered by
+        # test_closed_webots_requires_a_fresh_process_instead_of_a_blocking_call)
+        with mock.patch.object(s, "_controller_owner_pid", return_value=None), mock.patch("psutil.pid_exists", return_value=True):
             s._refresh_webots_owner()
         self.assertIsNotNone(s._backend)
         self.assertFalse(s.restart_required)
@@ -723,14 +1754,13 @@ class TestConnectionLoss(unittest.TestCase):
         self._kill_backend(s)
         self.assertEqual(s.robot_call("get_pose", {})["status"], "error")
 
-    def test_connection_status_during_loss_is_graceful_and_never_1240(self):
+    def test_connection_status_during_loss_is_graceful(self):
         # The FAKE backend has no real link to lose, so it stays connected=True by design; the Webots-only disconnect probe
         # (sup.getSelf()) reporting connected=False is covered by the live Webots fault test (see benchmarks/reports/RELIABILITY_REPORT.md).
-        # What must hold for every backend: connection_status never raises and never claims port 1240.
+        # What must hold for every backend: connection_status never raises.
         s = session("living_room", sim="fake")
         self._kill_backend(s)
         cs = s.connection_status()                         # must not raise
-        self.assertFalse(cs["uses_port_1240"])
         self.assertEqual(cs["transport"], "in-process (direct)")
 
     def test_unrelated_readonly_mcp_survives_loss(self):
@@ -791,9 +1821,18 @@ class TestAsyncHumanoidTasks(unittest.TestCase):
         started, release = threading.Event(), threading.Event()
 
         calls = []
+        active_leds = []
+        aux_leds = ("ChestBoard/Led", "LFoot/Led", "RFoot/Led")
+        original_aux = (0x123456, 0x000000, 0x0000FF)
+        for device, value in zip(aux_leds, original_aux):
+            s.nao.set_led(device, value)
+        ear_leds = ("Ears/Led/Left", "Ears/Led/Right")
+        original_ears = (0, 0)
 
         def wait_for_cancel(tool, args):
             calls.append((tool, args))
+            active_leds.append(tuple(s.nao.leds[name] for name in
+                                     ("Face/Led/Left", "Face/Led/Right", *aux_leds, *ear_leds)))
             started.set()
             s._task_progress_callback({"phase": "motion", "motion": "forward",
                                        "pose": {"x": 1.0, "y": 2.0, "yaw_deg": 0.0}})
@@ -805,6 +1844,10 @@ class TestAsyncHumanoidTasks(unittest.TestCase):
         self.assertFalse(is_error)
         self.assertEqual(accepted["status"], "accepted")
         self.assertTrue(started.wait(1))
+        self.assertEqual(active_leds, [(0x00FF00, 0x00FF00, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 255, 255)])
+        self.assertEqual((s.nao.leds["Face/Led/Left"], s.nao.leds["Face/Led/Right"]), (0x00FF00, 0x00FF00))
+        self.assertEqual(tuple(s.nao.leds[name] for name in aux_leds), (0xFFFFFF, 0xFFFFFF, 0xFFFFFF))
+        self.assertEqual(tuple(s.nao.leds[name] for name in ear_leds), (255, 255))
 
         status, is_error = server.call_tool("get_task_status", {"task_id": accepted["task_id"]})
         self.assertFalse(is_error)
@@ -831,13 +1874,20 @@ class TestAsyncHumanoidTasks(unittest.TestCase):
         self.assertFalse(is_error)
         self.assertEqual(final["status"], "cancelled")
         self.assertEqual(final["result"]["status"], "cancelled")
+        self.assertEqual((s.nao.leds["Face/Led/Left"], s.nao.leds["Face/Led/Right"]), (0xFF0000, 0xFF0000))
+        self.assertEqual(tuple(s.nao.leds[name] for name in aux_leds), original_aux)
+        self.assertEqual(tuple(s.nao.leds[name] for name in ear_leds), original_ears)
 
     def test_async_plan_and_execute_uses_task_lifecycle_without_external_provider(self):
         s = session()
         server = HumanoidMcpServer(s, "test")
         planned = []
-        server._metatool = lambda name, args: planned.append((name, args)) or (
-            {"status": "ok", "result": {"success": True}}, False)
+        active_leds = []
+        def plan(name, args):
+            planned.append((name, args))
+            active_leds.append((s.nao.leds["Face/Led/Left"], s.nao.leds["Face/Led/Right"]))
+            return {"status": "ok", "result": {"success": True}}, False
+        server._metatool = plan
         accepted, is_error = server.call_tool(
             "start_task", {"tool": "plan_and_execute", "arguments": {"instruction": "go to the kitchen"}})
         self.assertFalse(is_error)
@@ -846,6 +1896,8 @@ class TestAsyncHumanoidTasks(unittest.TestCase):
         self.assertFalse(is_error)
         self.assertEqual(final["status"], "succeeded")
         self.assertEqual(planned, [("plan_and_execute", {"instruction": "go to the kitchen"})])
+        self.assertEqual(active_leds, [(0x00FF00, 0x00FF00)])
+        self.assertEqual((s.nao.leds["Face/Led/Left"], s.nao.leds["Face/Led/Right"]), (0xFF0000, 0xFF0000))
 
         rejected, is_error = server.call_tool("start_task", {"tool": "get_pose", "arguments": {}})
         self.assertTrue(is_error)
@@ -866,6 +1918,7 @@ class TestAsyncHumanoidTasks(unittest.TestCase):
             "start_task", {"tool": "go_to_room", "arguments": {"room": "kitchen"}})
         self.assertFalse(is_error)
         self.assertTrue(started.wait(1))
+        self.assertEqual((s.nao.leds["Face/Led/Left"], s.nao.leds["Face/Led/Right"]), (0x00FF00, 0x00FF00))
         server.call_tool("cancel_task", {})
         release.set()
         server._task_threads[accepted["task_id"]].join(1)
@@ -874,6 +1927,7 @@ class TestAsyncHumanoidTasks(unittest.TestCase):
         self.assertFalse(is_error)
         self.assertEqual(final["status"], "failed")
         self.assertEqual(final["result"]["message"], "controller disconnected")
+        self.assertEqual((s.nao.leds["Face/Led/Left"], s.nao.leds["Face/Led/Right"]), (0xFF0000, 0xFF0000))
 
     def test_cancellation_stops_after_the_current_motion_boundary(self):
         s = session()

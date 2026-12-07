@@ -12,7 +12,7 @@ writes the Viewpoint node's fields through the **existing** `WebotsNao` Supervis
 | `reset` | restores the **saved** `DEF ORBIT_VIEW` straight-down view at (5,4,30) exactly as stored in the world file | the restorable default; distinct from the adaptive `overview` since Phase 16 |
 | `follow` | the camera follows the walking NAO | Webots **built-in** Viewpoint `follow`=`orbit_nao`, `followType`="Tracking Shot", `followSmoothness`; a static chase-cam fallback only if those fields are absent |
 | `closeup` | **(Phase 16)** tight three-quarter shot of the NAO (camera ~1.6 m away, looking at mid-torso) so the robot fills the frame | static, computed from the live robot position; camera clamped to ≥ `MIN_CAM_H` |
-| `target` | frames the NAO and a target point together | reuses a self-contained `look_at_rotation` (copied, not imported, so the NAO runtime never pulls in the TurtleBot/World2D legacy `webots_adapter`); uses verified positions |
+| `target` | frames the NAO and a target point together | reuses a self-contained `look_at_rotation`; uses verified positions |
 | `human` | **(Phase 16)** frames the animated human actor (`DEF ORBIT_HUMAN`) the same way; `ok:false` if no human node is in the loaded world | reads the human node position through the existing Supervisor |
 | `demo` | built-in follow + the HUD labels | `follow` + `WebotsNao.show()`/`setLabel` driven by the trial/executor |
 

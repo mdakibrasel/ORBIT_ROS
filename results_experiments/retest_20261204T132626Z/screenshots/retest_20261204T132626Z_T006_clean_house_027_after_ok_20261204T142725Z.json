@@ -1,0 +1,36 @@
+{
+ "experiment_id": "retest_20261204T132626Z",
+ "task_id": "T006_clean_house",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T142725Z",
+ "simulation_time_s": 5370.44,
+ "robot_pose": {
+  "x": 6.795,
+  "y": 6.057,
+  "yaw_deg": 177.4,
+  "fallen": false,
+  "room": "bathroom"
+ },
+ "note": "house cleaning complete (quick sweep, 50% of the free floor covered)",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  6.867,
+  7.653,
+  1.5
+ ],
+ "look_at": [
+  6.794,
+  6.055,
+  0.32
+ ],
+ "distance_m": 1.6,
+ "bearing_deg": 87.4,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

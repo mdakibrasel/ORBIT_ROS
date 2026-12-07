@@ -60,5 +60,5 @@
   <path d="M465 296 V410" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)"/>
   <path d="M755 296 V410" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)"/>
 
-  <text x="60" y="600" fill="#64748b" font-family="Segoe UI,Arial,sans-serif" font-size="14">TCP external controller: 127.0.0.1:1235</text>
+  <text x="60" y="600" fill="#64748b" font-family="Segoe UI,Arial,sans-serif" font-size="14">TCP external controller: 127.0.0.1:21235</text>
 </svg>

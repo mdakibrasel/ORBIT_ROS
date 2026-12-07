@@ -1,0 +1,39 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T032_visit_tables",
+ "stage": "entered_room",
+ "timestamp_utc": "20261204T125940Z",
+ "simulation_time_s": 2190.08,
+ "robot_pose": {
+  "x": 4.964,
+  "y": 4.435,
+  "yaw_deg": 273.7,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "room living_room",
+ "table": null,
+ "focus": [
+  4.97,
+  4.432
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.75,
+  3.027,
+  1.4
+ ],
+ "look_at": [
+  4.97,
+  4.432,
+  0.32
+ ],
+ "distance_m": 1.61,
+ "bearing_deg": 308.7,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

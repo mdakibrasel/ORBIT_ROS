@@ -1,0 +1,43 @@
+{
+ "phase": "after",
+ "tasks": "room",
+ "started_utc": "20261204T150905Z",
+ "world_vs_map": {
+  "checked": 27,
+  "max_offset_m": 0.0,
+  "max_heading_deg": 0.0,
+  "mismatches": []
+ },
+ "steps": 26726,
+ "brush_deployed_steps": 26709,
+ "robot_jumps_over_5cm": 0,
+ "max_robot_step_m": 0.0067,
+ "brush_jumps_over_5cm": 0,
+ "max_brush_step_m": 0.0106,
+ "max_brush_offset_from_carried_pose_m": 0.0106,
+ "plate_overlap_steps": 0,
+ "min_plate_gap_m": 0.005,
+ "worst_plate_gap": {
+  "task": "clean_living_room",
+  "t": 601.94,
+  "gap_m": 0.005,
+  "with": "armchair",
+  "brush": [
+   4.697,
+   0.985
+  ]
+ },
+ "robot_contacts_above_floor": {},
+ "collisions_counted_by_session": 0,
+ "results": [
+  {
+   "task": "clean_living_room",
+   "status": "ok",
+   "message": "swept the living room (44% floor coverage; requires 34%)",
+   "wall_s": 870.2,
+   "vetoes": 0,
+   "replans": 0,
+   "coverage": {}
+  }
+ ]
+}

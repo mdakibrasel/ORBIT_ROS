@@ -1,0 +1,75 @@
+{
+ "args": {
+  "tag": "after",
+  "top": false,
+  "overview": true,
+  "extra": [],
+  "fill_radius": null,
+  "fill": [],
+  "ceiling": []
+ },
+ "rooms": {
+  "living_room": {
+   "ceiling": "ceiling light 0",
+   "ceiling_intensity": 7.0,
+   "fills": [
+    [
+     1.75,
+     2.25,
+     2.15,
+     1.4
+    ],
+    [
+     4.25,
+     2.25,
+     2.15,
+     1.4
+    ]
+   ],
+   "shadow_pixels": 48956,
+   "shadow_depth": 0.203,
+   "mean_luminance": 0.2607,
+   "saturated_pixels": 0
+  },
+  "kitchen": {
+   "ceiling": "ceiling light 1",
+   "ceiling_intensity": 7.0,
+   "fills": [
+    [
+     1.75,
+     6.25,
+     2.15,
+     1.4
+    ],
+    [
+     4.25,
+     6.25,
+     2.15,
+     1.4
+    ]
+   ],
+   "shadow_pixels": 35773,
+   "shadow_depth": 0.191,
+   "mean_luminance": 0.367,
+   "saturated_pixels": 879
+  },
+  "bedroom": {
+   "ceiling": "ceiling light 2",
+   "ceiling_intensity": 12.5,
+   "fills": [],
+   "shadow_pixels": 10390,
+   "shadow_depth": 0.411,
+   "mean_luminance": 0.2432,
+   "saturated_pixels": 248
+  },
+  "bathroom": {
+   "ceiling": "ceiling light 3",
+   "ceiling_intensity": 9.0,
+   "fills": [],
+   "shadow_pixels": 39901,
+   "shadow_depth": 0.318,
+   "mean_luminance": 0.3292,
+   "saturated_pixels": 0
+  }
+ }
+}

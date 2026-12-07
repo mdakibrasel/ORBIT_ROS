@@ -1,0 +1,39 @@
+{
+ "experiment_id": "retest_20261204T132626Z",
+ "task_id": "T003_run_plan",
+ "stage": "entered_room",
+ "timestamp_utc": "20261204T134845Z",
+ "simulation_time_s": 3541.6,
+ "robot_pose": {
+  "x": 6.069,
+  "y": 2.113,
+  "yaw_deg": 2.7,
+  "fallen": false,
+  "room": "bedroom"
+ },
+ "note": "room bedroom",
+ "table": null,
+ "focus": [
+  6.072,
+  2.119
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  7.496,
+  3.22,
+  1.4
+ ],
+ "look_at": [
+  6.072,
+  2.119,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 37.7,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

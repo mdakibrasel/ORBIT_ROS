@@ -65,13 +65,13 @@ def setup_webots(home=None):
     home = home or find_webots_home()
     if not home:
         raise RuntimeError("Webots not found (looked at WEBOTS_HOME, the default install folders, the Windows list of installed programs, the PATH and "
-                           "<drive>:\\Webots on every drive). Install Webots R2025a, or set WEBOTS_HOME in .env / the environment (folder that contains 'lib\\controller').")
+                           "<drive>:\\Webots on every drive). Install Webots R2027a, or set WEBOTS_HOME in .env / the environment (folder that contains 'lib\\controller').")
     os.environ["WEBOTS_HOME"] = home
     py = os.path.join(home, "lib", "controller", "python")
     if py not in sys.path: sys.path.insert(0, py)
     libdir = os.path.join(home, "lib", "controller")
-    os.environ["PATH"] = os.pathsep.join([libdir] + [os.path.join(home, "msys64", sub, "bin") for sub in ("mingw64", "ucrt64")] + [os.environ.get("PATH", "")])
+    os.environ["PATH"] = os.pathsep.join([libdir] + [os.path.join(home, "msys64", sub, "bin") for sub in ("ucrt64", "mingw64")] + [os.environ.get("PATH", "")])
     if hasattr(os, "add_dll_directory"):                       # Python >= 3.8 on Windows ignores PATH for DLLs
-        for d in [libdir] + [os.path.join(home, "msys64", sub, "bin") for sub in ("mingw64", "ucrt64")]:
+        for d in [libdir] + [os.path.join(home, "msys64", sub, "bin") for sub in ("ucrt64", "mingw64")]:
             if os.path.isdir(d): os.add_dll_directory(d)
     return home

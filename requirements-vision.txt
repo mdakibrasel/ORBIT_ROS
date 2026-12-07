@@ -1,0 +1,3 @@
+# Optional local NAO camera object detection (Ultralytics: AGPL-3.0 or commercial license).
+Pillow>=10.0
+ultralytics==8.4.225

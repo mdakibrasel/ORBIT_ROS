@@ -1,0 +1,36 @@
+{
+ "experiment_id": "retest_20261204T132626Z",
+ "task_id": "T008_move_joints",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T142913Z",
+ "simulation_time_s": 5452.94,
+ "robot_pose": {
+  "x": 4.799,
+  "y": 3.102,
+  "yaw_deg": 180.0,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "joint trajectory completed",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.325,
+  2.07,
+  1.4
+ ],
+ "look_at": [
+  4.799,
+  3.102,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 215.0,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

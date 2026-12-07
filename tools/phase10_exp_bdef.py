@@ -1,6 +1,6 @@
 r"""Phase 10 experiments B (learn from failure), D (restart persistence), E (stale memory override), F (retrieval/robustness).
 
-Each live trial runs in its own fresh Supervisor process (one per --worker call), direct on tcp://127.0.0.1:1235 (never 1240).
+Each live trial runs in its own fresh Supervisor process (one per --worker call), direct on the ORBIT controller port (orbit_ros.ports, default 21235).
 Real Groq LLM. The shared memory db is passed with --mem-db so persistence spans processes.
 
   .venv\Scripts\python.exe tools\phase10_exp_bdef.py --exp B --mem-db <db> --out <dir> --provider groq
@@ -16,20 +16,17 @@ import argparse, json, os, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-WEBOTS = r"C:\Program Files\Webots\msys64\mingw64\bin\webots.exe"
-def _port_up(port=1235):
-    import socket
-    try:
-        with socket.create_connection(("127.0.0.1", port), timeout=1): return True
-    except OSError: return False
 def ensure_webots():
-    if _port_up(): return True
-    world = os.path.join(ROOT, "webots", "worlds", "orbit_house.wbt")
-    subprocess.Popen([WEBOTS, "--mode=realtime", "--minimize", "--batch", "--port=1235", world])
-    for _ in range(90):
-        time.sleep(2)
-        if _port_up(): time.sleep(3); return True
-    return False
+    """The project's Webots (orbit_webots.py: finds Webots, takes the default port 21235 or a free one, records it).
+    Worker processes find the port through the runtime record (orbit_ros.ports)."""
+    import orbit_webots
+    from orbit_ros import ports
+    try:
+        info = orbit_webots.start(minimize=True)
+    except SystemExit as e:
+        print(f"Webots start failed: {e}"); return False
+    os.environ["WEBOTS_CONTROLLER_URL"] = info["url"]
+    return ports.listening(info["port"])
 
 # --------------------------------------------------------------------------- worker: one trial, fresh process
 def worker(kind, mem_db, provider, out, tag):

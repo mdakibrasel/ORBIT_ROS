@@ -12,7 +12,8 @@ __pycache__/
 llm_cache_local/
 # MCP server audit logs
 results_mcp/
-.orbit_nao_webots.lock
+.orbit_runtime.json
+.orbit_runtime.json.tmp
 benchmarks/results/
 # generated screenshot duplicates and SQLite working files
 orbit_ros/screenshots/
@@ -39,3 +40,37 @@ importtime.txt
 it2.txt
 it3.txt
 it4.txt
+# v1.00: per-port MCP controller locks (one per Webots port)
+.orbit_nao_webots_*.lock
+# LaTeX build artefacts of the report (sources, figures and the bibliography stay)
+docs/report/*.aux
+docs/report/content/*.aux
+docs/report/include/*.aux
+docs/report/*.log
+docs/report/*.blg
+docs/report/*.bbl
+docs/report/*.toc
+docs/report/*.lof
+docs/report/*.lot
+docs/report/*.out
+docs/report/*.thm
+docs/report/*.synctex.gz
+docs/report/bib.log
+# local backup builds of Webots controllers (the shipped .exe files stay tracked)
+webots/controllers/**/*_prev.exe
+webots/controllers/**/*_new.exe
+webots/controllers/**/*.o
+# SQLite working files anywhere
+*.db-shm
+*.db-wal
+# raw media of live runs stay on disk; the repo keeps their text records (json/jsonl/md/log) and the curated evidence/ folder
+results_experiments/**/*.png
+results_experiments/**/*.jpg
+results_experiments/**/*.gif
+results_experiments/**/*.mp4
+results_experiments/**/*.webm
+results_experiments/**/*.avi
+results_experiments/**/*.db
+
+# run logs and test reports (orbit_ros/monitor.py, orbit_ros/test_report.py)
+/logs/

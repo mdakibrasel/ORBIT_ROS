@@ -1,0 +1,7 @@
+{
+ "expected_idle": "0x00B4FF",
+ "connect": "0x00B4FF",
+ "during_command": "0xFFFFFF",
+ "after_command": "0x00B4FF",
+ "pass": true
+}

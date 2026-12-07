@@ -1,0 +1,39 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T011_safe_home",
+ "stage": "entered_room",
+ "timestamp_utc": "20261204T122157Z",
+ "simulation_time_s": 449.26,
+ "robot_pose": {
+  "x": 5.005,
+  "y": 4.436,
+  "yaw_deg": 262.4,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "room living_room",
+ "table": null,
+ "focus": [
+  5.01,
+  4.432
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.75,
+  2.834,
+  1.4
+ ],
+ "look_at": [
+  5.01,
+  4.432,
+  0.32
+ ],
+ "distance_m": 1.76,
+ "bearing_deg": 297.4,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

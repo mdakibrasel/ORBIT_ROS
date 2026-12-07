@@ -6,7 +6,7 @@ from __future__ import annotations
 
 
 def _arg_schema(a, strict):
-    """A single tool-argument schema from a pel.registry.Arg."""
+    """A single tool-argument schema from an orbit_ros.nao.toolspec.Arg."""
     d = {}
     if getattr(a, "doc", ""): d["description"] = a.doc
     kind = a.kind

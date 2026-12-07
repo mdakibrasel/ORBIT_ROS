@@ -1,0 +1,6 @@
+[orbit-mcp] connecting to Webots directly on 127.0.0.1:1235 (extern controller 'orbit_nao', tcp://127.0.0.1:1235/orbit_nao)
+[orbit-mcp] memory: on (db=C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_memory.db, retrieval=True, write_after_task=True, max_records=5000)
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+[orbit-mcp] home dock: on (ORBIT_HOME_DOCK=0 turns it off)
+[orbit-mcp] ORBIT ROS 1.00 MCP server on stdio: robot=nao sim=webots motion=grid; audit log C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_session_20261206T004143Z_5516.jsonl
+[orbit-mcp] RECOVERY_ATTACHED: preserved current Webots pose; motion remains locked until load_scene

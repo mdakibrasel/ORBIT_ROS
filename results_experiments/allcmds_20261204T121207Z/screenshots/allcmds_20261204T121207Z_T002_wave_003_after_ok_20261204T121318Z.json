@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T002_wave",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T121318Z",
+ "simulation_time_s": 35.76,
+ "robot_pose": {
+  "x": 4.798,
+  "y": 3.094,
+  "yaw_deg": 173.9,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "wave",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.222,
+  2.224,
+  1.4
+ ],
+ "look_at": [
+  4.798,
+  3.094,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 208.9,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

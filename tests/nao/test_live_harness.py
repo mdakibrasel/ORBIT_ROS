@@ -23,14 +23,25 @@ class TestAllCommandsEvidence(unittest.TestCase):
                 mock.patch.object(commands, "record"):
             commands.cancel_and_wait(object(), "task-1")
 
-    def test_motion_verification_requires_movement_or_a_veto(self):
+    def test_motion_verification_distinguishes_fallback_from_motor_movement(self):
         start = {"x": 1.0, "y": 2.0}
+        end = {"x": 1.1, "y": 2.0}
         ok = {"ok_call": True, "is_error": False, "payload": {"status": "ok"}}
-        self.assertFalse(commands._moved_or_guarded(start, start, ok))
-        self.assertTrue(commands._moved_or_guarded(start, {"x": 1.1, "y": 2.0}, ok))
-        self.assertFalse(commands._moved_or_guarded({}, start, ok))
+        actual = commands._verify_walk(start, end, ok, 3, 3)
+        self.assertFalse(actual["is_error"])
+        self.assertEqual(actual["payload"]["status"], "motion_without_fallback")
+        fallback = commands._verify_walk(start, end, ok, 3, 4)
+        self.assertTrue(fallback["is_error"])
+        self.assertEqual(fallback["payload"]["status"], "fallback_used")
+        self.assertEqual(commands._verify_walk(start, start, ok, 3, 3)["payload"]["status"], "no_progress")
+        self.assertEqual(commands._verify_walk(start, end, ok, None, 3)["payload"]["status"], "unverified")
+        self.assertEqual(commands._verify_walk({}, end, ok, 3, 3)["payload"]["status"], "unverified")
+        self.assertEqual(commands._verify_walk(start, end, ok, 4, 3)["payload"]["status"], "unverified")
         veto = {"ok_call": True, "is_error": True, "payload": {"status": "vetoed"}}
-        self.assertTrue(commands._moved_or_guarded(start, start, veto))
+        guarded = commands._verify_walk(start, start, veto, 3, 3)
+        self.assertFalse(guarded["is_error"])
+        self.assertEqual(guarded["payload"]["status"], "guarded")
+        self.assertEqual(commands._verify_walk(start, end, veto, 3, 3)["payload"]["status"], "unverified")
 
     def test_stop_verification_requires_the_stop_latch_to_reject_motion(self):
         stop = {"ok_call": True, "is_error": False, "payload": {"status": "ok"}}
@@ -52,11 +63,14 @@ class TestAllCommandsEvidence(unittest.TestCase):
                     "ok_call": True, "is_error": True, "payload": {"status": "rejected"}})
                 commands.record("wait_for_object", "valid", {}, {
                     "ok_call": True, "is_error": False, "payload": {"status": "ok"}})
+                commands.record("walk_forward", "verify", {}, {
+                    "ok_call": True, "is_error": True, "payload": {"status": "fallback_used"}})
                 commands._finish()
                 with open(os.path.join(directory, "results.json"), encoding="utf-8") as stream:
                     summary = json.load(stream)["summary"]
-        self.assertEqual(summary["commands_tested"], 2)
+        self.assertEqual(summary["commands_tested"], 3)
         self.assertEqual(summary["commands_with_successful_valid_call"], 1)
+        self.assertEqual(summary["failed_verify_checks"], ["walk_forward"])
         self.assertIn("resume_task", summary["without_successful_valid_call"])
         self.assertNotIn("wait_for_object", summary["without_successful_valid_call"])
 

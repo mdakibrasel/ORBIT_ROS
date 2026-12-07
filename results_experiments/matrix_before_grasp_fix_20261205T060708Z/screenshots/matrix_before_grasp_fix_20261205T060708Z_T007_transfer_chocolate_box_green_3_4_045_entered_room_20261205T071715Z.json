@@ -1,0 +1,39 @@
+{
+ "experiment_id": "matrix_before_grasp_fix_20261205T060708Z",
+ "task_id": "T007_transfer_chocolate_box_green_3_4",
+ "stage": "entered_room",
+ "timestamp_utc": "20261205T071715Z",
+ "simulation_time_s": 3434.44,
+ "robot_pose": {
+  "x": 4.908,
+  "y": 4.49,
+  "yaw_deg": 270.2,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "room living_room",
+ "table": null,
+ "focus": [
+  4.912,
+  4.488
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.75,
+  3.017,
+  1.4
+ ],
+ "look_at": [
+  4.912,
+  4.488,
+  0.32
+ ],
+ "distance_m": 1.69,
+ "bearing_deg": 305.2,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

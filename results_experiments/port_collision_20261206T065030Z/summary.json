@@ -1,0 +1,72 @@
+{
+ "webots": "C:\\Program Files\\Webots\\msys64\\ucrt64\\bin\\webots.exe",
+ "dynamic_range": [
+  1024,
+  15000
+ ],
+ "rows": [
+  {
+   "case": "free",
+   "asked": 21400,
+   "listens_on": [
+    21400
+   ],
+   "moved": false,
+   "seconds": 1.1,
+   "connect_to_asked_reaches": null
+  },
+  {
+   "case": "outgoing_loopback",
+   "asked": 21410,
+   "listens_on": [
+    21410
+   ],
+   "moved": false,
+   "seconds": 1.1,
+   "connect_to_asked_reaches": null
+  },
+  {
+   "case": "outgoing_any",
+   "asked": 21420,
+   "listens_on": [
+    21420
+   ],
+   "moved": false,
+   "seconds": 1.1,
+   "connect_to_asked_reaches": null
+  },
+  {
+   "case": "listener_loopback",
+   "asked": 21430,
+   "listens_on": [
+    21431
+   ],
+   "moved": true,
+   "seconds": 1.1,
+   "connect_to_asked_reaches": null
+  },
+  {
+   "case": "listener_any",
+   "asked": 21440,
+   "listens_on": [
+    21441
+   ],
+   "moved": true,
+   "seconds": 1.1,
+   "connect_to_asked_reaches": null
+  },
+  {
+   "case": "other_webots",
+   "asked": 21450,
+   "listens_on": [
+    21451
+   ],
+   "moved": true,
+   "seconds": 1.1,
+   "connect_to_asked_reaches": null,
+   "first_webots_listens_on": [
+    21450
+   ]
+  }
+ ]
+}

@@ -18,9 +18,9 @@ def house_world() -> str:
     # Saved world Viewpoint is the straight-down ("bird's-eye") ORBIT_VIEW, matching the shipped orbit_house.wbt and the
     # Phase-16 design ("the saved view is straight-down; the camera() overview mode is the angled one"). This is the saved
     # view only; the runtime camera() tool still provides the angled overview. Keep this in sync with the shipped world.
-    pos = (house.W / 2, house.H / 2, 30.0)                     # straight down over the house centre; no ceiling, so every room shows
-    rot = (0.0, 1.0, 0.0, 1.5708)                              # clean top-down orientation (matches the shipped saved view)
-    return house.world_text(pos, rot, house.ROOMS["living_room"][0]) + "\n"
+    from orbit_ros.nao.viewpoint import OVERVIEW_SAVED          # straight down over the house centre, north up; no ceiling
+    pos, rot = tuple(OVERVIEW_SAVED["position"]), tuple(OVERVIEW_SAVED["orientation"])
+    return house.world_text(pos, rot, house.NAO_WORLD_START) + "\n"
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])

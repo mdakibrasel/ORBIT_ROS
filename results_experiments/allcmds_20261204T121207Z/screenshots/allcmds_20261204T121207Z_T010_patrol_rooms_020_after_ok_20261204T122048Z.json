@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T010_patrol_rooms",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T122048Z",
+ "simulation_time_s": 394.12,
+ "robot_pose": {
+  "x": 3.938,
+  "y": 6.028,
+  "yaw_deg": 281.7,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "patrolled 1 room(s)",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.248,
+  4.794,
+  1.4
+ ],
+ "look_at": [
+  3.938,
+  6.028,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 316.7,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

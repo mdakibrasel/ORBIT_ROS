@@ -1,0 +1,282 @@
+{
+ "port": 1235,
+ "port_selected_by": "default",
+ "phases": {
+  "1_attached_no_scene_latched": {
+   "wall_s": 8.1,
+   "sim_advanced_s": 5.0,
+   "station_phase": "charging",
+   "battery_before": 80.0,
+   "battery_after": 82.1,
+   "dock": {
+    "state": "charging",
+    "docked": true,
+    "error": null
+   },
+   "animating": true
+  },
+  "2_stop_latch": {
+   "wall_s": 8.1,
+   "sim_advanced_s": 5.0,
+   "station_phase": "charging",
+   "battery_before": 83.5,
+   "battery_after": 85.5,
+   "dock": {
+    "state": "charging",
+    "docked": true,
+    "error": null
+   },
+   "animating": true
+  },
+  "3_normal": {
+   "wall_s": 8.1,
+   "sim_advanced_s": 5.1,
+   "station_phase": "charging",
+   "battery_before": 85.8,
+   "battery_after": 87.8,
+   "dock": {
+    "state": "charging",
+    "docked": true,
+    "error": null
+   },
+   "animating": true
+  }
+ },
+ "all_animating": true,
+ "charging_flow": [
+  {
+   "wall": "01:45:33",
+   "sim_t": 19.1,
+   "station_phase": "charging",
+   "dock_state": "charging",
+   "docked": true,
+   "battery_pct": 87.9
+  },
+  {
+   "wall": "01:45:44",
+   "sim_t": 25.1,
+   "station_phase": "deployed",
+   "dock_state": "undocked",
+   "docked": false,
+   "battery_pct": 88.5
+  },
+  {
+   "wall": "01:45:46",
+   "sim_t": 26.1,
+   "station_phase": "task_done",
+   "dock_state": "undocked",
+   "docked": false,
+   "battery_pct": 88.5
+  },
+  {
+   "wall": "01:46:07",
+   "sim_t": 39.1,
+   "station_phase": "returning",
+   "dock_state": "undocked",
+   "docked": false,
+   "battery_pct": 88.4
+  },
+  {
+   "wall": "01:46:51",
+   "sim_t": 68.1,
+   "station_phase": "charging",
+   "dock_state": "charging",
+   "docked": true,
+   "battery_pct": 87.2
+  },
+  {
+   "wall": "01:48:59",
+   "sim_t": 147.1,
+   "station_phase": "full",
+   "dock_state": "full",
+   "docked": true,
+   "battery_pct": 100.0
+  }
+ ],
+ "returned_and_charging": true,
+ "reached_full": true,
+ "final_dock": {
+  "enabled": true,
+  "state": "full",
+  "battery_pct": 100.0,
+  "docked": true,
+  "offset_m": 0.04,
+  "auto_return": true,
+  "idle_s": 0.1,
+  "auto_returns": 1,
+  "station": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0
+  },
+  "error": null
+ },
+ "screenshots": {
+  "on_dock_charging": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T004533536600Z_dock_charging_snapshot.png",
+  "off_dock": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T004544912600Z_dock_robot_away_snapshot.png",
+  "back_on_dock": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T004654403300Z_dock_back_charging_snapshot.png",
+  "full": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T004903316000Z_dock_full_snapshot.png"
+ },
+ "tool_calls": [
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.12
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  },
+  {
+   "tool": "load_scene",
+   "args": {
+    "scene": "living_room"
+   },
+   "status": null,
+   "s": 5.53
+  },
+  {
+   "tool": "stop_robot",
+   "args": {},
+   "status": "ok",
+   "s": 0.54
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  },
+  {
+   "tool": "load_scene",
+   "args": {
+    "scene": "living_room"
+   },
+   "status": null,
+   "s": 1.31
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  },
+  {
+   "tool": "camera",
+   "args": {
+    "mode": "closeup"
+   },
+   "status": "ok",
+   "s": 0.15
+  },
+  {
+   "tool": "capture_evidence",
+   "args": {
+    "label": "dock_charging",
+    "experiment_id": "dock_idle_20261206T004438Z"
+   },
+   "status": "ok",
+   "s": 0.47
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.08
+  },
+  {
+   "tool": "walk_forward",
+   "args": {
+    "steps": 2
+   },
+   "status": "ok",
+   "s": 10.6
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  },
+  {
+   "tool": "capture_evidence",
+   "args": {
+    "label": "dock_robot_away",
+    "experiment_id": "dock_idle_20261206T004438Z"
+   },
+   "status": "ok",
+   "s": 0.42
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.12
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.12
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.11
+  },
+  {
+   "tool": "capture_evidence",
+   "args": {
+    "label": "dock_back_charging",
+    "experiment_id": "dock_idle_20261206T004438Z"
+   },
+   "status": "ok",
+   "s": 0.6
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "capture_evidence",
+   "args": {
+    "label": "dock_full",
+    "experiment_id": "dock_idle_20261206T004438Z"
+   },
+   "status": "ok",
+   "s": 0.41
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  }
+ ],
+ "tool_errors": [],
+ "port_free_after": true
+}

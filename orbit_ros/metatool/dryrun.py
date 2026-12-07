@@ -62,6 +62,8 @@ def preview_plan(session, plan):
                                     "reason": f"no reachable free place beside {name!r}"})
                     blocked = True
                     continue
+        elif step.tool == "go_to_station":
+            goals = [("home station", house.HOME_STATION["park"])]
         elif step.tool == "return_to_start":
             if start_pose is not None:
                 goals = [("start", start_pose[:2])]

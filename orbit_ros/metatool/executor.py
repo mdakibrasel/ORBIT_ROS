@@ -9,6 +9,13 @@ MetaToolAgent(session, registry, llm, memory, config).run(instruction) -> RunRes
   5. reflex: after a fall the only non-plan action is the real stand_up (Phase 1);
   6. steps whose deps failed are skipped;
   7. success = every non-skipped step done AND verified.
+  8. execution memory: a persistent scratchpad (scratchpad.py) holds the plan, every step's observation and every replan;
+     the planner sees it on repair, and it survives the run on disk;
+  9. controlled replanning: after each completed step the REMAINING steps are re-checked against the live facts; when an
+     observation invalidates them, the remaining work is replanned before a doomed step runs (bounded by the repair
+     budget). A repair plan that changes the goal (instruction drift) is rejected;
+ 10. a read-only (sensing) call repeated with the same arguments in an unchanged state reuses the earlier observation
+     instead of calling the robot again.
 
 Nothing here bypasses session.robot_call. The guard never sees memory or LLM output."""
 from __future__ import annotations
@@ -36,6 +43,11 @@ class Config:
     retrieval_k: int = 12
     use_safety_gate: bool = False     # feature 3: deterministic AUTHORIZE/DEFER/REJECT gate + task contract
     vote_k: int = 1                   # feature 5: >1 enables consistency voting over normalized goals
+    # Execution memory + plan conditioning (on by default: none of them can move the robot by themselves):
+    scratchpad_path: str = None       # None: next to the session log (results_mcp/scratchpad_latest.json); "" disables
+    reuse_readonly: bool = True       # reuse an identical sensing call's observation while the state is unchanged
+    replan_on_observation: bool = True  # re-check the remaining plan after every step; replan when it no longer holds
+    drift_guard: bool = True          # reject a repair plan whose goal (verb/targets) differs from the original
 
 
 @dataclass
@@ -62,6 +74,24 @@ class MetaToolAgent:
         self.hud = hud or (lambda **k: None)
         self._repairs = 0
         self._contract = None
+        self.pad = None
+        self._readonly_cache = {}                     # (tool, args, state digest) -> result
+        self._goal_key = None
+        self.counters = {"reused_calls": 0, "observation_replans": 0, "drift_rejected": 0}
+
+    def _scratchpad_path(self):
+        if self.cfg.scratchpad_path == "":
+            return None
+        if self.cfg.scratchpad_path:
+            return self.cfg.scratchpad_path
+        log = getattr(self.s, "log_path", None)
+        return os.path.join(os.path.dirname(log), "scratchpad_latest.json") if log else None
+
+    def _open_pad(self, instruction):
+        if self.pad is None:
+            from .scratchpad import Scratchpad
+            self.pad = Scratchpad(self._scratchpad_path(), instruction)
+        return self.pad
 
     # ---- public ----
     def preview(self, instruction) -> dict:
@@ -94,6 +124,7 @@ class MetaToolAgent:
     def run(self, instruction) -> RunResult:
         self.tr.event("start", instruction=instruction)
         self._capture_event("04_Task_Execution", instruction, label="start")
+        self._open_pad(instruction)
         plan = self._plan(instruction)
         if plan is None:
             return self._finish(Plan(goal=instruction, feasible=False, refusal_reason="no valid plan could be produced"),
@@ -199,26 +230,96 @@ class MetaToolAgent:
         return plan
 
     # ---- execution ----
-    def _execute(self, plan, instruction):
-        results = {}                       # step_id -> result dict (for ${refs})
+    def resume(self, snapshot) -> RunResult:
+        """Continue a cancelled or interrupted plan (scratchpad.resumable()). Steps already done are not repeated;
+        the step that was stopped runs again from the start. Before anything moves, the remaining steps are
+        re-checked against the live state; when they no longer hold, the plan is repaired (if a planner is
+        available) or the resume is refused, never run blind."""
+        plan = Plan.from_dict(snapshot.get("plan") or {}, keep_progress=True)
+        instruction = snapshot.get("instruction") or plan.goal
+        self.tr.event("resume", instruction=instruction,
+                      done=[st.id for st in plan.steps if st.status == "done"],
+                      remaining=[st.id for st in plan.steps if st.status not in ("done", "skipped")])
+        self._open_pad(instruction)
+        done_ids = [st.id for st in plan.steps if st.status in ("done", "skipped")]
+        issues = validate(plan, self.registry, mspec.facts(self.s), done_ids=done_ids)
+        if issues:
+            nxt = next((st for st in plan.steps if st.status not in ("done", "skipped")), None)
+            spliced = None
+            if nxt is not None and self.cfg.allow_repair and self.llm is not None and self.llm.available():
+                nxt.result = {"status": "invalidated", "message": "not resumed: " + "; ".join(i.msg for i in issues[:3])}
+                spliced = self._repair(plan, nxt, instruction, kind="observation")
+            if spliced is None:
+                self.tr.event("rejected", reason="resume: remaining plan no longer valid",
+                              issues=[i.as_dict() for i in issues])
+                return self._finish(plan, "invalid_plan", False)
+            plan = spliced
+        return self._execute(plan, instruction, results=dict(snapshot.get("results") or {}))
+
+    def _cancelled(self, plan, s=None):
+        """The user cancelled (stop latch set): end the run as 'cancelled' and keep it resumable. No repair is
+        attempted, since every motion is refused until the latch is cleared."""
+        if s is not None:
+            s.status = "pending"                         # its effect is incomplete: a resume runs it again
+            if self.pad is not None: self.pad.mark(s)
+        self.tr.event("cancelled", step=getattr(s, "id", None))
+        return self._finish(plan, "cancelled", False)
+
+    def _execute(self, plan, instruction, results=None):
+        results = results if results is not None else {}   # step_id -> result dict (for ${refs})
+        pad = self._open_pad(instruction)
+        pad.set_plan(plan)
+        from .voting import plan_key
+        self._goal_key = plan_key(plan)
         try:
             order = plan.topo_order()
         except ValueError as e:
             self.tr.event("rejected", reason=str(e)); return self._finish(plan, "invalid_plan", False)
+        # The time budget limits execution, not waiting: it starts here (after planning) and excludes time slept on
+        # provider rate limits (live 2026-12-05: two 429 waits of ~8 min during planning used up the 900 s budget,
+        # and the first step was aborted before it ran).
+        self._exec_t0, self._wait0 = time.time(), self._llm_wait()
         i = 0
         while i < len(order):
             s = order[i]
+            if s.status in ("done", "skipped"):            # resumed run: completed steps are never repeated
+                i += 1; continue
+            if getattr(self.s, "stopped", False):           # cancelled between steps
+                return self._cancelled(plan)
             # skip if a dependency failed/skipped
             if any((plan.by_id(a) and plan.by_id(a).status in ("failed", "skipped")) for a in s.after):
                 s.status = "skipped"; self.tr.event("tool", step=s.id, tool=s.tool, status="skipped", reason="dependency failed")
                 i += 1; continue
-            over = self.guard.over_budget(self.tr.counts["llm"], self._repairs, self.tr.metrics()["wall_s"])
+            over = self.guard.over_budget(self.tr.counts["llm"], self._repairs, self._exec_elapsed())
             if over:
-                self.tr.event("rejected", reason=over); return self._finish(plan, "aborted", False)
+                self.tr.event("rejected", reason=over); self._abort_reason = over
+                return self._finish(plan, "aborted", False)
             outcome = self._run_step(s, plan, results)
+            pad.step(s, s.result, reused=bool((s.result or {}).get("_reused")))
             if outcome == "ok":
-                i += 1; continue
+                i += 1
+                invalid = self._remaining_invalid(plan) if self.cfg.replan_on_observation else []
+                if invalid:
+                    why = "; ".join(x.msg for x in invalid[:3])
+                    self.tr.event("observation_invalidates_plan", after_step=s.id, issues=[x.as_dict() for x in invalid])
+                    nxt = next((st for st in order[i:] if st.status not in ("done", "skipped")), None)
+                    spliced = None
+                    if (nxt is not None and self.cfg.allow_repair and self.llm is not None and self.llm.available()
+                            and self._repairs < self.cfg.budget.repairs):
+                        nxt.result = {"status": "invalidated", "message": f"not run: the live state no longer supports it ({why})"}
+                        spliced = self._repair(plan, nxt, instruction, kind="observation")
+                    if spliced is not None:
+                        self.counters["observation_replans"] += 1
+                        plan = spliced
+                        try: order = plan.topo_order()
+                        except ValueError: return self._finish(plan, "aborted", False)
+                        i = next((k for k, st in enumerate(order) if st.status not in ("done", "skipped")), len(order))
+                        continue
+                    # no replan possible: the step runs and its own live precondition check decides (never a blind run)
+                continue
             # failure handling
+            if (s.result or {}).get("status") == "cancelled" or getattr(self.s, "stopped", False):
+                return self._cancelled(plan, s)
             if s.on_fail == "skip":
                 s.status = "skipped"; i += 1; continue
             if s.on_fail == "abort":
@@ -234,6 +335,7 @@ class MetaToolAgent:
                     i = next((k for k, st in enumerate(order) if st.status not in ("done", "skipped")), len(order))
                     continue
             s.status = "failed"
+            pad.mark(s)
             return self._finish(plan, "failed", False)
         # success = every non-skipped step done and verified
         ok = all(st.status in ("done", "skipped") for st in plan.steps) and any(st.status == "done" for st in plan.steps)
@@ -268,6 +370,21 @@ class MetaToolAgent:
                 s.status = "failed"; s.result = {"status": "rejected", "message": f"precondition {filled} not met"}
                 self.tr.event("verify", step=s.id, ok=False, detail=f"precondition {filled}")
                 return "fail"
+        # a repeated read-only observation in an unchanged state: reuse it (no robot call, no loop-guard strike)
+        reuse_key = None
+        if self.cfg.reuse_readonly and getattr(reg.get(s.tool), "category", None) == "sensing":
+            from .guard import state_digest, _norm_args
+            reuse_key = (s.tool, _norm_args(args), state_digest(self.s))
+            if reuse_key in self._readonly_cache:
+                r = dict(self._readonly_cache[reuse_key]); r["_reused"] = True
+                s.result = r; results[s.id] = (r.get("data") or {}) if isinstance(r.get("data"), dict) else {"data": r.get("data")}
+                results[s.id].setdefault("status", r.get("status"))
+                self.counters["reused_calls"] += 1
+                self.tr.event("tool", step=s.id, tool=s.tool, args=args, status=r.get("status"), reused=True)
+                ok, detail = spec.verify(args, r, self.s)
+                self.tr.event("verify", step=s.id, ok=bool(ok), detail=detail, reused=True)
+                s.status = "done" if ok else "failed"
+                return "ok" if ok else "fail"
         # loop guard
         allowed, why = self.guard.check(s.tool, args, self.s)
         if not allowed:
@@ -276,6 +393,10 @@ class MetaToolAgent:
         # execute through the unchanged robot path
         r = self.s.robot_call(s.tool, args)
         self.guard.record(s.tool, args, self.s)
+        if reuse_key is not None and r.get("status") == "ok":
+            self._readonly_cache[reuse_key] = r
+        elif reuse_key is None:
+            self._readonly_cache.clear()                 # anything that may change the world invalidates observations
         s.result = r; results[s.id] = (r.get("data") or {}) if isinstance(r.get("data"), dict) else {"data": r.get("data")}
         results[s.id].setdefault("status", r.get("status"))
         repeated = s.attempts > 1
@@ -296,7 +417,7 @@ class MetaToolAgent:
         try: fallen = self.s._pose()["fallen"]
         except Exception: fallen = False
         if fallen:
-            self.tr.event("reflex", kind="stand_up", step=s.id)
+            self.tr.event("reflex", reflex="stand_up", step=s.id)
             self.s.robot_call("stand_up", {})
         # verify from the session's true observations
         ok, detail = spec.verify(args, r, self.s)
@@ -304,7 +425,25 @@ class MetaToolAgent:
         if ok: s.status = "done"; return "ok"
         s.status = "failed"; return "fail"
 
-    def _repair(self, plan, failed, instruction):
+    def _remaining_invalid(self, plan):
+        """Issues of the not-yet-run steps against the LIVE facts (done steps' effects are what the facts now show)."""
+        from .validator import _forward_sim
+        from .plan import Plan as _Plan
+        rest = [st for st in plan.steps if st.status not in ("done", "skipped")]
+        if not rest:
+            return []
+        done = {st.id for st in plan.steps if st.status in ("done", "skipped")}
+        import copy
+        sub = _Plan(goal=plan.goal, goal_struct=plan.goal_struct, feasible=True,
+                    steps=[copy.copy(st) for st in rest])
+        for st in sub.steps:
+            st.after = [a for a in st.after if a not in done]
+        try:
+            return _forward_sim(sub, set(mspec.facts(self.s)), ())
+        except Exception:
+            return []
+
+    def _repair(self, plan, failed, instruction, kind="failure"):
         self._repairs += 1
         done_ids = [st.id for st in plan.steps if st.status == "done"]
         cause = self._attribute_cause(failed.result)
@@ -321,18 +460,35 @@ class MetaToolAgent:
         from .schema import plan_json_schema
         schema = plan_json_schema(self.registry, strict=True)
         facts = mspec.facts(self.s)
-        msg = prompts.repair_prompt(plan.pseudo_code(), {"id": failed.id, "tool": failed.tool, "args": failed.args},
+        msg = prompts.repair_prompt(self.pad.render(plan) if self.pad else plan.pseudo_code(), {"id": failed.id, "tool": failed.tool, "args": failed.args},
                                     expected="step verified", observed=failed.result, cause=cause,
                                     state=self._state(), memory_brief=self._memory_brief(instruction) if self.cfg.use_memory else "",
                                     facts=facts, done_ids=done_ids, scene_brief=self._scene_brief())
         messages = [{"role": "system", "content": prompts.system_prompt(self.registry)}, {"role": "user", "content": msg}]
         d, raw, mode = self.llm.plan(messages, schema)
         self.tr.event("llm", mode=mode, got_json=d is not None, repair=self._repairs)
-        if d is None: return None
+        reason = str((failed.result or {}).get("message", ""))
+        if d is None:
+            if self.pad: self.pad.replan(reason, kind, False, "no plan from the provider")
+            return None
         new = Plan.from_dict(d)
+        if not new.feasible:
+            if self.pad: self.pad.replan(reason, kind, False, f"planner refused: {new.refusal_reason}")
+            return None
+        if self.cfg.drift_guard and self._goal_key and new.goal_struct:
+            from .voting import plan_key
+            k_new = plan_key(new)
+            # same verb and targets (constraints may be refined by what was observed)
+            if (k_new[0], k_new[1]) != (self._goal_key[0], self._goal_key[1]) and self._goal_key[0]:
+                self.counters["drift_rejected"] += 1
+                self.tr.event("drift_rejected", original=list(self._goal_key[:2]), proposed=list(k_new[:2]))
+                if self.pad: self.pad.replan(reason, kind, False, f"goal drift rejected: {k_new[:2]} != {self._goal_key[:2]}")
+                return None
         issues = validate(new, self.registry, facts, done_ids=done_ids)
         self.tr.event("validate", repair=self._repairs, issues=[i.as_dict() for i in issues])
-        if issues: return None
+        if issues:
+            if self.pad: self.pad.replan(reason, kind, False, "; ".join(i.msg for i in issues[:3]))
+            return None
         # splice: keep done steps, append the new ones with fresh ids, bump revision
         done_steps = [st for st in plan.steps if st.status == "done"]
         existing = {st.id for st in plan.steps}
@@ -341,6 +497,11 @@ class MetaToolAgent:
         merged = Plan(goal=plan.goal, goal_struct=plan.goal_struct, feasible=True, steps=done_steps + new.steps,
                       done_when=plan.done_when, revision=plan.revision + 1)
         self.tr.event("plan", plan=merged.to_dict(), spliced=True)
+        # the failed/invalidated step is superseded by the new steps
+        failed.status = "skipped" if failed.status != "done" else failed.status
+        merged.steps = [st for st in merged.steps if st.id != failed.id]
+        if self.pad:
+            self.pad.replan(reason, kind, True); self.pad.set_plan(merged)
         return merged
 
     @staticmethod
@@ -404,6 +565,16 @@ class MetaToolAgent:
             try: self.s.robot_call("say", {"text": text})
             except Exception: pass
 
+    def _llm_wait(self):
+        return float(getattr(self.llm, "wait_s", 0.0) or 0.0) if self.llm is not None else 0.0
+
+    def _exec_elapsed(self):
+        """Seconds of execution so far, without provider rate-limit waits (see _execute)."""
+        t0 = getattr(self, "_exec_t0", None)
+        if t0 is None:
+            return self.tr.metrics()["wall_s"]
+        return max(0.0, time.time() - t0 - (self._llm_wait() - self._wait0))
+
     def _finish(self, plan, status, success):
         try:
             if self.memory is not None and hasattr(self.s, "record_episode"):
@@ -411,6 +582,13 @@ class MetaToolAgent:
         except Exception: pass
         m = self.tr.metrics({"status": status, "revision": plan.revision})
         if self.llm is not None: m.update(self.llm.metrics())
+        m.update(self.counters)
+        m["loop_blocked"] = self.guard.blocked
+        if getattr(self, "_abort_reason", None):
+            m["abort_reason"] = self._abort_reason
+        if self.pad is not None:
+            self.pad.finish(plan, status, success)
+            m["scratchpad"] = self.pad.path
         self.tr.event("done", status=status, success=success, metrics=m)
         try:
             final_pose = self.s._pose()

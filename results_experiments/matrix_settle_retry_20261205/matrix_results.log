@@ -1,0 +1,18 @@
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+{"pair": [1, 3], "colour": "red", "status": "ok", "message": "transferred the red chocolate box from table 1 to table 3", "secs": 667, "placed_at": [3.18, 4.64], "placement_error_m": 0.0001, "box_center": [3.1801, 4.6399, 0.375]}
+{"state_after": {"pose": {"x": 3.322, "y": 5.055, "yaw_deg": 267.1, "fallen": false, "room": "kitchen"}, "warning": null, "bumps": [], "sensed": [], "carrying": false, "posture": "standing"}}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.64], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": ["?", "home"], "colour": "red", "status": "ok", "message": "returned the red box of table 1 to its original position on table 1", "secs": 714, "placed_at": [1.08, 4.36], "placement_error_m": 0.0027, "box_center": [1.0821, 4.3583, 0.375]}
+{"state_after": {"pose": {"x": 1.047, "y": 3.913, "yaw_deg": 98.2, "fallen": false, "room": "living_room"}, "warning": null, "bumps": [], "sensed": [], "carrying": false, "posture": "standing"}}
+[{"o": "red box of table 1", "m": {"table": 1, "xy": [1.082, 4.358], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [1, 3], "colour": "red", "status": "ok", "message": "transferred the red chocolate box from table 1 to table 3", "secs": 750, "placed_at": [3.18, 4.64], "placement_error_m": 0.0029, "box_center": [3.1783, 4.6423, 0.375]}
+{"state_after": {"pose": {"x": 3.315, "y": 5.068, "yaw_deg": 265.1, "fallen": false, "room": "kitchen"}, "warning": null, "bumps": [], "sensed": [], "carrying": false, "posture": "standing"}}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.178, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": ["?", "home"], "colour": "red", "status": "failed", "message": "camera could not confirm the red box on table 3: no visible red chocolate box was detected on table 3", "secs": 46, "data": {}}
+{"state_after": {"pose": {"x": 3.295, "y": 5.106, "yaw_deg": 275.4, "fallen": false, "room": "kitchen"}, "warning": null, "bumps": [], "sensed": [], "carrying": false, "posture": "standing"}}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.178, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [1, 2], "colour": "blue", "status": "failed", "message": "stopped on the way to table 1 after 33 motions: turn_right_20: turned 0.1 degrees instead of -20", "secs": 130, "data": {"x": 4.953, "y": 4.033, "yaw_deg": 275.0, "fallen": false, "room": "living_room"}}
+{"state_after": {"pose": {"x": 4.953, "y": 4.033, "yaw_deg": 275.0, "fallen": false, "room": "living_room"}, "warning": null, "bumps": [], "sensed": [], "carrying": false, "posture": "standing"}}
+{"pair": ["?", "home"], "colour": "blue", "status": "ok", "message": "every blue box is already at its original position", "secs": 4}
+{"state_after": {"pose": {"x": 4.953, "y": 4.033, "yaw_deg": 275.1, "fallen": false, "room": "living_room"}, "warning": null, "bumps": [], "sensed": [], "carrying": false, "posture": "standing"}}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.178, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]

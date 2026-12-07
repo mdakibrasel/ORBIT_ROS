@@ -40,6 +40,44 @@ class TestStore(unittest.TestCase):
         self.assertEqual((age_text(5), age_text(600), age_text(7200), age_text(400000)), ("5s ago", "10 min ago", "2 h ago", "4 d ago"))
 
 
+class TestObjectLocations(unittest.TestCase):
+    def test_home_is_kept_across_moves_and_records_are_not_duplicated(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "mem.db")
+            m = NaoMemory(p)
+            m.object_record("red chocolate box", "on_table", sim="webots", table=1, x=1.0, y=2.0)
+            m.object_record("red chocolate box", "held", sim="webots", picked_from=(1, 1.0, 2.0))
+            m.object_record("red chocolate box", "on_table", sim="webots", table=2, x=5.0, y=6.0)
+            m.object_record("red chocolate box", "held", sim="webots", picked_from=(2, 5.0, 6.0), dest_table=3)
+            m.object_record("red chocolate box", "on_table", sim="webots", table=3, x=7.0, y=1.0)
+            m.close()
+            m = NaoMemory(p)                                        # persists across processes
+            rows = m.objects(sim="webots")
+            self.assertEqual(len(rows), 1)
+            row = rows[0]
+            self.assertEqual((row["home_table"], row["home_x"], row["home_y"]), (1, 1.0, 2.0))
+            self.assertEqual((row["prev_table"], row["prev_x"]), (2, 5.0))
+            self.assertEqual((row["cur_table"], row["cur_x"], row["status"], row["moves"]), (3, 7.0, "on_table", 2))
+            self.assertEqual(row["dest_table"], 3)                  # the destination of the last transfer is kept
+            with self.assertRaises(ValueError):
+                m.object_record("red chocolate box", "teleported", sim="webots")
+            m.close()
+
+    def test_a_v3_database_gains_the_destination_column(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "old.db")
+            db = sqlite3.connect(p)
+            db.execute("CREATE TABLE objects(sim TEXT NOT NULL, object TEXT NOT NULL, home_table INTEGER, home_x REAL, home_y REAL,"
+                       " prev_table INTEGER, prev_x REAL, prev_y REAL, cur_table INTEGER, cur_x REAL, cur_y REAL, status TEXT NOT NULL,"
+                       " moves INTEGER NOT NULL DEFAULT 0, t REAL NOT NULL, PRIMARY KEY(sim, object))")
+            db.commit(); db.close()
+            m = NaoMemory(p)
+            m.object_record("blue box of table 2", "held", sim="webots", picked_from=(2, 9.0, 6.0), dest_table=4)
+            self.assertEqual(m.object_get("blue box of table 2", sim="webots")["dest_table"], 4)
+            m.close()
+
+
 class TestSession(unittest.TestCase):
     def test_actions_failures_positions_and_sightings_are_recorded(self):
         s = session(); m = s.memory
@@ -55,7 +93,7 @@ class TestSession(unittest.TestCase):
     def test_bumped_obstacle_is_remembered_and_recalled(self):
         box = {"label": "box", "x": 4.65, "y": 6.0, "sx": 0.3, "sy": 0.3}
         nao = FakeNao(extra_obstacles=[box]); s = HumanoidSession(sim="fake", log_dir=False, backend=nao, memory=NaoMemory()); s.load_scene("kitchen")
-        s.nao.set_pose(3.9, 5.2, 40); s.robot_call("go_to", {"x": 5.4, "y": 6.8})
+        s.nao.set_pose(3.6, 5.5, 40); s.robot_call("go_to", {"x": 5.4, "y": 6.8})
         self.assertTrue(s.bumps or s.sonar_obs); self.assertGreaterEqual(s.memory.count("obstacle"), 1)
         r = s.recall_memory(); self.assertTrue(r["enabled"]); self.assertIn("obstacles found here", r["brief"])
 
@@ -141,7 +179,7 @@ class TestEpisodicSemantic(unittest.TestCase):
             con.execute("CREATE TABLE events(id INTEGER PRIMARY KEY, t REAL, sim TEXT, kind TEXT, tool TEXT, args TEXT, status TEXT, room TEXT, x REAL, y REAL, yaw REAL, label TEXT, note TEXT)")
             con.commit(); con.close()
             m = NaoMemory(p)                                        # opening migrates in place
-            self.assertEqual(m.schema_version(), 2)
+            self.assertEqual(m.schema_version(), 4)
             m.add_episode("go to kitchen", sim="webots", success=True, start={"room": "living_room"}); m.close()
             m2 = NaoMemory(p)                                       # survives restart
             self.assertEqual(m2.count_episodes(), 1); m2.close()

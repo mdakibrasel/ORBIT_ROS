@@ -1,10 +1,10 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
 PROTO CleaningBrush [
   field SFVec3f translation 0 0 0.06
   field SFRotation rotation 0 0 1 0
   field SFString name "nao_cleaning_brush"
-  field SFString mode "vacuum"
+  field SFString mode "off"
 ]
 {
   Solid {
@@ -50,7 +50,7 @@ PROTO CleaningBrush [
           }
         ]
       }
-%< } else { >%
+%< } else if (fields.mode.value === "mop") { >%
       Transform {
         translation 0 0 0.012
         children [

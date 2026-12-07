@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "NAO: MCP self-test (live Webots, direct on 1235)",
+            "name": "NAO: MCP self-test (live Webots)",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/orbit_mcp_server.py",

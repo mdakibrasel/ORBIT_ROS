@@ -2,8 +2,7 @@
 
 Guides and reference pages describe the current system. Reports are dated records of past work and evidence; module paths inside them
 may reflect the layout at the time they were written. The current package layout is described in the
-[repository structure](../README.md#16-repository-structure): the live NAO stack is `orbit_ros/nao/`, the legacy 2D benchmark code is
-`orbit_ros/benchmark2d/`, and legacy benchmark scripts are in `tools/legacy/`.
+[repository structure](../README.md#16-repository-structure): the live NAO stack is `orbit_ros/nao/`.
 
 ## Start here
 
@@ -22,13 +21,10 @@ may reflect the layout at the time they were written. The current package layout
 - [Viewpoint system](VIEWPOINT_SYSTEM.md)
 - [Human controller](HUMAN_CONTROLLER.md)
 - [MetaTool system](METATOOL_SYSTEM.md) and [advanced plan](METATOOL_ADVANCED_PLAN.md)
-- [PEL schema](PEL_SCHEMA.md) and [PEL adapter guide](PEL_ADAPTER_GUIDE.md)
-- [ROS 2 bridge](ROS2_BRIDGE.md)
 
 ## Guides and runbooks
 
 - [Automated evidence capture](EVIDENCE_CAPTURE.md)
-- [Real-model runbook](REAL_MODEL_RUNBOOK.md)
 
 ## Phase records
 

@@ -14,7 +14,7 @@ MAX_STEPS = 20
 # (it can cause motion/effector/cleaning). Kept as an explicit allow-list so a new tool is actionable by
 # default (fail-safe). Used only by the deterministic REFUSAL_MISMATCH check (Phase 17, feature 2).
 READ_ONLY_TOOLS = frozenset({
-    "get_pose", "describe_view", "look", "look_around", "scan_obstacles", "motion_accuracy",
+    "get_pose", "get_joint_positions", "describe_view", "look", "detect_objects", "look_around", "scan_obstacles", "motion_accuracy",
     "verify_cleaning", "verify_task", "clean_status", "plan_tasks", "house_info", "get_map",
 })
 

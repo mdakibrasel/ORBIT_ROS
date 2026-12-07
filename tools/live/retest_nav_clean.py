@@ -1,7 +1,7 @@
 """Re-test the commands that got vetoed/failed in all_commands_live.py from a CLEAN start pose (load_scene first),
 which is the correct isolated condition for each. Proves they succeed when not started from a tight corner.
 
-Usage (Webots on 1235):  python tools/live/retest_nav_clean.py
+Usage (Webots open, e.g. python orbit_webots.py start):  python tools/live/retest_nav_clean.py
 """
 import glob, json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))

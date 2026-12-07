@@ -1,0 +1,43 @@
+{
+ "phase": "after",
+ "tasks": "house",
+ "started_utc": "20261204T152353Z",
+ "world_vs_map": {
+  "checked": 27,
+  "max_offset_m": 0.0,
+  "max_heading_deg": 0.0,
+  "mismatches": []
+ },
+ "steps": 106662,
+ "brush_deployed_steps": 106645,
+ "robot_jumps_over_5cm": 0,
+ "max_robot_step_m": 0.0067,
+ "brush_jumps_over_5cm": 0,
+ "max_brush_step_m": 0.0106,
+ "max_brush_offset_from_carried_pose_m": 0.0106,
+ "plate_overlap_steps": 0,
+ "min_plate_gap_m": 0.028,
+ "worst_plate_gap": {
+  "task": "clean_house",
+  "t": 1895.74,
+  "gap_m": 0.028,
+  "with": "dining table",
+  "brush": [
+   1.481,
+   5.283
+  ]
+ },
+ "robot_contacts_above_floor": {},
+ "collisions_counted_by_session": 0,
+ "results": [
+  {
+   "task": "clean_house",
+   "status": "ok",
+   "message": "house cleaning complete (quick sweep, 50% of the free floor covered)",
+   "wall_s": 3456.5,
+   "vetoes": 0,
+   "replans": 3,
+   "coverage": {}
+  }
+ ]
+}

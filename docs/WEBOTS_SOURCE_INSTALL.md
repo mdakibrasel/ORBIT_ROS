@@ -70,7 +70,8 @@ To open it manually:
 4. Wait for the `orbit_nao` external-controller listener.
 
 Do not run another MCP or live robot owner while the Webots world is in use.
-The controller port is `127.0.0.1:1235`.
+The controller port is `127.0.0.1:21235` by default (`orbit_ros/ports.py`). When Webots is started by hand, give it
+`--port=21235`, or set `WEBOTS_CONTROLLER_URL` to the port it was started with.
 
 ## Connect MCP
 

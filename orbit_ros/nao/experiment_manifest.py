@@ -7,7 +7,7 @@ limits and metrics so repeated trials can be compared.
 from __future__ import annotations
 import hashlib, json, os, time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repository root
 SCHEMA = "orbit.experiment_manifest/v1"
 
 

@@ -1,0 +1,48 @@
+{
+ "voice": "Microsoft David Desktop",
+ "transcriber": "whisper-large-v3-turbo",
+ "url": "https://api.groq.com/openai/v1/audio/transcriptions",
+ "phrases": [
+  {
+   "spoken": "Go to the kitchen.",
+   "heard": "Go to the kitchen.",
+   "language": "English",
+   "latency_s": 0.45,
+   "exact_words": true,
+   "word_recall": 1.0
+  },
+  {
+   "spoken": "Clean the living room.",
+   "heard": "Clean the living room.",
+   "language": "English",
+   "latency_s": 0.32,
+   "exact_words": true,
+   "word_recall": 1.0
+  },
+  {
+   "spoken": "Move the red box from table one to table three.",
+   "heard": "Move the red box from table 1 to table 3.",
+   "language": "English",
+   "latency_s": 0.29,
+   "exact_words": true,
+   "word_recall": 1.0
+  },
+  {
+   "spoken": "Stop the robot.",
+   "heard": "Stop the robot.",
+   "language": "English",
+   "latency_s": 0.32,
+   "exact_words": true,
+   "word_recall": 1.0
+  },
+  {
+   "spoken": "Where are you right now?",
+   "heard": "Where are you right now?",
+   "language": "English",
+   "latency_s": 0.33,
+   "exact_words": true,
+   "word_recall": 1.0
+  }
+ ],
+ "all_exact": true
+}

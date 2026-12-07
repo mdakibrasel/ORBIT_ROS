@@ -5,7 +5,7 @@
 ## Independence & lifecycle
 - Own module, own state, own command namespace (`human_*`), own target. It never calls the NAO's motors and never impersonates NAO motion.
 - It uses a Supervisor handle **passed in by the caller** (the existing `WebotsNao.sup`). It does **not** create a second Supervisor or a
-  second controller process — nothing competes for port 1235. Stepping is the caller's existing loop (`WebotsNao.step`), so the human and
+  second controller process — nothing competes for the controller port. Stepping is the caller's existing loop (`WebotsNao.step`), so the human and
   NAO advance on one clock. (Chosen as the safest lifecycle compatible with the single-extern-controller architecture; the controllers are
   logically independent even though coordinated in the one allowed process.)
 

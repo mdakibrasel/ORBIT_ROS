@@ -1,0 +1,30 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261206T014326799100Z_zoom_cursor_done_snapshot.png",
+  "timestamp": "20261206T014326799100Z",
+  "experiment_id": "zoom_20261206T014245Z",
+  "scenario": "zoom_cursor_done",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 5.451,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 6.72,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "zoom_cursor_done"
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  }
+}

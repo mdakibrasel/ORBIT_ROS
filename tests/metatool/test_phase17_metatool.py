@@ -72,6 +72,10 @@ class TestCompleteness(unittest.TestCase):
 
 # ---------------- Feature 8: tool retrieval ----------------
 class TestToolRetrieval(unittest.TestCase):
+    def test_object_name_request_includes_image_detector(self):
+        names = tret.retrieve("What is the name of this object?", HUMANOID_TOOLS)
+        self.assertIn("detect_objects", names)
+
     def test_only_existing_essential_tools(self):
         # the prompt names stop_robot/stand_up/ask_user/get_status/say; only the first two EXIST here
         ess = tret.essential_tools(HUMANOID_TOOLS)

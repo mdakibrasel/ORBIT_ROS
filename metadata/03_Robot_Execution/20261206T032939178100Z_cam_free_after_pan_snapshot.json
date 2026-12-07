@@ -1,0 +1,30 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261206T032939178100Z_cam_free_after_pan_snapshot.png",
+  "timestamp": "20261206T032939178100Z",
+  "experiment_id": "camera_free_20261206T032327Z",
+  "scenario": "cam_free_after_pan",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 5.45,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 171.70000000000002,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "cam_free_after_pan"
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  }
+}

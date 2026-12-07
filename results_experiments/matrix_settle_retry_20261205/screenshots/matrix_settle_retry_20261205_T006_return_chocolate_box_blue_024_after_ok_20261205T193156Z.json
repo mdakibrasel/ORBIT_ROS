@@ -1,0 +1,36 @@
+{
+ "experiment_id": "matrix_settle_retry_20261205",
+ "task_id": "T006_return_chocolate_box_blue",
+ "stage": "after_ok",
+ "timestamp_utc": "20261205T193156Z",
+ "simulation_time_s": 1452.34,
+ "robot_pose": {
+  "x": 4.953,
+  "y": 4.033,
+  "yaw_deg": 275.1,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "every blue box is already at its original position",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.75,
+  2.654,
+  1.4
+ ],
+ "look_at": [
+  4.953,
+  4.033,
+  0.32
+ ],
+ "distance_m": 1.59,
+ "bearing_deg": 310.0,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

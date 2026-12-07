@@ -1,0 +1,27 @@
+{
+ "figure": "results/graphs/motion/taichi_support_margin.png",
+ "sources": [
+  "results_experiments/routine_balance_20261205T013725Z/summary.json",
+  "results_experiments/routine_balance_20261205T014237Z/summary.json"
+ ],
+ "note": "Before the fix the polygon used only feet above 10 % body weight; after it, an unloaded sole within 1.5 cm of the lowest sole also counts. Same TaiChi clip, bedroom, fresh scene.",
+ "data": {
+  "runs": [
+   [
+    "20261205T013725Z",
+    "ok",
+    -0.125
+   ],
+   [
+    "20261205T014237Z",
+    "ok",
+    -0.037
+   ],
+   [
+    "20261205T014237Z",
+    "ok",
+    -0.054
+   ]
+  ]
+ }
+}

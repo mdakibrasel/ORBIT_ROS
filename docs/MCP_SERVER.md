@@ -8,9 +8,9 @@ JSON-RPC over stdio.
 Supported live target:
 
 ```text
-Webots R2025a
+Webots R2027a
 webots/worlds/orbit_house.wbt
-tcp://127.0.0.1:1235/orbit_nao
+tcp://127.0.0.1:21235/orbit_nao   (default; WEBOTS_CONTROLLER_URL or .orbit_runtime.json can name another port)
 ```
 
 The MCP process is the single external controller. There is no relay and no port

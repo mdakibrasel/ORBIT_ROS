@@ -12,7 +12,7 @@ param(
     [string]$ArgsJson = "{}",
     [double]$Interval = 5,
     [double]$Duration = 0,
-    [int]$Port = 1235,
+    [int]$Port = 0,
     [int]$TimeoutSec = 60,
     [int]$RetryIntervalMs = 150,
     [int]$StopTimeoutSec = 20,
@@ -23,6 +23,53 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
+$RuntimeFile = Join-Path $root ".orbit_runtime.json"
+$DefaultPort = if ($env:ORBIT_WEBOTS_PORT -match '^\d+$') { [int]$env:ORBIT_WEBOTS_PORT } else { 21235 }   # outside every OS dynamic (ephemeral) port range, see orbit_ros/ports.py
+
+function Test-PortListening([int]$TestPort) {
+    $client = [System.Net.Sockets.TcpClient]::new()
+    try { $client.Connect("127.0.0.1", $TestPort); return $true } catch { return $false } finally { $client.Dispose() }
+}
+
+function Test-PortFree([int]$TestPort) {
+    if (Test-PortListening $TestPort) { return $false }
+    $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $TestPort)
+    $listener.ExclusiveAddressUse = $true
+    try { $listener.Start(); return $true } catch { return $false } finally { $listener.Stop() }
+}
+
+function Get-FreePort([int]$Preferred, [int]$Span = 64) {
+    for ($p = $Preferred; $p -le [Math]::Min($Preferred + $Span, 65535); $p++) { if (Test-PortFree $p) { return $p } }
+    throw "No free port in $Preferred..$($Preferred + $Span)."
+}
+
+function Read-OrbitRuntime {
+    if (-not (Test-Path -LiteralPath $RuntimeFile)) { return $null }
+    try { return Get-Content -LiteralPath $RuntimeFile -Raw | ConvertFrom-Json } catch { return $null }
+}
+
+function Write-OrbitRuntime([int]$SelectedPort, $ProcessId) {
+    $data = [ordered]@{ port = $SelectedPort; selected_by = $script:PortSelectedBy; host = "127.0.0.1"; url = "tcp://127.0.0.1:$SelectedPort/orbit_nao"; pid = $ProcessId
+        world = (Join-Path $root "webots\worlds\orbit_house.wbt"); platform = "win32"; started = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ") }
+    $tmp = "$RuntimeFile.tmp"
+    $data | ConvertTo-Json | Set-Content -LiteralPath $tmp -Encoding UTF8
+    Move-Item -LiteralPath $tmp -Destination $RuntimeFile -Force
+}
+
+$script:PortSelectedBy = "default"
+function Set-OrbitPort([int]$SelectedPort, [string]$How = "") {
+    $script:Port = $SelectedPort
+    if ($How) { $script:PortSelectedBy = $How }
+    $env:WEBOTS_CONTROLLER_URL = "tcp://127.0.0.1:$SelectedPort/orbit_nao"
+}
+
+if (-not $PSBoundParameters.ContainsKey("Port") -or $Port -le 0) {
+    $runtime = Read-OrbitRuntime
+    if ($env:WEBOTS_CONTROLLER_URL -match '^tcp://[^:/]+:(\d+)') { $Port = [int]$Matches[1]; $script:PortSelectedBy = "WEBOTS_CONTROLLER_URL" }
+    elseif ($runtime -and $runtime.port -and (Test-PortListening ([int]$runtime.port))) { $Port = [int]$runtime.port; $script:PortSelectedBy = "runtime record" }
+    else { $Port = $DefaultPort; $script:PortSelectedBy = $(if ($env:ORBIT_WEBOTS_PORT) { "ORBIT_WEBOTS_PORT" } else { "default" }) }
+} else { $script:PortSelectedBy = "-Port" }
+Set-OrbitPort $Port
 Set-Location $root
 
 function Show-OrbitMenu {
@@ -49,6 +96,10 @@ function Write-OrbitMessage([string]$Message) {
 }
 
 function Find-WebotsExe([string]$ProjectRoot) {
+    $exePaths = @(
+        "\msys64\ucrt64\bin\webots.exe", "\msys64\ucrt64\bin\webots-bin.exe",
+        "\msys64\mingw64\bin\webots.exe", "\msys64\mingw64\bin\webots-bin.exe"
+    )
     $homes = @()
     if ($env:WEBOTS_HOME) { $homes += $env:WEBOTS_HOME }
     $envFile = Join-Path $ProjectRoot ".env"
@@ -58,8 +109,10 @@ function Find-WebotsExe([string]$ProjectRoot) {
         }
     }
     foreach ($webotsHome in ($homes | Where-Object { $_ } | Select-Object -Unique)) {
-        $candidate = $webotsHome.TrimEnd('\') + "\msys64\mingw64\bin\webots.exe"
-        if (Test-Path $candidate) { return $candidate }
+        foreach ($exePath in $exePaths) {
+            $candidate = $webotsHome.TrimEnd('\') + $exePath
+            if (Test-Path -LiteralPath $candidate) { return $candidate }
+        }
     }
     if ($env:ProgramFiles) { $homes += (Join-Path $env:ProgramFiles "Webots") }
     $homes += "C:\Program Files\Webots"
@@ -78,12 +131,20 @@ function Find-WebotsExe([string]$ProjectRoot) {
                 if ($appPath -and $appPath.Value) { $homes += "$($appPath.Value)".TrimEnd('\') }
             }
     }
-    $candidates = @($homes | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\') + "\msys64\mingw64\bin\webots.exe" })
-    $onPath = Get-Command "webots.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($onPath) { $candidates += $onPath.Source }
+    $candidates = @($homes | Where-Object {
+        $_
+    } | ForEach-Object {
+        $webotsHome = $_.TrimEnd('\')
+        foreach ($exePath in $exePaths) { $webotsHome + $exePath }
+    })
+    foreach ($commandName in @("webots.exe", "webots-bin.exe")) {
+        $onPath = Get-Command $commandName -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($onPath) { $candidates += $onPath.Source }
+    }
     Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue | ForEach-Object {
         foreach ($subfolder in @("Webots", "Program Files\Webots", "Program Files (x86)\Webots")) {
-            $candidates += $_.Root.TrimEnd('\') + "\$subfolder\msys64\mingw64\bin\webots.exe"
+            $webotsHome = $_.Root.TrimEnd('\') + "\$subfolder"
+            foreach ($exePath in $exePaths) { $candidates += $webotsHome + $exePath }
         }
     }
     return ($candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1)
@@ -103,18 +164,38 @@ function Get-VenvPython {
 }
 
 function Test-ControllerPort {
-    param([int]$TestPort = 1235)
+    param([int]$TestPort = $Port)
     $client = [System.Net.Sockets.TcpClient]::new()
     try { $client.Connect("127.0.0.1", $TestPort); return $true }
     catch { return $false }
     finally { $client.Dispose() }
 }
 
+function Get-WebotsListenPorts([int]$RootPid) {
+    # ports the started Webots (webots.exe and its children, e.g. webots-bin.exe) listens on
+    $ids = @($RootPid); $queue = @($RootPid)
+    while ($queue.Count) {
+        $next = @(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($queue[0])" -ErrorAction SilentlyContinue | ForEach-Object { [int]$_.ProcessId })
+        $queue = @($queue | Select-Object -Skip 1) + $next; $ids += $next
+    }
+    @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -in $ids } | ForEach-Object { [int]$_.LocalPort } | Sort-Object -Unique)
+}
+
+function Test-DynamicPortRange([int]$TestPort) {
+    $out = netsh int ipv4 show dynamicport tcp 2>$null | Out-String
+    if ($out -match 'Start Port\s*:\s*(\d+)[\s\S]*?Number of Ports\s*:\s*(\d+)') {
+        $lo = [int]$Matches[1]; $hi = $lo + [int]$Matches[2] - 1
+        if ($TestPort -ge $lo -and $TestPort -le $hi) {
+            Write-OrbitMessage "[ORBIT] WARNING: port $TestPort is inside this computer's dynamic port range $lo-$hi; the system can give it to any program's listener, and Webots then moves to another port. Use the default 21235."
+        }
+    }
+}
+
 function Wait-ControllerPort {
     param([int]$WaitSeconds = 60)
     $deadline = (Get-Date).AddSeconds($WaitSeconds)
     while ((Get-Date) -lt $deadline) {
-        if (Test-ControllerPort 1235) { return $true }
+        if (Test-ControllerPort $Port) { return $true }
         Start-Sleep -Milliseconds 150
     }
     return $false
@@ -122,25 +203,61 @@ function Wait-ControllerPort {
 
 function Start-OrbitWebots {
     $world = Join-Path $root "webots\worlds\orbit_house.wbt"
-    $listener = Get-NetTCPConnection -State Listen -LocalPort 1235 -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($listener) { Assert-OrbitControllerOwner 1235 }
+    $listener = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($listener) {
+        $owner = Get-CimInstance Win32_Process -Filter "ProcessId=$($listener.OwningProcess)" -ErrorAction SilentlyContinue
+        if (-not $owner -or -not (Test-OrbitWebotsProcess -Process $owner -WorldPath $world -ListenPort $Port)) {
+            $busy = $Port
+            Set-OrbitPort (Get-FreePort ($Port + 1)) "fallback: $busy was busy"
+            Write-OrbitMessage "[ORBIT] Port $busy is in use by another program (PID $($listener.OwningProcess)); using port $Port."
+        }
+    } elseif (-not (Test-PortFree $Port)) {
+        $busy = $Port
+        Set-OrbitPort (Get-FreePort ($Port + 1)) "fallback: $busy was busy"
+    }
     $alreadyRunning = @(Get-WebotsProcesses | Where-Object {
-        Test-OrbitWebotsProcess -Process $_ -WorldPath $world -ListenPort 1235
+        Test-OrbitWebotsProcess -Process $_ -WorldPath $world -ListenPort $Port
     })
     if ($alreadyRunning) {
         Write-OrbitMessage "[ORBIT] This project's Webots world is already running; reusing it."
+        Write-OrbitMessage "[ORBIT] World-file edits need Reload World in Webots to take effect; reloading resets simulation time and robot pose."
     } else {
         $exe = Find-WebotsExe -ProjectRoot $root
-        if (-not $exe) { throw "Webots was not found. Install Webots R2025a or set WEBOTS_HOME in .env." }
+        if (-not $exe) { throw "Webots was not found. Install Webots or set WEBOTS_HOME in .env." }
         if (-not (Test-Path -LiteralPath $world)) { throw "Missing Webots world: $world" }
-        Write-OrbitMessage "[ORBIT] Starting Webots: $world"
-        Start-Process -FilePath $exe -ArgumentList @("--mode=realtime", "--port=1235", "`"$world`"") | Out-Null
+        $webotsHome = Get-WebotsHome -Exe $exe
+        if ($webotsHome) {
+            $env:WEBOTS_HOME = $webotsHome
+            $env:PATH = (Split-Path $exe -Parent) + [System.IO.Path]::PathSeparator + $env:PATH
+        }
+        Test-DynamicPortRange $Port
+        for ($attempt = 1; ; $attempt++) {
+            Write-OrbitMessage "[ORBIT] Starting Webots on port ${Port}: $world"
+            $proc = Start-Process -FilePath $exe -ArgumentList @("--mode=realtime", "--port=$Port", "`"$world`"") -PassThru
+            $deadline = (Get-Date).AddSeconds(60); $opened = @()
+            while (-not $opened.Count -and (Get-Date) -lt $deadline) {
+                $opened = @(Get-WebotsListenPorts $proc.Id | Where-Object { $_ -ge $Port -and $_ -le $Port + 64 })
+                if (-not $opened.Count) { Start-Sleep -Milliseconds 250 }
+            }
+            if (-not $opened.Count) { throw "Webots did not open controller port $Port within 60 seconds." }
+            if ($opened[0] -eq $Port) { break }
+            # Webots silently moves to the next port when the one asked for was taken while it started. Its command
+            # line would then name a port it does not listen on, so stop it and start again on a port checked free.
+            Write-OrbitMessage "[ORBIT] Port $Port was taken while Webots started (Webots listens on $($opened[0])); restarting it on a free port."
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+            Get-WebotsProcesses | Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf("--port=$Port", [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -and
+                $_.CommandLine.IndexOf($world, [System.StringComparison]::OrdinalIgnoreCase) -ge 0 } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+            if ($attempt -ge 3) { throw "Webots could not keep a controller port after 3 attempts." }
+            $busy = $Port; Set-OrbitPort (Get-FreePort ($opened[0] + 1)) "fallback: $busy was taken at start"
+        }
     }
     if (-not (Wait-ControllerPort 60)) {
-        throw "Controller port 127.0.0.1:1235 did not become ready within 60 seconds."
+        throw "Controller port 127.0.0.1:$Port did not become ready within 60 seconds."
     }
-    Assert-OrbitControllerOwner 1235
-    Write-OrbitMessage "[ORBIT] Webots controller is ready on port 1235."
+    Assert-OrbitControllerOwner $Port
+    $owner = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue | Select-Object -First 1
+    Write-OrbitRuntime $Port $(if ($owner) { [int]$owner.OwningProcess } else { $null })
+    Write-OrbitMessage "[ORBIT] Webots controller is ready on port $Port."
 }
 
 function Invoke-OrbitSetup {
@@ -281,27 +398,28 @@ function Stop-Orbit {
         })
     } while ($remaining.Count -and (Get-Date) -lt $deadline)
 
-    $listener = Get-NetTCPConnection -State Listen -LocalPort 1235 -ErrorAction SilentlyContinue |
+    $listener = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue |
         Select-Object -First 1
     if ($remaining.Count) {
         Write-OrbitMessage "[ORBIT] ERROR: shutdown timed out; remaining project processes: $($remaining.ProcessId -join ', ')"
         return 1
     }
-    if ($listener) {
-        Write-OrbitMessage "[ORBIT] ERROR: port 1235 is still owned by PID $($listener.OwningProcess); shutdown is not confirmed."
+    if ($listener -and (@(Get-ProjectProcesses) | Where-Object { $_.ProcessId -eq $listener.OwningProcess })) {
+        Write-OrbitMessage "[ORBIT] ERROR: port $Port is still owned by PID $($listener.OwningProcess); shutdown is not confirmed."
         return 1
     }
-    Write-OrbitMessage "[ORBIT] Stopped and verified: project processes are gone and port 1235 is free."
+    Remove-Item -LiteralPath $RuntimeFile -ErrorAction SilentlyContinue
+    Write-OrbitMessage "[ORBIT] Stopped and verified: project processes are gone and port $Port is free."
     return 0
 }
 
 function Invoke-OrbitHealth {
     $client = [System.Net.Sockets.TcpClient]::new()
     try {
-        $client.Connect("127.0.0.1", 1235)
-        Write-OrbitMessage "[health] READY: Webots controller port 1235 is listening."
+        $client.Connect("127.0.0.1", $Port)
+        Write-OrbitMessage "[health] READY: Webots controller port $Port is listening."
     } catch {
-        Write-OrbitMessage "[health] NOT READY: nothing is listening on 127.0.0.1:1235. Run START_STOP_ORBIT.ps1 -Mode server first."
+        Write-OrbitMessage "[health] NOT READY: nothing is listening on 127.0.0.1:$Port. Run START_STOP_ORBIT.ps1 -Mode server first."
         $script:HealthExitCode = 2
         return
     } finally {
@@ -684,7 +802,7 @@ if ($sim -eq "webots") { Start-OrbitWebots }
 
 switch ($Mode) {
     "server" {
-        Write-Host "Webots is ready. VS Code connects directly to 127.0.0.1:1235."
+        Write-Host "Webots is ready. VS Code connects directly to 127.0.0.1:$Port."
     }
     "hold" {
         if ($sim -ne "webots") { throw "-Mode hold needs Webots. Remove -Fake." }
@@ -698,7 +816,7 @@ switch ($Mode) {
         exit $LASTEXITCODE
     }
     "voice" {
-        $voiceArgs = @("voice_chat.py", "--provider", $Provider, "--mode", "plan")
+        $voiceArgs = @("voice_chat.py", "--provider", $Provider, "--mode", "auto")   # same conversation pipeline as typed chat (auto: plan-conditioned actions)
         if ($Model) { $voiceArgs += @("--model", $Model) }
         if ($Language) { $voiceArgs += @("--language", $Language) }
         & $python @voiceArgs

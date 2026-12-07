@@ -1,0 +1,67 @@
+{
+ "port": 1235,
+ "checks": [
+  {
+   "check": "tracking keeps the robot in view, left of the overlays",
+   "passed": false,
+   "samples": 1952,
+   "share_inside": 0.9447,
+   "median_centre_x": 560.0,
+   "free_area_centre_x": 560.0
+  },
+  {
+   "check": "free mode switches tracking off",
+   "passed": true
+  },
+  {
+   "check": "in free mode ORBIT never moves the view (pan writes, a turn and a load_scene in between)",
+   "passed": true,
+   "pan_writes": 105,
+   "max_orbit_change_m": 0.0,
+   "tracking_after_load_scene": false
+  },
+  {
+   "check": "real mouse messages to the Webots window (informational)",
+   "passed": null,
+   "hwnd_found": true,
+   "right_drag_pan": [
+    0.4726,
+    0.0
+   ],
+   "left_drag_rotate": [
+    5.6039,
+    1.6023
+   ],
+   "wheel_zoom_m": 2.6718,
+   "client_size": [
+    876,
+    418
+   ],
+   "webots_reacted": true,
+   "tracking_after": false
+  },
+  {
+   "check": "camera follow takes the view again",
+   "passed": true
+  }
+ ],
+ "passed": 3,
+ "total": 4,
+ "screenshots": {
+  "cam_track_start": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T032417671000Z_cam_track_start_snapshot.png",
+  "cam_track_kitchen": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T032649958300Z_cam_track_kitchen_snapshot.png",
+  "cam_free_after_pan": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T032939178100Z_cam_free_after_pan_snapshot.png",
+  "cam_free_after_mouse": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T032942317700Z_cam_free_after_mouse_snapshot.png",
+  "cam_follow_again": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T032944531300Z_cam_follow_again_snapshot.png"
+ },
+ "log": [
+  "04:23:28 Webots started on port 1235 (default)",
+  "04:24:17 load_scene -> tracking: True",
+  "04:29:19 FAIL tracking keeps the robot in view, left of the overlays {\"samples\": 1952, \"share_inside\": 0.9447, \"median_centre_x\": 560.0, \"free_area_centre_x\": 560.0}",
+  "04:29:19 camera free -> ok free",
+  "04:29:19 PASS free mode switches tracking off {}",
+  "04:29:39 PASS in free mode ORBIT never moves the view (pan writes, a turn and a load_scene in between) {\"pan_writes\": 105, \"max_orbit_change_m\": 0.0, \"tracking_after_load_scene\": false}",
+  "04:29:42 posted mouse input -> {'hwnd_found': True, 'right_drag_pan': (0.4726, 0.0), 'left_drag_rotate': (5.6039, 1.6023), 'wheel_zoom_m': 2.6718, 'client_size': [876, 418]}",
+  "04:29:44 PASS camera follow takes the view again {}"
+ ]
+}

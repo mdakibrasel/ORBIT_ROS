@@ -12,6 +12,26 @@
       "retrieved": "2026-10-18",
       "note": "Standard paid tier, text input; output price includes thinking tokens. The page states these prices apply through 2026-12-31 and rise to input 1.50 / output 7.50 / cached 0.15 from 2027-01-01. A free tier exists; usage on it is not billed, so computed costs are what the same usage costs on the paid tier.",
       "valid_until": "2026-12-31"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "input": 0.33,
+      "output": 0.71,
+      "source_url": "https://console.groq.com/docs/models",
+      "retrieved": "2026-12-04",
+      "note": "Production Models table, PRICE PER 1M TOKENS; no cached-input price listed",
+      "valid_until": "2026-12-31"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "input": 0.17,
+      "output": 0.36,
+      "source_url": "https://console.groq.com/docs/models",
+      "retrieved": "2026-12-04",
+      "note": "Production Models table, PRICE PER 1M TOKENS; no cached-input price listed",
+      "valid_until": "2026-12-31"
     }
   ]
 }

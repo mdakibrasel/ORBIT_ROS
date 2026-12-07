@@ -1,0 +1,30 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261206T045927157100Z_worldreg_transfer_done_snapshot.png",
+  "timestamp": "20261206T045927157100Z",
+  "experiment_id": "world_regression_20261206T044717Z",
+  "scenario": "worldreg_transfer_done",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 0.912,
+    "y": 3.919,
+    "yaw_deg": 84.2,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 469.86,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "worldreg_transfer_done"
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  }
+}
