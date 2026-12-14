@@ -134,7 +134,7 @@ model weights are not included.
 ### Does planning first pay off?
 
 Six tasks, three repetitions each, live on 5-6 December 2026 with
-`openai/gpt-oss-120b` on Groq ([trial data](evidence/09_language_and_llm/)):
+`openai/gpt-oss-120b` on Groq ([trial data](https://github.com/mdakibrasel/ORBIT_ROS/tree/main/evidence/09_language_and_llm)):
 
 | Mode | Success | Model calls per task | Tokens per task | Cost per task |
 | --- | --- | --- | --- | --- |
