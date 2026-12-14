@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use ORBIT ROS in your research, please cite it as below."
+authors:
+  - family-names: "Rasel"
+    given-names: "Md Akib"
+    orcid: "https://orcid.org/0009-0000-0000-0000"  # Update with your ORCID
+title: "ORBIT ROS: Safety-Gated Humanoid Robotics in Webots"
+version: 1.0.0
+doi: "10.5281/zenodo.XXXXXXX"  # Update after Zenodo deposit
+date-released: 2026-12-14
+url: "https://github.com/mdakibrasel/ORBIT_ROS"
+repository: "https://github.com/mdakibrasel/ORBIT_ROS"
+repository-code: "https://github.com/mdakibrasel/ORBIT_ROS"
+repository-artifact: "https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.0"
+license: "MIT"
+keywords:
+  - "humanoid robotics"
+  - "NAO robot"
+  - "Webots simulation"
+  - "autonomous navigation"
+  - "robot manipulation"
+  - "MCP tools"
+  - "Model Context Protocol"
+  - "LLM planning"
+  - "safety-gated robotics"
+  - "sim-to-real"
+preferred-citation:
+  type: "software"
+  authors:
+    - family-names: "Rasel"
+      given-names: "Md Akib"
+  title: "ORBIT ROS: Safety-Gated Humanoid Robotics in Webots"
+  version: 1.0.0
+  year: 2026
+  doi: "10.5281/zenodo.XXXXXXX"
+  url: "https://github.com/mdakibrasel/ORBIT_ROS"

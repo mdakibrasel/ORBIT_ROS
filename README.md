@@ -1,11 +1,17 @@
-# ORBIT ROS v1.00
+# ORBIT ROS: Autonomous NAO Humanoid Robotics in Webots
 
-**Safety-gated humanoid robotics research in Webots, operated through MCP.**
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.0)
+[![Webots](https://img.shields.io/badge/Webots-R2027a-green)](https://cyberbotics.com/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://python.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](https://microsoft.com/windows)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)]()
+[![MCP](https://img.shields.io/badge/MCP-Enabled-purple)](https://modelcontextprotocol.io/)
+[![NAO](https://img.shields.io/badge/Robot-NAO%20V6-red)](https://www.aldebaran.com/en/nao)
 
-ORBIT connects AI clients to a simulated NAO humanoid in a furnished house. Its
-MCP server exposes typed robot tools, while deterministic validation and safety
-checks mediate robot actions. The project also includes optional language-model
-clients, persistent task memory, experiment manifests, and evidence capture.
+> **ORBIT ROS** — **O**pen **R**obotics **B**enchmark for **I**ntelligent **T**asks — is a safety-gated humanoid robotics framework enabling **autonomous navigation, manipulation, and multi-task execution** for the **NAO V6 humanoid** in **Webots R2027a**, operated via **Model Context Protocol (MCP)** with LLM-powered planning.
+
+**Keywords:** humanoid robotics, NAO robot, Webots simulation, autonomous navigation, robot manipulation, MCP tools, LLM planning, safety-gated robotics, sim-to-real, Model Context Protocol
 
 ![3D overview of ORBIT ROS showing the living room, kitchen, bathroom and bedroom, with the NAO at its dock](screenshots/profile_gallery/11_full_house_clean.png)
 
