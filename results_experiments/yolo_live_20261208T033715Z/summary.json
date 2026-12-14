@@ -1,0 +1,323 @@
+{
+ "started_utc": "20261208T033715Z",
+ "items": 8,
+ "reached": 8,
+ "hits": 1,
+ "hits_back": 2,
+ "hits_either": 2,
+ "rows": [
+  {
+   "item": "sofa",
+   "expected_label": "couch",
+   "walk_status": "ok",
+   "walk_message": "reached the sofa after 43 motions",
+   "detect_status": "ok",
+   "detections": [],
+   "hit": false,
+   "best_expected_conf": null,
+   "back_status": "ok",
+   "detections_back": [],
+   "hit_back": false,
+   "best_expected_conf_back": null
+  },
+  {
+   "item": "armchair",
+   "expected_label": "chair",
+   "walk_status": "ok",
+   "walk_message": "reached the armchair after 0 motions",
+   "detect_status": "ok",
+   "detections": [],
+   "hit": false,
+   "best_expected_conf": null,
+   "back_status": "vetoed"
+  },
+  {
+   "item": "television",
+   "expected_label": "tv",
+   "walk_status": "ok",
+   "walk_message": "reached the television after 60 motions",
+   "detect_status": "ok",
+   "detections": [
+    {
+     "label": "tv",
+     "confidence": 0.8751,
+     "bbox_xyxy": [
+      141.24,
+      0.19,
+      406.45,
+      220.0
+     ]
+    },
+    {
+     "label": "person",
+     "confidence": 0.7572,
+     "bbox_xyxy": [
+      301.3,
+      12.4,
+      352.96,
+      186.33
+     ]
+    }
+   ],
+   "hit": true,
+   "best_expected_conf": 0.8751,
+   "back_status": "ok",
+   "detections_back": [
+    {
+     "label": "person",
+     "confidence": 0.7891,
+     "bbox_xyxy": [
+      320.09,
+      50.73,
+      364.03,
+      191.69
+     ]
+    },
+    {
+     "label": "chair",
+     "confidence": 0.6585,
+     "bbox_xyxy": [
+      551.78,
+      92.64,
+      639.44,
+      294.97
+     ]
+    },
+    {
+     "label": "tv",
+     "confidence": 0.4294,
+     "bbox_xyxy": [
+      204.18,
+      0.75,
+      408.47,
+      218.89
+     ]
+    },
+    {
+     "label": "dining table",
+     "confidence": 0.274,
+     "bbox_xyxy": [
+      372.78,
+      284.65,
+      639.2,
+      479.48
+     ]
+    }
+   ],
+   "hit_back": true,
+   "best_expected_conf_back": 0.4294
+  },
+  {
+   "item": "potted plant",
+   "expected_label": "potted plant",
+   "walk_status": "ok",
+   "walk_message": "reached the potted plant after 22 motions",
+   "detect_status": "ok",
+   "detections": [
+    {
+     "label": "vase",
+     "confidence": 0.3443,
+     "bbox_xyxy": [
+      171.45,
+      323.91,
+      355.96,
+      479.8
+     ]
+    }
+   ],
+   "hit": false,
+   "best_expected_conf": null,
+   "back_status": "ok",
+   "detections_back": [
+    {
+     "label": "vase",
+     "confidence": 0.5961,
+     "bbox_xyxy": [
+      220.37,
+      304.7,
+      362.66,
+      456.41
+     ]
+    },
+    {
+     "label": "dining table",
+     "confidence": 0.3562,
+     "bbox_xyxy": [
+      7.7,
+      370.16,
+      570.51,
+      479.73
+     ]
+    },
+    {
+     "label": "chair",
+     "confidence": 0.3139,
+     "bbox_xyxy": [
+      351.74,
+      338.46,
+      413.25,
+      398.54
+     ]
+    },
+    {
+     "label": "potted plant",
+     "confidence": 0.2929,
+     "bbox_xyxy": [
+      149.04,
+      0.0,
+      378.83,
+      443.85
+     ]
+    }
+   ],
+   "hit_back": true,
+   "best_expected_conf_back": 0.2929
+  },
+  {
+   "item": "dining table",
+   "expected_label": "dining table",
+   "walk_status": "ok",
+   "walk_message": "reached the dining table after 65 motions",
+   "detect_status": "ok",
+   "detections": [
+    {
+     "label": "clock",
+     "confidence": 0.824,
+     "bbox_xyxy": [
+      163.35,
+      0.15,
+      216.44,
+      48.1
+     ]
+    },
+    {
+     "label": "chair",
+     "confidence": 0.3495,
+     "bbox_xyxy": [
+      261.14,
+      227.83,
+      291.95,
+      360.58
+     ]
+    },
+    {
+     "label": "bed",
+     "confidence": 0.3156,
+     "bbox_xyxy": [
+      293.72,
+      218.09,
+      638.72,
+      478.9
+     ]
+    },
+    {
+     "label": "chair",
+     "confidence": 0.3029,
+     "bbox_xyxy": [
+      278.89,
+      3.89,
+      640.0,
+      465.42
+     ]
+    }
+   ],
+   "hit": false,
+   "best_expected_conf": null,
+   "back_status": "ok",
+   "detections_back": [
+    {
+     "label": "clock",
+     "confidence": 0.8087,
+     "bbox_xyxy": [
+      191.61,
+      11.27,
+      239.4,
+      59.85
+     ]
+    },
+    {
+     "label": "chair",
+     "confidence": 0.5297,
+     "bbox_xyxy": [
+      155.35,
+      96.13,
+      478.29,
+      354.82
+     ]
+    }
+   ],
+   "hit_back": false,
+   "best_expected_conf_back": null
+  },
+  {
+   "item": "fridge",
+   "expected_label": "refrigerator",
+   "walk_status": "ok",
+   "walk_message": "reached the fridge after 42 motions",
+   "detect_status": "ok",
+   "detections": [],
+   "hit": false,
+   "best_expected_conf": null,
+   "back_status": "ok",
+   "detections_back": [
+    {
+     "label": "bed",
+     "confidence": 0.4351,
+     "bbox_xyxy": [
+      279.89,
+      425.7,
+      604.14,
+      479.67
+     ]
+    },
+    {
+     "label": "bed",
+     "confidence": 0.414,
+     "bbox_xyxy": [
+      0.0,
+      381.34,
+      611.35,
+      479.51
+     ]
+    },
+    {
+     "label": "bed",
+     "confidence": 0.3143,
+     "bbox_xyxy": [
+      0.71,
+      382.79,
+      309.0,
+      479.73
+     ]
+    }
+   ],
+   "hit_back": false,
+   "best_expected_conf_back": null
+  },
+  {
+   "item": "bed",
+   "expected_label": "bed",
+   "walk_status": "ok",
+   "walk_message": "reached the bed after 104 motions",
+   "detect_status": "ok",
+   "detections": [],
+   "hit": false,
+   "best_expected_conf": null,
+   "back_status": "ok",
+   "detections_back": [],
+   "hit_back": false,
+   "best_expected_conf_back": null
+  },
+  {
+   "item": "toilet",
+   "expected_label": "toilet",
+   "walk_status": "ok",
+   "walk_message": "reached the toilet after 73 motions",
+   "detect_status": "ok",
+   "detections": [],
+   "hit": false,
+   "best_expected_conf": null,
+   "back_status": "vetoed"
+  }
+ ]
+}

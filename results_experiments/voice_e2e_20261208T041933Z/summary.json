@@ -1,0 +1,96 @@
+{
+ "started_utc": "20261208T041933Z",
+ "exit_code": 0,
+ "wall_s": 222.2,
+ "spoken": [
+  "Go to the kitchen.",
+  "Where are you right now?"
+ ],
+ "heard": [
+  "you [speech, English]> Go to the kitchen.",
+  "you [speech, English]> Where are you right now?"
+ ],
+ "answers": [
+  "NAO [en]> I\u2019ve moved to the kitchen.",
+  "NAO [en]> I\u2019m currently in the kitchen at coordinates\u202f(4.14\u202fm\u202feast,\u202f5.71\u202fm\u202fnorth) facing roughly 138\u00b0.",
+  "NAO [en]> Voice conversation stopped."
+ ],
+ "mcp_session_logs": [
+  "results_mcp\\nao_session_20261208T041935Z_15516.jsonl",
+  "results_mcp\\nao_session_20261208T042008Z_14556.jsonl",
+  "results_mcp\\nao_session_20261208T042048Z_900.jsonl"
+ ],
+ "robot_calls": [
+  {
+   "tool": "go_to_room",
+   "args": {
+    "room": "kitchen"
+   },
+   "status": "ok",
+   "message": "reached the kitchen after 36 motions",
+   "data": {
+    "x": 4.135,
+    "y": 5.712,
+    "yaw_deg": 138.2,
+    "fallen": false,
+    "room": "kitchen"
+   }
+  },
+  {
+   "tool": "get_pose",
+   "args": {},
+   "status": "ok",
+   "message": "pose",
+   "data": {
+    "x": 4.143,
+    "y": 5.714,
+    "yaw_deg": 138.2,
+    "fallen": false,
+    "room": "kitchen",
+    "house_m": [
+     10.0,
+     8.0
+    ]
+   }
+  },
+  {
+   "tool": "go_to_room",
+   "args": {
+    "room": "kitchen"
+   },
+   "status": "ok",
+   "message": "reached the kitchen after 19 motions",
+   "data": {
+    "x": 4.079,
+    "y": 5.636,
+    "yaw_deg": 160.0,
+    "fallen": false,
+    "room": "kitchen"
+   }
+  },
+  {
+   "tool": "go_to_room",
+   "args": {
+    "room": "kitchen"
+   },
+   "status": "ok",
+   "message": "reached the kitchen after 19 motions",
+   "data": {
+    "x": 4.079,
+    "y": 5.636,
+    "yaw_deg": 160.0,
+    "fallen": false,
+    "room": "kitchen"
+   }
+  },
+  {
+   "tool": "walk_forward",
+   "args": {
+    "steps": 9
+   },
+   "status": "rejected",
+   "message": "walk_forward.steps must be in 1..6",
+   "data": null
+  }
+ ]
+}

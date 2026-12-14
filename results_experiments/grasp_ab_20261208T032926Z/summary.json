@@ -1,0 +1,14 @@
+{
+ "started_utc": "20261208T032926Z",
+ "new_squeeze_rad": 0.3,
+ "ok_of_n": {
+  "A_old": [
+   0,
+   3
+  ],
+  "B_squeeze": [
+   3,
+   3
+  ]
+ }
+}

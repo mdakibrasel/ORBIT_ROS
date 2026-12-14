@@ -93,7 +93,7 @@ tool list for its current inventory.
 
 ## What is new in v1.00 (December 2026)
 
-Everything below was run in Webots R2027a on 4-7 December 2026; the result folders are
+The table below covers the Webots R2027a runs of 4-7 December 2026; the result folders are
 listed in [docs/FIX_LOG_20261204.md](docs/FIX_LOG_20261204.md) and copied to
 [evidence/](evidence/EVIDENCE_INDEX.md).
 
@@ -110,9 +110,45 @@ listed in [docs/FIX_LOG_20261204.md](docs/FIX_LOG_20261204.md) and copied to
 | Safety | No-go zones never entered, stop latch held, invalid arguments rejected before any motion. |
 | Tests | Full `pytest` suite: 597 passed, 0 failed, 0 skipped (7 Dec 2026, `logs/tests_20261207T221850Z_10432.json`). |
 
-What is **not** shown: getting up from lying on the back, a detour around an
-unmapped obstacle, live voice input, YOLO detection in an experiment, a physical
-NAO, and ROS 2 at run time for the NAO. See [Limitations](#limitations).
+### Results of 8-10 December 2026
+
+These runs used a later working copy than release 1.0.1. Some of its changes, such
+as the `survey_boxes` tool and the firmer closing of the fingers in the grasp test,
+are not in the released code yet, so the release may not reproduce every result
+below. The linked folders hold the recorded summaries; images, trajectories and
+model weights are not included.
+
+| Area | Result |
+| --- | --- |
+| Detour around an unmapped box (open floor) | 3 of 3 live trials reached the goal ([record](results_experiments/detour_open_floor_20261208T023142Z/summary.json)). In and just behind the kitchen doorway, on 5 December, the robot stopped and refused instead. |
+| Box transfers over all 16 table routes | Three live runs verified 12, 1 and 6 of 16 routes by camera and simulator position. **No run completed all 16.** No falls. Records: [run 1](results_experiments/box_routes_20261208T071818Z/summary.json), [run 2](results_experiments/box_routes_20261208T131553Z/summary.json), [run 3](results_experiments/box_routes_20261208T161410Z/summary.json). |
+| Box colours and tables by camera | The opening surveys of those runs identified 23, 24 and 23 of 24 boxes. |
+| Whole-house cleaning | 98.7 % of the reachable floor in one run of 7.6 hours: living room 99.3 %, kitchen 99.7 %, bedroom 96.0 %, bathroom 98.2 % ([record](results_experiments/coverage_after119_live_webots_20261209T172917Z/results.json)). The run of 5 December reached 95.6 %. |
+| Grasp test | 9 of 9 with the firmer finger closing, 0 of 9 without it, in two runs ([6 + 6](results_experiments/grasp_ab_20261208T015154Z/summary.json), [3 + 3](results_experiments/grasp_ab_20261208T032926Z/summary.json)). An earlier run was [invalid](results_experiments/grasp_ab_20261208T013739Z/INVALID_RUN_NOTE.md) because the hand already held a box. In a separate routine test it passed 3 of 4. |
+| Box left in the hand after a crash | One live run: the next session carried the box back to its table, 7 of 7 checks ([record](results_experiments/held_box_recovery_20261208T202009Z/summary.json)). |
+| Voice input | One live run with two recorded English phrases, from speech to robot action and spoken answer ([record](results_experiments/voice_e2e_20261208T041933Z/summary.json), [correction note](results_experiments/voice_e2e_20261208T041933Z/CORRECTION_NOTE.md)). |
+| YOLO furniture recognition | The robot reached 8 of 8 items, but the standard YOLOv8n model named only 2 of 8 ([record](results_experiments/yolo_live_20261208T033715Z/summary.json)). |
+| Detector trained on the simulated house | mAP50 0.795 and mAP50-95 0.584 on 87 held-out simulated images, 33 classes scored ([record](results_experiments/vision_eval_best_test_20261210T013152Z.json)). Not yet tested live on the robot. |
+| Planning in 13 languages | 65 of 65 correct plans for five instructions per language with Groq, offline and without the robot ([record](results_experiments/multilingual_20261209T132329Z/summary.json)). Gemini was unavailable for all 65. |
+
+### Does planning first pay off?
+
+Six tasks, three repetitions each, live on 5-6 December 2026 with
+`openai/gpt-oss-120b` on Groq ([trial data](evidence/09_language_and_llm/)):
+
+| Mode | Success | Model calls per task | Tokens per task | Cost per task |
+| --- | --- | --- | --- | --- |
+| Stepwise tool calling | 17 of 18 | 2.7 | 6,537 | $0.0023 |
+| Automatic routing with plan-and-execute | 18 of 18 | 3.7 | 10,611 | $0.0038 |
+
+Planning used about 62 % more tokens, and one extra success in 18 trials is too
+few to show that it is more reliable.
+
+What is **not** shown: getting up from lying on the back (32 live attempts, none
+worked), picking a box up from the floor, a complete run over all 16 table routes,
+live plan repair (the one live attempt aborted the plan instead), the trained
+detector on the live robot, a physical NAO, and ROS 2 at run time for the NAO. See
+[Limitations](#limitations).
 
 ## Features
 
@@ -1208,8 +1244,18 @@ Start with the [documentation index](docs/README.md). Key references:
   two transfer failures are not yet traced (#50 camera did not confirm the
   placed box, #51 a commanded turn did not turn); the settle retry (#49) and the
   provider-400 resample (#47) are verified offline only.
-- Not shown live: a detour around an unmapped obstacle, voice input, plan
-  repair and observation-driven replanning, YOLO detection.
+- Box transfers are not reliable over long sequences: the three 16-route runs of
+  8 December verified 12, 1 and 6 routes. A box that falls on the floor cannot be
+  picked up by the robot.
+- An unmapped obstacle is passed only where there is room; in a doorway the robot
+  stops and refuses.
+- The standard YOLO model recognises little of the simulated furniture (2 of 8),
+  and the detector trained for this house has not been tested live.
+- Plan repair and observation-driven replanning are tested offline only.
+- Most live experiments have few trials, and the same person wrote and tested the
+  system. The robot's pose comes from the simulator, and a simulated connector
+  completes the grip after finger contact, so the tasks are easier than on a real
+  robot.
 - ROS 2 is not used at run time for the NAO; the robot runs in Webots only.
 - Live evidence is scenario-specific. Software tests and tool-call coverage
   are not substitutes for exhaustive simulation or physical validation.

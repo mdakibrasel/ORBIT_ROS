@@ -1,0 +1,226 @@
+{
+ "started_utc": "20261208T131553Z",
+ "setup_boxes_reset_to_home": {
+  "green_chocolate_box_43": {
+   "from": [
+    9.8568,
+    6.3438,
+    0.375
+   ],
+   "to": [
+    1.26,
+    4.36,
+    0.375
+   ]
+  },
+  "orange_chocolate_box_44": {
+   "from": [
+    3.63,
+    4.6398,
+    0.375
+   ],
+   "to": [
+    1.35,
+    4.36,
+    0.375
+   ]
+  },
+  "purple_chocolate_box_45": {
+   "from": [
+    7.82,
+    4.3599,
+    0.375
+   ],
+   "to": [
+    1.44,
+    4.36,
+    0.375
+   ]
+  },
+  "red_chocolate_box_48": {
+   "from": [
+    8.2701,
+    4.3599,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.44,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_49": {
+   "from": [
+    1.7101,
+    4.359,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.35,
+    0.375
+   ]
+  },
+  "orange_chocolate_box_51": {
+   "from": [
+    9.8296,
+    6.2312,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.17,
+    0.375
+   ]
+  },
+  "purple_chocolate_box_52": {
+   "from": [
+    3.1803,
+    4.64,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.08,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_56": {
+   "from": [
+    1.6258,
+    4.3558,
+    0.375
+   ],
+   "to": [
+    3.63,
+    4.64,
+    0.375
+   ]
+  },
+  "green_chocolate_box_57": {
+   "from": [
+    9.8594,
+    6.1696,
+    0.375
+   ],
+   "to": [
+    3.54,
+    4.64,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_63": {
+   "from": [
+    1.3557,
+    4.3562,
+    0.375
+   ],
+   "to": [
+    7.82,
+    4.36,
+    0.375
+   ]
+  },
+  "green_chocolate_box_64": {
+   "from": [
+    9.8599,
+    6.08,
+    0.375
+   ],
+   "to": [
+    7.91,
+    4.36,
+    0.375
+   ]
+  }
+ },
+ "routes_total": 16,
+ "routes_driven_ok": 3,
+ "routes_verified": 1,
+ "transfer_calls": 31,
+ "failed_routes": [
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "not_attempted": [],
+ "colours_moved_ok": [
+  "green"
+ ],
+ "falls": 0,
+ "camera_initial": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "camera_final": {
+  "correct": 21,
+  "missed": 1,
+  "wrong": 0,
+  "extra": 1,
+  "boxes_on_tables": 22,
+  "tables_surveyed": [
+   2,
+   4,
+   3,
+   1
+  ]
+ }
+}

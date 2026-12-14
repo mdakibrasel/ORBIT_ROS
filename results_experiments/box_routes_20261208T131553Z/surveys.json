@@ -1,0 +1,959 @@
+{
+ "initial": {
+  "survey": {
+   "status": "ok",
+   "message": "camera survey of 4 table(s): 24 box(es) identified",
+   "data": {
+    "tables": [
+     {
+      "table": 3,
+      "room": "kitchen",
+      "boxes": [
+       {
+        "slot": 0,
+        "colour": "red"
+       },
+       {
+        "slot": 1,
+        "colour": "blue"
+       },
+       {
+        "slot": 2,
+        "colour": "green"
+       },
+       {
+        "slot": 3,
+        "colour": "orange"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       }
+      ],
+      "counts": {
+       "red": 1,
+       "blue": 1,
+       "green": 1,
+       "orange": 1,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_3_census.png"
+     },
+     {
+      "table": 4,
+      "room": "bedroom",
+      "boxes": [
+       {
+        "slot": 0,
+        "colour": "red"
+       },
+       {
+        "slot": 1,
+        "colour": "blue"
+       },
+       {
+        "slot": 2,
+        "colour": "green"
+       },
+       {
+        "slot": 3,
+        "colour": "orange"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       }
+      ],
+      "counts": {
+       "red": 1,
+       "blue": 1,
+       "green": 1,
+       "orange": 1,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_4_census.png"
+     },
+     {
+      "table": 1,
+      "room": "living_room",
+      "boxes": [
+       {
+        "slot": 0,
+        "colour": "red"
+       },
+       {
+        "slot": 1,
+        "colour": "blue"
+       },
+       {
+        "slot": 2,
+        "colour": "green"
+       },
+       {
+        "slot": 3,
+        "colour": "orange"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       }
+      ],
+      "counts": {
+       "red": 1,
+       "blue": 1,
+       "green": 1,
+       "orange": 1,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_1_census.png"
+     },
+     {
+      "table": 2,
+      "room": "bathroom",
+      "boxes": [
+       {
+        "slot": 0,
+        "colour": "red"
+       },
+       {
+        "slot": 1,
+        "colour": "blue"
+       },
+       {
+        "slot": 2,
+        "colour": "green"
+       },
+       {
+        "slot": 3,
+        "colour": "orange"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       }
+      ],
+      "counts": {
+       "red": 1,
+       "blue": 1,
+       "green": 1,
+       "orange": 1,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_2_census.png"
+     }
+    ],
+    "not_surveyed": [],
+    "perception": "image"
+   }
+  },
+  "comparison": {
+   "rows": [
+    {
+     "table": 3,
+     "slot": 0,
+     "supervisor": "red",
+     "camera": "red",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 1,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 2,
+     "supervisor": "green",
+     "camera": "green",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 3,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 0,
+     "supervisor": "red",
+     "camera": "red",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 1,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 2,
+     "supervisor": "green",
+     "camera": "green",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 3,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 0,
+     "supervisor": "red",
+     "camera": "red",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 1,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 2,
+     "supervisor": "green",
+     "camera": "green",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 3,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 0,
+     "supervisor": "red",
+     "camera": "red",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 1,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 2,
+     "supervisor": "green",
+     "camera": "green",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 3,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    }
+   ],
+   "correct": 24,
+   "missed": 0,
+   "wrong": 0,
+   "extra": 0,
+   "boxes_on_tables": 24,
+   "tables_surveyed": [
+    3,
+    4,
+    1,
+    2
+   ]
+  }
+ },
+ "final": {
+  "survey": {
+   "status": "ok",
+   "message": "camera survey of 4 table(s): 22 box(es) identified",
+   "data": {
+    "tables": [
+     {
+      "table": 2,
+      "room": "bathroom",
+      "boxes": [
+       {
+        "slot": 1,
+        "colour": "orange"
+       },
+       {
+        "slot": 2,
+        "colour": "green"
+       },
+       {
+        "slot": 3,
+        "colour": "orange"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       }
+      ],
+      "counts": {
+       "green": 1,
+       "orange": 2,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_2_census.png"
+     },
+     {
+      "table": 4,
+      "room": "bedroom",
+      "boxes": [
+       {
+        "slot": 0,
+        "colour": "red"
+       },
+       {
+        "slot": 1,
+        "colour": "blue"
+       },
+       {
+        "slot": 2,
+        "colour": "green"
+       },
+       {
+        "slot": 3,
+        "colour": "orange"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       }
+      ],
+      "counts": {
+       "red": 1,
+       "blue": 1,
+       "green": 1,
+       "orange": 1,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_4_census.png"
+     },
+     {
+      "table": 3,
+      "room": "kitchen",
+      "boxes": [
+       {
+        "slot": 0,
+        "colour": "red"
+       },
+       {
+        "slot": 1,
+        "colour": "blue"
+       },
+       {
+        "slot": 2,
+        "colour": "green"
+       },
+       {
+        "slot": 3,
+        "colour": "orange"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       }
+      ],
+      "counts": {
+       "red": 1,
+       "blue": 1,
+       "green": 1,
+       "orange": 1,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_3_census.png"
+     },
+     {
+      "table": 1,
+      "room": "living_room",
+      "boxes": [
+       {
+        "slot": 1,
+        "colour": "blue"
+       },
+       {
+        "slot": 4,
+        "colour": "purple"
+       },
+       {
+        "slot": 5,
+        "colour": "yellow"
+       },
+       {
+        "slot": 6,
+        "colour": "green"
+       },
+       {
+        "slot": 7,
+        "colour": "blue"
+       }
+      ],
+      "counts": {
+       "blue": 2,
+       "green": 1,
+       "purple": 1,
+       "yellow": 1
+      },
+      "slots_in_view": 8,
+      "image": "results_mcp/table_1_census.png"
+     }
+    ],
+    "not_surveyed": [],
+    "perception": "image"
+   }
+  },
+  "comparison": {
+   "rows": [
+    {
+     "table": 2,
+     "slot": 1,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 2,
+     "supervisor": null,
+     "camera": "green",
+     "result": "extra"
+    },
+    {
+     "table": 2,
+     "slot": 3,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 2,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 0,
+     "supervisor": "red",
+     "camera": "red",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 1,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 2,
+     "supervisor": "green",
+     "camera": "green",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 3,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 4,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 0,
+     "supervisor": "red",
+     "camera": "red",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 1,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 2,
+     "supervisor": "green",
+     "camera": "green",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 3,
+     "supervisor": "orange",
+     "camera": "orange",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 3,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 0,
+     "supervisor": "red",
+     "camera": null,
+     "result": "missed"
+    },
+    {
+     "table": 1,
+     "slot": 1,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 4,
+     "supervisor": "purple",
+     "camera": "purple",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 5,
+     "supervisor": "yellow",
+     "camera": "yellow",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 6,
+     "supervisor": "green",
+     "camera": "green",
+     "result": "correct"
+    },
+    {
+     "table": 1,
+     "slot": 7,
+     "supervisor": "blue",
+     "camera": "blue",
+     "result": "correct"
+    }
+   ],
+   "correct": 21,
+   "missed": 1,
+   "wrong": 0,
+   "extra": 1,
+   "boxes_on_tables": 22,
+   "tables_surveyed": [
+    2,
+    4,
+    3,
+    1
+   ]
+  },
+  "supervisor": {
+   "red_chocolate_box_41": {
+    "colour": "red",
+    "center": [
+     1.08,
+     4.3601,
+     0.375
+    ],
+    "table": 1,
+    "slot": 0,
+    "upright": true
+   },
+   "blue_chocolate_box_42": {
+    "colour": "blue",
+    "center": [
+     1.17,
+     4.36,
+     0.375
+    ],
+    "table": 1,
+    "slot": 1,
+    "upright": true
+   },
+   "green_chocolate_box_43": {
+    "colour": "green",
+    "center": [
+     1.6252,
+     4.3544,
+     0.375
+    ],
+    "table": 1,
+    "slot": 6,
+    "upright": true
+   },
+   "orange_chocolate_box_44": {
+    "colour": "orange",
+    "center": [
+     9.8578,
+     6.3491,
+     0.375
+    ],
+    "table": 2,
+    "slot": 1,
+    "upright": true
+   },
+   "purple_chocolate_box_45": {
+    "colour": "purple",
+    "center": [
+     1.44,
+     4.36,
+     0.375
+    ],
+    "table": 1,
+    "slot": 4,
+    "upright": true
+   },
+   "yellow_chocolate_box_46": {
+    "colour": "yellow",
+    "center": [
+     1.53,
+     4.36,
+     0.375
+    ],
+    "table": 1,
+    "slot": 5,
+    "upright": true
+   },
+   "red_chocolate_box_48": {
+    "colour": "red",
+    "center": [
+     9.88,
+     6.5938,
+     0.0125
+    ],
+    "table": 2,
+    "slot": null,
+    "upright": false
+   },
+   "blue_chocolate_box_49": {
+    "colour": "blue",
+    "center": [
+     1.7158,
+     4.355,
+     0.375
+    ],
+    "table": 1,
+    "slot": 7,
+    "upright": true
+   },
+   "green_chocolate_box_50": {
+    "colour": "green",
+    "center": [
+     9.9173,
+     6.258,
+     0.3725
+    ],
+    "table": 2,
+    "slot": null,
+    "upright": true
+   },
+   "orange_chocolate_box_51": {
+    "colour": "orange",
+    "center": [
+     9.86,
+     6.17,
+     0.375
+    ],
+    "table": 2,
+    "slot": 3,
+    "upright": true
+   },
+   "purple_chocolate_box_52": {
+    "colour": "purple",
+    "center": [
+     9.86,
+     6.08,
+     0.375
+    ],
+    "table": 2,
+    "slot": 4,
+    "upright": true
+   },
+   "yellow_chocolate_box_53": {
+    "colour": "yellow",
+    "center": [
+     9.86,
+     5.99,
+     0.375
+    ],
+    "table": 2,
+    "slot": 5,
+    "upright": true
+   },
+   "red_chocolate_box_55": {
+    "colour": "red",
+    "center": [
+     3.72,
+     4.64,
+     0.375
+    ],
+    "table": 3,
+    "slot": 0,
+    "upright": true
+   },
+   "blue_chocolate_box_56": {
+    "colour": "blue",
+    "center": [
+     3.63,
+     4.64,
+     0.375
+    ],
+    "table": 3,
+    "slot": 1,
+    "upright": true
+   },
+   "green_chocolate_box_57": {
+    "colour": "green",
+    "center": [
+     3.54,
+     4.64,
+     0.375
+    ],
+    "table": 3,
+    "slot": 2,
+    "upright": true
+   },
+   "orange_chocolate_box_58": {
+    "colour": "orange",
+    "center": [
+     3.45,
+     4.64,
+     0.375
+    ],
+    "table": 3,
+    "slot": 3,
+    "upright": true
+   },
+   "purple_chocolate_box_59": {
+    "colour": "purple",
+    "center": [
+     3.36,
+     4.64,
+     0.375
+    ],
+    "table": 3,
+    "slot": 4,
+    "upright": true
+   },
+   "yellow_chocolate_box_60": {
+    "colour": "yellow",
+    "center": [
+     3.27,
+     4.64,
+     0.375
+    ],
+    "table": 3,
+    "slot": 5,
+    "upright": true
+   },
+   "red_chocolate_box_62": {
+    "colour": "red",
+    "center": [
+     7.73,
+     4.36,
+     0.375
+    ],
+    "table": 4,
+    "slot": 0,
+    "upright": true
+   },
+   "blue_chocolate_box_63": {
+    "colour": "blue",
+    "center": [
+     7.82,
+     4.36,
+     0.375
+    ],
+    "table": 4,
+    "slot": 1,
+    "upright": true
+   },
+   "green_chocolate_box_64": {
+    "colour": "green",
+    "center": [
+     7.91,
+     4.36,
+     0.375
+    ],
+    "table": 4,
+    "slot": 2,
+    "upright": true
+   },
+   "orange_chocolate_box_65": {
+    "colour": "orange",
+    "center": [
+     8.0,
+     4.36,
+     0.375
+    ],
+    "table": 4,
+    "slot": 3,
+    "upright": true
+   },
+   "purple_chocolate_box_66": {
+    "colour": "purple",
+    "center": [
+     8.09,
+     4.36,
+     0.375
+    ],
+    "table": 4,
+    "slot": 4,
+    "upright": true
+   },
+   "yellow_chocolate_box_67": {
+    "colour": "yellow",
+    "center": [
+     8.18,
+     4.36,
+     0.375
+    ],
+    "table": 4,
+    "slot": 5,
+    "upright": true
+   }
+  }
+ }
+}

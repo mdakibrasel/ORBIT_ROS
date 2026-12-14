@@ -1,0 +1,134 @@
+{
+ "started_utc": "20261208T161410Z",
+ "setup_boxes_reset_to_home": {
+  "green_chocolate_box_43": {
+   "from": [
+    1.6252,
+    4.3544,
+    0.375
+   ],
+   "to": [
+    1.2602,
+    4.36,
+    0.375
+   ]
+  },
+  "orange_chocolate_box_44": {
+   "from": [
+    9.8578,
+    6.3491,
+    0.375
+   ],
+   "to": [
+    1.35,
+    4.36,
+    0.375
+   ]
+  },
+  "red_chocolate_box_48": {
+   "from": [
+    9.88,
+    6.5938,
+    0.0125
+   ],
+   "to": [
+    9.86,
+    6.44,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_49": {
+   "from": [
+    1.7158,
+    4.355,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.35,
+    0.375
+   ]
+  },
+  "green_chocolate_box_50": {
+   "from": [
+    9.9173,
+    6.258,
+    0.3725
+   ],
+   "to": [
+    9.86,
+    6.26,
+    0.375
+   ]
+  }
+ },
+ "routes_total": 16,
+ "routes_driven_ok": 8,
+ "routes_verified": 6,
+ "transfer_calls": 40,
+ "failed_routes": [
+  [
+   4,
+   1
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "not_attempted": [
+  [
+   4,
+   4
+  ]
+ ],
+ "colours_moved_ok": [
+  "blue",
+  "green",
+  "orange",
+  "purple",
+  "red"
+ ],
+ "falls": 0,
+ "camera_initial": {
+  "correct": 23,
+  "missed": 1,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "camera_final": {
+  "correct": 0,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 22,
+  "tables_surveyed": []
+ }
+}

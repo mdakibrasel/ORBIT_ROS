@@ -70,7 +70,7 @@
 
 ### Perception
 
-- Real image classification
+- Reliable object recognition on the live robot
 - Person detection and tracking
 - Speaker-independent human following
 - Dynamic obstacle tracking
@@ -97,7 +97,7 @@
 The following are not implemented by the current Webots system:
 
 - Physical battery or temperature readings
-- Real image-recognition perception
+- Reliable image recognition (the optional YOLO model named 2 of 8 furniture items in the live test of 8 December 2026)
 - Real person-following
 - Native NAOqi speech hardware
 - Guaranteed real-time human tracking

@@ -1,0 +1,213 @@
+{
+ "stamp": "20261209T132329Z",
+ "providers": [
+  "groq",
+  "gemini"
+ ],
+ "langs": [
+  "en",
+  "bn",
+  "bn-en",
+  "hi",
+  "ur",
+  "ar",
+  "hu",
+  "tr",
+  "zh",
+  "fr",
+  "de",
+  "es",
+  "ja"
+ ],
+ "commands": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5"
+ ],
+ "expect": {
+  "C1": [
+   [
+    "go_to_room",
+    {
+     "room": "kitchen"
+    }
+   ]
+  ],
+  "C2": [
+   [
+    "turn",
+    {
+     "direction": "left",
+     "degrees": 60
+    }
+   ]
+  ],
+  "C3": [
+   [
+    "clean_room",
+    {
+     "room": "bedroom"
+    }
+   ]
+  ],
+  "C4": [
+   [
+    "go_to_room",
+    {
+     "room": "bathroom"
+    }
+   ],
+   [
+    "turn",
+    {
+     "direction": "right",
+     "degrees": 40
+    }
+   ]
+  ],
+  "C5": [
+   [
+    "transfer_chocolate_box",
+    {
+     "colour": "red",
+     "from_table": 1,
+     "to_table": 3
+    }
+   ]
+  ]
+ },
+ "by_provider": {
+  "groq": {
+   "commands": 65,
+   "answered": 65,
+   "unavailable": 0,
+   "correct": 65,
+   "wrong_plan": 0,
+   "refused": 0,
+   "input_tokens": 781464,
+   "output_tokens": 77420,
+   "cost_usd": 0.31285132,
+   "by_lang": {
+    "en": {
+     "correct": 5,
+     "answered": 5
+    },
+    "bn": {
+     "correct": 5,
+     "answered": 5
+    },
+    "bn-en": {
+     "correct": 5,
+     "answered": 5
+    },
+    "hi": {
+     "correct": 5,
+     "answered": 5
+    },
+    "ur": {
+     "correct": 5,
+     "answered": 5
+    },
+    "ar": {
+     "correct": 5,
+     "answered": 5
+    },
+    "hu": {
+     "correct": 5,
+     "answered": 5
+    },
+    "tr": {
+     "correct": 5,
+     "answered": 5
+    },
+    "zh": {
+     "correct": 5,
+     "answered": 5
+    },
+    "fr": {
+     "correct": 5,
+     "answered": 5
+    },
+    "de": {
+     "correct": 5,
+     "answered": 5
+    },
+    "es": {
+     "correct": 5,
+     "answered": 5
+    },
+    "ja": {
+     "correct": 5,
+     "answered": 5
+    }
+   }
+  },
+  "gemini": {
+   "commands": 65,
+   "answered": 0,
+   "unavailable": 65,
+   "correct": 0,
+   "wrong_plan": 0,
+   "refused": 0,
+   "input_tokens": 17141,
+   "output_tokens": 3420,
+   "cost_usd": 0.00808473,
+   "by_lang": {
+    "en": {
+     "correct": 0,
+     "answered": 0
+    },
+    "bn": {
+     "correct": 0,
+     "answered": 0
+    },
+    "bn-en": {
+     "correct": 0,
+     "answered": 0
+    },
+    "hi": {
+     "correct": 0,
+     "answered": 0
+    },
+    "ur": {
+     "correct": 0,
+     "answered": 0
+    },
+    "ar": {
+     "correct": 0,
+     "answered": 0
+    },
+    "hu": {
+     "correct": 0,
+     "answered": 0
+    },
+    "tr": {
+     "correct": 0,
+     "answered": 0
+    },
+    "zh": {
+     "correct": 0,
+     "answered": 0
+    },
+    "fr": {
+     "correct": 0,
+     "answered": 0
+    },
+    "de": {
+     "correct": 0,
+     "answered": 0
+    },
+    "es": {
+     "correct": 0,
+     "answered": 0
+    },
+    "ja": {
+     "correct": 0,
+     "answered": 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "started_utc": "20261208T071818Z",
+ "setup_boxes_reset_to_home": {
+  "red_chocolate_box_41": {
+   "from": [
+    1.0664,
+    4.4024,
+    0.0125
+   ],
+   "to": [
+    1.08,
+    4.3597,
+    0.375
+   ]
+  }
+ },
+ "routes_total": 16,
+ "routes_driven_ok": 16,
+ "routes_verified": 12,
+ "transfer_calls": 17,
+ "failed_routes": [],
+ "not_attempted": [],
+ "colours_moved_ok": [
+  "blue",
+  "green",
+  "orange",
+  "purple"
+ ],
+ "falls": 0,
+ "camera_initial": {
+  "correct": 23,
+  "missed": 1,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "camera_final": {
+  "correct": 17,
+  "missed": 6,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 23,
+  "tables_surveyed": [
+   2,
+   4,
+   3,
+   1
+  ]
+ }
+}
