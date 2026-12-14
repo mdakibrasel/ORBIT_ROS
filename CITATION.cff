@@ -4,12 +4,19 @@ authors:
   - family-names: "Rasel"
     given-names: "Md Akib"
 title: "ORBIT ROS: Safety-Gated Humanoid Robotics in Webots"
-version: 1.0.1
+abstract: >-
+  ORBIT ROS lets a large language model control a simulated NAO humanoid robot
+  in Webots through a Model Context Protocol (MCP) server. A deterministic
+  safety layer checks every robot action before it is carried out. The
+  repository contains the code, the simulated house, the tests and recorded
+  results. It is a simulation research prototype; a physical NAO and ROS 2 are
+  not used at run time.
+version: 1.0.2
 date-released: 2026-12-14
 url: "https://github.com/mdakibrasel/ORBIT_ROS"
 repository: "https://github.com/mdakibrasel/ORBIT_ROS"
 repository-code: "https://github.com/mdakibrasel/ORBIT_ROS"
-repository-artifact: "https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.1"
+repository-artifact: "https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.2"
 license: "MIT"
 keywords:
   - "humanoid robotics"
@@ -27,6 +34,6 @@ preferred-citation:
     - family-names: "Rasel"
       given-names: "Md Akib"
   title: "ORBIT ROS: Safety-Gated Humanoid Robotics in Webots"
-  version: 1.0.1
+  version: 1.0.2
   year: 2026
   url: "https://github.com/mdakibrasel/ORBIT_ROS"

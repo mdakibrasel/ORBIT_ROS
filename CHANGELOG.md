@@ -1,10 +1,12 @@
 # Changelog
 
-## Documentation update (2026-12-14, after 1.0.1)
+## 1.0.2 (2026-12-14)
 - README: added the results of 8-10 December 2026 (obstacle detour, 16-route box runs, whole-house cleaning, voice, object
   recognition, 13-language planning) and the comparison of stepwise calling with plan-and-execute; corrected the lists of
-  limitations and of what is not shown. No code changed.
+  limitations and of what is not shown. Robot code is unchanged.
 - Added the recorded summaries behind these results to `results_experiments/`.
+- The Groq organisation ID in the error texts of seven LLM trial logs is replaced by `org_REDACTED`; nothing else in them changed.
+- README names Webots as the source of the motion files. `CITATION.cff` has an abstract.
 
 ## 1.0.1 (2026-12-14)
 - `requirements.txt` now lists `psutil`, which `orbit_webots.py` needs to check and stop Webots.

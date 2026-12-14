@@ -1,7 +1,7 @@
 # ORBIT ROS: Autonomous NAO Humanoid Robotics in Webots
 
 [![Tests](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml)
-[![Version](https://img.shields.io/badge/version-1.0.1-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.1)
+[![Version](https://img.shields.io/badge/version-1.0.2-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.2)
 [![Webots](https://img.shields.io/badge/Webots-R2027a-green)](https://cyberbotics.com/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](https://microsoft.com/windows)
@@ -112,7 +112,7 @@ listed in [docs/FIX_LOG_20261204.md](docs/FIX_LOG_20261204.md) and copied to
 
 ### Results of 8-10 December 2026
 
-These runs used a later working copy than release 1.0.1. Some of its changes, such
+These runs used a later working copy than the released code (1.0.2). Some of its changes, such
 as the `survey_boxes` tool and the firmer closing of the fingers in the grasp test,
 are not in the released code yet, so the release may not reproduce every result
 below. The linked folders hold the recorded summaries; images, trajectories and
@@ -1270,6 +1270,8 @@ Third-party material keeps its own terms:
 
 - Texture maps in `webots/protos/textures` come from Webots and stay under
   [Apache-2.0](webots/protos/textures/LICENSE).
+- The motion files in `webots/motions` are unmodified copies from Webots, which is
+  licensed under Apache-2.0.
 - Some controllers in `webots/controllers` are adapted from Webots; their source
   files carry the original notices.
 - The optional object detector uses Ultralytics, offered under AGPL-3.0 or a
