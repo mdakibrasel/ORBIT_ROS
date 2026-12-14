@@ -1,5 +1,8 @@
 # Changelog
 
+## Documentation update (2026-12-14, after 1.0.2)
+- Added the Zenodo DOI to the README and `CITATION.cff`.
+
 ## 1.0.2 (2026-12-14)
 - README: added the results of 8-10 December 2026 (obstacle detour, 16-route box runs, whole-house cleaning, voice, object
   recognition, 13-language planning) and the comparison of stepwise calling with plan-and-execute; corrected the lists of

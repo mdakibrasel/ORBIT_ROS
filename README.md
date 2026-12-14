@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml)
 [![Version](https://img.shields.io/badge/version-1.0.2-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.2)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25189549.svg)](https://doi.org/10.5281/zenodo.25189549)
 [![Webots](https://img.shields.io/badge/Webots-R2027a-green)](https://cyberbotics.com/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](https://microsoft.com/windows)
@@ -1262,6 +1263,25 @@ Start with the [documentation index](docs/README.md). Key references:
 
 For detailed current implementation status and planned work, see
 [implemented versus proposed features](docs/IMPLEMENTED_VS_PROPOSED.md).
+
+## Citation
+
+If you use ORBIT ROS, please cite it:
+
+```bibtex
+@software{rasel_orbit_ros_2026,
+  author    = {Rasel, Md Akib},
+  title     = {{ORBIT ROS: Safety-Gated Humanoid Robotics in Webots}},
+  year      = {2026},
+  version   = {1.0.2},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25189549},
+  url       = {https://doi.org/10.5281/zenodo.25189549}
+}
+```
+
+This DOI always leads to the newest version. Version 1.0.2 itself is
+[10.5281/zenodo.25189550](https://doi.org/10.5281/zenodo.25189550).
 
 ## Licence
 

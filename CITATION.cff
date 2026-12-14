@@ -13,6 +13,7 @@ abstract: >-
   not used at run time.
 version: 1.0.2
 date-released: 2026-12-14
+doi: 10.5281/zenodo.25189549
 url: "https://github.com/mdakibrasel/ORBIT_ROS"
 repository: "https://github.com/mdakibrasel/ORBIT_ROS"
 repository-code: "https://github.com/mdakibrasel/ORBIT_ROS"
@@ -36,4 +37,5 @@ preferred-citation:
   title: "ORBIT ROS: Safety-Gated Humanoid Robotics in Webots"
   version: 1.0.2
   year: 2026
+  doi: 10.5281/zenodo.25189549
   url: "https://github.com/mdakibrasel/ORBIT_ROS"
