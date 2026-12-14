@@ -1,0 +1,133 @@
+{
+ "started_utc": "20261214T131745Z",
+ "provider": "groq",
+ "turn_tol_deg": 15.0,
+ "cases": [
+  {
+   "lang": "hu",
+   "instruction": "Menj a konyhába.",
+   "meaning": "Go to the kitchen.",
+   "expected_room": "kitchen",
+   "expected_turn_deg": null,
+   "pose_before": {
+    "x": 5.451,
+    "y": 3.453,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+   },
+   "pose_after": {
+    "x": 4.139,
+    "y": 5.648,
+    "yaw_deg": 160.2,
+    "fallen": false,
+    "room": "kitchen"
+   },
+   "yaw_change_deg": -19.8,
+   "tool_status": "ok",
+   "is_error": false,
+   "checks": {
+    "upright": true,
+    "room": true
+   },
+   "passed": true,
+   "answer": "",
+   "wall_s": 142.3
+  },
+  {
+   "lang": "zh",
+   "instruction": "去浴室，然后向右转40度。",
+   "meaning": "Go to the bathroom, then turn right 40 degrees.",
+   "expected_room": "bathroom",
+   "expected_turn_deg": null,
+   "pose_before": {
+    "x": 4.139,
+    "y": 5.648,
+    "yaw_deg": 160.2,
+    "fallen": false,
+    "room": "kitchen"
+   },
+   "pose_after": {
+    "x": 6.969,
+    "y": 5.809,
+    "yaw_deg": 262.8,
+    "fallen": false,
+    "room": "bathroom"
+   },
+   "yaw_change_deg": 102.6,
+   "tool_status": "ok",
+   "is_error": false,
+   "checks": {
+    "upright": true,
+    "room": true
+   },
+   "passed": true,
+   "answer": "",
+   "wall_s": 165.8
+  },
+  {
+   "lang": "fr",
+   "instruction": "Tourne à gauche de 60 degrés.",
+   "meaning": "Turn left 60 degrees.",
+   "expected_room": null,
+   "expected_turn_deg": 60.0,
+   "pose_before": {
+    "x": 6.969,
+    "y": 5.809,
+    "yaw_deg": 262.8,
+    "fallen": false,
+    "room": "bathroom"
+   },
+   "pose_after": {
+    "x": 6.977,
+    "y": 5.813,
+    "yaw_deg": 321.5,
+    "fallen": false,
+    "room": "bathroom"
+   },
+   "yaw_change_deg": 58.7,
+   "tool_status": "ok",
+   "is_error": false,
+   "checks": {
+    "upright": true,
+    "turn": true
+   },
+   "passed": true,
+   "answer": "",
+   "wall_s": 11.8
+  },
+  {
+   "lang": "tr",
+   "instruction": "Yatak odasına git.",
+   "meaning": "Go to the bedroom.",
+   "expected_room": "bedroom",
+   "expected_turn_deg": null,
+   "pose_before": {
+    "x": 6.977,
+    "y": 5.813,
+    "yaw_deg": 321.5,
+    "fallen": false,
+    "room": "bathroom"
+   },
+   "pose_after": {
+    "x": 6.836,
+    "y": 2.747,
+    "yaw_deg": 68.8,
+    "fallen": false,
+    "room": "bedroom"
+   },
+   "yaw_change_deg": 107.3,
+   "tool_status": "ok",
+   "is_error": false,
+   "checks": {
+    "upright": true,
+    "room": true
+   },
+   "passed": true,
+   "answer": "",
+   "wall_s": 388.8
+  }
+ ],
+ "passed": 4,
+ "total": 4
+}

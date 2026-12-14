@@ -1,0 +1,590 @@
+{
+ "model": "results_experiments/vision_train_20261210T011944Z/weights/best.pt",
+ "split": "test",
+ "images": 87,
+ "device": "0",
+ "classes_scored": 33,
+ "classes_not_supported": [],
+ "mAP50_scored": 0.8025,
+ "mAP50_95_scored": 0.6139,
+ "inference_ms_mean": 55.5,
+ "inference_ms_p95": 70.1,
+ "per_class": {
+  "armchair": {
+   "supported": true,
+   "gt": 14,
+   "AP50": 0.882,
+   "AP50_95": 0.7695,
+   "precision": 0.8125,
+   "recall": 0.9286,
+   "recall_by_light": {
+    "bright": "5/6",
+    "dim": "3/3",
+    "normal": "5/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "7/8",
+    ">=3m": "6/6"
+   }
+  },
+  "bathtub": {
+   "supported": true,
+   "gt": 10,
+   "AP50": 0.89,
+   "AP50_95": 0.5232,
+   "precision": 0.9,
+   "recall": 0.9,
+   "recall_by_light": {
+    "bright": "4/4",
+    "dim": "2/2",
+    "normal": "3/4"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "5/6",
+    "<1.5m": "1/1",
+    ">=3m": "3/3"
+   }
+  },
+  "bed": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 1.0,
+   "AP50_95": 0.7109,
+   "precision": 1.0,
+   "recall": 1.0,
+   "recall_by_light": {
+    "bright": "3/3",
+    "dim": "3/3",
+    "normal": "5/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "5/5",
+    ">=3m": "6/6"
+   }
+  },
+  "bookshelf": {
+   "supported": true,
+   "gt": 9,
+   "AP50": 0.8889,
+   "AP50_95": 0.8431,
+   "precision": 1.0,
+   "recall": 0.8889,
+   "recall_by_light": {
+    "bright": "3/4",
+    "dim": "2/2",
+    "normal": "3/3"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "3/3",
+    "<1.5m": "1/2",
+    ">=3m": "4/4"
+   }
+  },
+  "bowl": {
+   "supported": true,
+   "gt": 4,
+   "AP50": 0.451,
+   "AP50_95": 0.1507,
+   "precision": 0.3333,
+   "recall": 0.5,
+   "recall_by_light": {
+    "bright": "1/2",
+    "dim": "1/1",
+    "normal": "0/1"
+   },
+   "recall_by_distance": {
+    ">=3m": "2/4"
+   }
+  },
+  "box table": {
+   "supported": true,
+   "gt": 24,
+   "AP50": 0.9906,
+   "AP50_95": 0.7869,
+   "precision": 0.9583,
+   "recall": 0.9583,
+   "recall_by_light": {
+    "bright": "8/9",
+    "dim": "6/6",
+    "normal": "9/9"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "11/11",
+    "<1.5m": "1/1",
+    ">=3m": "11/12"
+   }
+  },
+  "chair": {
+   "supported": true,
+   "gt": 18,
+   "AP50": 0.9391,
+   "AP50_95": 0.6824,
+   "precision": 0.8824,
+   "recall": 0.8333,
+   "recall_by_light": {
+    "bright": "9/11",
+    "dim": "2/2",
+    "normal": "4/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/3",
+    "<1.5m": "5/5",
+    ">=3m": "8/10"
+   }
+  },
+  "charging station": {
+   "supported": true,
+   "gt": 9,
+   "AP50": 0.8889,
+   "AP50_95": 0.8278,
+   "precision": 0.8889,
+   "recall": 0.8889,
+   "recall_by_light": {
+    "bright": "3/4",
+    "dim": "2/2",
+    "normal": "3/3"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/2",
+    ">=3m": "6/7"
+   }
+  },
+  "chocolate box": {
+   "supported": true,
+   "gt": 5,
+   "AP50": 1.0,
+   "AP50_95": 0.72,
+   "precision": 1.0,
+   "recall": 1.0,
+   "recall_by_light": {
+    "dim": "5/5"
+   },
+   "recall_by_distance": {
+    "<1.5m": "5/5"
+   }
+  },
+  "clock": {
+   "supported": true,
+   "gt": 5,
+   "AP50": 1.0,
+   "AP50_95": 0.7393,
+   "precision": 1.0,
+   "recall": 1.0,
+   "recall_by_light": {
+    "bright": "2/2",
+    "dim": "1/1",
+    "normal": "2/2"
+   },
+   "recall_by_distance": {
+    ">=3m": "5/5"
+   }
+  },
+  "coffee table": {
+   "supported": true,
+   "gt": 8,
+   "AP50": 0.8472,
+   "AP50_95": 0.7681,
+   "precision": 1.0,
+   "recall": 0.75,
+   "recall_by_light": {
+    "bright": "1/3",
+    "dim": "3/3",
+    "normal": "2/2"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/3",
+    "<1.5m": "4/4",
+    ">=3m": "0/1"
+   }
+  },
+  "desk": {
+   "supported": true,
+   "gt": 5,
+   "AP50": 0.6286,
+   "AP50_95": 0.4057,
+   "precision": 0.5,
+   "recall": 0.4,
+   "recall_by_light": {
+    "bright": "1/2",
+    "normal": "1/3"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/2",
+    "<1.5m": "0/1",
+    ">=3m": "0/2"
+   }
+  },
+  "dining table": {
+   "supported": true,
+   "gt": 7,
+   "AP50": 0.9367,
+   "AP50_95": 0.801,
+   "precision": 0.75,
+   "recall": 0.8571,
+   "recall_by_light": {
+    "bright": "4/4",
+    "dim": "1/1",
+    "normal": "1/2"
+   },
+   "recall_by_distance": {
+    "<1.5m": "2/2",
+    ">=3m": "4/5"
+   }
+  },
+  "door": {
+   "supported": true,
+   "gt": 13,
+   "AP50": 0.9231,
+   "AP50_95": 0.8414,
+   "precision": 1.0,
+   "recall": 0.9231,
+   "recall_by_light": {
+    "bright": "5/5",
+    "dim": "3/3",
+    "normal": "4/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/3",
+    "<1.5m": "8/8",
+    ">=3m": "2/2"
+   }
+  },
+  "doorway": {
+   "supported": true,
+   "gt": 37,
+   "AP50": 0.8309,
+   "AP50_95": 0.6621,
+   "precision": 0.8,
+   "recall": 0.7568,
+   "recall_by_light": {
+    "bright": "11/14",
+    "dim": "6/10",
+    "normal": "11/13"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "8/10",
+    "<1.5m": "7/11",
+    ">=3m": "13/16"
+   }
+  },
+  "flowers": {
+   "supported": true,
+   "gt": 7,
+   "AP50": 1.0,
+   "AP50_95": 0.7582,
+   "precision": 1.0,
+   "recall": 1.0,
+   "recall_by_light": {
+    "bright": "3/3",
+    "dim": "2/2",
+    "normal": "2/2"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "3/3",
+    ">=3m": "4/4"
+   }
+  },
+  "frying pan": {
+   "supported": true,
+   "gt": 0
+  },
+  "hot plate": {
+   "supported": true,
+   "gt": 4,
+   "AP50": 0.25,
+   "AP50_95": 0.125,
+   "precision": 0.5,
+   "recall": 0.25,
+   "recall_by_light": {
+    "bright": "0/1",
+    "dim": "1/3"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "1/1",
+    "<1.5m": "0/2",
+    ">=3m": "0/1"
+   }
+  },
+  "kitchen counter": {
+   "supported": true,
+   "gt": 6,
+   "AP50": 0.6333,
+   "AP50_95": 0.5467,
+   "precision": 0.8,
+   "recall": 0.6667,
+   "recall_by_light": {
+    "bright": "2/4",
+    "dim": "2/2"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "1/3",
+    "<1.5m": "2/2",
+    ">=3m": "1/1"
+   }
+  },
+  "lamp": {
+   "supported": true,
+   "gt": 9,
+   "AP50": 0.8889,
+   "AP50_95": 0.5979,
+   "precision": 1.0,
+   "recall": 0.8889,
+   "recall_by_light": {
+    "bright": "3/3",
+    "dim": "2/2",
+    "normal": "3/4"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "3/3",
+    "<1.5m": "2/2",
+    ">=3m": "3/4"
+   }
+  },
+  "laptop": {
+   "supported": true,
+   "gt": 0
+  },
+  "painting": {
+   "supported": true,
+   "gt": 10,
+   "AP50": 0.5353,
+   "AP50_95": 0.2985,
+   "precision": 0.8333,
+   "recall": 0.5,
+   "recall_by_light": {
+    "bright": "2/4",
+    "dim": "1/4",
+    "normal": "2/2"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/2",
+    ">=3m": "3/8"
+   }
+  },
+  "potted plant": {
+   "supported": true,
+   "gt": 15,
+   "AP50": 0.805,
+   "AP50_95": 0.5867,
+   "precision": 0.9091,
+   "recall": 0.6667,
+   "recall_by_light": {
+    "bright": "3/6",
+    "dim": "4/5",
+    "normal": "3/4"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "8/10",
+    "<1.5m": "0/2",
+    ">=3m": "2/3"
+   }
+  },
+  "refrigerator": {
+   "supported": true,
+   "gt": 4,
+   "AP50": 0.9167,
+   "AP50_95": 0.7667,
+   "precision": 1.0,
+   "recall": 0.75,
+   "recall_by_light": {
+    "bright": "3/4"
+   },
+   "recall_by_distance": {
+    "<1.5m": "0/1",
+    ">=3m": "3/3"
+   }
+  },
+  "remote": {
+   "supported": true,
+   "gt": 4,
+   "AP50": 0.0147,
+   "AP50_95": 0.0036,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/1",
+    "dim": "0/2",
+    "normal": "0/1"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "0/2",
+    "<1.5m": "0/2"
+   }
+  },
+  "rug": {
+   "supported": true,
+   "gt": 19,
+   "AP50": 1.0,
+   "AP50_95": 0.5516,
+   "precision": 0.95,
+   "recall": 1.0,
+   "recall_by_light": {
+    "bright": "8/8",
+    "dim": "4/4",
+    "normal": "7/7"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "3/3",
+    "<1.5m": "11/11",
+    ">=3m": "5/5"
+   }
+  },
+  "sink": {
+   "supported": true,
+   "gt": 12,
+   "AP50": 0.4498,
+   "AP50_95": 0.3931,
+   "precision": 0.8333,
+   "recall": 0.4167,
+   "recall_by_light": {
+    "bright": "1/2",
+    "dim": "2/6",
+    "normal": "2/4"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "1/5",
+    "<1.5m": "4/6",
+    ">=3m": "0/1"
+   }
+  },
+  "sofa": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 0.7472,
+   "AP50_95": 0.655,
+   "precision": 0.7273,
+   "recall": 0.7273,
+   "recall_by_light": {
+    "bright": "3/3",
+    "dim": "3/3",
+    "normal": "2/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "6/8",
+    ">=3m": "2/3"
+   }
+  },
+  "stove": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 0.9091,
+   "AP50_95": 0.7813,
+   "precision": 1.0,
+   "recall": 0.9091,
+   "recall_by_light": {
+    "bright": "4/5",
+    "dim": "5/5",
+    "normal": "1/1"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/3",
+    "<1.5m": "6/6",
+    ">=3m": "2/2"
+   }
+  },
+  "toilet": {
+   "supported": true,
+   "gt": 8,
+   "AP50": 0.8196,
+   "AP50_95": 0.6824,
+   "precision": 0.8333,
+   "recall": 0.625,
+   "recall_by_light": {
+    "bright": "0/1",
+    "dim": "3/4",
+    "normal": "2/3"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "1/1",
+    "<1.5m": "4/5",
+    ">=3m": "0/2"
+   }
+  },
+  "tv": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 0.9343,
+   "AP50_95": 0.6729,
+   "precision": 0.7692,
+   "recall": 0.9091,
+   "recall_by_light": {
+    "bright": "6/6",
+    "dim": "3/3",
+    "normal": "1/2"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "5/5",
+    "<1.5m": "0/1",
+    ">=3m": "5/5"
+   }
+  },
+  "tv stand": {
+   "supported": true,
+   "gt": 14,
+   "AP50": 1.0,
+   "AP50_95": 0.8898,
+   "precision": 1.0,
+   "recall": 1.0,
+   "recall_by_light": {
+    "bright": "6/6",
+    "dim": "3/3",
+    "normal": "5/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "7/7",
+    "<1.5m": "2/2",
+    ">=3m": "5/5"
+   }
+  },
+  "wardrobe": {
+   "supported": true,
+   "gt": 5,
+   "AP50": 0.6727,
+   "AP50_95": 0.6218,
+   "precision": 0.6,
+   "recall": 0.6,
+   "recall_by_light": {
+    "dim": "3/4",
+    "normal": "0/1"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "0/1",
+    "<1.5m": "1/1",
+    ">=3m": "2/3"
+   }
+  },
+  "washing machine": {
+   "supported": true,
+   "gt": 8,
+   "AP50": 0.9127,
+   "AP50_95": 0.3448,
+   "precision": 1.0,
+   "recall": 0.625,
+   "recall_by_light": {
+    "bright": "3/5",
+    "normal": "2/3"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "4/6",
+    ">=3m": "1/2"
+   }
+  },
+  "window": {
+   "supported": true,
+   "gt": 20,
+   "AP50": 0.8974,
+   "AP50_95": 0.752,
+   "precision": 0.9474,
+   "recall": 0.9,
+   "recall_by_light": {
+    "bright": "6/6",
+    "dim": "4/4",
+    "normal": "8/10"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "5/6",
+    ">=3m": "13/14"
+   }
+  }
+ }
+}

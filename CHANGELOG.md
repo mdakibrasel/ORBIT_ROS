@@ -2,6 +2,10 @@
 
 ## Documentation update (2026-12-14, after 1.0.2)
 - Added the Zenodo DOI to the README and `CITATION.cff`.
+- README corrections: plan-and-execute used 52 % more tokens than stepwise calling, not 62 % (one trial without token data had
+  been averaged as zero); the detector score is mAP50 0.803, because the earlier 0.795 belonged to weights that were overwritten.
+- README: added the live detector check, live commands in four languages and the plan-repair attempts of 14 December 2026.
+- Added a correction note for the token totals of the 13-language planning test (the 65 of 65 result is unchanged).
 
 ## 1.0.2 (2026-12-14)
 - README: added the results of 8-10 December 2026 (obstacle detour, 16-route box runs, whole-house cleaning, voice, object
