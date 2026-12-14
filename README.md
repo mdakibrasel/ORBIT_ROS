@@ -2,16 +2,16 @@
 
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.0)
 [![Webots](https://img.shields.io/badge/Webots-R2027a-green)](https://cyberbotics.com/)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://python.org/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](https://microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)]()
 [![MCP](https://img.shields.io/badge/MCP-Enabled-purple)](https://modelcontextprotocol.io/)
-[![NAO](https://img.shields.io/badge/Robot-NAO%20V6-red)](https://www.aldebaran.com/en/nao)
+[![NAO](https://img.shields.io/badge/Robot-NAO%20%28simulated%29-red)](https://www.aldebaran.com/en/nao)
 
-> **ORBIT ROS** — **O**pen **R**obotics **B**enchmark for **I**ntelligent **T**asks — is a safety-gated humanoid robotics framework enabling **autonomous navigation, manipulation, and multi-task execution** for the **NAO V6 humanoid** in **Webots R2027a**, operated via **Model Context Protocol (MCP)** with LLM-powered planning.
+> **ORBIT ROS** is a safety-gated humanoid robotics framework enabling **autonomous navigation, manipulation, and multi-task execution** for a **simulated NAO humanoid** in **Webots R2027a**, operated via **Model Context Protocol (MCP)** with LLM-powered planning.
 
-**Keywords:** humanoid robotics, NAO robot, Webots simulation, autonomous navigation, robot manipulation, MCP tools, LLM planning, safety-gated robotics, sim-to-real, Model Context Protocol
+**Keywords:** humanoid robotics, NAO robot, Webots simulation, autonomous navigation, robot manipulation, MCP tools, LLM planning, safety-gated robotics, Model Context Protocol
 
 ![3D overview of ORBIT ROS showing the living room, kitchen, bathroom and bedroom, with the NAO at its dock](screenshots/profile_gallery/11_full_house_clean.png)
 
