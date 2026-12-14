@@ -7,9 +7,9 @@ MCP server exposes typed robot tools, while deterministic validation and safety
 checks mediate robot actions. The project also includes optional language-model
 clients, persistent task memory, experiment manifests, and evidence capture.
 
-![Webots house environment with the NAO robot](screenshots/01_Webots_Environment/20261124T074638Z_live_retry_webots.png)
+![Live NAO robot on the ORBIT ROS charging dock](screenshots/profile_gallery/00_nao_live_hero.png)
 
-*The screenshot shows the Webots environment; it is not evidence that a task completed.*
+*Live close station view from 14 December 2026. It documents the scene and docked robot pose; it is not evidence of a completed task.*
 
 ### Evidence gallery
 
