@@ -44,6 +44,22 @@ clients, persistent task memory, experiment manifests, and evidence capture.
       <strong>Cleaning task completion</strong>
     </td>
   </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/profile_gallery/07_live_grasp.png" alt="Live ORBIT ROS box-grasp task" width="420"><br>
+      <strong>Live box grasp</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/profile_gallery/08_live_placed.png" alt="Live ORBIT ROS box placement" width="420"><br>
+      <strong>Live box placement</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="screenshots/profile_gallery/09_live_cleaning.png" alt="Live ORBIT ROS cleaning task" width="900"><br>
+      <strong>Live cleaning task</strong>
+    </td>
+  </tr>
 </table>
 
 ## At a glance
