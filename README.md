@@ -7,9 +7,9 @@ MCP server exposes typed robot tools, while deterministic validation and safety
 checks mediate robot actions. The project also includes optional language-model
 clients, persistent task memory, experiment manifests, and evidence capture.
 
-![Live NAO robot on the ORBIT ROS charging dock](screenshots/profile_gallery/00_nao_live_hero.png)
+![Live wide-angle view of the ORBIT ROS house with the NAO at its dock](screenshots/profile_gallery/11_full_house_clean.png)
 
-*Live close station view from 14 December 2026. It documents the scene and docked robot pose; it is not evidence of a completed task.*
+*Live wide-angle house view captured on 14 December 2026. The NAO is shown at its dock; this is a scene overview, not evidence of a completed task.*
 
 ### Evidence gallery
 
@@ -62,7 +62,7 @@ clients, persistent task memory, experiment manifests, and evidence capture.
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="screenshots/profile_gallery/10_live_full_house.png" alt="Live full-house ORBIT ROS overview" width="900"><br>
+      <img src="screenshots/profile_gallery/11_full_house_clean.png" alt="Clean wide-angle live ORBIT ROS house overview" width="900"><br>
       <strong>Live full-house overview</strong>
     </td>
   </tr>
