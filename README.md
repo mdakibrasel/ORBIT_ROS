@@ -60,6 +60,12 @@ clients, persistent task memory, experiment manifests, and evidence capture.
       <strong>Live cleaning task</strong>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="screenshots/profile_gallery/10_live_full_house.png" alt="Live full-house ORBIT ROS overview" width="900"><br>
+      <strong>Live full-house overview</strong>
+    </td>
+  </tr>
 </table>
 
 ## At a glance
