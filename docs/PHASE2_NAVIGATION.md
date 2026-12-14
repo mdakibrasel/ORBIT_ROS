@@ -1,4 +1,4 @@
-# Phase 2 — Navigation
+# Phase 2: Navigation
 
 ## Status
 

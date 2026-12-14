@@ -132,7 +132,7 @@ Webots motion may finish first. After cancellation completes, `resume_task`
 clears the stop latch without replaying the action. A standalone `stop_robot`
 retains its legacy behavior and requires `load_scene` to resume. Existing
 direct robot tools remain synchronous for compatibility and may still exceed a
-client timeout. If a direct call times out, do not retry it blindly—the robot
+client timeout. If a direct call times out, do not retry it blindly; the robot
 may still be moving.
 
 The asynchronous API was live-verified on Webots on 2026-11-25: a
@@ -182,7 +182,7 @@ dispatches `plan_and_execute` through the humanoid MCP server.
 
 ### Specialist coordination
 
-- `coordinate_agents` — advisory specialist context by default; with
+- `coordinate_agents`: advisory specialist context by default; with
   `execute=true`, executes only the single recommended action through
   `HumanoidSession.robot_call` and the deterministic `HumanoidGuard`.
 

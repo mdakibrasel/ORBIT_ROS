@@ -1,14 +1,14 @@
-# Phase 12 — MetaTool + Adaptive Webots Viewpoint: Integration Report
+# Phase 12: MetaTool + Adaptive Webots Viewpoint: Integration Report
 
 Date: 2026-10-25. New integration work only. Historical Phase 8–11 results are referenced, never recomputed or relabelled.
 New evidence lives under `results_live/phase12_*`. Live = real Webots NAO on tcp://127.0.0.1:1235 (never 1240) + real Groq provider;
 code checks touch neither robot nor LLM and are reported separately.
 
-## 1. Repository audit — status matrix (at the start of Phase 12)
+## 1. Repository audit: status matrix (at the start of Phase 12)
 
 Legend: VERIFIED LIVE · CODE-CHECK ONLY · FAILED · BLOCKED · NOT IMPLEMENTED.
 
-### MetaTool core (sections 3.1 / 3.2) — from the prior turn
+### MetaTool core (sections 3.1 / 3.2): from the prior turn
 | Capability | Status | Evidence |
 |---|---|---|
 | `plan_and_execute(instruction)` | VERIFIED LIVE | `results_live/m10_20261025/go_kitchen/` (plan→validate→execute→verify, true pose=kitchen) |
@@ -37,24 +37,24 @@ Legend: VERIFIED LIVE · CODE-CHECK ONLY · FAILED · BLOCKED · NOT IMPLEMENTED
 | follow / target / demo / reset camera modes | NOT IMPLEMENTED |
 
 ### Decision for this phase (what is implemented, with justification)
-- **Adaptive viewpoint system (section 4)** — the Phase 12 headline and the piece that is bounded and live-verifiable now. Implement
+- **Adaptive viewpoint system (section 4)**: the Phase 12 headline and the piece that is bounded and live-verifiable now. Implement
   `orbit_ros/viewpoint.py` (overview/follow/target/demo/reset) using Webots' built-in Viewpoint `follow`/`followType`/`followSmoothness`
   first, reusing a COPY of the pure `look_at_rotation` math (no legacy import), wired into the live evidence pipeline.
-- **certificate.py** — small, pure, directly supports the evidence pipeline (SHA-256 execution certificates) → implement.
-- **explain.py / get_metrics** — derivable from existing traces → implement the read-only MCP tools.
+- **certificate.py**: small, pure, directly supports the evidence pipeline (SHA-256 execution certificates) → implement.
+- **explain.py / get_metrics**: derivable from existing traces → implement the read-only MCP tools.
 - The remaining 10 advanced modules (candidates, plan_cache, clarify, constraints, scheduler, interrupts, skills, routing, tool_stats,
   approval) and their MCP tools remain **NOT IMPLEMENTED** this phase; each needs its own module + its own live acceptance. They are
   listed here honestly and NOT reported as complete.
 
-(The rest of this report — live checks, results, limitations — is appended after the live runs.)
+(The rest of this report, live checks, results, limitations, is appended after the live runs.)
 
 ---
 
 ## 2. What was implemented this phase
 
-- `orbit_ros/viewpoint.py` — adaptive viewpoint (overview/follow/target/demo/reset) using Webots built-in `follow`/`followType`/
+- `orbit_ros/viewpoint.py`: adaptive viewpoint (overview/follow/target/demo/reset) using Webots built-in `follow`/`followType`/
   `followSmoothness`, with a copied (not imported) `look_at_rotation` so the NAO runtime stays free of the TurtleBot/World2D legacy module.
-- `tools/live/webots_session.py` — viewpoint integrated into the evidence pipeline: `camera(mode)`, `render()` through the existing
+- `tools/live/webots_session.py`: viewpoint integrated into the evidence pipeline: `camera(mode)`, `render()` through the existing
   controller, per-screenshot `screenshots.json` metadata, start/end forced to overview.
 - Code checks: `tests/test_viewpoint.py` (4), harness checks still green. Full `-m "not live"` suite: **550 passed, 2 skipped**.
 
@@ -94,7 +94,7 @@ limitation (a change cannot be *seen* while fully paused) is documented, not wor
 | An MCP `camera(mode)` tool | NOT IMPLEMENTED | the `Viewpoint` object is live-verified via the harness; an MCP wrapper is a small follow-up |
 
 ## 6. Limitations (honest)
-- The extended MCP MetaTool interface (3.4) and the 13 advanced modules (3.3) are **not implemented** this phase — only the viewpoint
+- The extended MCP MetaTool interface (3.4) and the 13 advanced modules (3.3) are **not implemented** this phase: only the viewpoint
   system, which was the bounded, live-verifiable Phase 12 headline, plus reuse of the already-live MetaTool core.
 - A viewpoint change is invisible while the simulation is fully paused; it renders on the next step (documented in §4).
 - A small standing-yaw settle (~gravity) occurs during idle render steps; it is recorded in `true_poses.csv` and is not a commanded motion.

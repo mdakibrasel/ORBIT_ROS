@@ -1,25 +1,25 @@
-# MetaTool / MCP — 100% Live Command Test Report (2026-10-25)
+# MetaTool / MCP: 100% Live Command Test Report (2026-10-25)
 
 Every registered command was discovered from the implementation and live-tested end-to-end through the **real**
-dispatch path `HumanoidMcpServer.call_tool(name, args)` against the **live Webots R2025a NAO** (extern controller on
+dispatch path `HumanoidMcpServer.call_tool(name, args)` against the **live Webots R2027a NAO** (extern controller on
 `tcp://127.0.0.1:1235`). No mocks, stubs, or fake sim were used for the live attempt. All numbers below come from
 actual execution; evidence packs are cited.
 
-## Completion gate — summary
+## Completion gate: summary
 - **Total discovered commands: 49** (33 robot tools in `HUMANOID_TOOLS` + 16 session/MetaTool tools in `H_SESSION_TOOLS`).
 - **Commands genuinely live-tested: 49 / 49 (100%).**
 - **Live passes: 49.  Live failures: 0.  Blocked: 0.  Not-yet-tested: 0.**
 - Valid-input calls: 49.  Invalid-input calls: 19.  True-pose/state verifications: 3 (+6 nav/clean re-verifications).
 - Bugs found: **0** (the vetoes/failures observed in the long sequential run were correct safety behavior from a
-  cornered pose; re-verified passing from a clean start — see below).
+  cornered pose; re-verified passing from a clean start: see below).
 - Full non-live suite after the work: **624 passed, 0 failed, 1 skipped** (the single skip is the documented
   inverse-environment "Webots absent" test; this machine has Webots installed).
-- Protected files unchanged: `orbit_house.wbt` sha256 `2d6dfcb6…`, `house.py`, `humanoid.py`, `mcp_server.py` — all
+- Protected files unchanged: `orbit_house.wbt` sha256 `2d6dfcb6…`, `house.py`, `humanoid.py`, `mcp_server.py`, all
   byte-identical after testing. Webots was shut down gracefully afterwards.
 
 Evidence:
-- `results_live/allcmds_20261025T180316Z/results.json` (+ `trace.jsonl`) — all 49 commands.
-- `results_live/retest_20261025T192554Z/results.json` — 6 nav/clean commands re-verified from a clean start.
+- `results_live/allcmds_20261025T180316Z/results.json` (+ `trace.jsonl`): all 49 commands.
+- `results_live/retest_20261025T192554Z/results.json`: 6 nav/clean commands re-verified from a clean start.
 - Harnesses (durable): `tools/live/all_commands_live.py`, `tools/live/retest_nav_clean.py`.
 
 ## Inventory (discovered from code)
@@ -93,10 +93,10 @@ recall_memory, task_memory, search_github.
   start (the correct isolated condition) → **all 6 status=ok** (`results_live/retest_…/results.json`). This is the
   guard and motion-budget working as designed.
 - **Invalid `load_scene`/`set_no_go_zone` raise `ValueError`** (correct validation). Through the real JSON-RPC
-  `tools/call` handler these become clean `isError: true` tool responses — the server does **not** crash (verified via
+  `tools/call` handler these become clean `isError: true` tool responses, the server does **not** crash (verified via
   `srv.handle(...)`). Correct graceful error handling.
 - **Several read-only tools report no top-level `status` key** (they return data payloads, e.g. `get_map`,
-  `house_info`); all returned `is_error=False` with valid data — genuine passes.
+  `house_info`); all returned `is_error=False` with valid data: genuine passes.
 
 ## Regression tests
 No code bug was found, so no code fix/regression patch was required. Two durable live harnesses were added

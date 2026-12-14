@@ -4,7 +4,7 @@ Evidence-based audit of `orbit_ros/metatool/` + its MCP integration, with one lo
 verified live. No fabricated results; every claim below cites a command/file I ran or read.
 
 ## 1. Current implementation status
-The MetaTool is **implemented, well-tested, and previously live-verified** — not missing and not a stub. Modules
+The MetaTool is **implemented, well-tested, and previously live-verified**: not missing and not a stub. Modules
 (`orbit_ros/metatool/`): `plan.py`, `spec.py`, `schema.py`, `validator.py`, `llm_io.py`, `prompts.py`, `guard.py`,
 `executor.py`, `trace.py`, `__init__.py`. MCP tools `validate_plan`, `execute_plan`, `plan_and_execute` are registered
 in `orbit_ros/mcp_server.py` (`_metatool`). Prior live acceptance is documented in `docs/PHASE14_METATOOL_REPORT.md`
@@ -32,7 +32,7 @@ regression guard). Full non-live suite → **577 passed, 2 skipped, 1 deselected
 **Partially working / honest gaps:**
 - Repair-splice path is exercised by code checks; a *live* repair was not triggered this session (the known-target plan
   succeeded first try). Documented limitation, consistent with Phase 14.
-- Advanced features (plan_status/cancel/resume/clarify/skills/…) are intentionally NOT implemented — listed in
+- Advanced features (plan_status/cancel/resume/clarify/skills/…) are intentionally NOT implemented: listed in
   `docs/METATOOL_SYSTEM.md` and `docs/METATOOL_ADVANCED_PLAN.md`.
 
 **Failing (found + FIXED this audit):**
@@ -43,7 +43,7 @@ regression guard). Full non-live suite → **577 passed, 2 skipped, 1 deselected
 
 ## 3. Fix implemented (low-risk; does NOT touch the NAO world, guard, or execution path)
 - `prompts.py`: the guidance now says a target must be a known room or house item; otherwise reply `feasible:false` with a
-  reason — "do NOT invent a discovery tool."
+  reason: "do NOT invent a discovery tool."
 - `validator.py` `_pre_hint`: the `known(...)` hint no longer names non-existent tools.
 - `tests/test_metatool_runtime.py`: added `test_system_prompt_names_no_phantom_tools` (regression guard).
 - Backups of the three edited files: `_work_backup/metatool_promptfix_20261025_135330/`.
@@ -54,10 +54,10 @@ regression guard). Full non-live suite → **577 passed, 2 skipped, 1 deselected
   reason "Target 'spaceship launchpad' is not a known room or known object in the house.", **0.0 m moved**, 0 steps.
   `plan_and_execute("go to the kitchen")` → `done`, true pose in kitchen. Evidence file cited in §2.
 
-## 4. Recommended upgrades, prioritized (not implemented — would need their own live acceptance)
-1. (Med) A real `remember_place`/`go_to_place` capability + `places` table, if teaching new locations is desired — this
+## 4. Recommended upgrades, prioritized (not implemented: would need their own live acceptance)
+1. (Med) A real `remember_place`/`go_to_place` capability + `places` table, if teaching new locations is desired: this
    would make the removed prompt guidance valid again. Higher risk (touches memory + tools); out of scope here.
-2. (Low) `explain_last_run` / `get_metrics` read-only MCP tools surfacing the existing `trace.metrics()` — low risk, useful
+2. (Low) `explain_last_run` / `get_metrics` read-only MCP tools surfacing the existing `trace.metrics()`: low risk, useful
    for demos.
 3. (Low) Public `MetaToolAgent` export from `metatool/__init__.py` so callers avoid deep imports.
 None were implemented to honor "implement only what is genuinely needed; do not add unnecessary features."
@@ -79,7 +79,7 @@ controllers were **not** affected. Recovery:
   fails because the shipped `orbit_house.wbt` (and git HEAD) carries an **angled presentation Viewpoint**
   (`orientation -0.4475 0.4475 0.7742 1.8239 / position 5.000 -3.400 12.500`) while `tools/make_house_world.py` still
   generates the old top-down (`5 4 30`). The world hash was unchanged across this session, so this discrepancy predates my
-  work. Fixing it means editing either the shipped world's viewpoint or the generator — both touch NAO presentation, so I
+  work. Fixing it means editing either the shipped world's viewpoint or the generator: both touch NAO presentation, so I
   did not change them without direction. Recommend aligning `make_house_world.py`'s viewpoint with the shipped angled view
   (or vice-versa) in a dedicated change.
 - Live repair-splice path remains covered only by code checks (see §2).

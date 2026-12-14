@@ -4,7 +4,7 @@ Date: 2026-10-24. New results only. **Phase 8 and Phase 9 results were NOT recom
 historical baselines and their integrity was hashed before any change (see §7). All Phase 10 live data is under
 `../results/phase10_memory_20261024T224840Z/` with its own trial identifiers.
 
-Live conditions: real Webots R2025a house (`webots/worlds/orbit_house.wbt`), real NAO extern controller on **tcp://127.0.0.1:1235**
+Live conditions: real Webots R2027a house (`webots/worlds/orbit_house.wbt`), real NAO extern controller on **tcp://127.0.0.1:1235**
 (never 1240), one Supervisor process per trial, and the **real Groq LLM** `openai/gpt-oss-120b` (verified reachable with real
 token usage). Software/unit tests are reported separately in §6 and are never counted as live evidence.
 

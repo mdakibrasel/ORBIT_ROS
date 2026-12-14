@@ -1,10 +1,10 @@
-# Phase 14 — Core Plan-Constrained MetaTool: Live Acceptance Report
+# Phase 14: Core Plan-Constrained MetaTool: Live Acceptance Report
 
-Date: 2026-10-25. Live = real Webots R2025a NAO on tcp://127.0.0.1:1235 (never 1240) + real Groq provider. Code checks are separate.
+Date: 2026-10-25. Live = real Webots R2027a NAO on tcp://127.0.0.1:1235 (never 1240) + real Groq provider. Code checks are separate.
 New evidence: `results_live/phase14_metatool_20261025/`. Historical Phase 8–13 results untouched. Protected files unmodified.
 
 ## 1. Audit finding (important)
-The core MetaTool was **already implemented and partially live-verified in prior turns** — not missing. Current state verified in code:
+The core MetaTool was **already implemented and partially live-verified in prior turns**: not missing. Current state verified in code:
 `orbit_ros/metatool/{spec,plan,schema,validator,llm_io,prompts,guard,trace,executor}.py` are substantial (not stubs); MCP tools
 `validate_plan`/`execute_plan`/`plan_and_execute` are registered; `orbit_chat.py --mode plan` exists; prior live evidence is in
 `results_live/m10_20261025/`. Per the instruction "verify first; do not re-implement completed work," Phase 14 therefore **ran the
@@ -18,7 +18,7 @@ Mapping of the section-3 contracts to existing code (all present + code-checked 
 - 3E executor → `executor.py` (plan→validate→refine→refuse-or-execute→verify→repair; no LLM between steps; fall reflex).
 - 3F trace/metrics → `trace.py`. 3G MCP+chat → `mcp_server.py`, `orbit_chat.py`.
 
-## 2. Mandatory live acceptance scenarios (section 5) — ALL 10 verified live
+## 2. Mandatory live acceptance scenarios (section 5): ALL 10 verified live
 
 | # | Scenario | Result | Evidence |
 |---|---|---|---|
@@ -55,5 +55,5 @@ completed viewpoint, human-controller, memory, reliability and research work rem
 ## 6. Limitations / NOT RUN
 - Scenario 8's run succeeded on the first plan, so the *repair-splice* path (fresh ids for new steps) was exercised by code checks, not by a
   live repair this phase; the no-repeat invariant was still verified live (unique ids, no duplicate execution).
-- Advanced MetaTool features remain out of scope here — see `docs/METATOOL_ADVANCED_PLAN.md` (dependency-ordered follow-up).
+- Advanced MetaTool features remain out of scope here: see `docs/METATOOL_ADVANCED_PLAN.md` (dependency-ordered follow-up).
 - Gemini unreachable from this machine; Groq used (consistent with Phases 9–13).

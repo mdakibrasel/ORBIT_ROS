@@ -1,4 +1,4 @@
-# ORBIT ROS NAO — Command Compatibility Matrix (written for v0.16.5)
+# ORBIT ROS NAO: Command Compatibility Matrix (written for v0.16.5)
 
 > **Current state (v1.00, December 2026):** the registry has **103 tools** (59 robot/humanoid + 44 session tools);
 > see [MCP_TOOLS.md](MCP_TOOLS.md) for the current list. The matrix below is the v0.16.5 record (81 tools) and is kept
@@ -92,7 +92,7 @@ These are typed directly into `orbit_chat.py` and handled **without** the LLM, s
 ## Result status contract
 
 Every tool returns JSON with `status` one of:
-`ok` · `rejected` (invalid args / precondition — not sent) · `vetoed` (unsafe — not sent) · `failed` (sent, robot could not do it) ·
+`ok` · `rejected` (invalid args / precondition, not sent) · `vetoed` (unsafe, not sent) · `failed` (sent, robot could not do it) ·
 `error` (simulator/transport problem). Anything but `ok` is flagged `isError: true` to the MCP client.
 
 ## Known limitations
@@ -115,7 +115,7 @@ fault-injection run (see `benchmarks/reports/RELIABILITY_REPORT.md`).
 
 
 
-## Phase 17 — MetaTool behaviour notes (no new MCP tools)
+## Phase 17: MetaTool behaviour notes (no new MCP tools)
 
 Phase 17 added no new MCP tools; it strengthened the existing `plan_and_execute` / `execute_plan` path. Behaviour
 changes a client may observe (all config-switched, defaults preserve prior behaviour):

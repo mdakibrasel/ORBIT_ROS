@@ -1,4 +1,4 @@
-# Phase 4 — Closed-Loop Planning
+# Phase 4: Closed-Loop Planning
 
 ## Implemented
 

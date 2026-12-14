@@ -1,4 +1,4 @@
-# Phase 20 — Closed-Loop Task Evidence
+# Phase 20: Closed-Loop Task Evidence
 
 ## Implemented
 
@@ -62,9 +62,9 @@ yet claimed. The next live verification must exercise:
 - stop-latch recovery
 - final pose certificates
 
-### Async task API — 2026-11-25
+### Async task API: 2026-11-25
 
-Status: **LIVE VERIFIED — LIFECYCLE AND CANCELLATION**
+Status: **LIVE VERIFIED, LIFECYCLE AND CANCELLATION**
 
 - `start_task(tool="wave")` returned an accepted task ID.
 - `get_task_status` reported running progress, then `succeeded`.

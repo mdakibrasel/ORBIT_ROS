@@ -1,4 +1,4 @@
-# Phase 6 — Security and Monitoring
+# Phase 6: Security and Monitoring
 
 ## Live result
 

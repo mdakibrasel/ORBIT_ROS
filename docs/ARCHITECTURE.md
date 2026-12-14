@@ -1,4 +1,4 @@
-# ORBIT ROS NAO — System Architecture & Execution Flow (v1.00)
+# ORBIT ROS NAO: System Architecture & Execution Flow (v1.00)
 
 Section headings that name an older version (v0.16.x) record when that part was introduced.
 
@@ -40,7 +40,7 @@ Section headings that name an older version (v0.16.x) record when that part was 
   controller only when its process ends). `--keep-alive` keeps Webots connected after a one-shot self-test ends.
 - There is no relay process: the MCP server connects to Webots directly.
 - Only **one** extern controller can own the NAO at a time (Webots limitation). Run either the live MCP server or the standalone
-  `tools/nao_benchmark.py` — not both simultaneously.
+  `tools/nao_benchmark.py`: not both simultaneously.
 
 ## The one path from a tool call to the robot
 
@@ -95,8 +95,8 @@ tools/call (name, args)
 `orbit_ros/nao/nao_memory.py` (`NaoMemory`, SQLite) is a **leaf module** (imports nothing from the robot/planner layers; the session passes it
 the house vocabulary). Full design: `docs/MEMORY_MODULE.md`.
 
-- **Working memory**: session fields (`last_task`, `_dbg`, `replans`, live `_pose()`) — current process only.
-- **Episodic memory** (`episodes` table): one row per task — instruction, normalized goal, start/final pose, planned vs executed, outcome,
+- **Working memory**: session fields (`last_task`, `_dbg`, `replans`, live `_pose()`), current process only.
+- **Episodic memory** (`episodes` table): one row per task, instruction, normalized goal, start/final pose, planned vs executed, outcome,
   success, replans, feedback, provenance.
 - **Semantic memory** (`strategies` table): distilled `(goal, tool, args)` with success/failure counts, confidence, `verified` flag.
 - Schema is versioned (`meta.schema_version=2`); v1 dbs migrate in place; WAL + busy-timeout make writes recoverable.
@@ -114,7 +114,7 @@ startup (`[orbit-mcp] memory: ...`). Two read-only MCP tools expose memory to th
 
 ## Adaptive viewpoint (Phase 12, v0.16.5)
 
-`orbit_ros/nao/viewpoint.py` adapts the Webots camera for visualization — **display only**, wired into the live harness, never affecting
+`orbit_ros/nao/viewpoint.py` adapts the Webots camera for visualization: **display only**, wired into the live harness, never affecting
 physics, navigation, planning or outcomes. Modes: overview (top-down, default start/reset), follow (built-in Viewpoint `follow`/
 `followType`/`followSmoothness`), target (frames NAO + target via a copied `look_at_rotation`), demo (follow + HUD). It uses the one
 existing `WebotsNao` Supervisor (no second controller); a viewpoint change is rendered by advancing the existing controller a few frames
@@ -123,7 +123,7 @@ existing `WebotsNao` Supervisor (no second controller); a viewpoint change is re
 
 
 
-## Phase 17 — MetaTool research upgrades (config-switched, safety-preserving)
+## Phase 17: MetaTool research upgrades (config-switched, safety-preserving)
 
 New modules under `orbit_ros/metatool/` extend the plan→validate→execute→verify→repair loop. Every one has a
 configuration switch, defaults to the prior behaviour, and does **not** bypass `HumanoidSession.robot_call` or the

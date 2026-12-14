@@ -1,4 +1,4 @@
-# Phase 7/8 — Humanoid Interaction and Multi-Agent Coordination
+# Phase 7/8: Humanoid Interaction and Multi-Agent Coordination
 
 ## Humanoid gesture
 

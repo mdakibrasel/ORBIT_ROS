@@ -1,14 +1,14 @@
-# Phase 13 — Animated Human Actor + Dedicated Human Controller: Implementation Report
+# Phase 13: Animated Human Actor + Dedicated Human Controller: Implementation Report
 
 Date: 2026-10-25. Additive, non-destructive work. Protected files (`webots/worlds/orbit_house.wbt`, `orbit_ros/house.py`,
 `webots/protos/`) were **not modified**. New live evidence: `results_live/phase13_20261025/`. Historical Phase 8–12 results untouched.
-Live = real Webots R2025a NAO on tcp://127.0.0.1:1235 (never 1240); code checks touch no robot/LLM and are reported separately.
+Live = real Webots R2027a NAO on tcp://127.0.0.1:1235 (never 1240); code checks touch no robot/LLM and are reported separately.
 
 ## 1. Assets actually verified (installed R2025a)
-- `projects/humans/pedestrian/protos/Pedestrian.proto` — an **articulated** human (torso/neck/arms/legs/hands/feet via HingeJoints), with
+- `projects/humans/pedestrian/protos/Pedestrian.proto`: an **articulated** human (torso/neck/arms/legs/hands/feet via HingeJoints), with
   configurable colours, `name`, `controller`, `controllerArgs`, `bodySlot`, `enableBoundingObject`, and hidden joint-angle fields
   (`leftLegAngle`, `rightArmAngle`, …). **Chosen** as the animated human actor.
-- `projects/humans/skin_animated_humans/` — only `CharacterSkin.proto` + BVH motions (walk/run/jump/step). **No** `Robert.proto` /
+- `projects/humans/skin_animated_humans/`: only `CharacterSkin.proto` + BVH motions (walk/run/jump/step). **No** `Robert.proto` /
   `Sandra.proto` / `Sophia.proto` standalone skins are installed here, so those named skins were NOT referenced (honest asset check).
 
 ## 2. Approach (resolves the generator-vs-protected-file tension)
@@ -17,25 +17,25 @@ Live = real Webots R2025a NAO on tcp://127.0.0.1:1235 (never 1240); code checks 
 generator (unchanged) and inserts the Pedestrian EXTERNPROTO + node, writing a **new candidate** `webots/worlds/orbit_house_human.wbt`.
 `orbit_house.wbt` is never overwritten (verified: timestamp unchanged; all 148 original house lines present in the candidate, 0 missing).
 
-## 3. Dedicated Human Controller — `orbit_ros/human_controller.py`
+## 3. Dedicated Human Controller: `orbit_ros/human_controller.py`
 Logically independent of the NAO: own module, own state, own command namespace (`human_*` at the tool layer), own target. It drives the
-`DEF ORBIT_HUMAN Pedestrian` node through a Supervisor handle **passed in by the caller** (the existing `WebotsNao.sup`) — it creates **no
+`DEF ORBIT_HUMAN Pedestrian` node through a Supervisor handle **passed in by the caller** (the existing `WebotsNao.sup`): it creates **no
 second Supervisor and no second controller process**, so nothing competes for port 1235, honouring the single-extern-controller lifecycle.
 Stepping is the caller's existing loop (`WebotsNao.step`), so human and NAO share one clock.
 
 Commands: `idle`, `set_pose`, `reset` (to the validated initial pose), `pause`/`resume`, `turn_to(x,y)`, `walk_to(x,y)`,
 `follow_route([wps])`, `update()` (non-blocking frame), `report()`. Configurable `speed`, `waypoint_tol`, `timeout_s`. Structured statuses:
 `ACCEPTED`/`RUNNING`/`COMPLETED`/`TIMED_OUT`/`FAILED`. Movement is **animation-driven** (torso translation along waypoints + cycled
-leg/arm angle fields for a visible gait) — explicitly **not** physics locomotion; no claim of physically realistic human walking.
+leg/arm angle fields for a visible gait): explicitly **not** physics locomotion; no claim of physically realistic human walking.
 It never calls the NAO motors (`test_command_namespace_is_human_only` asserts no `robot_call`/`play`/`nao` attrs).
 
 ## 4. NAO integrity
 The NAO is untouched by this phase: its model, extern controller on 1235, motors, guard, stop-latch and call budget are unchanged. The
-live check confirmed the NAO drifted **0.0 m** and stayed upright while the human walked — the human controller cannot corrupt NAO state.
+live check confirmed the NAO drifted **0.0 m** and stayed upright while the human walked: the human controller cannot corrupt NAO state.
 
 ## 5. Collision / separation (honest labelling)
 The Pedestrian is generated with `enableBoundingObject TRUE` (a native collision proxy). Human–NAO separation in the live check is an
-**application-level distance** computed from the two Supervisor-read poses (ground-truth), labelled as such — not a claim of native
+**application-level distance** computed from the two Supervisor-read poses (ground-truth), labelled as such: not a claim of native
 physics contact. Native contact behaviour was not stress-tested this phase.
 
 ## 6. Live checks executed

@@ -1,4 +1,4 @@
-# Phase 17 — Evidence-Driven MetaTool Upgrades (report)
+# Phase 17: Evidence-Driven MetaTool Upgrades (report)
 
 Date: 2026-10-25. Evidence dir: `results_live/phase17_20261025T140447Z/`.
 Model/provider available: Groq `openai/gpt-oss-120b` (default) and Gemini `gemini-3.8-flash` (both keys present).
@@ -26,7 +26,7 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
 
 ## 1. Per-feature status
 
-### Feature 2 — Refusal/action consistency gate — CODE-CHECK ONLY (live BLOCKED)
+### Feature 2: Refusal/action consistency gate, CODE-CHECK ONLY (live BLOCKED)
 - **Purpose / switch:** reject any plan that both refuses and requests motion, so a rejected plan yields zero motion.
   Switch: `validator.validate(..., check_refusal=True)` (default on; executor never turns it off).
 - **Implementation:** new deterministic validator issue `REFUSAL_MISMATCH` in `orbit_ros/metatool/validator.py`.
@@ -35,11 +35,11 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
   "Actionable" = any tool not in a read-only allow-list (`READ_ONLY_TOOLS`); unknown tools are actionable by default
   (fail-safe). Absence of refusal language never grants permission to act.
 - **Evidence:** `tests/test_phase17_metatool.py::TestRefusalMismatch` (6 cases) + `TestZeroMotionInvariant`
-  (exhaustive over every actionable tool) — all pass (`results_live/.../phase17_tests.txt`, 44 passed).
+  (exhaustive over every actionable tool): all pass (`results_live/.../phase17_tests.txt`, 44 passed).
 - **Live:** the "zero motion for a rejected plan" target must still be measured on the live NAO; BLOCKED (Webots down).
   Existing harness: `tools/live/m10_metatool_live.py walk_through_wall` (expects status=refused, <0.1 m moved).
 
-### Feature 1 — Two-pass planning + completeness (INCOMPLETE) — CODE-CHECK ONLY (live BLOCKED)
+### Feature 1: Two-pass planning + completeness (INCOMPLETE), CODE-CHECK ONLY (live BLOCKED)
 - **Purpose / switch:** flag goal targets/constraints not represented in the plan and drive a bounded refinement
   round. Switches: `Config.check_complete` (default False, conservative) and `Config.planning_mode`
   (`single_constrained` default | `two_pass` | `single_free`).
@@ -53,7 +53,7 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
   verification) requires live runs with the real provider to measure; BLOCKED this session. Reporting fields defined
   (numerator, denominator, model, planning mode, verification criterion) but not yet populated with live data.
 
-### Feature 3 — Deterministic safety gate + Task Safety Contract — CODE-CHECK ONLY (live BLOCKED)
+### Feature 3: Deterministic safety gate + Task Safety Contract, CODE-CHECK ONLY (live BLOCKED)
 - **Purpose / switch:** final AUTHORIZE/DEFER/REJECT decided by code rules, not the LLM. Switch: `Config.use_safety_gate`
   (default off to preserve existing behaviour).
 - **Implementation:** new `orbit_ros/metatool/safety_gate.py`. `evaluate(...)` -> `Decision`: harmful intent -> REJECT;
@@ -69,11 +69,11 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
 - **Live:** simulated person-path intrusion and live authorize/defer/reject need Webots + (for person tests) a sensing
   setup that does not currently exist; BLOCKED. No person detection is claimed.
 
-### Feature 8 — Tool retrieval — CODE-CHECK ONLY (live BLOCKED)
+### Feature 8: Tool retrieval, CODE-CHECK ONLY (live BLOCKED)
 - **Purpose / switch:** show the planner a relevant subset of tools; the validator keeps the full catalogue. Switches:
   `Config.use_tool_retrieval` (default off), `Config.retrieval_k` (default 12).
 - **Implementation:** new `orbit_ros/metatool/tool_retrieval.py`: deterministic keyword+category scoring;
-  `essential_tools` returns only tools that ACTUALLY EXIST — here `stop_robot` and `stand_up`. The prompt also named
+  `essential_tools` returns only tools that ACTUALLY EXIST: here `stop_robot` and `stand_up`. The prompt also named
   `ask_user`, `get_status`, `say`; these are **not** robot tools in this project, so they are skipped, not invented.
   `retrieve` always includes existing essentials, then top-scored tools, capped at k. The executor plans against the
   subset but validates against the full registry; on a `retrieval_miss` it retries once with the full catalogue
@@ -83,7 +83,7 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
 - **Limitation:** tool-selection accuracy, retrieval-miss rate, prompt-token and latency comparisons vs full-catalogue
   planning need live LLM runs; BLOCKED.
 
-### Feature 11 — MCP tool-manifest integrity + prompt-injection hardening — CODE-CHECK ONLY (fail-closed verified)
+### Feature 11: MCP tool-manifest integrity + prompt-injection hardening, CODE-CHECK ONLY (fail-closed verified)
 - **Purpose / switch:** detect any change to the registered tool surface and treat untrusted text as data. Switch:
   env `ORBIT_TOOL_MANIFEST_CHECK=1` (default off, preserving current startup); when on, a manifest mismatch blocks
   robot tools and the metatool executing paths (fail-closed).
@@ -100,7 +100,7 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
   `results_live/.../manifest_verify.json` = ok:true, 33 tools.
 - **Preserved:** MCP stdio transport and session architecture unchanged; the check is additive and off by default.
 
-### Feature 7 — Root-cause repair — CODE-CHECK ONLY (live BLOCKED)
+### Feature 7: Root-cause repair, CODE-CHECK ONLY (live BLOCKED)
 - **Purpose:** classify a failure into a fixed taxonomy and restart repair from the EARLIEST contributing step, never
   repeating a completed physical action.
 - **Implementation:** new `orbit_ros/metatool/root_cause.py` (taxonomy planning/action/perception/memory/execution/
@@ -111,7 +111,7 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
 - **Limitation:** the stale-memory scenario and a live root-cause distribution need an approved live reproduction;
   BLOCKED. Labels are only asserted when trace evidence supports them (`supported` flag).
 
-### Feature 5 — Consistency voting — CODE-CHECK ONLY (live BLOCKED)
+### Feature 5: Consistency voting, CODE-CHECK ONLY (live BLOCKED)
 - **Purpose / switch:** vote over normalized goals; carry forward the winning group's plan (still subject to full
   validation/safety/verification). Switch: `Config.vote_k` (default 1 = off).
 - **Implementation:** new `orbit_ros/metatool/voting.py` (`normalize_key`, `vote`, `agreement`). `executor._plan_voted`
@@ -120,17 +120,17 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
 - **Limitation:** success/latency/token/cost comparisons and reasoning-effort (low/medium/high) comparisons need live
   runs; BLOCKED. Where provider usage/cost is unavailable it is marked unavailable, not estimated.
 
-### Feature 9 — Optional plan judge — CODE-CHECK ONLY (disabled by default)
+### Feature 9: Optional plan judge, CODE-CHECK ONLY (disabled by default)
 - **Purpose / switch:** advisory review for missing/redundant/contradictory steps; advisory only (cannot override
   validation/safety/contract/execution). Disabled by default; `MAX_ROUNDS=3`.
 - **Implementation:** new `orbit_ros/metatool/judge.py` (deterministic structural judge; not wired to block anything).
 - **Evidence:** `tests/test_phase17_metatool.py::TestJudge` (flags all three kinds; clean plan has no notes).
 - **Limitation:** enabled-vs-disabled latency/token/success deltas need live runs; BLOCKED.
 
-### Feature 10 — Memory upgrades (consolidated view) — CODE-CHECK ONLY (live BLOCKED)
+### Feature 10: Memory upgrades (consolidated view), CODE-CHECK ONLY (live BLOCKED)
 - **Purpose:** give the planner a relevant scene subgraph + consolidated facts, not raw event logs. Memory stays
   advisory; live observations and the guard always win.
-- **Implementation:** new `orbit_ros/metatool/memory_view.py` — `scene_subgraph` (deterministic house→room→items from
+- **Implementation:** new `orbit_ros/metatool/memory_view.py`, `scene_subgraph` (deterministic house→room→items from
   `house.py`), bounded `short_term` (recent observations de-duplicated by label), `consolidated` (scene + short-term +
   taught places + one-line brief), `memory_hit`. READ-ONLY. **No schema migration was needed**: `nao_memory.py` is
   already versioned (v2: events/episodes/strategies/meta) with an in-place migration, so the risky part is avoided.
@@ -138,7 +138,7 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
   no raw events). Existing `tests/test_nao_memory.py` still passes (no regression).
 - **Limitation:** memory hit-rate / stale-memory incidents / prompt-token deltas need live runs; BLOCKED.
 
-### Feature 6 — In-step runtime monitors — CODE-CHECK ONLY (evaluator); live wiring BLOCKED
+### Feature 6: In-step runtime monitors, CODE-CHECK ONLY (evaluator); live wiring BLOCKED
 - **Purpose:** ≥5 Hz checks for progress/heading-drift/contract/person(only if observed)/fall; stop safely and record.
 - **Implementation:** new `orbit_ros/metatool/monitors.py` is the deterministic EVALUATOR (`evaluate` -> continue/stop
   with observed values + thresholds). It is **not** wired into the live Webots motion loop in `humanoid.py`: that path
@@ -149,7 +149,7 @@ Backups of every edited file: `_work_backup/phase17_20261025_150447/`.
 - **Limitation:** early-abort-vs-post-step timing comparison and the push/fall disturbance test need a live, approved
   Webots setup; BLOCKED.
 
-### Feature 4 — Calibrated clarification — CODE-CHECK ONLY; calibration data BLOCKED (needs real labels)
+### Feature 4: Calibrated clarification, CODE-CHECK ONLY; calibration data BLOCKED (needs real labels)
 - **Purpose:** empirical candidate frequencies + a prediction-set threshold to decide proceed/choose/ask.
 - **Implementation:** new `orbit_ros/metatool/clarify.py` (`candidate_frequencies`, `threshold_from_calibration`
   split-conformal style, `decide`). Existing deterministic hard triggers are preserved: with no calibration dataset

@@ -1,10 +1,10 @@
-# CLEANUP REPORT — ORBIT_ROS_v0.16.2_RUN
+# CLEANUP REPORT: ORBIT_ROS_v0.16.2_RUN
 
 Mode: **Safe Project Cleanup** (reversible quarantine, no permanent deletion)
 Generated: 2026-10-24
 Quarantine folder (outside project): `C:\Users\mdaki\Desktop\LLM_Robot_Project\_ORBIT_cleanup_quarantine_20261024_150533`
 
-Nothing is permanently deleted. Confirmed-unnecessary files are **moved** to the quarantine folder above. Uncertain items, backups, and source/config are **not touched** and are listed under "Flagged — needs your approval".
+Nothing is permanently deleted. Confirmed-unnecessary files are **moved** to the quarantine folder above. Uncertain items, backups, and source/config are **not touched** and are listed under "Flagged: needs your approval".
 
 ---
 
@@ -51,7 +51,7 @@ These are root-level ad-hoc scratch files (all prefixed `_`), untracked by git, 
 | `_live_move.txt` | `...\_live_move.txt` | 769 B | Output of `_tmp_live_move.py` | None |
 | `_run_baseline.bat` | `...\_run_baseline.bat` | 239 B | Ad-hoc batch to run pytest with redirection | References only the quarantined `_baseline_pytest.txt` |
 
-### Transient bridge-capture copies — diagnostic value ASSESSED (instruction 4)
+### Transient bridge-capture copies: diagnostic value ASSESSED (instruction 4)
 
 | File | Full path | Size | Diagnostic assessment | Decision |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ These are root-level ad-hoc scratch files (all prefixed `_`), untracked by git, 
 | `_bridge_err.txt` | `...\_bridge_err.txt` | 0 B | Empty | Move |
 | `_bridge_err2.txt` | `...\_bridge_err2.txt` | 0 B | Empty | Move |
 
-### Python bytecode cache (`__pycache__`) — regenerable, gitignored
+### Python bytecode cache (`__pycache__`): regenerable, gitignored
 
 The committed `.gitignore` (in `HEAD`) ignores `__pycache__/`. These are pure bytecode caches regenerated on next import/run. Quarantined (not hard-deleted) for reversibility. `.venv/__pycache__` folders were **excluded** and never touched.
 
@@ -75,35 +75,35 @@ The committed `.gitignore` (in `HEAD`) ignores `__pycache__/`. These are pure by
 
 ---
 
-## PRESERVED — required or has diagnostic value
+## PRESERVED: required or has diagnostic value
 
-### Preserved for diagnostic value (instruction 4 — Webots/bridge failure)
-- **`bridge_out.log`** — contains `[bridge] Webots step failed (Webots simulation ended); waiting for it to come back...`. This is the actual signal for the recent connection failure. **Kept.**
-- **`bridge_err.log`** — empty, but it is the active stderr log paired with `bridge_out.log`. **Kept.**
+### Preserved for diagnostic value (instruction 4: Webots/bridge failure)
+- **`bridge_out.log`**: contains `[bridge] Webots step failed (Webots simulation ended); waiting for it to come back...`. This is the actual signal for the recent connection failure. **Kept.**
+- **`bridge_err.log`**: empty, but it is the active stderr log paired with `bridge_out.log`. **Kept.**
 
-### Preserved — application / runtime / config / assets
+### Preserved: application / runtime / config / assets
 - All source: `orbit_*.py`, `orbit_ros/**`, `tools/**` (incl. `find_webots.ps1`, `nao_benchmark.py`), `examples/**`, `run_*.py`, `analyze_spatial.py`, `compare_runs.py`, `conformance.py`, `check_env.py`, `failure_taxonomy.py`, `preflight_llm.py`.
-- LLM/MCP client entry points: `gemini_mcp_autonomous.py`, `gemini_mcp_readonly.py`, `groq_mcp_autonomous.py` (substantial source; untracked but clearly real code — preserved per "never delete source").
-- `webots/**` — house world `orbit_house.wbt`, `.orbit_house.wbproj`, controllers, motions, protos. **Untouched.**
+- LLM/MCP client entry points: `gemini_mcp_autonomous.py`, `gemini_mcp_readonly.py`, `groq_mcp_autonomous.py` (substantial source; untracked but clearly real code, preserved per "never delete source").
+- `webots/**`: house world `orbit_house.wbt`, `.orbit_house.wbproj`, controllers, motions, protos. **Untouched.**
 - `configs/**`, `pyproject.toml`, `requirements.txt`, `VERSION`, `run.ps1`, `setup.ps1`, `start_webots.ps1`, `run.ps1`.
 - `.env`, `.env.example`, `.venv/`, `.vscode/`, `.kiro/`, `.git`.
 - `tests/**`, `docs/**`, `templates/**`, `conformance/**`, `README.md`, `CHANGELOG.md`, `START_HERE.md`, `TASKS.md`.
-- Results: `results_mcp/`, `results_nao_benchmark/`, `results_spatial_oracle/` — gitignored run outputs; **not** touched (they may be needed to diagnose benchmark/bridge behavior). Large but preserved by default; say the word to prune old runs.
+- Results: `results_mcp/`, `results_nao_benchmark/`, `results_spatial_oracle/`, gitignored run outputs; **not** touched (they may be needed to diagnose benchmark/bridge behavior). Large but preserved by default; say the word to prune old runs.
 
 ---
 
-## FLAGGED — needs your approval (NOT touched)
+## FLAGGED: needs your approval (NOT touched)
 
 Per instructions 3 and 8, I did not move backups, config, or anything uncertain.
 
 1. **`orbit_ros/humanoid.py.bak`** (95,118 B, 2026-10-23) and **`orbit_ros/mcp_server.py.bak`** (25,250 B, 2026-10-23)
    - These are **backups**. They are older than the current working sources (`humanoid.py` 100,672 B / `mcp_server.py` 26,703 B, both 2026-10-24) and differ substantially (≈243 insertions vs the live `humanoid.py`).
-   - `pytest --collect-only` confirms they are **not** collected, so they are inert and safe to remove — but they are backups, so I am asking first.
+   - `pytest --collect-only` confirms they are **not** collected, so they are inert and safe to remove: but they are backups, so I am asking first.
    - **Recommendation:** quarantine them too (reversible). Awaiting your approval.
 
 2. **`.gitignore` is deleted from the working tree** (present in `HEAD`, missing on disk).
    - This is why `__pycache__/`, `results_mcp/`, `results_nao_benchmark/` now show as untracked in `git status`.
-   - This is a config/source change, not cleanup — I did not recreate or remove anything.
+   - This is a config/source change, not cleanup: I did not recreate or remove anything.
    - **Recommendation:** restore it with `git checkout -- ORBIT_ROS_v0.16.2_RUN/.gitignore` so caches/results stay ignored. Awaiting your approval.
 
 ---
@@ -113,7 +113,7 @@ See `TASKS.md` → "Cleanup (2026-10-24)" section for the import check, test run
 
 ---
 
-## Cleanup verification (2026-10-24) — executed, not claimed
+## Cleanup verification (2026-10-24): executed, not claimed
 
 After moving the files above to quarantine, the project was verified intact:
 
@@ -132,8 +132,8 @@ After moving the files above to quarantine, the project was verified intact:
 - `.gitignore` was **restored** from `HEAD` (it had been deleted from disk); this re-enables ignoring of `__pycache__/`, `results_mcp/`,
   `results_nao_benchmark/` and protects `.env`.
 
-## Still FLAGGED — needs your approval (unchanged, NOT touched)
-- `orbit_ros/humanoid.py.bak`, `orbit_ros/mcp_server.py.bak` — stale backups, inert (not collected by pytest). Left in place pending approval.
+## Still FLAGGED: needs your approval (unchanged, NOT touched)
+- `orbit_ros/humanoid.py.bak`, `orbit_ros/mcp_server.py.bak`: stale backups, inert (not collected by pytest). Left in place pending approval.
 
 ## Phase 8 additions (2026-10-24)
 
@@ -165,7 +165,7 @@ After moving the files above to quarantine, the project was verified intact:
   `tools/phase10_experiment.py`, `tools/phase10_exp_bdef.py`, `tools/phase10_exp_f.py`, `docs/PHASE10_MEMORY_REPORT.md`,
   `docs/MEMORY_MODULE.md`, and new tests in `tests/test_nao_memory.py` (`TestEpisodicSemantic`).
 - New live/measured data (own dir): `results_nao_benchmark/phase10_memory_20261024T224840Z/` (trace JSONs, trials.csv/jsonl,
-  exp{B,D,E}_summary.json, expF_metrics.json, experiment_config.json, historical_registry.json, and the scoped memory dbs — scanned, no secrets).
+  exp{B,D,E}_summary.json, expF_metrics.json, experiment_config.json, historical_registry.json, and the scoped memory dbs: scanned, no secrets).
 - Historical Phase 8/9 files: hashed in `phase10_memory_20261024T223310Z/historical_registry.json` and re-verified unchanged
   (`HISTORICAL INTEGRITY: OK (7 files)`). Nothing from Phase 8/9 was recomputed or overwritten.
 - Quarantined the Phase 10 throwaway probes/logs (`_p10_*`) and regenerated `__pycache__`; removed the throwaway `results_mcp/_p10_probe.db`.

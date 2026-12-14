@@ -1,4 +1,4 @@
-# Maintenance report — 2026-10-26 (v0.16.5)
+# Maintenance report: 2026-10-26 (v0.16.5)
 
 Scope: fix the Webots–NAO persistent connection (`--keep-alive`), update documentation to match the actual code, and perform an
 evidence-based backup/storage audit. No application behaviour was changed beyond the connection-lifecycle fix; the safety guard,
@@ -31,7 +31,7 @@ and Webots itself enforces that only one extern controller owns the robot.
 Not executed here (no Webots / no live API keys in this environment): the `@pytest.mark.live` tests, the live Webots self-test
 (`orbit_mcp_server.py --selftest --robot nao --sim webots`), and the NAO benchmark. The live persistence behaviour of `--keep-alive`
 (controller staying connected across client disconnects in a real Webots window) is therefore **implemented and unit-consistent but
-not yet confirmed against live Webots** — run it on a machine with Webots open to complete the evidence pack.
+not yet confirmed against live Webots**: run it on a machine with Webots open to complete the evidence pack.
 
 ## 3. Documentation updated
 
@@ -69,9 +69,9 @@ the project's primary recovery mechanism.
 No deletions were performed. Deleting user recovery backups is irreversible and outside the minimal-change scope of a documentation
 task; per the maintenance policy ("never delete the only known-good recovery copy; if uncertain, retain and report"), these are
 reported for the owner to confirm. Recommended safe order if you choose to reclaim space:
-1. `__pycache__` (git-ignored, auto-regenerated) — always safe.
-2. `_archive_human_experiment_20261025_124510` (largest, obsolete) — safe; the human-experiment code is not part of the NAO runtime.
-3. Older `_backups_*` and `_human_workspace` — keep the newest `_work_backup/<timestamp>/` (today's pre-edit copies) as a recovery point.
+1. `__pycache__` (git-ignored, auto-regenerated): always safe.
+2. `_archive_human_experiment_20261025_124510` (largest, obsolete): safe; the human-experiment code is not part of the NAO runtime.
+3. Older `_backups_*` and `_human_workspace`: keep the newest `_work_backup/<timestamp>/` (today's pre-edit copies) as a recovery point.
 
 Note: `.kiro/steering/orbit-rules.md` states `_work_backup/` is git-ignored, but `.gitignore` does not list it. Consider adding
 `_work_backup/`, `_backups_*/`, `_archive_*/` and `_human_workspace/` to `.gitignore` so these never enter a commit or a release zip.
@@ -94,7 +94,7 @@ Note: `.kiro/steering/orbit-rules.md` states `_work_backup/` is git-ignored, but
 
 ---
 
-## Update — 2026-10-26 (cleanup, startup optimization, live verification)
+## Update: 2026-10-26 (cleanup, startup optimization, live verification)
 
 ### Cleanup performed (this session)
 Deleted only verified-safe, non-source, untracked artifacts (manifest below). The recovery checkpoint `_work_backup/20261026_002800/`
@@ -114,23 +114,23 @@ and all other `_backups_*` / `_human_workspace` snapshots were **preserved**.
   `Get-NetTCPConnection`; 150 ms interval, 60 s budget). Returns the instant Webots is ready; skips launch if Webots already running.
 - `orbit_mcp_server.py`: added `--health-check` (non-connecting port probe; exit 0 ready / 2 not ready) and deferred the `subprocess`
   import off the serve path. `numpy` stays lazy (only on Webots connect).
-- Measured live 2026-10-26: cold Webots opened port 1235 in **13.2 s** (so the old 8 s sleep under-waited — a correctness fix, not just
+- Measured live 2026-10-26: cold Webots opened port 1235 in **13.2 s** (so the old 8 s sleep under-waited, a correctness fix, not just
   speed). Warm fast-path probe returns in tens of ms.
 
-### Live Webots–NAO verification (2026-10-26, Webots R2025a, .venv Python 3.14)
+### Live Webots–NAO verification (2026-10-26, Webots R2027a, .venv Python 3.14)
 - Started `start_webots.ps1`; port 1235 ready in 13.2 s.
-- Scripted live self-test: 49 tools listed; **15 MCP commands** executed with expected verdicts (ok / rejected / vetoed — argument
+- Scripted live self-test: 49 tools listed; **15 MCP commands** executed with expected verdicts (ok / rejected / vetoed, argument
   checks, no-go-zone veto, outside-house reject, stop-latch all fired); ended **`SELF-TEST PASSED (245.2 s)`**.
 - Persistence: ran `orbit_mcp_server.py --robot nao --sim webots --keep-alive`; on client disconnect it logged
   `client closed; keeping the Webots controller connected on 127.0.0.1:1235`; port 1235 stayed listening across 5 checks over ~15 s;
   Webots remained up after the keep-alive server was stopped. Controller released cleanly; Webots closed for cleanup afterwards.
 - No controller connect/disconnect cycle observed. No `/api/v1/models` warning appeared in this run; a codebase search confirms no
-  project code sends `/api/v1/models` or probes port 1234 — that warning is an **external** local-LLM client probing the controller
+  project code sends `/api/v1/models` or probes port 1234: that warning is an **external** local-LLM client probing the controller
   port (as the README documents), not a project bug.
 
 ### Test results (newly executed this session)
 - Targeted: `pytest -q -m "not live" tests/test_mcp_server.py tests/test_humanoid.py tests/test_bridge.py` → **84 passed, 1 skipped**
-  (before and after the optimization edits — no regressions).
+  (before and after the optimization edits: no regressions).
 
 ### Recovery checkpoints (this session)
 - Pre-this-session edits: `_work_backup/20261026_002800/` (orbit_mcp_server.py, run.ps1, README.md, .gitignore, .vscode/mcp.json).

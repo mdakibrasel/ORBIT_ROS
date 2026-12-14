@@ -1,4 +1,4 @@
-# Phase 3 — Inspection and Object Context
+# Phase 3: Inspection and Object Context
 
 ## Status
 

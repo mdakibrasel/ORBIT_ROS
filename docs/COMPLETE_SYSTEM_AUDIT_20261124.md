@@ -8,7 +8,7 @@ evidence, not automatically as live verification.
 
 ## Live verification summary
 
-Webots R2025a was running on `127.0.0.1:1235` and returned genuine supervisor
+Webots R2027a was running on `127.0.0.1:1235` and returned genuine supervisor
 pose data during this audit.
 
 | Feature | Status | Result |

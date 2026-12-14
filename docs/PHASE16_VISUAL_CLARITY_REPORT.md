@@ -1,7 +1,7 @@
-# Phase 16 — Visual Clarity: Adaptive Camera + Realistic Human
+# Phase 16: Visual Clarity: Adaptive Camera + Realistic Human
 
 Goal: make the live Webots demo clearer by (1) extending the adaptive camera to seven framing modes plus zoom, (2) exposing the camera as
-an MCP `camera` tool and a `/view` chat command, and (3) providing a genuinely realistic, skinned human actor — all verified live, with no
+an MCP `camera` tool and a `/view` chat command, and (3) providing a genuinely realistic, skinned human actor: all verified live, with no
 fakes, no teleport, and without touching protected files or historical results.
 
 Evidence root (camera): `results_live/phase16_visual_clarity_20261025T035901Z/`. Evidence root (realistic human, canonical):
@@ -27,7 +27,7 @@ Backups of every edited file: `_work_backup/phase16_20261025_032659/`.
 
 ## Camera: modes and zoom
 
-Seven modes — `overview` (angled bird's-eye), `follow` (built-in tracking), `closeup` (tight on the NAO), `target` (NAO + a point),
+Seven modes: `overview` (angled bird's-eye), `follow` (built-in tracking), `closeup` (tight on the NAO), `target` (NAO + a point),
 `human` (frame `DEF ORBIT_HUMAN`), `demo` (follow for a walkthrough), `reset` (restore the saved straight-down view). `zoom` dollies the
 camera along its view axis (`in`/`out`/numeric factor), clamped to `[1.5 m, 40 m]` and height ≥ 2.8 m; it does **not** change FOV. Details
 in `docs/VIEWPOINT_SYSTEM.md`.
@@ -38,14 +38,14 @@ controller with no motor command.
 
 ## MCP tool and chat command
 
-- MCP: `camera(mode, zoom?, target?)` — read-only annotation, structured return `{status, mode, zoom, available, ...}`. In `--sim fake` or
+- MCP: `camera(mode, zoom?, target?)`, read-only annotation, structured return `{status, mode, zoom, available, ...}`. In `--sim fake` or
   without a Webots viewpoint it returns `status:ok, available:false` and does nothing.
-- Chat: `/view [mode] [zoom …]` and `/view zoom …` and `/view target X Y` — parsed locally and sent straight to the `camera` tool, never to
+- Chat: `/view [mode] [zoom …]` and `/view zoom …` and `/view target X Y`, parsed locally and sent straight to the `camera` tool, never to
   the model (so a view command is never mistaken for a robot task). `/camera` is an accepted alias.
 
 ## Realistic human
 
-The actor is the Webots `Pedestrian` — the most realistic human installed with this R2025a build: a sculpted `IndexedFaceSet` head with real
+The actor is the Webots `Pedestrian`: the most realistic human installed with this R2025a build: a sculpted `IndexedFaceSet` head with real
 facial geometry (brow/nose/chin/ears), separate hand/foot/neck/torso meshes, 13 hinge joints, and `PBRAppearance` skin and clothing. This
 is **not** a texture on a sphere. No standalone photo-real named character skin is installed; an external licensed model was out of scope for
 a live demo. Phase 16 therefore ships a **new** candidate world `webots/worlds/orbit_house_human_realistic.wbt` with tuned natural skin and
@@ -54,33 +54,33 @@ clothing colours, generated additively by `tools/make_realistic_human_world.py`,
 
 ## Verification
 
-### Code checks (no robot, no LLM, no Webots) — PASS
-- `tests/test_camera.py` — 22 checks: viewpoint geometry (angled overview, look-at, zoom dolly/clamp, smoothing), the `camera()` session
+### Code checks (no robot, no LLM, no Webots): PASS
+- `tests/test_camera.py`: 22 checks: viewpoint geometry (angled overview, look-at, zoom dolly/clamp, smoothing), the `camera()` session
   side-effect contract (no robot motion, no memory write, safe no-op, all modes, target requires a point, unknown mode rejected), the MCP
   tool registration/dispatch (read-only annotation), and the `/view` parser (all forms + errors).
-- `tests/test_realistic_human_world.py` — 7 checks: generator is additive (every house line preserved), realistic human fields present,
+- `tests/test_realistic_human_world.py`: 7 checks: generator is additive (every house line preserved), realistic human fields present,
   house/NAO preserved, never targets a protected file, DEF matches `HumanController`, on-disk candidate current.
-- `tests/test_viewpoint.py` — 5 checks (updated): saved view is straight-down; adaptive `overview()` is angled above the floor.
-- Full suite: `pytest -m "not live"` (slow fake-sim guard test deselected per standing practice) — **594 passed, 2 skipped, 1 deselected** (226 s). Report: `…/test_reports/phase16_full_code_checks.txt`.
+- `tests/test_viewpoint.py`: 5 checks (updated): saved view is straight-down; adaptive `overview()` is angled above the floor.
+- Full suite: `pytest -m "not live"` (slow fake-sim guard test deselected per standing practice), **594 passed, 2 skipped, 1 deselected** (226 s). Report: `…/test_reports/phase16_full_code_checks.txt`.
   Report: `…/test_reports/phase16_code_checks.txt`.
 
-### Live checks (Webots R2025a, port 1235, real controller) — PASS
+### Live checks (Webots R2027a, port 1235, real controller): PASS
 Runner: `tools/live/phase16_camera_trial.py`. Camera-only evidence: `…T035901Z/camera/`. **Realistic-human world evidence (canonical):**
 `results_live/phase16_realistic_human_20261025T041933Z/`.
 - All **seven** camera modes returned `ok:true`; `zoom in` and `zoom out` ok.
 - Native `sup.exportImage` screenshots per mode; **all 14 captured images are distinct** (different MD5), seven mode images included.
-- **Robot moved 0.0006 m (camera run) / 0.0001 m (realistic run)** across all camera changes; 0 fallbacks, 0 supervisor resets — proving
+- **Robot moved 0.0006 m (camera run) / 0.0001 m (realistic run)** across all camera changes; 0 fallbacks, 0 supervisor resets: proving
   the camera is display-only. Verdict: **PASS**.
 - **Realistic human rendered live and visually confirmed.** The new `orbit_house_human_realistic.wbt` was loaded in Webots
   (`./start_webots.ps1 -World …`), the controller connected on 1235, and the `ORBIT_HUMAN` Pedestrian was confirmed at its candidate start
-  (2.2, 1.2, 1.27) — distinct from the Phase-13 position. The captured `camera_human.png` / `human_model.png` / `human_model_closeup.png`
+  (2.2, 1.2, 1.27): distinct from the Phase-13 position. The captured `camera_human.png` / `human_model.png` / `human_model_closeup.png`
   were **inspected as images** and show a skinned, articulated figure (sculpted head, red shirt, dark trousers, skin-tone arms/hands),
   correctly framed and filling the shot.
 - Live MCP self-test against the realistic world: **PASSED (229 s)**, `tools/list` = **49 tools including `camera`**, guard
   rejected/vetoed/stop-latch all confirmed. Report: `…/test_reports/phase16_mcp_selftest_realistic.txt`.
 
 ### Bugs found by visual inspection and fixed (error-driven)
-Trusting `ok:true` was not enough — inspecting the actual PNGs revealed two real framing defects, each fixed and re-verified live:
+Trusting `ok:true` was not enough, inspecting the actual PNGs revealed two real framing defects, each fixed and re-verified live:
 1. **Human/closeup framed from outside a wall.** `human`/`closeup` placed the camera at `subject + dist·(cos b, sin b)` with a fixed
    bearing; for a subject near a corner (human at (2.2,1.2)) this put the camera outside the house, so the shot showed a wall/floor. **Fix:**
    `_interior_camera_pos` places the camera on the house-interior side of the subject and clamps it inside the footprint; `human` additionally
@@ -93,7 +93,7 @@ Also fixed a harness bug where `end.png` was not rendered before capture (duplic
 
 ## Honest limitations / not-yet-verified
 
-- **RESOLVED — the `_realistic` candidate world was rendered live** (was PARTIAL). `orbit_house_human_realistic.wbt` was loaded in the Webots
+- **RESOLVED: the `_realistic` candidate world was rendered live** (was PARTIAL). `orbit_house_human_realistic.wbt` was loaded in the Webots
   GUI via `./start_webots.ps1 -World webots\worlds\orbit_house_human_realistic.wbt`, the controller connected on 1235, and the realistic
   human (Pedestrian at (2.2,1.2)) was captured and visually confirmed in `results_live/phase16_realistic_human_20261025T041933Z/`.
 - **Face detail is geometry-only, not textured.** The Pedestrian head is a sculpted `IndexedFaceSet` (brow/nose/chin/ears are real

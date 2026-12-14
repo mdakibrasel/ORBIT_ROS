@@ -1,6 +1,6 @@
 # ORBIT Adaptive Webots Viewpoint System (Phase 12)
 
-`orbit_ros/nao/viewpoint.py` adapts the Webots R2025a camera for clear real-time visualization of the NAO in the 3D house. **Display only:**
+`orbit_ros/nao/viewpoint.py` adapts the Webots R2027a camera for clear real-time visualization of the NAO in the 3D house. **Display only:**
 a viewpoint change never calls the LLM, never issues a robot motion command, never resets physics, and never changes the robot pose. It
 writes the Viewpoint node's fields through the **existing** `WebotsNao` Supervisor (no second Supervisor, no competing controller loop).
 
@@ -19,7 +19,7 @@ writes the Viewpoint node's fields through the **existing** `WebotsNao` Supervis
 ## Zoom (Phase 16)
 
 `Viewpoint.zoom(amount)` **dollies** the camera along its view axis toward / away from the current look-at point. `amount` is `"in"`,
-`"out"`, or a positive number (a multiplier on the current distance — `0.5` = twice as close, `2.0` = twice as far). It deliberately
+`"out"`, or a positive number (a multiplier on the current distance: `0.5` = twice as close, `2.0` = twice as far). It deliberately
 does **not** change the field of view, so perspective and geometry stay honest. The distance is clamped to `[ZOOM_DIST_MIN, ZOOM_DIST_MAX]`
 = `[1.5 m, 40 m]` and the camera height to ≥ `MIN_CAM_H` (2.8 m), so a zoom can never bury the camera in the floor or pass through the
 look-at point. Zooming disables built-in follow first (a dolly only makes sense on a static framing). `smoothing_alpha(dt, tau)` =
@@ -40,7 +40,7 @@ produced a **byte-identical** screenshot (hash unchanged) until the next step, w
 steps) changed correctly.
 
 Fix within the rules: `Viewpoint.render(frames)` advances the **existing** controller a few steps so the new view renders before a
-screenshot. This uses the one Supervisor we already have — no second controller, no second loop — and stepping with no motor command does
+screenshot. This uses the one Supervisor we already have, no second controller, no second loop, and stepping with no motor command does
 not translate the robot. After the fix (`results_live/p12vp_20261025b/`): overview / follow / target / follow-arrived / demo screenshots
 are all **distinct** (different SHA-256), each correctly mode-tagged, and the robot's true-pose timeline shows no translation during the
 idle camera switches (a small standing-yaw settle under gravity is visible and recorded, not a commanded motion).
@@ -58,7 +58,7 @@ movement is smooth because the robot's own motion advances the simulation.
 
 ## Live acceptance (Phase 12)
 
-`results_live/p12vp_20261025b/viewpoint_nav/` — PASS: during a real `go_to_room kitchen`, the camera switched overview→follow→target→follow→demo,
+`results_live/p12vp_20261025b/viewpoint_nav/`: PASS: during a real `go_to_room kitchen`, the camera switched overview→follow→target→follow→demo,
 captured 7 mode-tagged screenshots (start/end overview), the robot reached the kitchen by true pose (4.13, 5.65), **0 fallbacks / 0 supervisor
 resets**, and the five mode screenshots have distinct hashes. Built-in follow confirmed used (`builtin=True follow=orbit_nao followType="Tracking Shot"`).
 
@@ -70,12 +70,12 @@ Call `LiveTrial.camera("overview"|"follow"|"closeup"|"target"|"human"|"demo"|"re
 
 ## Phase 16 extension and live acceptance
 
-`results_live/phase16_visual_clarity_20261025T034432Z/camera/` — **PASS**. Against the live Webots NAO house, the harness exercised all
+`results_live/phase16_visual_clarity_20261025T034432Z/camera/`: **PASS**. Against the live Webots NAO house, the harness exercised all
 seven modes and a zoom in/out through the one display-only `Viewpoint`, captured a native `sup.exportImage` screenshot per mode, and
 sampled the true pose throughout:
 - all seven modes returned `ok:true`; built-in follow confirmed used;
 - the seven mode screenshots are **distinct** (different MD5); 13 of 14 captured images are distinct;
-- **robot moved 0.0006 m** across all camera changes (true-pose delta), 0 fallbacks, 0 supervisor resets — proving display-only;
+- **robot moved 0.0006 m** across all camera changes (true-pose delta), 0 fallbacks, 0 supervisor resets: proving display-only;
 - the live MCP self-test lists **49 tools including `camera`** and passed (167 s).
 
 Code checks (no Webots): `tests/nao/test_camera.py` (22) and `tests/nao/test_viewpoint.py` (5) cover the geometry (angled overview, look-at,

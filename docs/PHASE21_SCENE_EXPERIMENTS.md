@@ -1,4 +1,4 @@
-# Phase 21 — Scene Semantics and Reproducible Experiments
+# Phase 21: Scene Semantics and Reproducible Experiments
 
 ## Scene graph
 

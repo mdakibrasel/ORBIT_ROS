@@ -21,11 +21,11 @@ the guard never reads memory or LLM output.
 
 ## Outcomes
 `done` · `refused` (feasible:false, 0 motions) · `failed` · `aborted` · `invalid_plan`. Success = every non-skipped step done AND verified
-from the true pose — a valid plan is not proof of success.
+from the true pose: a valid plan is not proof of success.
 
 ## MCP interface (verified against the live `tools/list`)
 `validate_plan(plan)` (never moves), `preview_task(instruction)` (creates a plan and previews supported map routes without moving),
-`execute_plan(plan)`, `plan_and_execute(instruction)` — part of the MCP NAO surface. `preview_task` reports unreachable destinations
+`execute_plan(plan)`, `plan_and_execute(instruction)`: part of the MCP NAO surface. `preview_task` reports unreachable destinations
 and marks unmodeled movement patterns incomplete; it is a map estimate, not a guarantee, and execution still uses the live guard.
 `orbit_chat.py /preview <task>` invokes it without motion; `--mode plan` drives `plan_and_execute`; `--mode stepwise` keeps the
 turn-by-turn behaviour.
@@ -35,7 +35,7 @@ canonical tool names, argument keys, enum values, room names and item labels. La
 voice transcription additionally depends on the configured speech-to-text provider.
 
 ## Known-target rule (2026-10-25)
-A plan target must be a **known room** (living_room, kitchen, bedroom, bathroom) or a **known house item** — i.e. one of the
+A plan target must be a **known room** (living_room, kitchen, bedroom, bathroom) or a **known house item**: i.e. one of the
 `known(...)` facts computed by `spec.facts()` from `orbit_ros/nao/house.py` (rooms + item labels). There is no runtime place-teaching or
 object-discovery tool in this build (`nao_memory.py` has no `places` table). The system prompt (`prompts.py`) and the validator hint
 (`validator.py` `_pre_hint`) therefore instruct the model: if the request names an unknown place/object, reply `feasible:false` with a

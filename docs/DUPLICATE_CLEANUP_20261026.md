@@ -1,4 +1,4 @@
-# Exact duplicate evidence cleanup — 2026-10-26
+# Exact duplicate evidence cleanup: 2026-10-26
 
 Removed **130** non-canonical files that were verified byte-for-byte identical to a retained canonical evidence file using SHA-256. No Git-tracked file was deleted. The canonical paths were selected by the normalizer and the duplicate index was regenerated afterward.
 

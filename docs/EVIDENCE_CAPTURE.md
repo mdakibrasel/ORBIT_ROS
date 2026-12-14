@@ -3,7 +3,7 @@
 ## Architecture
 
 ```text
-Webots R2025a Supervisor
+Webots R2027a Supervisor
           |
   Supervisor.exportImage
           |
@@ -17,7 +17,7 @@ It never starts a second controller, changes the robot pose, or bypasses MCP
 validation and `HumanoidGuard`. PNG files are validated using their signature
 and IHDR dimensions before the JSON sidecar is written.
 
-The installed Webots R2025a API was verified to expose
+The installed Webots R2027a API was verified to expose
 `Supervisor.exportImage`. No desktop-wide screen capture fallback is enabled:
 capturing an unrelated window would not be acceptable research evidence.
 

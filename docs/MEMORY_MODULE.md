@@ -1,4 +1,4 @@
-# ORBIT NAO — Memory Module (v0.16.6)
+# ORBIT NAO: Memory Module (v0.16.6)
 
 The robot memory lives in `orbit_ros/nao/nao_memory.py` (`NaoMemory`, SQLite). Phase 10 **extended the existing v1 event store**
 (it was not replaced) with episodic task memory, semantic strategy memory, schema versioning, configuration, and task-similarity
@@ -45,7 +45,7 @@ new instruction). Total advertised NAO tools: **45**.
 ## Retrieval (deterministic, not an LLM call, not fine-tuning)
 
 `normalize_goal` maps an instruction to a coarse key like `go:kitchen` / `clean:bathroom` using the house's room/object vocabulary
-(passed in by the session so `nao_memory` imports nothing from the robot layer — a leaf module, enforced by
+(passed in by the session so `nao_memory` imports nothing from the robot layer: a leaf module, enforced by
 `tests/pel/test_pel_schema.py`). `recall_episodes` scores candidates: exact goal (+100) > same verb (+20) > same room/object token (+15) >
 same start room (+5); ties broken by recency. This is transparent similarity, **explicitly not** semantic-vector search or model learning.
 
@@ -62,7 +62,7 @@ Guarantees (verified by tests + live trials):
 - Retrieval failure never fabricates context: `recall_episodes` returns `[]` and `task_brief` returns an empty `brief`; a broken db leaves
   the robot fully operational (`test_a_broken_memory_does_not_stop_the_robot`).
 - Provenance: every episode/strategy stores where it came from (experiment/scenario/trial), so a plan's influencing memory is traceable.
-- No secrets stored: only instructions, goals, rooms, tools, poses, outcomes — never API keys or credentials.
+- No secrets stored: only instructions, goals, rooms, tools, poses, outcomes, never API keys or credentials.
 
 ## Configuration
 
@@ -86,16 +86,16 @@ Changing memory settings never alters previous benchmark records (separate db pa
 
 
 
-## Phase 17 — consolidated memory view (read-only)
+## Phase 17: consolidated memory view (read-only)
 
 `orbit_ros/metatool/memory_view.py` gives the planner a **relevant scene subgraph and consolidated facts** instead of
 a raw event log, without any schema migration (the v2 store already carries events/episodes/strategies/meta):
 
-- `scene_subgraph(room=None)` — deterministic house→room→items hierarchy from `orbit_ros/nao/house.py`.
-- `short_term(memory, sim)` — most-recent observed objects, de-duplicated by label, bounded capacity (default 8),
+- `scene_subgraph(room=None)`: deterministic house→room→items hierarchy from `orbit_ros/nao/house.py`.
+- `short_term(memory, sim)`: most-recent observed objects, de-duplicated by label, bounded capacity (default 8),
   most-recent replacement.
-- `consolidated(memory, sim, room)` — `{scene, short_term, taught_places, brief}` for the planner prompt.
-- `memory_hit(view)` — for a memory-hit-rate metric.
+- `consolidated(memory, sim, room)`: `{scene, short_term, taught_places, brief}` for the planner prompt.
+- `memory_hit(view)`: for a memory-hit-rate metric.
 
 Invariants are unchanged: memory is advisory only; live observations and the `HumanoidGuard` always win; this module
 only READS and never migrates or writes the schema. Status: CODE-CHECK ONLY (tests in

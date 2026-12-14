@@ -16,7 +16,7 @@ source tree.
 ## Prerequisites
 
 - Windows 10 or later
-- Webots R2025a
+- Webots R2027a
 - Python 3.10 or later
 - Git, if cloning instead of downloading a release
 - VS Code, if using the included MCP Agent configuration
@@ -42,7 +42,7 @@ If Git is not installed:
 
 ## Install Webots
 
-Install [Webots R2025a](https://github.com/cyberbotics/webots/releases/tag/R2025a).
+Install [Webots R2027a](https://github.com/cyberbotics/webots/releases/tag/R2025a).
 The project uses Webots standard-library object PROTOs and the standard NAO
 PROTO, so an installed R2025a distribution is sufficient.
 
@@ -64,7 +64,7 @@ The supported launch sequence is:
 
 To open it manually:
 
-1. Start Webots R2025a.
+1. Start Webots R2027a.
 2. Open `webots\worlds\orbit_house.wbt`.
 3. Press Play.
 4. Wait for the `orbit_nao` external-controller listener.

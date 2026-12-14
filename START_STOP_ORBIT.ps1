@@ -233,7 +233,14 @@ function Start-OrbitWebots {
         Test-DynamicPortRange $Port
         for ($attempt = 1; ; $attempt++) {
             Write-OrbitMessage "[ORBIT] Starting Webots on port ${Port}: $world"
-            $proc = Start-Process -FilePath $exe -ArgumentList @("--mode=realtime", "--port=$Port", "`"$world`"") -PassThru
+            # --stdout/--stderr copy the Webots console (motor-limit warnings, controller connects) into logs\webots\, as
+            # orbit_webots.py does (fix log #107/#118): without them the server start lost the console.
+            $consoleDir = Join-Path $root "logs\webots"
+            New-Item -ItemType Directory -Force -Path $consoleDir | Out-Null
+            $consoleBase = Join-Path $consoleDir ("webots_console_" + (Get-Date).ToUniversalTime().ToString("yyyyMMddTHHmmss"))
+            $proc = Start-Process -FilePath $exe -ArgumentList @("--mode=realtime", "--port=$Port", "--stdout", "--stderr", "`"$world`"") `
+                -RedirectStandardOutput "$consoleBase.log" -RedirectStandardError "$consoleBase.err.log" -PassThru
+            Write-OrbitMessage "[ORBIT] Webots console: $consoleBase.log"
             $deadline = (Get-Date).AddSeconds(60); $opened = @()
             while (-not $opened.Count -and (Get-Date) -lt $deadline) {
                 $opened = @(Get-WebotsListenPorts $proc.Id | Where-Object { $_ -ge $Port -and $_ -le $Port + 64 })

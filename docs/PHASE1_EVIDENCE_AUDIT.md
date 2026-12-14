@@ -1,4 +1,4 @@
-# Phase 1 — Evidence Organization and Provenance
+# Phase 1: Evidence Organization and Provenance
 
 ## Status
 

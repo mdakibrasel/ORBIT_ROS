@@ -1,4 +1,4 @@
-# Phase 5 — Persistent Memory
+# Phase 5: Persistent Memory
 
 ## Live evidence
 
