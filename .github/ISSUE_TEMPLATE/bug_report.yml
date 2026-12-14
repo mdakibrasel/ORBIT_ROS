@@ -19,7 +19,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: ORBIT ROS v1.0.0, Webots R2027a, Python 3.14, Windows 11
+      placeholder: ORBIT ROS v1.0.1, Webots R2027a, Python 3.14, Windows 11
   - type: textarea
     id: logs
     attributes:

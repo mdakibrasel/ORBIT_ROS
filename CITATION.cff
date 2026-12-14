@@ -4,12 +4,12 @@ authors:
   - family-names: "Rasel"
     given-names: "Md Akib"
 title: "ORBIT ROS: Safety-Gated Humanoid Robotics in Webots"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-14
 url: "https://github.com/mdakibrasel/ORBIT_ROS"
 repository: "https://github.com/mdakibrasel/ORBIT_ROS"
 repository-code: "https://github.com/mdakibrasel/ORBIT_ROS"
-repository-artifact: "https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.0"
+repository-artifact: "https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.1"
 license: "MIT"
 keywords:
   - "humanoid robotics"
@@ -27,6 +27,6 @@ preferred-citation:
     - family-names: "Rasel"
       given-names: "Md Akib"
   title: "ORBIT ROS: Safety-Gated Humanoid Robotics in Webots"
-  version: 1.0.0
+  version: 1.0.1
   year: 2026
   url: "https://github.com/mdakibrasel/ORBIT_ROS"

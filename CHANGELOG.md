@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-14)
+- `requirements.txt` now lists `psutil`, which `orbit_webots.py` needs to check and stop Webots.
+- `configs/tool_manifest.lock` matches the released tools again; it had listed a tool that is not in the release.
+- The non-live test workflow passes on GitHub: one test no longer depends on the form of the Windows temporary path.
+- Added `CONTRIBUTING.md`, `SECURITY.md` and a bug report form.
+
 ## Unreleased
 - NAO-only cleanup: removed the World2D/TurtleBot benchmark (`orbit_ros/benchmark2d`), the PEL package (`orbit_ros/pel`; pricing is now
   `orbit_ros/pricing.py`, the tool-argument types `orbit_ros/nao/toolspec.py`), `orbit_ros/nao/mcp_bridge.py`, `tools/legacy`, `examples/`,

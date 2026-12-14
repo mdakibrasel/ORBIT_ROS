@@ -1,7 +1,7 @@
 # ORBIT ROS: Autonomous NAO Humanoid Robotics in Webots
 
 [![Tests](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.0.1-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.1)
 [![Webots](https://img.shields.io/badge/Webots-R2027a-green)](https://cyberbotics.com/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](https://microsoft.com/windows)
@@ -95,7 +95,7 @@ tool list for its current inventory.
 
 Everything below was run in Webots R2027a on 4-7 December 2026; the result folders are
 listed in [docs/FIX_LOG_20261204.md](docs/FIX_LOG_20261204.md) and copied to
-[evidence/](evidence/).
+[evidence/](evidence/EVIDENCE_INDEX.md).
 
 | Area | Verified result |
 | --- | --- |
