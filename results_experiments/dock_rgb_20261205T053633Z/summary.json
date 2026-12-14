@@ -1,0 +1,525 @@
+{
+ "start_pose": {
+  "x": 5.45,
+  "y": 3.45,
+  "yaw": 180.0,
+  "fallen": false,
+  "dist_to_park_m": 0.0,
+  "origin_z": 0.3367,
+  "expected_origin_z": 0.3376
+ },
+ "nodes_found": {
+  "ST_LED_0": true,
+  "ST_LED_47": true,
+  "ST_OLED_0": true,
+  "ST_OLED_47": true,
+  "ST_HALO": true,
+  "ST_ACCENT": true,
+  "ST_BACK_LED": true,
+  "ST_RIM": true,
+  "ST_CORE": true,
+  "ST_RING_LIGHT": true
+ },
+ "display_states": {
+  "charging": {
+   "customData": "charging|62.0|95||",
+   "colours_a": {
+    "ST_OLED_0": [
+     0.447,
+     0.074,
+     0.345
+    ],
+    "ST_OLED_12": [
+     0.04,
+     0.385,
+     0.461
+    ],
+    "ST_LED_0": [
+     0.656,
+     0.139,
+     0.529
+    ],
+    "ST_HALO": [
+     0.621,
+     0.093,
+     0.474
+    ],
+    "ST_CORE": [
+     0.059,
+     0.379,
+     0.67
+    ]
+   },
+   "colours_b": {
+    "ST_OLED_0": [
+     0.384,
+     0.125,
+     0.545
+    ],
+    "ST_OLED_12": [
+     0.473,
+     0.187,
+     0.463
+    ],
+    "ST_LED_0": [
+     0.323,
+     0.076,
+     0.472
+    ],
+    "ST_HALO": [
+     0.423,
+     0.103,
+     0.637
+    ],
+    "ST_CORE": [
+     0.063,
+     0.378,
+     0.694
+    ]
+   },
+   "animated": true,
+   "light_intensity": 0.524,
+   "light_colour": [
+    0.59,
+    0.29,
+    1.0
+   ]
+  },
+  "full": {
+   "customData": "full|100.0|||",
+   "colours_a": {
+    "ST_OLED_0": [
+     0.062,
+     0.536,
+     0.218
+    ],
+    "ST_OLED_12": [
+     0.064,
+     0.535,
+     0.217
+    ],
+    "ST_LED_0": [
+     0.094,
+     0.802,
+     0.329
+    ],
+    "ST_HALO": [
+     0.08,
+     0.668,
+     0.278
+    ],
+    "ST_CORE": [
+     0.061,
+     0.537,
+     0.225
+    ]
+   },
+   "colours_b": {
+    "ST_OLED_0": [
+     0.06,
+     0.54,
+     0.216
+    ],
+    "ST_OLED_12": [
+     0.06,
+     0.54,
+     0.216
+    ],
+    "ST_LED_0": [
+     0.09,
+     0.81,
+     0.324
+    ],
+    "ST_HALO": [
+     0.077,
+     0.672,
+     0.273
+    ],
+    "ST_CORE": [
+     0.06,
+     0.54,
+     0.216
+    ]
+   },
+   "animated": false,
+   "light_intensity": 0.528,
+   "light_colour": [
+    0.41,
+    1.0,
+    0.88
+   ]
+  },
+  "task_received": {
+   "customData": "task_received|80.0||go_to_room|",
+   "colours_a": {
+    "ST_OLED_0": [
+     0.192,
+     0.42,
+     0.542
+    ],
+    "ST_OLED_12": [
+     0.126,
+     0.296,
+     0.556
+    ],
+    "ST_LED_0": [
+     0.128,
+     0.248,
+     0.286
+    ],
+    "ST_HALO": [
+     0.63,
+     0.781,
+     0.842
+    ],
+    "ST_CORE": [
+     0.045,
+     0.762,
+     0.892
+    ]
+   },
+   "colours_b": {
+    "ST_OLED_0": [
+     0.33,
+     0.17,
+     0.572
+    ],
+    "ST_OLED_12": [
+     0.504,
+     0.167,
+     0.494
+    ],
+    "ST_LED_0": [
+     0.17,
+     0.321,
+     0.378
+    ],
+    "ST_HALO": [
+     0.634,
+     0.781,
+     0.847
+    ],
+    "ST_CORE": [
+     0.045,
+     0.764,
+     0.897
+    ]
+   },
+   "animated": true,
+   "light_intensity": 0.623,
+   "light_colour": [
+    0.59,
+    0.7,
+    1.0
+   ]
+  },
+  "returning": {
+   "customData": "returning|40.0|||",
+   "colours_a": {
+    "ST_OLED_0": [
+     0.017,
+     0.049,
+     0.136
+    ],
+    "ST_OLED_12": [
+     0.021,
+     0.049,
+     0.14
+    ],
+    "ST_LED_0": [
+     0.011,
+     0.03,
+     0.077
+    ],
+    "ST_HALO": [
+     0.026,
+     0.068,
+     0.176
+    ],
+    "ST_CORE": [
+     0.016,
+     0.055,
+     0.141
+    ]
+   },
+   "colours_b": {
+    "ST_OLED_0": [
+     0.02,
+     0.059,
+     0.164
+    ],
+    "ST_OLED_12": [
+     0.02,
+     0.059,
+     0.164
+    ],
+    "ST_LED_0": [
+     0.01,
+     0.031,
+     0.086
+    ],
+    "ST_HALO": [
+     0.025,
+     0.075,
+     0.207
+    ],
+    "ST_CORE": [
+     0.02,
+     0.059,
+     0.164
+    ]
+   },
+   "animated": true,
+   "light_intensity": 0.145,
+   "light_colour": [
+    0.12,
+    0.36,
+    1.0
+   ]
+  },
+  "standby": {
+   "customData": "standby|78.0|||",
+   "colours_a": {
+    "ST_OLED_0": [
+     0.027,
+     0.08,
+     0.222
+    ],
+    "ST_OLED_12": [
+     0.026,
+     0.079,
+     0.218
+    ],
+    "ST_LED_0": [
+     0.014,
+     0.042,
+     0.118
+    ],
+    "ST_HALO": [
+     0.033,
+     0.099,
+     0.276
+    ],
+    "ST_CORE": [
+     0.026,
+     0.079,
+     0.218
+    ]
+   },
+   "colours_b": {
+    "ST_OLED_0": [
+     0.023,
+     0.07,
+     0.194
+    ],
+    "ST_OLED_12": [
+     0.023,
+     0.07,
+     0.194
+    ],
+    "ST_LED_0": [
+     0.013,
+     0.039,
+     0.109
+    ],
+    "ST_HALO": [
+     0.03,
+     0.089,
+     0.247
+    ],
+    "ST_CORE": [
+     0.023,
+     0.07,
+     0.194
+    ]
+   },
+   "animated": true,
+   "light_intensity": 0.126,
+   "light_colour": [
+    0.12,
+    0.36,
+    1.0
+   ]
+  },
+  "error": {
+   "customData": "error|64.0|||robot fallen",
+   "colours_a": {
+    "ST_OLED_0": [
+     0.783,
+     0.055,
+     0.041
+    ],
+    "ST_OLED_12": [
+     0.783,
+     0.055,
+     0.041
+    ],
+    "ST_LED_0": [
+     0.718,
+     0.051,
+     0.037
+    ],
+    "ST_HALO": [
+     0.783,
+     0.055,
+     0.041
+    ],
+    "ST_CORE": [
+     0.783,
+     0.055,
+     0.041
+    ]
+   },
+   "colours_b": {
+    "ST_OLED_0": [
+     0.752,
+     0.053,
+     0.038
+    ],
+    "ST_OLED_12": [
+     0.752,
+     0.053,
+     0.038
+    ],
+    "ST_LED_0": [
+     0.701,
+     0.049,
+     0.035
+    ],
+    "ST_HALO": [
+     0.752,
+     0.053,
+     0.038
+    ],
+    "ST_CORE": [
+     0.752,
+     0.053,
+     0.038
+    ]
+   },
+   "animated": true,
+   "light_intensity": 0.277,
+   "light_colour": [
+    1.0,
+    0.07,
+    0.05
+   ]
+  },
+  "offline": {
+   "customData": "",
+   "colours_a": {
+    "ST_OLED_0": [
+     0.023,
+     0.046,
+     0.126
+    ],
+    "ST_OLED_12": [
+     0.023,
+     0.046,
+     0.126
+    ],
+    "ST_LED_0": [
+     0.016,
+     0.025,
+     0.07
+    ],
+    "ST_HALO": [
+     0.028,
+     0.058,
+     0.161
+    ],
+    "ST_CORE": [
+     0.023,
+     0.046,
+     0.126
+    ]
+   },
+   "colours_b": {
+    "ST_OLED_0": [
+     0.015,
+     0.044,
+     0.121
+    ],
+    "ST_OLED_12": [
+     0.015,
+     0.044,
+     0.121
+    ],
+    "ST_LED_0": [
+     0.008,
+     0.024,
+     0.067
+    ],
+    "ST_HALO": [
+     0.019,
+     0.056,
+     0.156
+    ],
+    "ST_CORE": [
+     0.015,
+     0.044,
+     0.121
+    ]
+   },
+   "animated": false,
+   "light_intensity": 0.079,
+   "light_colour": [
+    0.12,
+    0.36,
+    1.0
+   ]
+  }
+ },
+ "extra_views": {
+  "top": {
+   "file": "charging_top.png",
+   "pose_verified": true
+  },
+  "side": {
+   "file": "charging_side.png",
+   "pose_verified": true
+  },
+  "normal": {
+   "file": "charging_normal.png",
+   "pose_verified": true
+  }
+ },
+ "pan_views": {
+  "pan_top": {
+   "file": "pan_top.png",
+   "pose_verified": true
+  },
+  "pan_front": {
+   "file": "pan_front.png",
+   "pose_verified": true
+  },
+  "pan_side": {
+   "file": "pan_side.png",
+   "pose_verified": true
+  },
+  "pan_low": {
+   "file": "pan_low.png",
+   "pose_verified": true
+  }
+ },
+ "sim_speed_animating": 1.22,
+ "real_dock": {
+  "state": "charging",
+  "published": "charging|63.1|140||",
+  "status": {
+   "state": "charging",
+   "battery_pct": 63.1,
+   "docked": true,
+   "offset_m": 0.001,
+   "auto_return": true,
+   "idle_s": 3.3,
+   "auto_returns": 0,
+   "station": {
+    "x": 5.45,
+    "y": 3.45,
+    "yaw_deg": 180.0
+   },
+   "error": null
+  }
+ }
+}

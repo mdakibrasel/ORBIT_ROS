@@ -1,0 +1,25 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T028_go_to_table",
+ "stage": "before",
+ "timestamp_utc": "20261204T123230Z",
+ "simulation_time_s": 881.98,
+ "robot_pose": {
+  "x": 6.918,
+  "y": 2.721,
+  "yaw_deg": 66.6,
+  "fallen": false,
+  "room": "bedroom"
+ },
+ "note": null,
+ "table": 1,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "closeup_fallback",
+ "subject": "table 1",
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

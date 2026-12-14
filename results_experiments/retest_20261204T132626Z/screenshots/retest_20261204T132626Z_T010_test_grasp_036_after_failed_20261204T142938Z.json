@@ -1,0 +1,36 @@
+{
+ "experiment_id": "retest_20261204T132626Z",
+ "task_id": "T010_test_grasp",
+ "stage": "after_failed",
+ "timestamp_utc": "20261204T142938Z",
+ "simulation_time_s": 5475.36,
+ "robot_pose": {
+  "x": 4.799,
+  "y": 3.102,
+  "yaw_deg": 179.8,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "the prop moved away during finger closure",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.325,
+  2.077,
+  1.4
+ ],
+ "look_at": [
+  4.803,
+  3.104,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 214.8,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

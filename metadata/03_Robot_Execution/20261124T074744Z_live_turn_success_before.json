@@ -1,0 +1,27 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T074744Z_live_turn_success_before.png",
+  "timestamp": "20261124T074744Z",
+  "scenario": "live_turn_success",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "turn",
+  "execution_status": "BEFORE",
+  "robot_pose": {
+    "x": 4.8,
+    "y": 3.1,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 0.2,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": null,
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

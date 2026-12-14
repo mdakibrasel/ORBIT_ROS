@@ -1,0 +1,42 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\01_Webots_Environment\\20261124T222301026300Z_camera_full_audit_target.png",
+  "timestamp": "20261124T222301026300Z",
+  "scenario": "camera_full_audit",
+  "instruction": "camera angle audit",
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "camera",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 4.8,
+    "y": 3.1,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 4078.42,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "ok",
+    "mode": "target",
+    "zoom": null,
+    "simulator": "webots",
+    "available": true,
+    "builtin_follow": null,
+    "mode_result": {
+      "mode": "target",
+      "ok": true,
+      "target": [
+        3.9,
+        5.8
+      ]
+    }
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

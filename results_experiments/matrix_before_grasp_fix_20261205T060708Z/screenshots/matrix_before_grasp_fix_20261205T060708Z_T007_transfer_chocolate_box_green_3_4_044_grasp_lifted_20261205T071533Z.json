@@ -1,0 +1,39 @@
+{
+ "experiment_id": "matrix_before_grasp_fix_20261205T060708Z",
+ "task_id": "T007_transfer_chocolate_box_green_3_4",
+ "stage": "grasp_lifted",
+ "timestamp_utc": "20261205T071533Z",
+ "simulation_time_s": 3340.36,
+ "robot_pose": {
+  "x": 3.636,
+  "y": 4.881,
+  "yaw_deg": 273.9,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "chocolate box gripped from both sides, locked to the hand and lifted",
+ "table": 3,
+ "focus": [
+  3.54,
+  4.64
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "table 3",
+ "camera": [
+  5.043,
+  4.75,
+  1.3
+ ],
+ "look_at": [
+  3.588,
+  4.761,
+  0.42
+ ],
+ "distance_m": 1.46,
+ "bearing_deg": 335,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

@@ -1,0 +1,238 @@
+{
+ "tag": "before",
+ "started_utc": "20261204T170458Z",
+ "config": {
+  "sky_light": [
+   0.85
+  ],
+  "ceiling_lights": [
+   7.0,
+   7.0,
+   6.5,
+   6.0
+  ],
+  "fill_lights": [
+   1.4,
+   1.4,
+   1.4,
+   1.4,
+   1.1,
+   1.1,
+   1.0,
+   1.0
+  ],
+  "floor_lamp": [
+   1.3
+  ],
+  "fill_light_locations": [
+   [
+    1.2,
+    2.3,
+    2.15
+   ],
+   [
+    4.8,
+    2.3,
+    2.15
+   ],
+   [
+    1.2,
+    6.25,
+    2.15
+   ],
+   [
+    4.8,
+    6.25,
+    2.15
+   ],
+   [
+    7.0,
+    1.3,
+    2.15
+   ],
+   [
+    9.0,
+    3.3,
+    2.15
+   ],
+   [
+    7.0,
+    5.5,
+    2.15
+   ],
+   [
+    9.0,
+    7.1,
+    2.15
+   ]
+  ],
+  "floor_lamp_xy": [
+   [
+    1.45,
+    0.4
+   ]
+  ]
+ },
+ "walls": {
+  "living_room/east": {
+   "wall_pixels": 46047,
+   "median": 184,
+   "p99": 202,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.82
+  },
+  "living_room/north": {
+   "wall_pixels": 99667,
+   "median": 177,
+   "p99": 192,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.76
+  },
+  "living_room/west": {
+   "wall_pixels": 24925,
+   "median": 198,
+   "p99": 216,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.553
+  },
+  "living_room/south": {
+   "wall_pixels": 61202,
+   "median": 220,
+   "p99": 241,
+   "saturated_share": 0.0015,
+   "hot_share": 0.0,
+   "evenness": 0.906
+  },
+  "kitchen/east": {
+   "wall_pixels": 29631,
+   "median": 185,
+   "p99": 205,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.832
+  },
+  "kitchen/north": {
+   "wall_pixels": 59060,
+   "median": 205,
+   "p99": 215,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.879
+  },
+  "kitchen/west": {
+   "wall_pixels": 37453,
+   "median": 204,
+   "p99": 216,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.874
+  },
+  "kitchen/south": {
+   "wall_pixels": 106046,
+   "median": 212,
+   "p99": 220,
+   "saturated_share": 0.0033,
+   "hot_share": 0.0,
+   "evenness": 0.909
+  },
+  "bedroom/east": {
+   "wall_pixels": 44354,
+   "median": 205,
+   "p99": 231,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.401
+  },
+  "bedroom/north": {
+   "wall_pixels": 80348,
+   "median": 184,
+   "p99": 198,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.858
+  },
+  "bedroom/west": {
+   "wall_pixels": 77458,
+   "median": 188,
+   "p99": 205,
+   "saturated_share": 0.0028,
+   "hot_share": 0.0,
+   "evenness": 0.865
+  },
+  "bedroom/south": {
+   "wall_pixels": 49978,
+   "median": 220,
+   "p99": 225,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.906
+  },
+  "bathroom/east": {
+   "wall_pixels": 69209,
+   "median": 203,
+   "p99": 216,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.892
+  },
+  "bathroom/north": {
+   "wall_pixels": 112096,
+   "median": 204,
+   "p99": 216,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.865
+  },
+  "bathroom/west": {
+   "wall_pixels": 68442,
+   "median": 186,
+   "p99": 209,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.84
+  },
+  "bathroom/south": {
+   "wall_pixels": 127264,
+   "median": 209,
+   "p99": 222,
+   "saturated_share": 0.0,
+   "hot_share": 0.0,
+   "evenness": 0.887
+  }
+ },
+ "mean": {
+  "saturated_share": 0.0005,
+  "hot_share": 0.0,
+  "evenness": 0.8154,
+  "median": 199.0
+ },
+ "attribution": {
+  "without_sky_light": {
+   "saturated_share": 0.0004,
+   "hot_share": 0.0,
+   "evenness": 0.8065,
+   "median": 196.1875
+  },
+  "without_ceiling_lights": {
+   "saturated_share": 0.0004,
+   "hot_share": 0.0,
+   "evenness": 0.8219,
+   "median": 183.1875
+  },
+  "without_fill_lights": {
+   "saturated_share": 0.0003,
+   "hot_share": 0.0018,
+   "evenness": 0.7439,
+   "median": 161.375
+  },
+  "without_floor_lamp": {
+   "saturated_share": 0.0004,
+   "hot_share": 0.0,
+   "evenness": 0.8094,
+   "median": 199.3125
+  }
+ }
+}

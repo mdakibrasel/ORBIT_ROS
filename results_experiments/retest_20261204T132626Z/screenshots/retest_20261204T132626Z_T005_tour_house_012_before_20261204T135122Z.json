@@ -1,0 +1,36 @@
+{
+ "experiment_id": "retest_20261204T132626Z",
+ "task_id": "T005_tour_house",
+ "stage": "before",
+ "timestamp_utc": "20261204T135122Z",
+ "simulation_time_s": 3672.56,
+ "robot_pose": {
+  "x": 5.046,
+  "y": 2.97,
+  "yaw_deg": 155.6,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": null,
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.277,
+  2.639,
+  1.4
+ ],
+ "look_at": [
+  5.046,
+  2.97,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 190.6,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

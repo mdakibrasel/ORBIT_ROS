@@ -1,0 +1,366 @@
+{
+ "library_sit_up": {
+  "start": {
+   "torso_up_z": -0.02,
+   "torso_fwd_z": 1.0,
+   "origin_z": 0.056
+  },
+  "extremes": {
+   "max_up_z": -0.007,
+   "max_side_abs": 0.0,
+   "min_fwd_z": 0.945,
+   "max_height": 0.081
+  },
+  "keyframes": [
+   {
+    "keyframe": 1,
+    "t_s": 1.2,
+    "worst_tracking_rad": [
+     [
+      "LShoulderRoll",
+      0.011
+     ],
+     [
+      "RShoulderRoll",
+      -0.011
+     ],
+     [
+      "HeadPitch",
+      -0.007
+     ],
+     [
+      "LElbowRoll",
+      0.006
+     ],
+     [
+      "LShoulderPitch",
+      -0.006
+     ]
+    ],
+    "torso_up_z": -0.06,
+    "torso_side_z": 0.0,
+    "torso_fwd_z": 1.0,
+    "origin_z": 0.059
+   },
+   {
+    "keyframe": 2,
+    "t_s": 2.6,
+    "worst_tracking_rad": [
+     [
+      "LShoulderRoll",
+      -0.148
+     ],
+     [
+      "RShoulderRoll",
+      0.148
+     ],
+     [
+      "LHipPitch",
+      0.011
+     ],
+     [
+      "RHipPitch",
+      0.011
+     ],
+     [
+      "LElbowRoll",
+      -0.005
+     ]
+    ],
+    "torso_up_z": -0.33,
+    "torso_side_z": -0.0,
+    "torso_fwd_z": 0.95,
+    "origin_z": 0.081
+   },
+   {
+    "keyframe": 3,
+    "t_s": 4.2,
+    "worst_tracking_rad": [
+     [
+      "LKneePitch",
+      -0.012
+     ],
+     [
+      "RKneePitch",
+      -0.012
+     ],
+     [
+      "LShoulderPitch",
+      0.01
+     ],
+     [
+      "RShoulderPitch",
+      0.01
+     ],
+     [
+      "LAnklePitch",
+      0.008
+     ]
+    ],
+    "torso_up_z": -0.03,
+    "torso_side_z": 0.0,
+    "torso_fwd_z": 1.0,
+    "origin_z": 0.055
+   }
+  ],
+  "torque_saturated_steps": {
+   "LShoulderRoll": "110/260",
+   "RShoulderRoll": "110/260",
+   "LShoulderPitch": "4/260",
+   "RShoulderPitch": "4/260"
+  },
+  "final_posture": "lying_back",
+  "max_torque_Nm": {
+   "LShoulderPitch": 4.0,
+   "LShoulderRoll": 5.0,
+   "RShoulderPitch": 4.0,
+   "RShoulderRoll": 5.0
+  }
+ },
+ "roll_strongest": {
+  "start": {
+   "torso_up_z": -0.02,
+   "torso_fwd_z": 1.0,
+   "origin_z": 0.056
+  },
+  "extremes": {
+   "max_up_z": 0.041,
+   "max_side_abs": 0.487,
+   "min_fwd_z": 0.872,
+   "max_height": 0.07
+  },
+  "keyframes": [
+   {
+    "keyframe": 1,
+    "t_s": 1.0,
+    "worst_tracking_rad": [
+     [
+      "RShoulderPitch",
+      0.067
+     ],
+     [
+      "LKneePitch",
+      -0.044
+     ],
+     [
+      "LShoulderPitch",
+      0.035
+     ],
+     [
+      "LHipPitch",
+      0.028
+     ],
+     [
+      "RElbowYaw",
+      0.026
+     ]
+    ],
+    "torso_up_z": -0.03,
+    "torso_side_z": -0.0,
+    "torso_fwd_z": 1.0,
+    "origin_z": 0.055
+   },
+   {
+    "keyframe": 2,
+    "t_s": 1.6,
+    "worst_tracking_rad": [
+     [
+      "HeadYaw",
+      0.106
+     ],
+     [
+      "LElbowRoll",
+      0.066
+     ],
+     [
+      "LShoulderRoll",
+      0.059
+     ],
+     [
+      "LHipPitch",
+      -0.053
+     ],
+     [
+      "LShoulderPitch",
+      -0.041
+     ]
+    ],
+    "torso_up_z": 0.03,
+    "torso_side_z": 0.17,
+    "torso_fwd_z": 0.98,
+    "origin_z": 0.063
+   },
+   {
+    "keyframe": 3,
+    "t_s": 2.2,
+    "worst_tracking_rad": [
+     [
+      "HeadPitch",
+      -0.0
+     ],
+     [
+      "HeadYaw",
+      0.0
+     ],
+     [
+      "LAnklePitch",
+      0.0
+     ],
+     [
+      "LAnkleRoll",
+      -0.0
+     ],
+     [
+      "LElbowRoll",
+      0.0
+     ]
+    ],
+    "torso_up_z": 0.01,
+    "torso_side_z": 0.41,
+    "torso_fwd_z": 0.91,
+    "origin_z": 0.065
+   },
+   {
+    "keyframe": 4,
+    "t_s": 3.4,
+    "worst_tracking_rad": [
+     [
+      "RShoulderPitch",
+      -0.042
+     ],
+     [
+      "LKneePitch",
+      0.025
+     ],
+     [
+      "HeadYaw",
+      -0.022
+     ],
+     [
+      "LElbowYaw",
+      -0.021
+     ],
+     [
+      "LElbowRoll",
+      -0.016
+     ]
+    ],
+    "torso_up_z": -0.02,
+    "torso_side_z": 0.0,
+    "torso_fwd_z": 1.0,
+    "origin_z": 0.056
+   }
+  ],
+  "torque_saturated_steps": {},
+  "final_posture": "lying_back",
+  "max_torque_Nm": {}
+ },
+ "situp_momentum": {
+  "start": {
+   "torso_up_z": -0.02,
+   "torso_fwd_z": 1.0,
+   "origin_z": 0.056
+  },
+  "extremes": {
+   "max_up_z": -0.007,
+   "max_side_abs": 0.0,
+   "min_fwd_z": 0.998,
+   "max_height": 0.057
+  },
+  "keyframes": [
+   {
+    "keyframe": 1,
+    "t_s": 1.0,
+    "worst_tracking_rad": [
+     [
+      "LShoulderPitch",
+      0.065
+     ],
+     [
+      "RShoulderPitch",
+      0.065
+     ],
+     [
+      "LHipPitch",
+      0.032
+     ],
+     [
+      "RHipPitch",
+      0.032
+     ],
+     [
+      "HeadPitch",
+      -0.011
+     ]
+    ],
+    "torso_up_z": -0.04,
+    "torso_side_z": 0.0,
+    "torso_fwd_z": 1.0,
+    "origin_z": 0.055
+   },
+   {
+    "keyframe": 2,
+    "t_s": 1.5,
+    "worst_tracking_rad": [
+     [
+      "LShoulderPitch",
+      -0.224
+     ],
+     [
+      "RShoulderPitch",
+      -0.224
+     ],
+     [
+      "LKneePitch",
+      -0.168
+     ],
+     [
+      "RKneePitch",
+      -0.168
+     ],
+     [
+      "LAnklePitch",
+      -0.028
+     ]
+    ],
+    "torso_up_z": -0.02,
+    "torso_side_z": 0.0,
+    "torso_fwd_z": 1.0,
+    "origin_z": 0.056
+   },
+   {
+    "keyframe": 3,
+    "t_s": 2.7,
+    "worst_tracking_rad": [
+     [
+      "LAnklePitch",
+      0.019
+     ],
+     [
+      "RAnklePitch",
+      0.019
+     ],
+     [
+      "LShoulderPitch",
+      0.008
+     ],
+     [
+      "RShoulderPitch",
+      0.008
+     ],
+     [
+      "LHipPitch",
+      -0.006
+     ]
+    ],
+    "torso_up_z": -0.03,
+    "torso_side_z": 0.0,
+    "torso_fwd_z": 1.0,
+    "origin_z": 0.055
+   }
+  ],
+  "torque_saturated_steps": {},
+  "final_posture": "lying_back",
+  "max_torque_Nm": {}
+ }
+}

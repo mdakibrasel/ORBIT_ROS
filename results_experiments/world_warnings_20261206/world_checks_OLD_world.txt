@@ -1,0 +1,21 @@
+﻿start 2026-12-06 05:08:41Z
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+python.exe : The Webots simulation world is not yet ready, pending until loading is done...
+At C:\Users\mdaki\AppData\Local\Temp\claude\445c36934425d17f\54b9b8c9-7292-4a7e-a362-0c111cad854b\scratchpad\world_chec
+k_old.ps1:8 char:1
++ & $py -u tools\live\world_regression_live.py 2>&1 | Out-File $log -Ap ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (The Webots simu...ding is done...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+06:09:06 PASS every DEF node of the world file is loaded {"defs": 150, "missing": []}
+06:09:06 FAIL fill lights loaded with quadratic attenuation and their intensity {"fills": [[0.0, 0.6, 0.0, 1.4], [0.0, 0.6, 0.0, 1.4], [0.0, 0.6, 0.0, 1.4], [0.0, 0.6, 0.0, 1.4], [0.0, 0.6, 0.0, 2.2], [0.0, 0.6, 0.0, 2.0]]}
+06:09:06 PASS frying pan present {"names": ["frying_pan_17"]}
+06:09:11 load_scene None
+06:11:17 PASS go_to_room kitchen {"status": "ok", "pose": [4.119, 5.612, 159.161]}
+06:25:17 PASS transfer red box table 1 -> 3 {"status": "ok", "detail": "transferred the red chocolate box from table 1 to table 3"}
+06:34:54 PASS return red box {"status": "ok", "detail": "returned the red box of table 1 to its original position on table 1"}
+06:37:44 PASS back to the living room, upright {"pose": [5.198, 3.458, 24.306]}
+06:37:44 RESULT: 6/7 checks passed | C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_experiments\world_regression_20261206T050844Z
+world_regression exit 0
+OLD WORLD CHECK DONE 2026-12-06 05:37:45Z

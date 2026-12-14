@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T014_clean_corners_kitchen",
+ "stage": "after_failed",
+ "timestamp_utc": "20261204T122501Z",
+ "simulation_time_s": 596.66,
+ "robot_pose": {
+  "x": 1.697,
+  "y": 1.916,
+  "yaw_deg": 194.9,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "cleaned 0 corner(s); blocked by furniture or no safe path: kitchen@(0,4.5), kitchen@(6,4.5), kitchen@(6,8), kitchen@(0,8)",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  0.538,
+  0.539,
+  1.4
+ ],
+ "look_at": [
+  1.697,
+  1.916,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 229.9,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

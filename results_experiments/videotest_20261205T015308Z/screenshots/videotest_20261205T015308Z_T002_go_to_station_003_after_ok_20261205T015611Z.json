@@ -1,0 +1,36 @@
+{
+ "experiment_id": "videotest_20261205T015308Z",
+ "task_id": "T002_go_to_station",
+ "stage": "after_ok",
+ "timestamp_utc": "20261205T015611Z",
+ "simulation_time_s": 6576.0,
+ "robot_pose": {
+  "x": 5.439,
+  "y": 3.439,
+  "yaw_deg": 172.0,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "parked at the home station, 2 cm from the ring centre, facing into the room",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 2770053
+ },
+ "framing": "robot",
+ "camera": [
+  3.835,
+  2.622,
+  1.4
+ ],
+ "look_at": [
+  5.439,
+  3.439,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 207.0,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

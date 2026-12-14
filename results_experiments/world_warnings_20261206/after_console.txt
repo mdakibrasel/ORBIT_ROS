@@ -1,0 +1,2 @@
+# Webots console while loading webots\worlds\orbit_house.wbt (C:\Program Files\Webots\msys64\ucrt64\bin\webots.exe, port 1240, read after 45 s)
+

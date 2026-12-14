@@ -1,0 +1,42 @@
+{
+  "name": "live_webots_kitchen_navigation",
+  "scenario": {
+    "sim": "webots",
+    "start_room": "living_room",
+    "instruction": "Go to the kitchen.",
+    "actions": [
+      {
+        "tool": "go_to_room",
+        "args": {
+          "room": "kitchen"
+        }
+      }
+    ]
+  },
+  "planner": {
+    "mode": "scripted_guarded",
+    "provider": null,
+    "allow_repair": false
+  },
+  "memory": {
+    "enabled": false,
+    "retrieval": false,
+    "write": false
+  },
+  "limits": {
+    "max_tool_calls": 20,
+    "max_repairs": 0,
+    "timeout_s": 600
+  },
+  "evaluation": {
+    "metrics": [
+      "success",
+      "execution_time_s",
+      "replans",
+      "true_collisions",
+      "final_room",
+      "final_pose"
+    ]
+  },
+  "seed": 21
+}

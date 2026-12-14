@@ -1,0 +1,83 @@
+{
+ "lighting": "previous",
+ "started_utc": "20261204T162436Z",
+ "config": {
+  "sky_light_casts_shadows": 1,
+  "ambient_occlusion_radius": 1.0,
+  "fill_lights": [
+   [
+    1.2,
+    2.3,
+    1.4
+   ],
+   [
+    4.8,
+    2.3,
+    1.4
+   ],
+   [
+    1.2,
+    6.25,
+    1.4
+   ],
+   [
+    4.8,
+    6.25,
+    1.4
+   ],
+   [
+    7.0,
+    1.0,
+    1.0
+   ],
+   [
+    8.0,
+    7.3,
+    0.8
+   ],
+   [
+    7.0,
+    5.5,
+    0.0
+   ],
+   [
+    9.0,
+    7.1,
+    0.0
+   ]
+  ]
+ },
+ "rooms": {
+  "living_room": {
+   "floor_pixels": 51114,
+   "median": 146,
+   "uniformity": 0.788,
+   "dark_share": 0.0065,
+   "cv": 0.153
+  },
+  "kitchen": {
+   "floor_pixels": 53284,
+   "median": 171,
+   "uniformity": 0.86,
+   "dark_share": 0.0003,
+   "cv": 0.105
+  },
+  "bedroom": {
+   "floor_pixels": 36075,
+   "median": 86,
+   "uniformity": 0.907,
+   "dark_share": 0.0018,
+   "cv": 0.263
+  },
+  "bathroom": {
+   "floor_pixels": 48140,
+   "median": 143,
+   "uniformity": 0.853,
+   "dark_share": 0.0011,
+   "cv": 0.138
+  }
+ },
+ "mean_uniformity": 0.852,
+ "mean_dark_share": 0.0024,
+ "mean_cv": 0.165
+}

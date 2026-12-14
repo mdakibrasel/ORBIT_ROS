@@ -1,0 +1,108 @@
+{
+ "checks": [
+  {
+   "check": "every DEF node of the world file is loaded",
+   "passed": true,
+   "defs": 150,
+   "missing": []
+  },
+  {
+   "check": "fill lights loaded with quadratic attenuation and their intensity",
+   "passed": true,
+   "fills": [
+    [
+     0.0,
+     0.0,
+     0.185,
+     1.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.185,
+     1.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.199,
+     1.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.199,
+     1.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.221,
+     2.2
+    ],
+    [
+     0.0,
+     0.0,
+     0.242,
+     2.0
+    ]
+   ]
+  },
+  {
+   "check": "frying pan present",
+   "passed": true,
+   "names": [
+    "frying_pan_17"
+   ]
+  },
+  {
+   "check": "go_to_room kitchen",
+   "passed": true,
+   "status": "ok",
+   "pose": [
+    4.119,
+    5.612,
+    159.161
+   ]
+  },
+  {
+   "check": "transfer red box table 1 -> 3",
+   "passed": true,
+   "status": "ok",
+   "detail": "transferred the red chocolate box from table 1 to table 3"
+  },
+  {
+   "check": "return red box",
+   "passed": true,
+   "status": "ok",
+   "detail": "returned the red box of table 1 to its original position on table 1"
+  },
+  {
+   "check": "back to the living room, upright",
+   "passed": true,
+   "pose": [
+    5.198,
+    3.458,
+    24.306
+   ]
+  }
+ ],
+ "passed": 7,
+ "total": 7,
+ "screenshots": {
+  "start": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T053831476700Z_worldreg_start_snapshot.png",
+  "kitchen": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T054036286800Z_worldreg_kitchen_pan_snapshot.png",
+  "transfer": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T055631562400Z_worldreg_transfer_done_snapshot.png",
+  "back": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T061315108400Z_worldreg_back_living_room_snapshot.png"
+ },
+ "log": [
+  "06:38:26 PASS every DEF node of the world file is loaded {\"defs\": 150, \"missing\": []}",
+  "06:38:26 PASS fill lights loaded with quadratic attenuation and their intensity {\"fills\": [[0.0, 0.0, 0.185, 1.4], [0.0, 0.0, 0.185, 1.4], [0.0, 0.0, 0.199, 1.4], [0.0, 0.0, 0.199, 1.4], [0.0, 0.0, 0.221, 2.2], [0.0, 0.0, 0.242, 2.0]]}",
+  "06:38:26 PASS frying pan present {\"names\": [\"frying_pan_17\"]}",
+  "06:38:31 load_scene None",
+  "06:40:36 PASS go_to_room kitchen {\"status\": \"ok\", \"pose\": [4.119, 5.612, 159.161]}",
+  "06:56:31 PASS transfer red box table 1 -> 3 {\"status\": \"ok\", \"detail\": \"transferred the red chocolate box from table 1 to table 3\"}",
+  "07:09:47 PASS return red box {\"status\": \"ok\", \"detail\": \"returned the red box of table 1 to its original position on table 1\"}",
+  "07:13:15 PASS back to the living room, upright {\"pose\": [5.198, 3.458, 24.306]}"
+ ]
+}

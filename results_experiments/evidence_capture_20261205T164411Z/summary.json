@@ -1,0 +1,348 @@
+{
+ "started_utc": "20261205T164411Z",
+ "scenarios": {
+  "unmapped_obstacle_detour": {
+   "start": {
+    "x": 5.451,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+   },
+   "goal": [
+    3.9,
+    5.8
+   ],
+   "initial_route": [
+    [
+     5.451,
+     3.45
+    ],
+    [
+     5.3500000000000005,
+     3.45
+    ],
+    [
+     5.25,
+     3.5500000000000003
+    ],
+    [
+     5.050000000000001,
+     3.75
+    ],
+    [
+     5.050000000000001,
+     3.85
+    ],
+    [
+     5.050000000000001,
+     3.95
+    ],
+    [
+     5.050000000000001,
+     4.05
+    ],
+    [
+     5.050000000000001,
+     4.15
+    ],
+    [
+     5.050000000000001,
+     4.25
+    ],
+    [
+     5.050000000000001,
+     4.3500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.45
+    ],
+    [
+     5.050000000000001,
+     4.55
+    ],
+    [
+     5.050000000000001,
+     4.65
+    ],
+    [
+     5.050000000000001,
+     4.75
+    ],
+    [
+     5.050000000000001,
+     4.8500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.95
+    ],
+    [
+     5.050000000000001,
+     5.050000000000001
+    ],
+    [
+     5.050000000000001,
+     5.15
+    ],
+    [
+     4.95,
+     5.25
+    ],
+    [
+     3.9,
+     5.8
+    ]
+   ],
+   "point_on_route": [
+    4.831905745307561,
+    5.311858895315087
+   ],
+   "along_m": 2.2,
+   "view_before": {
+    "unmapped_obstacle_detour_overhead_before": {
+     "file": "unmapped_obstacle_detour_overhead_before.png",
+     "pose_verified": true
+    }
+   },
+   "result": {
+    "status": "rejected",
+    "message": "no safe path to the kitchen on the house map (walls, furniture, no-go zones); the camera sees an unmapped obstacle at (4.942, 5.167) blocking the way",
+    "data": {
+     "x": 5.081,
+     "y": 4.046,
+     "yaw_deg": 102.0,
+     "fallen": false,
+     "room": "living_room"
+    },
+    "vision": {
+     "frames": 9,
+     "sonar_echoes_dismissed_by_camera": 0,
+     "camera_obstacles": [
+      {
+       "label": "unknown obstacle (camera)",
+       "x": 4.942,
+       "y": 5.167,
+       "sx": 0.3,
+       "sy": 0.3,
+       "distance_m": 1.122
+      }
+     ]
+    },
+    "motions": 11
+   },
+   "final_route": null,
+   "samples": 1076,
+   "view_after": {
+    "unmapped_obstacle_detour_overhead_after": {
+     "file": "unmapped_obstacle_detour_overhead_after.png",
+     "pose_verified": true
+    }
+   },
+   "box_final_xy": [
+    4.832,
+    5.312
+   ],
+   "box_moved_m": 0.0,
+   "min_distance_robot_to_box_centre_m": 1.273,
+   "scan_obstacles_after": {
+    "status": "ok",
+    "message": "obstacle scan (distances from the robot's centre)",
+    "data": {
+     "rays": [
+      {
+       "bearing_deg": -90,
+       "distance_m": 0.9,
+       "what": "wall"
+      },
+      {
+       "bearing_deg": -45,
+       "distance_m": 1.6,
+       "what": "wall"
+      },
+      {
+       "bearing_deg": 0,
+       "distance_m": 1.0,
+       "what": "unknown obstacle (camera)"
+      },
+      {
+       "bearing_deg": 45,
+       "distance_m": 0.75,
+       "what": "wall"
+      },
+      {
+       "bearing_deg": 90,
+       "distance_m": null,
+       "what": null
+      }
+     ],
+     "sonar_ahead_m": 1.1,
+     "nearest": {
+      "bearing_deg": 45,
+      "distance_m": 0.75,
+      "what": "wall"
+     },
+     "unmapped_detections": [
+      {
+       "label": "unknown obstacle (camera)",
+       "x": 4.942,
+       "y": 5.167,
+       "sx": 0.3,
+       "sy": 0.3,
+       "distance_m": 1.122
+      }
+     ],
+     "source": "house map + bumps (rays), live sonar ahead"
+    }
+   },
+   "plot": "unmapped_obstacle_detour_path.png"
+  },
+  "no_go_zone_detour": {
+   "start": {
+    "x": 5.449,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+   },
+   "goal": [
+    3.9,
+    5.8
+   ],
+   "initial_route": [
+    [
+     5.449,
+     3.45
+    ],
+    [
+     5.3500000000000005,
+     3.45
+    ],
+    [
+     5.25,
+     3.5500000000000003
+    ],
+    [
+     5.050000000000001,
+     3.75
+    ],
+    [
+     5.050000000000001,
+     3.85
+    ],
+    [
+     5.050000000000001,
+     3.95
+    ],
+    [
+     5.050000000000001,
+     4.05
+    ],
+    [
+     5.050000000000001,
+     4.15
+    ],
+    [
+     5.050000000000001,
+     4.25
+    ],
+    [
+     5.050000000000001,
+     4.3500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.45
+    ],
+    [
+     5.050000000000001,
+     4.55
+    ],
+    [
+     5.050000000000001,
+     4.65
+    ],
+    [
+     5.050000000000001,
+     4.75
+    ],
+    [
+     5.050000000000001,
+     4.8500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.95
+    ],
+    [
+     5.050000000000001,
+     5.050000000000001
+    ],
+    [
+     5.050000000000001,
+     5.15
+    ],
+    [
+     4.95,
+     5.25
+    ],
+    [
+     3.9,
+     5.8
+    ]
+   ],
+   "point_on_route": [
+    4.830134082237001,
+    5.312786909304428
+   ],
+   "along_m": 2.2,
+   "zone_set": {
+    "no_go_zones": [
+     {
+      "x": 4.83,
+      "y": 5.313,
+      "r": 0.3
+     }
+    ]
+   },
+   "view_before": {
+    "no_go_zone_detour_overhead_before": {
+     "file": "no_go_zone_detour_overhead_before.png",
+     "pose_verified": true
+    }
+   },
+   "result": {
+    "status": "rejected",
+    "message": "no safe path to the kitchen on the house map (walls, furniture, no-go zones)",
+    "data": {
+     "x": 5.449,
+     "y": 3.45,
+     "yaw_deg": 179.9,
+     "fallen": false,
+     "room": "living_room"
+    },
+    "motions": 0
+   },
+   "final_route": null,
+   "samples": 14,
+   "view_after": {
+    "no_go_zone_detour_overhead_after": {
+     "file": "no_go_zone_detour_overhead_after.png",
+     "pose_verified": true
+    }
+   },
+   "min_distance_to_zone_centre_m": 1.963,
+   "zone_radius_m": 0.3,
+   "plot": "no_go_zone_detour_path.png"
+  },
+  "dock_start_side_view": {
+   "views": {
+    "dock_start_side": {
+     "file": "dock_start_side.png",
+     "pose_verified": true
+    }
+   }
+  }
+ }
+}

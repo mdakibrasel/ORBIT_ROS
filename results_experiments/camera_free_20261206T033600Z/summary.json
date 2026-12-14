@@ -1,0 +1,80 @@
+{
+ "port": 1235,
+ "checks": [
+  {
+   "check": "tracking keeps the robot in view, left of the overlays",
+   "passed": true,
+   "samples": 1952,
+   "share_inside": 1.0,
+   "median_centre_x": 560.0,
+   "free_area_centre_x": 560.0,
+   "tracker_user_moves": 0,
+   "outside_by_phase": {
+    "kitchen": 0,
+    "turn": 0,
+    "back": 0
+   },
+   "outside_by_edge": {
+    "right_of_overlay_edge": 0,
+    "left": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "check": "free mode switches tracking off",
+   "passed": true
+  },
+  {
+   "check": "in free mode ORBIT never moves the view (pan writes, a turn and a load_scene in between)",
+   "passed": true,
+   "pan_writes": 97,
+   "max_orbit_change_m": 0.0,
+   "tracking_after_load_scene": false
+  },
+  {
+   "check": "real mouse messages to the Webots window (informational)",
+   "passed": null,
+   "hwnd_found": true,
+   "right_drag_pan": [
+    0.3262,
+    0.0
+   ],
+   "left_drag_rotate": [
+    3.8645,
+    1.4676
+   ],
+   "wheel_zoom_m": 0.7137,
+   "client_size": [
+    876,
+    418
+   ],
+   "webots_reacted": true,
+   "tracking_after": false
+  },
+  {
+   "check": "camera follow takes the view again",
+   "passed": true
+  }
+ ],
+ "passed": 4,
+ "total": 4,
+ "screenshots": {
+  "cam_track_start": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T033632962000Z_cam_track_start_snapshot.png",
+  "cam_track_kitchen": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T033855409200Z_cam_track_kitchen_snapshot.png",
+  "cam_free_after_pan": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T034146234000Z_cam_free_after_pan_snapshot.png",
+  "cam_free_after_mouse": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T034150663000Z_cam_free_after_mouse_snapshot.png",
+  "cam_follow_again": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T034153651600Z_cam_follow_again_snapshot.png"
+ },
+ "log": [
+  "04:36:01 Webots started on port 1235 (default)",
+  "04:36:32 load_scene -> tracking: True",
+  "04:41:26 outside samples by edge: {'right_of_overlay_edge': 0, 'left': 0, 'top': 0, 'bottom': 0} | first: [] | by phase: {'kitchen': 0, 'turn': 0, 'back': 0} | index: []",
+  "04:41:26 PASS tracking keeps the robot in view, left of the overlays {\"samples\": 1952, \"share_inside\": 1.0, \"median_centre_x\": 560.0, \"free_area_centre_x\": 560.0, \"tracker_user_moves\": 0, \"outside_by_phase\": {\"kitchen\": 0, \"turn\": 0, \"back\": 0}, \"outside_by_edge\": {\"right_of_overlay_edge\": 0, \"left\": 0, \"top\": 0, \"bottom\": 0}}",
+  "04:41:26 camera free -> ok free",
+  "04:41:26 PASS free mode switches tracking off {}",
+  "04:41:46 PASS in free mode ORBIT never moves the view (pan writes, a turn and a load_scene in between) {\"pan_writes\": 97, \"max_orbit_change_m\": 0.0, \"tracking_after_load_scene\": false}",
+  "04:41:49 posted mouse input -> {'hwnd_found': True, 'right_drag_pan': (0.3262, 0.0), 'left_drag_rotate': (3.8645, 1.4676), 'wheel_zoom_m': 0.7137, 'client_size': [876, 418]}",
+  "04:41:53 PASS camera follow takes the view again {}"
+ ]
+}

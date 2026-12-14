@@ -1,0 +1,49 @@
+{
+ "figure": "results/graphs/performance/mcp_sweep_history.png",
+ "sources": [
+  "results_live/allcmds_20261126T032059Z/results.json",
+  "results_live/allcmds_20261126T032120Z/results.json",
+  "results_live/allcmds_20261203T120202Z/results.json",
+  "results_live/allcmds_20261204T121208Z/results.json",
+  "results_live/allcmds_20261204T222125Z/results.json"
+ ],
+ "note": "A command counts as successful when at least one of its valid-argument calls returned ok in the live run.",
+ "data": {
+  "runs": [
+   [
+    "20261126T032059Z",
+    83,
+    1
+   ],
+   [
+    "20261126T032120Z",
+    83,
+    82
+   ],
+   [
+    "20261203T120202Z",
+    94,
+    85
+   ],
+   [
+    "20261204T121208Z",
+    101,
+    86
+   ],
+   [
+    "20261204T222125Z",
+    103,
+    96
+   ]
+  ],
+  "latest_failed": [
+   "lie_down",
+   "return_chocolate_box",
+   "sit_down",
+   "smooth_motion",
+   "tai_chi",
+   "test_grasp",
+   "transfer_chocolate_box"
+  ]
+ }
+}

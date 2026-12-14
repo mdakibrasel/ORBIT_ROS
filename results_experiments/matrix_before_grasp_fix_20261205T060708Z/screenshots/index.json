@@ -1,0 +1,338 @@
+[
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T001_transfer_chocolate_box_red_1_3_000_before_20261205T060731Z.png",
+  "task_id": "T001_transfer_chocolate_box_red_1_3",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T001_transfer_chocolate_box_red_1_3_001_at_source_table_20261205T061040Z.png",
+  "task_id": "T001_transfer_chocolate_box_red_1_3",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T001_transfer_chocolate_box_red_1_3_002_grasp_lifted_20261205T061150Z.png",
+  "task_id": "T001_transfer_chocolate_box_red_1_3",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T001_transfer_chocolate_box_red_1_3_003_entered_room_20261205T061511Z.png",
+  "task_id": "T001_transfer_chocolate_box_red_1_3",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T001_transfer_chocolate_box_red_1_3_004_at_destination_table_20261205T061657Z.png",
+  "task_id": "T001_transfer_chocolate_box_red_1_3",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T001_transfer_chocolate_box_red_1_3_005_after_ok_20261205T061830Z.png",
+  "task_id": "T001_transfer_chocolate_box_red_1_3",
+  "stage": "after_ok",
+  "note": "transferred the red chocolate box from table 1 to table 3"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T002_return_chocolate_box_red_006_before_20261205T061835Z.png",
+  "task_id": "T002_return_chocolate_box_red",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T002_return_chocolate_box_red_007_at_source_table_20261205T062002Z.png",
+  "task_id": "T002_return_chocolate_box_red",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T002_return_chocolate_box_red_008_grasp_lifted_20261205T062051Z.png",
+  "task_id": "T002_return_chocolate_box_red",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T002_return_chocolate_box_red_009_entered_room_20261205T062223Z.png",
+  "task_id": "T002_return_chocolate_box_red",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T002_return_chocolate_box_red_010_at_destination_table_20261205T062517Z.png",
+  "task_id": "T002_return_chocolate_box_red",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T002_return_chocolate_box_red_011_after_ok_20261205T062700Z.png",
+  "task_id": "T002_return_chocolate_box_red",
+  "stage": "after_ok",
+  "note": "returned the red box of table 1 to its original position on table 1"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_012_before_20261205T062705Z.png",
+  "task_id": "T003_transfer_chocolate_box_blue_1_2",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_013_at_source_table_20261205T062810Z.png",
+  "task_id": "T003_transfer_chocolate_box_blue_1_2",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_014_grasp_lifted_20261205T062905Z.png",
+  "task_id": "T003_transfer_chocolate_box_blue_1_2",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_015_entered_room_20261205T063202Z.png",
+  "task_id": "T003_transfer_chocolate_box_blue_1_2",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_016_entered_room_20261205T063331Z.png",
+  "task_id": "T003_transfer_chocolate_box_blue_1_2",
+  "stage": "entered_room",
+  "note": "room bathroom"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_017_at_destination_table_20261205T063533Z.png",
+  "task_id": "T003_transfer_chocolate_box_blue_1_2",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_018_after_ok_20261205T063715Z.png",
+  "task_id": "T003_transfer_chocolate_box_blue_1_2",
+  "stage": "after_ok",
+  "note": "transferred the blue chocolate box from table 1 to table 2"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T004_return_chocolate_box_blue_019_before_20261205T063720Z.png",
+  "task_id": "T004_return_chocolate_box_blue",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T004_return_chocolate_box_blue_020_at_source_table_20261205T063829Z.png",
+  "task_id": "T004_return_chocolate_box_blue",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T004_return_chocolate_box_blue_021_grasp_lifted_20261205T063919Z.png",
+  "task_id": "T004_return_chocolate_box_blue",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T004_return_chocolate_box_blue_022_entered_room_20261205T064129Z.png",
+  "task_id": "T004_return_chocolate_box_blue",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T004_return_chocolate_box_blue_023_entered_room_20261205T064251Z.png",
+  "task_id": "T004_return_chocolate_box_blue",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T004_return_chocolate_box_blue_024_at_destination_table_20261205T064546Z.png",
+  "task_id": "T004_return_chocolate_box_blue",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T004_return_chocolate_box_blue_025_after_ok_20261205T064724Z.png",
+  "task_id": "T004_return_chocolate_box_blue",
+  "stage": "after_ok",
+  "note": "returned the blue box of table 1 to its original position on table 1"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_026_before_20261205T064729Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_027_entered_room_20261205T064956Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_028_entered_room_20261205T065105Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "entered_room",
+  "note": "room bathroom"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_029_at_source_table_20261205T065326Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_030_grasp_lifted_20261205T065417Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_031_entered_room_20261205T065622Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_032_entered_room_20261205T065747Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_033_after_ok_20261205T070149Z.png",
+  "task_id": "T005_transfer_chocolate_box_orange_2_1",
+  "stage": "after_ok",
+  "note": "transferred the orange chocolate box from table 2 to table 1"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T006_return_chocolate_box_orange_034_before_20261205T070155Z.png",
+  "task_id": "T006_return_chocolate_box_orange",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T006_return_chocolate_box_orange_035_at_source_table_20261205T070319Z.png",
+  "task_id": "T006_return_chocolate_box_orange",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T006_return_chocolate_box_orange_036_grasp_lifted_20261205T070411Z.png",
+  "task_id": "T006_return_chocolate_box_orange",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T006_return_chocolate_box_orange_037_entered_room_20261205T070654Z.png",
+  "task_id": "T006_return_chocolate_box_orange",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T006_return_chocolate_box_orange_038_entered_room_20261205T070807Z.png",
+  "task_id": "T006_return_chocolate_box_orange",
+  "stage": "entered_room",
+  "note": "room bathroom"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T006_return_chocolate_box_orange_039_at_destination_table_20261205T070945Z.png",
+  "task_id": "T006_return_chocolate_box_orange",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T006_return_chocolate_box_orange_040_after_ok_20261205T071123Z.png",
+  "task_id": "T006_return_chocolate_box_orange",
+  "stage": "after_ok",
+  "note": "returned the orange box of table 2 to its original position on table 2"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_041_before_20261205T071128Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_042_entered_room_20261205T071258Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_043_at_source_table_20261205T071445Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_044_grasp_lifted_20261205T071533Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_045_entered_room_20261205T071715Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_046_entered_room_20261205T071850Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "entered_room",
+  "note": "room bedroom"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_047_at_destination_table_20261205T072114Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_048_after_ok_20261205T072247Z.png",
+  "task_id": "T007_transfer_chocolate_box_green_3_4",
+  "stage": "after_ok",
+  "note": "transferred the green chocolate box from table 3 to table 4"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T008_return_chocolate_box_green_049_before_20261205T072252Z.png",
+  "task_id": "T008_return_chocolate_box_green",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T008_return_chocolate_box_green_050_at_source_table_20261205T072355Z.png",
+  "task_id": "T008_return_chocolate_box_green",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T008_return_chocolate_box_green_051_grasp_lifted_20261205T072445Z.png",
+  "task_id": "T008_return_chocolate_box_green",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T008_return_chocolate_box_green_052_entered_room_20261205T072628Z.png",
+  "task_id": "T008_return_chocolate_box_green",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T008_return_chocolate_box_green_053_entered_room_20261205T072756Z.png",
+  "task_id": "T008_return_chocolate_box_green",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T008_return_chocolate_box_green_054_at_destination_table_20261205T072933Z.png",
+  "task_id": "T008_return_chocolate_box_green",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "matrix_before_grasp_fix_20261205T060708Z_T008_return_chocolate_box_green_055_after_ok_20261205T073111Z.png",
+  "task_id": "T008_return_chocolate_box_green",
+  "stage": "after_ok",
+  "note": "returned the green box of table 3 to its original position on table 3"
+ }
+]

@@ -1,0 +1,228 @@
+{
+ "arms_after_load_scene": {
+  "LShoulderPitch": 1.45,
+  "RShoulderPitch": 1.45,
+  "LElbowRoll": -0.45,
+  "RElbowRoll": 0.45
+ },
+ "first_return_wall_s": 77.7,
+ "docked_1": {
+  "state": "charging",
+  "battery_pct": 74.9,
+  "docked": true,
+  "offset_m": 0.033,
+  "auto_return": true,
+  "idle_s": 0.6,
+  "auto_returns": 1,
+  "station": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0
+  },
+  "error": null
+ },
+ "arms_docked": {
+  "LShoulderPitch": 1.45,
+  "RShoulderPitch": 1.45,
+  "LElbowRoll": -1.396,
+  "RElbowRoll": 1.396
+ },
+ "charging_led_samples": [
+  {
+   "ChestBoard/Led": 43020,
+   "Face/Led/Left": 2262177,
+   "LFoot/Led": 7331072,
+   "Ears/Led/Left": 162
+  },
+  {
+   "ChestBoard/Led": 27397,
+   "Face/Led/Left": 352891,
+   "LFoot/Led": 8256000,
+   "Ears/Led/Left": 92
+  },
+  {
+   "ChestBoard/Led": 18177,
+   "Face/Led/Left": 85346,
+   "LFoot/Led": 8322560,
+   "Ears/Led/Left": 52
+  },
+  {
+   "ChestBoard/Led": 29189,
+   "Face/Led/Left": 26497,
+   "LFoot/Led": 8322816,
+   "Ears/Led/Left": 99
+  },
+  {
+   "ChestBoard/Led": 49165,
+   "Face/Led/Left": 38841,
+   "LFoot/Led": 8257280,
+   "Ears/Led/Left": 185
+  },
+  {
+   "ChestBoard/Led": 62227,
+   "Face/Led/Left": 47069,
+   "LFoot/Led": 8191744,
+   "Ears/Led/Left": 241
+  },
+  {
+   "ChestBoard/Led": 51470,
+   "Face/Led/Left": 40383,
+   "LFoot/Led": 8126208,
+   "Ears/Led/Left": 195
+  },
+  {
+   "ChestBoard/Led": 28421,
+   "Face/Led/Left": 26239,
+   "LFoot/Led": 8060672,
+   "Ears/Led/Left": 96
+  },
+  {
+   "ChestBoard/Led": 18433,
+   "Face/Led/Left": 19811,
+   "LFoot/Led": 8060672,
+   "Ears/Led/Left": 53
+  },
+  {
+   "ChestBoard/Led": 29190,
+   "Face/Led/Left": 26497,
+   "LFoot/Led": 7995136,
+   "Ears/Led/Left": 99
+  }
+ ],
+ "charging_led_distinct_chest_values": 10,
+ "station_shots_charging": {
+  "station_closeup": {
+   "file": "02_charging_station_closeup.png",
+   "pose_verified": true
+  }
+ },
+ "full_wall_s": 135.2,
+ "full_led_samples": [
+  {
+   "ChestBoard/Led": 65280,
+   "Face/Led/Left": 9502640,
+   "LFoot/Led": 65280,
+   "Ears/Led/Left": 254
+  },
+  {
+   "ChestBoard/Led": 65280,
+   "Face/Led/Left": 9502640,
+   "LFoot/Led": 65280,
+   "Ears/Led/Left": 254
+  },
+  {
+   "ChestBoard/Led": 65280,
+   "Face/Led/Left": 9502640,
+   "LFoot/Led": 65280,
+   "Ears/Led/Left": 254
+  },
+  {
+   "ChestBoard/Led": 65280,
+   "Face/Led/Left": 9502640,
+   "LFoot/Led": 65280,
+   "Ears/Led/Left": 254
+  },
+  {
+   "ChestBoard/Led": 65280,
+   "Face/Led/Left": 9502640,
+   "LFoot/Led": 65280,
+   "Ears/Led/Left": 254
+  },
+  {
+   "ChestBoard/Led": 65280,
+   "Face/Led/Left": 9502640,
+   "LFoot/Led": 65280,
+   "Ears/Led/Left": 254
+  }
+ ],
+ "full_led_distinct_chest_values": 1,
+ "station_shots_full": {
+  "station_closeup": {
+   "file": "03_full_station_closeup.png",
+   "pose_verified": true
+  }
+ },
+ "battery_at_full": 100.0,
+ "task": {
+  "status": "ok",
+  "message": "reached the kitchen after 32 motions",
+  "wall_s": 113.7,
+  "dock_state_after": "undocked",
+  "battery_after": 96.0
+ },
+ "arms_during_walk": {
+  "shoulder_pitch_min": 1.296,
+  "shoulder_pitch_max": 1.6,
+  "samples": 259
+ },
+ "leds_during_task": {
+  "ChestBoard/Led": 16777215,
+  "Face/Led/Left": 65280,
+  "LFoot/Led": 16777215,
+  "Ears/Led/Left": 255
+ },
+ "leds_idle_after_task": {
+  "ChestBoard/Led": 0,
+  "Face/Led/Left": 16711680,
+  "LFoot/Led": 0,
+  "Ears/Led/Left": 0
+ },
+ "second_return_wall_s": 193.0,
+ "docked_2": {
+  "state": "charging",
+  "battery_pct": 96.8,
+  "docked": true,
+  "offset_m": 0.046,
+  "auto_return": true,
+  "idle_s": 0.6,
+  "auto_returns": 2,
+  "station": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0
+  },
+  "error": null
+ },
+ "station_shots_back": {
+  "station_closeup": {
+   "file": "05_back_station_closeup.png",
+   "pose_verified": true
+  }
+ },
+ "events": [
+  [
+   344.56,
+   "idle: walking back to the home station"
+  ],
+  [
+   399.74,
+   "walk home: ok (parked at the home station, 3 cm from the ring centre, facing into the room)"
+  ],
+  [
+   399.8,
+   "undocked -> charging at 74.8 %"
+  ],
+  [
+   509.46,
+   "charging -> full at 100.0 %"
+  ],
+  [
+   514.74,
+   "full -> undocked: leaving for go_to_room"
+  ],
+  [
+   600.76,
+   "idle: walking back to the home station"
+  ],
+  [
+   737.52,
+   "walk home: ok (parked at the home station, 5 cm from the ring centre, facing into the room)"
+  ],
+  [
+   737.58,
+   "undocked -> charging at 96.7 %"
+  ]
+ ],
+ "max_robot_jump_per_0_1s_m": 0.0366,
+ "position_samples": 4604
+}

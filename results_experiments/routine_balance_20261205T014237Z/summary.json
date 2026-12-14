@@ -1,0 +1,190 @@
+[
+ {
+  "step": "load_scene",
+  "status": null,
+  "after": {
+   "fsr_n": [
+    25.8,
+    24.6
+   ],
+   "torso_z": 0.305,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 7.0,
+   "y": 2.9
+  }
+ },
+ {
+  "step": "tai_chi",
+  "status": "ok",
+  "message": "tai_chi complete",
+  "data": {
+   "duration_s": 51.5,
+   "max_tilt_deg": 41.9,
+   "min_support_margin_m": -0.037,
+   "posture": "standing"
+  },
+  "wall_s": 78.7,
+  "before": {
+   "fsr_n": [
+    25.8,
+    24.6
+   ],
+   "torso_z": 0.305,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 7.0,
+   "y": 2.9
+  },
+  "after": {
+   "fsr_n": [
+    26.1,
+    24.2
+   ],
+   "torso_z": 0.306,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 6.997,
+   "y": 2.944
+  }
+ },
+ {
+  "step": "sit_down",
+  "status": "ok",
+  "message": "sit_down complete",
+  "data": {
+   "duration_s": 3.2,
+   "max_tilt_deg": 0.2,
+   "min_support_margin_m": 0.059,
+   "posture": "sitting"
+  },
+  "wall_s": 6.4,
+  "before": {
+   "fsr_n": [
+    26.1,
+    24.2
+   ],
+   "torso_z": 0.306,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 6.997,
+   "y": 2.944
+  },
+  "after": {
+   "fsr_n": [
+    25.2,
+    25.3
+   ],
+   "torso_z": 0.233,
+   "up_z": 1.0,
+   "posture": "sitting",
+   "x": 6.999,
+   "y": 2.941
+  }
+ },
+ {
+  "step": "stand_up",
+  "status": "ok",
+  "message": "standing again",
+  "data": {
+   "x": 6.997,
+   "y": 2.94,
+   "yaw_deg": 4.0,
+   "fallen": false,
+   "room": "bedroom",
+   "posture": "standing"
+  },
+  "wall_s": 5.8,
+  "before": {
+   "fsr_n": [
+    25.2,
+    25.3
+   ],
+   "torso_z": 0.233,
+   "up_z": 1.0,
+   "posture": "sitting",
+   "x": 6.999,
+   "y": 2.941
+  },
+  "after": {
+   "fsr_n": [
+    25.3,
+    25.3
+   ],
+   "torso_z": 0.306,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 6.997,
+   "y": 2.94
+  }
+ },
+ {
+  "step": "turn",
+  "status": "ok",
+  "message": "turn_left_20",
+  "data": {
+   "x": 7.003,
+   "y": 2.949,
+   "yaw_deg": 19.6,
+   "fallen": false,
+   "room": "bedroom"
+  },
+  "wall_s": 17.9,
+  "before": {
+   "fsr_n": [
+    25.3,
+    25.3
+   ],
+   "torso_z": 0.306,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 6.997,
+   "y": 2.94
+  },
+  "after": {
+   "fsr_n": [
+    25.2,
+    25.1
+   ],
+   "torso_z": 0.306,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 7.003,
+   "y": 2.949
+  }
+ },
+ {
+  "step": "tai_chi",
+  "status": "ok",
+  "message": "tai_chi complete",
+  "data": {
+   "duration_s": 51.5,
+   "max_tilt_deg": 41.9,
+   "min_support_margin_m": -0.054,
+   "posture": "standing"
+  },
+  "wall_s": 80.6,
+  "before": {
+   "fsr_n": [
+    25.2,
+    25.1
+   ],
+   "torso_z": 0.306,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 7.003,
+   "y": 2.949
+  },
+  "after": {
+   "fsr_n": [
+    25.9,
+    24.0
+   ],
+   "torso_z": 0.306,
+   "up_z": 1.0,
+   "posture": "standing",
+   "x": 7.0,
+   "y": 3.062
+  }
+ }
+]

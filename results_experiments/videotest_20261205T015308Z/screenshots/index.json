@@ -1,0 +1,26 @@
+[
+ {
+  "file": "videotest_20261205T015308Z_T001_dance_000_before_20261205T015310Z.png",
+  "task_id": "T001_dance",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "videotest_20261205T015308Z_T001_dance_001_after_ok_20261205T015343Z.png",
+  "task_id": "T001_dance",
+  "stage": "after_ok",
+  "note": "dance complete"
+ },
+ {
+  "file": "videotest_20261205T015308Z_T002_go_to_station_002_before_20261205T015403Z.png",
+  "task_id": "T002_go_to_station",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "videotest_20261205T015308Z_T002_go_to_station_003_after_ok_20261205T015611Z.png",
+  "task_id": "T002_go_to_station",
+  "stage": "after_ok",
+  "note": "parked at the home station, 2 cm from the ring centre, facing into the room"
+ }
+]

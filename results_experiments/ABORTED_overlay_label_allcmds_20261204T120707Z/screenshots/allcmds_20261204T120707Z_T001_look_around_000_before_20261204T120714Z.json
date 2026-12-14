@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T120707Z",
+ "task_id": "T001_look_around",
+ "stage": "before",
+ "timestamp_utc": "20261204T120714Z",
+ "simulation_time_s": 1.34,
+ "robot_pose": {
+  "x": 4.8,
+  "y": 3.1,
+  "yaw_deg": 180.0,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": null,
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.326,
+  2.068,
+  1.4
+ ],
+ "look_at": [
+  4.8,
+  3.1,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 215.0,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

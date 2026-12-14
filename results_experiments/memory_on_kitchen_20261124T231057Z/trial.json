@@ -1,0 +1,1266 @@
+{
+  "schema": "orbit.experiment_trial/v1",
+  "manifest": {
+    "schema": "orbit.experiment_manifest/v1",
+    "name": "memory_on_kitchen",
+    "scenario": {
+      "sim": "webots",
+      "start_room": "living_room",
+      "instruction": "Go to the kitchen.",
+      "memory_db": "results_experiments/memory_comparison.db",
+      "actions": [
+        {
+          "tool": "go_to_room",
+          "args": {
+            "room": "kitchen"
+          }
+        }
+      ]
+    },
+    "planner": {
+      "mode": "direct_guarded",
+      "provider": null
+    },
+    "memory": {
+      "enabled": true,
+      "retrieval": true,
+      "write": true
+    },
+    "limits": {
+      "max_tool_calls": 20,
+      "max_repairs": 0,
+      "timeout_s": 600
+    },
+    "evaluation": {
+      "metrics": [
+        "success",
+        "execution_time_s",
+        "replans",
+        "true_collisions",
+        "final_pose"
+      ]
+    },
+    "seed": 21,
+    "created_at": "2026-11-24T23:07:27Z"
+  },
+  "instruction": "Go to the kitchen.",
+  "start_pose": {
+    "x": 4.8,
+    "y": 3.101,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "scene": {
+    "status": "ok",
+    "schema": "orbit.scene_graph/v1",
+    "observed": {
+      "source": "live session",
+      "pose": {
+        "x": 4.8,
+        "y": 3.101,
+        "yaw_deg": 180.0,
+        "fallen": false,
+        "room": "living_room"
+      },
+      "room": "living_room",
+      "visible_items": [
+        {
+          "label": "TV stand",
+          "bearing_deg": -27.7,
+          "distance_m": 2.26,
+          "x": 2.8,
+          "y": 4.15,
+          "room": "living_room"
+        },
+        {
+          "label": "television",
+          "bearing_deg": -28.8,
+          "distance_m": 2.28,
+          "x": 2.8,
+          "y": 4.2,
+          "room": "living_room"
+        },
+        {
+          "label": "bookshelf",
+          "bearing_deg": -2.5,
+          "distance_m": 4.55,
+          "x": 0.25,
+          "y": 3.3,
+          "room": "living_room"
+        },
+        {
+          "label": "sunflowers",
+          "bearing_deg": -13.2,
+          "distance_m": 4.57,
+          "x": 0.35,
+          "y": 4.15,
+          "room": "living_room"
+        },
+        {
+          "label": "painting",
+          "bearing_deg": -2.4,
+          "distance_m": 4.71,
+          "x": 0.09,
+          "y": 3.3,
+          "room": "living_room"
+        }
+      ],
+      "obstacle_scan": {
+        "rays": [
+          {
+            "bearing_deg": -90,
+            "distance_m": null,
+            "what": null
+          },
+          {
+            "bearing_deg": -45,
+            "distance_m": 1.9000000000000001,
+            "what": "wall"
+          },
+          {
+            "bearing_deg": 0,
+            "distance_m": null,
+            "what": null
+          },
+          {
+            "bearing_deg": 45,
+            "distance_m": 1.1500000000000001,
+            "what": "armchair"
+          },
+          {
+            "bearing_deg": 90,
+            "distance_m": null,
+            "what": null
+          }
+        ],
+        "sonar_ahead_m": null,
+        "nearest": {
+          "bearing_deg": 45,
+          "distance_m": 1.1500000000000001,
+          "what": "armchair"
+        },
+        "unmapped_detections": [],
+        "source": "house map + bumps (rays), live sonar ahead"
+      }
+    },
+    "inferred": {
+      "source": "house geometry and live pose",
+      "room_object_relations": [
+        {
+          "object": "sofa",
+          "room": "living_room",
+          "distance_m": 3.2
+        },
+        {
+          "object": "armchair",
+          "room": "living_room",
+          "distance_m": 1.46
+        },
+        {
+          "object": "coffee table",
+          "room": "living_room",
+          "distance_m": 2.41
+        },
+        {
+          "object": "TV remote",
+          "room": "living_room",
+          "distance_m": 2.41
+        },
+        {
+          "object": "carpet",
+          "room": "living_room",
+          "distance_m": 2.33
+        },
+        {
+          "object": "TV stand",
+          "room": "living_room",
+          "distance_m": 2.26
+        },
+        {
+          "object": "television",
+          "room": "living_room",
+          "distance_m": 2.28
+        },
+        {
+          "object": "potted plant",
+          "room": "living_room",
+          "distance_m": 5.09
+        },
+        {
+          "object": "floor lamp",
+          "room": "living_room",
+          "distance_m": 4.3
+        },
+        {
+          "object": "sunflowers",
+          "room": "living_room",
+          "distance_m": 4.57
+        },
+        {
+          "object": "bookshelf",
+          "room": "living_room",
+          "distance_m": 4.55
+        },
+        {
+          "object": "painting",
+          "room": "living_room",
+          "distance_m": 4.71
+        },
+        {
+          "object": "fridge",
+          "room": "kitchen",
+          "distance_m": 6.26
+        },
+        {
+          "object": "kitchen counter",
+          "room": "kitchen",
+          "distance_m": 5.05
+        },
+        {
+          "object": "sink",
+          "room": "kitchen",
+          "distance_m": 5.24
+        },
+        {
+          "object": "stove",
+          "room": "kitchen",
+          "distance_m": 4.58
+        },
+        {
+          "object": "hot plate",
+          "room": "kitchen",
+          "distance_m": 4.58
+        },
+        {
+          "object": "cooking pot",
+          "room": "kitchen",
+          "distance_m": 4.49
+        },
+        {
+          "object": "dining table",
+          "room": "kitchen",
+          "distance_m": 3.82
+        },
+        {
+          "object": "chair",
+          "room": "kitchen",
+          "distance_m": 4.44
+        },
+        {
+          "object": "chair",
+          "room": "kitchen",
+          "distance_m": 3.3
+        },
+        {
+          "object": "fruit bowl",
+          "room": "kitchen",
+          "distance_m": 3.82
+        },
+        {
+          "object": "apple",
+          "room": "kitchen",
+          "distance_m": 3.83
+        },
+        {
+          "object": "orange",
+          "room": "kitchen",
+          "distance_m": 3.81
+        },
+        {
+          "object": "plate",
+          "room": "kitchen",
+          "distance_m": 4.1
+        },
+        {
+          "object": "plate",
+          "room": "kitchen",
+          "distance_m": 3.56
+        },
+        {
+          "object": "clock",
+          "room": "kitchen",
+          "distance_m": 5.59
+        },
+        {
+          "object": "bed",
+          "room": "bedroom",
+          "distance_m": 4.46
+        },
+        {
+          "object": "wardrobe",
+          "room": "bedroom",
+          "distance_m": 4.88
+        },
+        {
+          "object": "desk",
+          "room": "bedroom",
+          "distance_m": 3.34
+        },
+        {
+          "object": "desk chair",
+          "room": "bedroom",
+          "distance_m": 2.82
+        },
+        {
+          "object": "laptop",
+          "room": "bedroom",
+          "distance_m": 3.36
+        },
+        {
+          "object": "potted plant",
+          "room": "bedroom",
+          "distance_m": 1.89
+        },
+        {
+          "object": "painting",
+          "room": "bedroom",
+          "distance_m": 5.42
+        },
+        {
+          "object": "bathtub",
+          "room": "bathroom",
+          "distance_m": 6.05
+        },
+        {
+          "object": "rubber duck",
+          "room": "bathroom",
+          "distance_m": 5.84
+        },
+        {
+          "object": "toilet",
+          "room": "bathroom",
+          "distance_m": 4.73
+        },
+        {
+          "object": "washbasin",
+          "room": "bathroom",
+          "distance_m": 5.4
+        },
+        {
+          "object": "bathroom sink",
+          "room": "bathroom",
+          "distance_m": 5.59
+        },
+        {
+          "object": "washing machine",
+          "room": "bathroom",
+          "distance_m": 5.1
+        }
+      ],
+      "visible_from_map": [
+        {
+          "object": "TV stand",
+          "room": "living_room"
+        },
+        {
+          "object": "television",
+          "room": "living_room"
+        },
+        {
+          "object": "sunflowers",
+          "room": "living_room"
+        },
+        {
+          "object": "bookshelf",
+          "room": "living_room"
+        },
+        {
+          "object": "painting",
+          "room": "living_room"
+        },
+        {
+          "object": "painting",
+          "room": "bedroom"
+        }
+      ]
+    },
+    "unknown": {
+      "object_classifier": "not implemented",
+      "moving_object_tracking": "not implemented",
+      "real_camera_semantics": "not implemented",
+      "physical_object_depth": "not implemented"
+    },
+    "nodes": [
+      {
+        "type": "object",
+        "label": "sofa",
+        "room": "living_room",
+        "x": 2.8,
+        "y": 0.6,
+        "distance_m": 3.2,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "armchair",
+        "room": "living_room",
+        "x": 4.25,
+        "y": 1.75,
+        "distance_m": 1.46,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "coffee table",
+        "room": "living_room",
+        "x": 2.8,
+        "y": 1.75,
+        "distance_m": 2.41,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "TV remote",
+        "room": "living_room",
+        "x": 2.8,
+        "y": 1.75,
+        "distance_m": 2.41,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "carpet",
+        "room": "living_room",
+        "x": 2.8,
+        "y": 1.9,
+        "distance_m": 2.33,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "TV stand",
+        "room": "living_room",
+        "x": 2.8,
+        "y": 4.15,
+        "distance_m": 2.26,
+        "visible": true
+      },
+      {
+        "type": "object",
+        "label": "television",
+        "room": "living_room",
+        "x": 2.8,
+        "y": 4.2,
+        "distance_m": 2.28,
+        "visible": true
+      },
+      {
+        "type": "object",
+        "label": "potted plant",
+        "room": "living_room",
+        "x": 0.45,
+        "y": 0.45,
+        "distance_m": 5.09,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "floor lamp",
+        "room": "living_room",
+        "x": 1.45,
+        "y": 0.4,
+        "distance_m": 4.3,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "sunflowers",
+        "room": "living_room",
+        "x": 0.35,
+        "y": 4.15,
+        "distance_m": 4.57,
+        "visible": true
+      },
+      {
+        "type": "object",
+        "label": "bookshelf",
+        "room": "living_room",
+        "x": 0.25,
+        "y": 3.3,
+        "distance_m": 4.55,
+        "visible": true
+      },
+      {
+        "type": "object",
+        "label": "painting",
+        "room": "living_room",
+        "x": 0.09,
+        "y": 3.3,
+        "distance_m": 4.71,
+        "visible": true
+      },
+      {
+        "type": "object",
+        "label": "fridge",
+        "room": "kitchen",
+        "x": 0.42,
+        "y": 7.57,
+        "distance_m": 6.26,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "kitchen counter",
+        "room": "kitchen",
+        "x": 2.6,
+        "y": 7.65,
+        "distance_m": 5.05,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "sink",
+        "room": "kitchen",
+        "x": 2.2,
+        "y": 7.65,
+        "distance_m": 5.24,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "stove",
+        "room": "kitchen",
+        "x": 4.3,
+        "y": 7.65,
+        "distance_m": 4.58,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "hot plate",
+        "room": "kitchen",
+        "x": 4.3,
+        "y": 7.65,
+        "distance_m": 4.58,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "cooking pot",
+        "room": "kitchen",
+        "x": 4.18,
+        "y": 7.55,
+        "distance_m": 4.49,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "dining table",
+        "room": "kitchen",
+        "x": 2.2,
+        "y": 5.9,
+        "distance_m": 3.82,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "chair",
+        "room": "kitchen",
+        "x": 1.35,
+        "y": 5.9,
+        "distance_m": 4.44,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "chair",
+        "room": "kitchen",
+        "x": 3.05,
+        "y": 5.9,
+        "distance_m": 3.3,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "fruit bowl",
+        "room": "kitchen",
+        "x": 2.2,
+        "y": 5.9,
+        "distance_m": 3.82,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "apple",
+        "room": "kitchen",
+        "x": 2.16,
+        "y": 5.88,
+        "distance_m": 3.83,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "orange",
+        "room": "kitchen",
+        "x": 2.25,
+        "y": 5.93,
+        "distance_m": 3.81,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "plate",
+        "room": "kitchen",
+        "x": 1.8,
+        "y": 5.9,
+        "distance_m": 4.1,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "plate",
+        "room": "kitchen",
+        "x": 2.6,
+        "y": 5.9,
+        "distance_m": 3.56,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "clock",
+        "room": "kitchen",
+        "x": 0.08,
+        "y": 6.1,
+        "distance_m": 5.59,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "bed",
+        "room": "bedroom",
+        "x": 8.88,
+        "y": 1.3,
+        "distance_m": 4.46,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "wardrobe",
+        "room": "bedroom",
+        "x": 9.65,
+        "y": 3.6,
+        "distance_m": 4.88,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "desk",
+        "room": "bedroom",
+        "x": 6.8,
+        "y": 0.43,
+        "distance_m": 3.34,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "desk chair",
+        "room": "bedroom",
+        "x": 6.8,
+        "y": 1.12,
+        "distance_m": 2.82,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "laptop",
+        "room": "bedroom",
+        "x": 6.8,
+        "y": 0.4,
+        "distance_m": 3.36,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "potted plant",
+        "room": "bedroom",
+        "x": 6.4,
+        "y": 4.1,
+        "distance_m": 1.89,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "painting",
+        "room": "bedroom",
+        "x": 9.91,
+        "y": 1.3,
+        "distance_m": 5.42,
+        "visible": true
+      },
+      {
+        "type": "object",
+        "label": "bathtub",
+        "room": "bathroom",
+        "x": 8.98,
+        "y": 7.47,
+        "distance_m": 6.05,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "rubber duck",
+        "room": "bathroom",
+        "x": 8.7,
+        "y": 7.45,
+        "distance_m": 5.84,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "toilet",
+        "room": "bathroom",
+        "x": 6.5,
+        "y": 7.51,
+        "distance_m": 4.73,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "washbasin",
+        "room": "bathroom",
+        "x": 7.6,
+        "y": 7.72,
+        "distance_m": 5.4,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "bathroom sink",
+        "room": "bathroom",
+        "x": 7.6,
+        "y": 7.94,
+        "distance_m": 5.59,
+        "visible": false
+      },
+      {
+        "type": "object",
+        "label": "washing machine",
+        "room": "bathroom",
+        "x": 9.55,
+        "y": 4.95,
+        "distance_m": 5.1,
+        "visible": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "sees",
+        "to": "TV stand"
+      },
+      {
+        "from": "robot",
+        "relation": "distance_m",
+        "to": "TV stand",
+        "value": 2.26
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "sees",
+        "to": "television"
+      },
+      {
+        "from": "robot",
+        "relation": "distance_m",
+        "to": "television",
+        "value": 2.28
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "sees",
+        "to": "sunflowers"
+      },
+      {
+        "from": "robot",
+        "relation": "distance_m",
+        "to": "sunflowers",
+        "value": 4.57
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "sees",
+        "to": "bookshelf"
+      },
+      {
+        "from": "robot",
+        "relation": "distance_m",
+        "to": "bookshelf",
+        "value": 4.55
+      },
+      {
+        "from": "robot",
+        "relation": "located_in",
+        "to": "living_room"
+      },
+      {
+        "from": "robot",
+        "relation": "sees",
+        "to": "painting"
+      },
+      {
+        "from": "robot",
+        "relation": "distance_m",
+        "to": "painting",
+        "value": 4.71
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "kitchen"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bedroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bedroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bedroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bedroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bedroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bedroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bedroom"
+      },
+      {
+        "from": "robot",
+        "relation": "sees",
+        "to": "painting"
+      },
+      {
+        "from": "robot",
+        "relation": "distance_m",
+        "to": "painting",
+        "value": 5.42
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bathroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bathroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bathroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bathroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bathroom"
+      },
+      {
+        "from": "robot",
+        "relation": "outside_room",
+        "to": "bathroom"
+      }
+    ],
+    "perception": "verified house geometry and live pose; no image classification",
+    "memory": {
+      "enabled": true,
+      "note": "REMEMBERED, possibly out of date. Current sensors (get_pose, describe_view, scan_obstacles) and the safety guard always win over this.",
+      "room": "living_room",
+      "counts": {
+        "action": 2,
+        "observation": 0,
+        "obstacle": 0,
+        "position": 5
+      },
+      "recent_failures": [],
+      "recent_successes": [],
+      "obstacles": [],
+      "items_seen": [],
+      "recent_positions": [
+        {
+          "age": "0s ago",
+          "room": "living_room",
+          "at": [
+            4.8,
+            3.1
+          ],
+          "distance_m": 0.0,
+          "note": "start of scene living_room"
+        },
+        {
+          "age": "78s ago",
+          "room": "kitchen",
+          "at": [
+            4.13,
+            5.63
+          ],
+          "distance_m": 2.6,
+          "note": "after go_to_room"
+        },
+        {
+          "age": "5 min ago",
+          "room": "living_room",
+          "at": [
+            4.8,
+            3.1
+          ],
+          "distance_m": 0.0,
+          "note": "start of scene living_room"
+        }
+      ],
+      "brief": "MEMORY (remembered, may be out of date; current sensors and the safety guard win). Room now: living_room.\n- recent positions: start of scene living_room in living_room at (4.8, 3.1) 0s ago; after go_to_room in kitchen at (4.13, 5.63) 78s ago; start of scene living_room in living_room at (4.8, 3.1) 5 min ago",
+      "pose_now": {
+        "x": 4.8,
+        "y": 3.101,
+        "yaw_deg": 180.0,
+        "fallen": false,
+        "room": "living_room"
+      }
+    }
+  },
+  "status": "ok",
+  "execution_status": "completed",
+  "executed": true,
+  "actions": [
+    {
+      "index": 0,
+      "tool": "go_to_room",
+      "args": {
+        "room": "kitchen"
+      },
+      "before": {
+        "x": 4.8,
+        "y": 3.101,
+        "yaw_deg": 180.0,
+        "fallen": false,
+        "room": "living_room"
+      },
+      "result": {
+        "status": "ok",
+        "message": "reached the kitchen after 61 motions",
+        "data": {
+          "x": 4.129,
+          "y": 5.655,
+          "yaw_deg": 136.9,
+          "fallen": false,
+          "room": "kitchen"
+        },
+        "trail": [
+          "turn_right_60",
+          "turn_right_40",
+          "forward",
+          "forward",
+          "forward",
+          "forward",
+          "turn_right_60",
+          "turn_left_40",
+          "forward",
+          "turn_left_60",
+          "turn_right_40",
+          "forward",
+          "forward",
+          "forward",
+          "forward",
+          "turn_left_60",
+          "turn_right_40",
+          "forward",
+          "turn_right_60",
+          "turn_left_40",
+          "forward",
+          "turn_left_60",
+          "turn_right_40",
+          "forward",
+          "turn_right_60",
+          "turn_left_40",
+          "forward",
+          "turn_left_60",
+          "turn_right_40",
+          "forward",
+          "forward",
+          "turn_right_60",
+          "turn_left_40",
+          "forward",
+          "turn_left_60",
+          "turn_right_40",
+          "forward",
+          "turn_right_60",
+          "turn_left_40",
+          "forward",
+          "turn_left_60",
+          "turn_right_40",
+          "forward",
+          "forward",
+          "forward",
+          "turn_left_40",
+          "forward",
+          "forward",
+          "forward",
+          "forward",
+          "forward",
+          "forward",
+          "forward",
+          "forward",
+          "turn_left_60",
+          "turn_right_40",
+          "forward",
+          "forward",
+          "turn_right_60",
+          "turn_left_40",
+          "forward"
+        ],
+        "waypoints": [
+          [
+            4.8,
+            3.101
+          ],
+          [
+            4.95,
+            3.75
+          ],
+          [
+            4.95,
+            3.85
+          ],
+          [
+            4.95,
+            3.95
+          ],
+          [
+            4.95,
+            4.05
+          ],
+          [
+            4.95,
+            4.15
+          ],
+          [
+            4.95,
+            4.25
+          ],
+          [
+            4.95,
+            4.3500000000000005
+          ],
+          [
+            4.95,
+            4.45
+          ],
+          [
+            4.95,
+            4.55
+          ],
+          [
+            4.95,
+            4.65
+          ],
+          [
+            4.95,
+            4.75
+          ],
+          [
+            4.95,
+            4.8500000000000005
+          ],
+          [
+            4.95,
+            4.95
+          ],
+          [
+            4.95,
+            5.050000000000001
+          ],
+          [
+            4.95,
+            5.15
+          ],
+          [
+            4.8500000000000005,
+            5.25
+          ],
+          [
+            3.9,
+            5.8
+          ]
+        ],
+        "goal": [
+          3.9,
+          5.8,
+          0.45
+        ],
+        "replans": 0
+      },
+      "after": {
+        "x": 4.129,
+        "y": 5.655,
+        "yaw_deg": 136.9,
+        "fallen": false,
+        "room": "kitchen"
+      }
+    }
+  ],
+  "replans": 0,
+  "failures": [],
+  "final_pose": {
+    "x": 4.129,
+    "y": 5.655,
+    "yaw_deg": 136.9,
+    "fallen": false,
+    "room": "kitchen"
+  },
+  "metrics": {
+    "success": true,
+    "replans": 0,
+    "execution_time_s": 210.384,
+    "tool_calls": 1
+  }
+}

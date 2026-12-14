@@ -1,0 +1,31 @@
+# Webots console while loading webots\worlds\orbit_house.wbt (C:\Program Files\Webots\msys64\ucrt64\bin\webots.exe, port 1240, read after 45 s)
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':130:19467: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':130:39377: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':130:48896: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':130:49387: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':130:54612: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':183:6545: error: S
+kipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':183:28283: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':183:56678: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+ERROR: 'C:/Users/mdaki/Desktop/LLM_Robot_Project/ORBIT_ROS_v0.16.2_RUN/webots/worlds/orbit_house.wbt':183:62734: error:
+Skipped unknown 'solid' field in IndexedFaceSet node.
+WARNING: DEF FILL_LIGHT_0 PointLight: A quadratic 'attenuation' should be preferred to have a realistic simulation of li
+ght. Only the third component of the 'attenuation' field should be greater than 0.
+WARNING: DEF FILL_LIGHT_1 PointLight: A quadratic 'attenuation' should be preferred to have a realistic simulation of li
+ght. Only the third component of the 'attenuation' field should be greater than 0.
+WARNING: DEF FILL_LIGHT_2 PointLight: A quadratic 'attenuation' should be preferred to have a realistic simulation of li
+ght. Only the third component of the 'attenuation' field should be greater than 0.
+WARNING: DEF FILL_LIGHT_3 PointLight: A quadratic 'attenuation' should be preferred to have a realistic simulation of li
+ght. Only the third component of the 'attenuation' field should be greater than 0.
+WARNING: DEF FILL_LIGHT_4 PointLight: A quadratic 'attenuation' should be preferred to have a realistic simulation of li
+ght. Only the third component of the 'attenuation' field should be greater than 0.
+WARNING: DEF FILL_LIGHT_5 PointLight: A quadratic 'attenuation' should be preferred to have a realistic simulation of li
+ght. Only the third component of the 'attenuation' field should be greater than 0.

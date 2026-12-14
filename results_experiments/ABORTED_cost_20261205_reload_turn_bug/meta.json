@@ -1,0 +1,52 @@
+{
+ "started": "2026-12-05T09:03:43Z",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "modes": [
+  "stepwise",
+  "auto"
+ ],
+ "repeats": 3,
+ "tasks": [
+  [
+   "T1_where",
+   "Where are you right now?",
+   "info",
+   "living_room"
+  ],
+  [
+   "T2_kitchen",
+   "Go to the kitchen.",
+   "nav",
+   "kitchen"
+  ],
+  [
+   "T3_roundtrip",
+   "Go to the bedroom, then come back to the living room.",
+   "roundtrip",
+   "living_room"
+  ],
+  [
+   "T4_redbox",
+   "Which table has the red box of table 1 now?",
+   "noop",
+   "1"
+  ],
+  [
+   "T5_ambiguous",
+   "Move the box to the other table.",
+   "noop",
+   null
+  ],
+  [
+   "T6_bengali_kitchen",
+   "রান্নাঘরে যাও",
+   "nav",
+   "kitchen"
+  ]
+ ],
+ "python": "3.14.10",
+ "cpu_count": 12,
+ "ram_gib": 15.6,
+ "mcp_tools": 103
+}

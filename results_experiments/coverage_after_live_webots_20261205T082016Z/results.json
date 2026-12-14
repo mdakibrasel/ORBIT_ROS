@@ -1,0 +1,55 @@
+{
+ "pattern": "full",
+ "sim": "webots",
+ "label": "after_live",
+ "rooms": {
+  "kitchen": {
+   "status": "ok",
+   "message": "swept the kitchen (96% floor coverage; requires 90%)",
+   "wall_s": 5712.6,
+   "sim_s": 4739.0,
+   "motions": null,
+   "house_coverage": 0.282,
+   "skipped_sweep_points": 168,
+   "this_room": {
+    "reachable_cells": 350,
+    "cleaned_cells": 336,
+    "coverage": 0.96,
+    "cleaned_m2": 13.44,
+    "missed_m2": 0.56
+   }
+  },
+  "bedroom": {
+   "status": "failed",
+   "message": "stopped on the way to the bedroom after 1 motions: turn_left_60: turned 24.2 degrees instead of 60",
+   "wall_s": 9.7,
+   "sim_s": 5.0,
+   "motions": null,
+   "house_coverage": 0.0,
+   "skipped_sweep_points": 0,
+   "this_room": {
+    "reachable_cells": 200,
+    "cleaned_cells": 0,
+    "coverage": 0.0,
+    "cleaned_m2": 0.0,
+    "missed_m2": 8.0
+   }
+  },
+  "bathroom": {
+   "status": "failed",
+   "message": "stopped on the way to the bathroom after 1 motions: turn_right_40: turned 0.0 degrees instead of -40",
+   "wall_s": 8.1,
+   "sim_s": 3.4,
+   "motions": null,
+   "house_coverage": 0.0,
+   "skipped_sweep_points": 0,
+   "this_room": {
+    "reachable_cells": 223,
+    "cleaned_cells": 0,
+    "coverage": 0.0,
+    "cleaned_m2": 0.0,
+    "missed_m2": 8.92
+   }
+  }
+ }
+}

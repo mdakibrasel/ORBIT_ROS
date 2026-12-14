@@ -1,0 +1,43 @@
+{
+ "figure": "results/graphs/performance/dock_workflow_timeline.png",
+ "sources": [
+  "results_experiments/dock_workflow_20261204T182026Z/summary.json"
+ ],
+ "note": "Battery is ORBIT's simulated state of charge (not a physical battery); values are those logged at each transition.",
+ "data": {
+  "events": [
+   [
+    746.94,
+    "idle: walking back to the home station"
+   ],
+   [
+    798.92,
+    "walk home: ok (parked at the home station, 4 cm from the ring centre, facing into the room)"
+   ],
+   [
+    798.98,
+    "undocked -> charging at 74.2 %"
+   ],
+   [
+    910.02,
+    "charging -> full at 100.0 %"
+   ],
+   [
+    914.82,
+    "full -> undocked: leaving for go_to_room"
+   ],
+   [
+    1006.36,
+    "idle: walking back to the home station"
+   ],
+   [
+    1131.44,
+    "walk home: ok (parked at the home station, 1 cm from the ring centre, facing into the room)"
+   ],
+   [
+    1131.5,
+    "undocked -> charging at 95.4 %"
+   ]
+  ]
+ }
+}

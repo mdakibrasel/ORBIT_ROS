@@ -1,0 +1,26 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\01_Webots_Environment\\20261125T011011263700Z_trial_webots.png",
+  "timestamp": "20261125T011011263700Z",
+  "experiment_id": "trial-42",
+  "scenario": "trial",
+  "instruction": null,
+  "llm_provider": "groq",
+  "llm_model": "test-model",
+  "mcp_tool": null,
+  "execution_status": "NOT TESTED",
+  "robot_pose": {
+    "x": 1.0,
+    "y": 2.0,
+    "yaw_deg": 90.0
+  },
+  "simulation_time_s": null,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": null,
+  "image": {
+    "width": 1,
+    "height": 1,
+    "bytes": 68
+  }
+}

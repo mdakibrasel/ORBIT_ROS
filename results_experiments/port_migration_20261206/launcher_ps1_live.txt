@@ -1,0 +1,33 @@
+== server (default) 06:56:57
+[ORBIT] Starting Webots on port 21235: C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\webots\worlds\orbit_house.wbt
+[ORBIT] Webots controller is ready on port 21235.
+Webots is ready. VS Code connects directly to 127.0.0.1:21235.
+exit 0
+{
+  "port": 21235,
+  "selected_by": "default",
+  "host": "127.0.0.1",
+  "url": "tcp://127.0.0.1:21235/orbit_nao",
+  "pid": 8764,
+  "world": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\webots\\worlds\\orbit_house.wbt",
+  "platform": "win32",
+  "started": "2026-12-06T06:57:08Z"
+}
+== health
+[health] READY: Webots controller port 21235 is listening.
+exit 0
+== stop
+[ORBIT] Stopped PID 26412 (webots.exe).
+[ORBIT] Stopped and verified: project processes are gone and port 21235 is free.
+exit 0
+ls: cannot access '.orbit_runtime.json': No such file or directory
+== server while another program listens on 21235 06:57:24
+[ORBIT] Port 21235 is in use by another program (PID 5824); using port 21236.
+[ORBIT] Starting Webots on port 21236: C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\webots\worlds\orbit_house.wbt
+[ORBIT] Webots controller is ready on port 21236.
+Webots is ready. VS Code connects directly to 127.0.0.1:21236.
+exit 0
+  "port": 21236,
+  "selected_by": "fallback: 21235 was busy",
+[ORBIT] Stopped PID 4716 (webots.exe).
+[ORBIT] Stopped and verified: project processes are gone and port 21236 is free.

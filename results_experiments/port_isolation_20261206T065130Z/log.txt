@@ -1,0 +1,28 @@
+07:51:30 dynamic range (1024, 15000) excluded [(13508, 13508), (50000, 50059)]
+07:51:30 PASS risk_table {1235: "port 1235 is inside this machine's dynamic (ephemeral) port range 1024-15000: any outgoing connection may take it, and Webots then silently listens on another port", 1236: "port 1236 is inside this machine's dynamic (ephemeral) port range 1024-15000: any outgoing connection may take it, and 
+07:51:30 PASS default_port_is_21235 21235
+07:51:30 PASS no_orbit_webots_running_before None
+07:51:30 PASS port_21235_free_before 
+07:51:30 PASS collision_port_held_by_another_listener 1237
+07:51:31 PASS raw_webots_moved_silently asked for --port=1237, Webots listens on [1238]; 1237 is still the other program's port
+07:51:34 PASS launcher_detects_move_and_records_real_port {'info': {'status': 'started', 'port': 1239, 'url': 'tcp://127.0.0.1:1239/orbit_nao', 'pid': 24644, 'selected_by': 'fallback: 1237 was taken at start'}, 'record': {'port': 1239, 'host': '127.0.0.1', 'url': 'tcp://127.0.0.1:1239/orbit_nao', 'pid': 24644, 'world': 'C:\\Users\\mdaki\\Desktop\\LLM_Robot
+07:51:35 PASS launcher_stop_frees_port {'status': 'stopped', 'port': 1239, 'port_free': True}
+07:51:37 PASS default_start_on_21235 {'status': 'started', 'port': 21235, 'url': 'tcp://127.0.0.1:21235/orbit_nao', 'pid': 18812, 'selected_by': 'default'} in 1.4 s
+07:51:37 PASS endpoint_resolves_to_21235 {'url': 'tcp://127.0.0.1:21235/orbit_nao', 'method': 'runtime record (default)'}
+07:52:08 PASS mcp_server_found_21235 {'controller_url': 'tcp://127.0.0.1:21235/orbit_nao', 'controller_port': 21235, 'connected': True, 'backend': 'webots'}
+07:52:08 PASS nao_get_pose {'x': 5.451, 'y': 3.45, 'yaw_deg': 180.0, 'fallen': False, 'room': 'living_room', 'house_m': [10.0, 8.0]}
+07:52:08 PASS lock_file_21235 
+07:54:33 PASS nao_walks_to_kitchen ok reached the kitchen after 33 motions pose={'x': 4.119, 'y': 5.612, 'yaw_deg': 159.2, 'fallen': False, 'room': 'kitchen', 'house_m': [10.0, 8.0]}
+07:54:35 PASS second_webots_started 21300
+07:55:00 PASS second_server_own_port {'controller_url': 'tcp://127.0.0.1:21300/orbit_nao', 'controller_port': 21300}
+07:55:01 PASS duplicate_server_on_21235_refused exit 1: RuntimeError: another orbit_nao MCP controller is already running for this project on controller port 21235; stop it first, or start another Webots instance
+07:55:05 PASS second_server_noticed_loss {"status": null, "connected": false, "connection_state": "RESTART_REQUIRED", "recovery_required": true, "detail": "Webots connection recovery requires a fresh MCP process (Webots closed (no listener on the controller port)); the interrupted action was not retried. Restart the MCP server, then call l
+07:55:05 PASS default_server_unaffected {'x': 4.119, 'y': 5.612, 'yaw_deg': 159.2, 'fallen': False, 'room': 'kitchen', 'house_m': [10.0, 8.0]}
+07:55:09 PASS default_webots_stopped {'status': 'stopped', 'port': 21235, 'port_free': True}
+07:55:10 PASS default_webots_restarted_same_port {'status': 'started', 'port': 21235, 'url': 'tcp://127.0.0.1:21235/orbit_nao', 'pid': 7908, 'selected_by': 'default'}
+07:55:35 PASS reconnected_and_walks ok pose={'x': 5.451, 'y': 3.45, 'yaw_deg': 180.0, 'fallen': False, 'room': 'living_room', 'house_m': [10.0, 8.0]}
+07:55:41 PASS port_21235_free_after {'status': 'stopped', 'port': 21235, 'port_free': True}
+07:55:42 PASS no_project_webots_left []
+07:55:48 PASS no_server_processes_left []
+07:55:48 PASS no_runtime_record_left 
+07:55:48 PASS lock_21235_released 

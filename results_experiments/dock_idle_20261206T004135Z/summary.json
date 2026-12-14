@@ -1,0 +1,257 @@
+{
+ "port": 1235,
+ "port_selected_by": "default",
+ "phases": {
+  "1_attached_no_scene_latched": {
+   "wall_s": 8.1,
+   "sim_advanced_s": 5.0,
+   "station_phase": "charging",
+   "battery_before": 80.0,
+   "battery_after": 82.2,
+   "dock": {
+    "state": "charging",
+    "docked": true,
+    "error": null
+   },
+   "animating": true
+  },
+  "2_stop_latch": {
+   "wall_s": 8.1,
+   "sim_advanced_s": 4.0,
+   "station_phase": "task_received",
+   "battery_before": 83.6,
+   "battery_after": 85.6,
+   "dock": {
+    "state": "charging",
+    "docked": true,
+    "error": null
+   },
+   "animating": true
+  },
+  "3_normal": {
+   "wall_s": 8.1,
+   "sim_advanced_s": 5.1,
+   "station_phase": "task_received",
+   "battery_before": 85.9,
+   "battery_after": 87.9,
+   "dock": {
+    "state": "charging",
+    "docked": true,
+    "error": null
+   },
+   "animating": true
+  }
+ },
+ "all_animating": true,
+ "charging_flow": [
+  {
+   "wall": "01:42:44",
+   "sim_t": 19.1,
+   "station_phase": "task_received",
+   "dock_state": "charging",
+   "docked": true,
+   "battery_pct": 87.9
+  },
+  {
+   "wall": "01:42:54",
+   "sim_t": 25.1,
+   "station_phase": "deployed",
+   "dock_state": "undocked",
+   "docked": false,
+   "battery_pct": 88.6
+  },
+  {
+   "wall": "01:42:56",
+   "sim_t": 26.1,
+   "station_phase": "task_done",
+   "dock_state": "undocked",
+   "docked": false,
+   "battery_pct": 88.6
+  },
+  {
+   "wall": "01:43:18",
+   "sim_t": 40.1,
+   "station_phase": "returning",
+   "dock_state": "undocked",
+   "docked": false,
+   "battery_pct": 88.4
+  },
+  {
+   "wall": "01:44:03",
+   "sim_t": 69.1,
+   "station_phase": "charging",
+   "dock_state": "charging",
+   "docked": true,
+   "battery_pct": 87.5
+  }
+ ],
+ "returned_and_charging": true,
+ "final_dock": {
+  "enabled": true,
+  "state": "charging",
+  "battery_pct": 88.2,
+  "docked": true,
+  "offset_m": 0.04,
+  "auto_return": true,
+  "idle_s": 0.1,
+  "auto_returns": 1,
+  "station": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0
+  },
+  "error": null
+ },
+ "screenshots": {
+  "on_dock_charging": null,
+  "off_dock": null,
+  "back_on_dock": null
+ },
+ "tool_calls": [
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.13
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.1
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "load_scene",
+   "args": {
+    "scene": "living_room"
+   },
+   "status": null,
+   "s": 5.35
+  },
+  {
+   "tool": "stop_robot",
+   "args": {},
+   "status": "ok",
+   "s": 0.52
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "load_scene",
+   "args": {
+    "scene": "living_room"
+   },
+   "status": null,
+   "s": 1.3
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  },
+  {
+   "tool": "camera",
+   "args": {
+    "mode": "closeup"
+   },
+   "status": "ok",
+   "s": 0.24
+  },
+  {
+   "tool": "capture_evidence",
+   "args": {
+    "label": "dock_charging",
+    "experiment_id": "dock_idle_20261206T004135Z"
+   },
+   "status": "ok",
+   "s": 0.46
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  },
+  {
+   "tool": "walk_forward",
+   "args": {
+    "steps": 2
+   },
+   "status": "ok",
+   "s": 9.57
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.05
+  },
+  {
+   "tool": "capture_evidence",
+   "args": {
+    "label": "dock_robot_away",
+    "experiment_id": "dock_idle_20261206T004135Z"
+   },
+   "status": "ok",
+   "s": 0.36
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.09
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.11
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.08
+  },
+  {
+   "tool": "capture_evidence",
+   "args": {
+    "label": "dock_back_charging",
+    "experiment_id": "dock_idle_20261206T004135Z"
+   },
+   "status": "ok",
+   "s": 0.5
+  },
+  {
+   "tool": "dock_status",
+   "args": {},
+   "status": "ok",
+   "s": 0.06
+  }
+ ],
+ "tool_errors": [],
+ "port_free_after": true
+}

@@ -1,0 +1,777 @@
+[
+ {
+  "sim_t": 2.96,
+  "customData": "charging|62.0|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 3.14,
+  "customData": "charging|62.1|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 3.38,
+  "customData": "charging|62.2|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 3.62,
+  "customData": "charging|62.3|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 3.86,
+  "customData": "charging|62.4|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 4.1,
+  "customData": "charging|62.5|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 4.34,
+  "customData": "charging|62.6|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 4.64,
+  "customData": "charging|62.7|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 4.88,
+  "customData": "charging|62.8|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 5.12,
+  "customData": "charging|62.9|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 5.36,
+  "customData": "charging|63.0|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 5.6,
+  "customData": "charging|63.1|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 5.84,
+  "customData": "charging|63.2|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 6.14,
+  "customData": "charging|63.3|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 6.38,
+  "customData": "charging|63.4|140||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 6.62,
+  "customData": "charging|63.5|135||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 6.86,
+  "customData": "charging|63.6|135||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 7.1,
+  "customData": "charging|63.7|135||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 7.34,
+  "customData": "charging|63.8|135||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 7.84,
+  "customData": "charging|63.9|135||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 8.0,
+  "customData": "charging|64.0|135||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 8.16,
+  "customData": "charging|64.1|135||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 8.3,
+  "customData": "task_received|64.1|135|go_to_room|",
+  "state": "charging"
+ },
+ {
+  "sim_t": 8.42,
+  "customData": "task_received|64.2|135|go_to_room|",
+  "state": "charging"
+ },
+ {
+  "sim_t": 8.68,
+  "customData": "task_received|64.3|135|go_to_room|",
+  "state": "charging"
+ },
+ {
+  "sim_t": 8.94,
+  "customData": "task_received|64.4|135|go_to_room|",
+  "state": "charging"
+ },
+ {
+  "sim_t": 9.2,
+  "customData": "task_received|64.5|135|go_to_room|",
+  "state": "charging"
+ },
+ {
+  "sim_t": 9.46,
+  "customData": "task_received|64.6|135|go_to_room|",
+  "state": "charging"
+ },
+ {
+  "sim_t": 9.72,
+  "customData": "deployed|64.6||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 10.5,
+  "customData": "deployed|64.5||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 12.58,
+  "customData": "deployed|64.4||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 14.66,
+  "customData": "deployed|64.3||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 16.48,
+  "customData": "deployed|64.2||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 18.56,
+  "customData": "deployed|64.1||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 20.64,
+  "customData": "deployed|64.0||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 22.46,
+  "customData": "deployed|63.9||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 24.54,
+  "customData": "deployed|63.8||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 26.62,
+  "customData": "deployed|63.7||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 28.7,
+  "customData": "deployed|63.6||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 30.52,
+  "customData": "deployed|63.5||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 32.6,
+  "customData": "deployed|63.4||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 34.68,
+  "customData": "deployed|63.3||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 36.5,
+  "customData": "deployed|63.2||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 38.58,
+  "customData": "deployed|63.1||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 40.66,
+  "customData": "deployed|63.0||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 42.48,
+  "customData": "deployed|62.9||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 44.56,
+  "customData": "deployed|62.8||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 46.64,
+  "customData": "deployed|62.7||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 48.72,
+  "customData": "deployed|62.6||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 50.54,
+  "customData": "deployed|62.5||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 52.62,
+  "customData": "deployed|62.4||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 54.7,
+  "customData": "deployed|62.3||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 56.52,
+  "customData": "deployed|62.2||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 58.6,
+  "customData": "deployed|62.1||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 60.68,
+  "customData": "deployed|62.0||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 62.5,
+  "customData": "deployed|61.9||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 64.58,
+  "customData": "deployed|61.8||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 66.66,
+  "customData": "deployed|61.7||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 68.48,
+  "customData": "deployed|61.6||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 70.56,
+  "customData": "deployed|61.5||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 72.64,
+  "customData": "deployed|61.4||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 74.72,
+  "customData": "deployed|61.3||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 76.54,
+  "customData": "deployed|61.2||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 78.62,
+  "customData": "deployed|61.1||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 80.7,
+  "customData": "deployed|61.0||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 82.52,
+  "customData": "deployed|60.9||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 84.6,
+  "customData": "deployed|60.8||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 86.68,
+  "customData": "deployed|60.7||go_to_room|",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 86.74,
+  "customData": "task_done|60.7|||ok",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 90.44,
+  "customData": "returning|60.7|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 91.48,
+  "customData": "returning|60.6|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 93.56,
+  "customData": "returning|60.5|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 95.64,
+  "customData": "returning|60.4|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 97.46,
+  "customData": "returning|60.3|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 99.54,
+  "customData": "returning|60.2|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 101.6,
+  "customData": "returning|60.1|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 103.6,
+  "customData": "returning|60.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 105.56,
+  "customData": "returning|59.9|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 107.64,
+  "customData": "returning|59.8|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 109.68,
+  "customData": "returning|59.7|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 111.46,
+  "customData": "returning|59.6|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 113.5,
+  "customData": "returning|59.5|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 115.54,
+  "customData": "returning|59.4|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 117.62,
+  "customData": "returning|59.3|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 119.66,
+  "customData": "returning|59.2|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 121.44,
+  "customData": "returning|59.1|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 123.48,
+  "customData": "returning|59.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 125.56,
+  "customData": "returning|58.9|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 127.56,
+  "customData": "returning|58.8|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 129.6,
+  "customData": "returning|58.7|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 131.64,
+  "customData": "returning|58.6|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 133.46,
+  "customData": "returning|58.5|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 135.46,
+  "customData": "returning|58.4|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 137.5,
+  "customData": "returning|58.3|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 139.58,
+  "customData": "returning|58.2|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 141.62,
+  "customData": "returning|58.1|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 143.62,
+  "customData": "returning|58.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 145.44,
+  "customData": "returning|57.9|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 147.44,
+  "customData": "returning|57.8|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 149.48,
+  "customData": "returning|57.7|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 151.52,
+  "customData": "returning|57.6|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 153.56,
+  "customData": "returning|57.5|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 155.64,
+  "customData": "returning|57.4|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 157.68,
+  "customData": "returning|57.3|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 159.46,
+  "customData": "returning|57.2|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 161.5,
+  "customData": "returning|57.1|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 163.54,
+  "customData": "returning|57.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 165.62,
+  "customData": "returning|56.9|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 167.66,
+  "customData": "returning|56.8|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 169.44,
+  "customData": "returning|56.7|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 171.48,
+  "customData": "returning|56.6|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 173.56,
+  "customData": "returning|56.5|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 175.6,
+  "customData": "returning|56.4|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 177.64,
+  "customData": "returning|56.3|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 179.64,
+  "customData": "returning|56.2|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 181.46,
+  "customData": "returning|56.1|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 183.5,
+  "customData": "returning|56.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 185.54,
+  "customData": "returning|55.9|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 187.58,
+  "customData": "returning|55.8|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 189.66,
+  "customData": "returning|55.7|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 191.44,
+  "customData": "returning|55.6|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 193.44,
+  "customData": "returning|55.5|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 195.52,
+  "customData": "returning|55.4|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 197.56,
+  "customData": "returning|55.3|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 199.66,
+  "customData": "returning|55.2|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 201.68,
+  "customData": "returning|55.1|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 203.5,
+  "customData": "returning|55.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 204.36,
+  "customData": "standby|55.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 207.9,
+  "customData": "returning|55.0|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 208.42,
+  "customData": "returning|54.9|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 210.5,
+  "customData": "returning|54.8|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 212.4,
+  "customData": "returning|54.7|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 214.48,
+  "customData": "returning|54.6|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 216.56,
+  "customData": "returning|54.5|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 218.38,
+  "customData": "returning|54.4|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 220.46,
+  "customData": "returning|54.3|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 222.54,
+  "customData": "returning|54.2|||",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 224.36,
+  "customData": "charging|54.3|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 224.62,
+  "customData": "charging|54.4|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 224.88,
+  "customData": "charging|54.5|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 225.14,
+  "customData": "charging|54.6|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 225.4,
+  "customData": "charging|54.7|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 225.66,
+  "customData": "charging|54.8|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 225.92,
+  "customData": "charging|54.9|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 226.12,
+  "customData": "charging|55.0|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 226.36,
+  "customData": "charging|55.1|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 226.6,
+  "customData": "charging|55.2|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 226.84,
+  "customData": "charging|55.3|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 227.08,
+  "customData": "charging|55.4|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 227.32,
+  "customData": "charging|55.5|160||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 227.38,
+  "customData": "charging|55.5|155||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 227.62,
+  "customData": "charging|55.6|155||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 227.98,
+  "customData": "charging|55.7|155||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 228.16,
+  "customData": "charging|55.8|155||",
+  "state": "charging"
+ },
+ {
+  "sim_t": 228.44,
+  "customData": "charging|55.9|155||",
+  "state": "charging"
+ }
+]

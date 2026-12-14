@@ -1,0 +1,25 @@
+{
+ "experiment_id": "matrix_settle_retry_20261205",
+ "task_id": "T005_transfer_chocolate_box_blue_1_2",
+ "stage": "after_failed",
+ "timestamp_utc": "20261205T193152Z",
+ "simulation_time_s": 1451.82,
+ "robot_pose": {
+  "x": 4.953,
+  "y": 4.033,
+  "yaw_deg": 275.0,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "stopped on the way to table 1 after 33 motions: turn_right_20: turned 0.1 degrees instead of -20",
+ "table": 2,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "closeup_fallback",
+ "subject": "table 2",
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

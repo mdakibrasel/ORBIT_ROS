@@ -1,0 +1,37 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T173202Z_audit_turn_right_after.png",
+  "timestamp": "20261124T173202Z",
+  "scenario": "audit_turn_right",
+  "instruction": "turn right 40 degrees",
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "turn",
+  "execution_status": "ok",
+  "robot_pose": {
+    "x": 4.801,
+    "y": 3.105,
+    "yaw_deg": 140.6,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 3.24,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "ok",
+    "message": "turn_right_40",
+    "data": {
+      "x": 4.801,
+      "y": 3.105,
+      "yaw_deg": 140.6,
+      "fallen": false,
+      "room": "living_room"
+    }
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

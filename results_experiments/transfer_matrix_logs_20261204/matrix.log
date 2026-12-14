@@ -1,0 +1,38 @@
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+{"pair": [1, 3], "colour": "red", "status": "ok", "message": "transferred the red chocolate box from table 1 to table 3", "secs": 678, "placed_at": [3.18, 4.64], "placement_error_m": 0.0017, "box_center": [3.1798, 4.6417, 0.375]}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": ["?", "home"], "colour": "red", "status": "rejected", "message": "no safe, reachable front approach to the red box on table 3", "secs": 3, "data": {}}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [1, 2], "colour": "blue", "status": "rejected", "message": "no safe, reachable front approach to the blue box on table 1", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "blue", "status": "ok", "message": "every blue box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [1, 4], "colour": "green", "status": "rejected", "message": "no safe, reachable front approach to the green box on table 1", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "green", "status": "ok", "message": "every green box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [2, 1], "colour": "orange", "status": "rejected", "message": "no safe, reachable front approach to the orange box on table 2", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "orange", "status": "ok", "message": "every orange box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [2, 3], "colour": "purple", "status": "rejected", "message": "no safe, reachable front approach to the purple box on table 2", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "purple", "status": "ok", "message": "every purple box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [2, 4], "colour": "yellow", "status": "rejected", "message": "no safe, reachable front approach to the yellow box on table 2", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "yellow", "status": "ok", "message": "every yellow box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [3, 1], "colour": "red", "status": "rejected", "message": "expected one red box on table 3, found 2; the source must be unambiguous and the box must be upright", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "red", "status": "rejected", "message": "no safe, reachable front approach to the red box on table 3", "secs": 1, "data": {}}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [3, 2], "colour": "blue", "status": "rejected", "message": "no safe, reachable front approach to the blue box on table 3", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "blue", "status": "ok", "message": "every blue box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [3, 4], "colour": "green", "status": "rejected", "message": "no safe, reachable front approach to the green box on table 3", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "green", "status": "ok", "message": "every green box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [4, 1], "colour": "orange", "status": "rejected", "message": "no safe, reachable front approach to the orange box on table 4", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "orange", "status": "ok", "message": "every orange box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [4, 2], "colour": "purple", "status": "rejected", "message": "no safe, reachable front approach to the purple box on table 4", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "purple", "status": "ok", "message": "every purple box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]
+{"pair": [4, 3], "colour": "yellow", "status": "rejected", "message": "no safe, reachable front approach to the yellow box on table 4", "secs": 1, "data": {}}
+{"pair": ["?", "home"], "colour": "yellow", "status": "ok", "message": "every yellow box is already at its original position", "secs": 1}
+[{"o": "red box of table 1", "m": {"table": 3, "xy": [3.18, 4.642], "upright": true, "held": false}, "home": [1, 1.08, 4.36], "ok": true}]

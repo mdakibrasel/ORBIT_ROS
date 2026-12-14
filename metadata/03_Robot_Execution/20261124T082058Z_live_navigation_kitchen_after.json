@@ -1,0 +1,197 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T082058Z_live_navigation_kitchen_after.png",
+  "timestamp": "20261124T082058Z",
+  "scenario": "live_navigation_kitchen",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "go_to_room",
+  "execution_status": "ok",
+  "robot_pose": {
+    "x": 4.096,
+    "y": 5.665,
+    "yaw_deg": 135.3,
+    "fallen": false,
+    "room": "kitchen"
+  },
+  "simulation_time_s": 270.08,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "ok",
+    "message": "reached the kitchen after 78 motions",
+    "data": {
+      "x": 4.096,
+      "y": 5.665,
+      "yaw_deg": 135.3,
+      "fallen": false,
+      "room": "kitchen"
+    },
+    "trail": [
+      "turn_right_60",
+      "turn_right_40",
+      "forward",
+      "forward",
+      "forward",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "forward",
+      "forward",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_40",
+      "forward",
+      "forward",
+      "forward",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward",
+      "turn_left_60",
+      "turn_right_40",
+      "forward",
+      "forward",
+      "turn_right_60",
+      "turn_left_40",
+      "forward"
+    ],
+    "waypoints": [
+      [
+        4.8,
+        3.101
+      ],
+      [
+        4.95,
+        3.75
+      ],
+      [
+        4.95,
+        3.85
+      ],
+      [
+        4.95,
+        3.95
+      ],
+      [
+        4.95,
+        4.05
+      ],
+      [
+        4.95,
+        4.15
+      ],
+      [
+        4.95,
+        4.25
+      ],
+      [
+        4.95,
+        4.3500000000000005
+      ],
+      [
+        4.95,
+        4.45
+      ],
+      [
+        4.95,
+        4.55
+      ],
+      [
+        4.95,
+        4.65
+      ],
+      [
+        4.95,
+        4.75
+      ],
+      [
+        4.95,
+        4.8500000000000005
+      ],
+      [
+        4.95,
+        4.95
+      ],
+      [
+        4.95,
+        5.050000000000001
+      ],
+      [
+        4.95,
+        5.15
+      ],
+      [
+        4.8500000000000005,
+        5.25
+      ],
+      [
+        3.9,
+        5.8
+      ]
+    ],
+    "goal": [
+      3.9,
+      5.8,
+      0.45
+    ],
+    "replans": 0
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

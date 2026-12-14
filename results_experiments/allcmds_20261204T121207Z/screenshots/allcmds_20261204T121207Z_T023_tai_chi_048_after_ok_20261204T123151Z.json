@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T023_tai_chi",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T123151Z",
+ "simulation_time_s": 848.66,
+ "robot_pose": {
+  "x": 6.919,
+  "y": 2.719,
+  "yaw_deg": 49.2,
+  "fallen": false,
+  "room": "bedroom"
+ },
+ "note": "tai_chi complete",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  7.101,
+  4.25,
+  1.4
+ ],
+ "look_at": [
+  6.919,
+  2.719,
+  0.32
+ ],
+ "distance_m": 1.54,
+ "bearing_deg": 84.2,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

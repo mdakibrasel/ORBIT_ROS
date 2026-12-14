@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T025_reach_point",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T123226Z",
+ "simulation_time_s": 880.22,
+ "robot_pose": {
+  "x": 6.918,
+  "y": 2.722,
+  "yaw_deg": 66.6,
+  "fallen": false,
+  "room": "bedroom"
+ },
+ "note": "the measured right hand reached the point; no grasp was attempted",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  6.556,
+  4.25,
+  1.4
+ ],
+ "look_at": [
+  6.918,
+  2.722,
+  0.32
+ ],
+ "distance_m": 1.57,
+ "bearing_deg": 101.6,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "file": "allcmds_20261204T120707Z_T001_look_around_000_before_20261204T120714Z.png",
+  "task_id": "T001_look_around",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T001_look_around_001_after_ok_20261204T120744Z.png",
+  "task_id": "T001_look_around",
+  "stage": "after_ok",
+  "note": "26 item(s) seen while turning full circle in the living_room"
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T002_wave_002_before_20261204T120819Z.png",
+  "task_id": "T002_wave",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T002_wave_003_after_ok_20261204T120825Z.png",
+  "task_id": "T002_wave",
+  "stage": "after_ok",
+  "note": "wave"
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T003_greet_004_before_20261204T120826Z.png",
+  "task_id": "T003_greet",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T003_greet_005_after_ok_20261204T120831Z.png",
+  "task_id": "T003_greet",
+  "stage": "after_ok",
+  "note": "wave"
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T004_go_to_006_before_20261204T120837Z.png",
+  "task_id": "T004_go_to",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T004_go_to_007_after_rejected_20261204T120837Z.png",
+  "task_id": "T004_go_to",
+  "stage": "after_rejected",
+  "note": "(20, 3) is outside the house (house 10.0 x 8.0 m)"
+ },
+ {
+  "file": "allcmds_20261204T120707Z_T005_go_to_room_kitchen_008_before_20261204T120906Z.png",
+  "task_id": "T005_go_to_room_kitchen",
+  "stage": "before",
+  "note": null
+ }
+]

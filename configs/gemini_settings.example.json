@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "orbit-nao-webots": {
+      "command": "C:\\Users\\YOUR_NAME\\ORBIT_ROS\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\YOUR_NAME\\ORBIT_ROS\\orbit_mcp_server.py",
+        "--robot",
+        "nao",
+        "--sim",
+        "webots",
+        "--keep-alive"
+      ]
+    }
+  }
+}

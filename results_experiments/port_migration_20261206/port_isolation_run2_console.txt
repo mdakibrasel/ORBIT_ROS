@@ -1,0 +1,86 @@
+07:51:30 dynamic range (1024, 15000) excluded [(13508, 13508), (50000, 50059)]
+07:51:30 PASS risk_table {1235: "port 1235 is inside this machine's dynamic (ephemeral) port range 1024-15000: any outgoing connection may take it, and Webots then silently listens on another port", 1236: "port 1236 is inside this machine's dynamic (ephemeral) port range 1024-15000: any outgoing connection may take it, and 
+07:51:30 PASS default_port_is_21235 21235
+07:51:30 PASS no_orbit_webots_running_before None
+07:51:30 PASS port_21235_free_before 
+07:51:30 PASS collision_port_held_by_another_listener 1237
+07:51:31 PASS raw_webots_moved_silently asked for --port=1237, Webots listens on [1238]; 1237 is still the other program's port
+[orbit_webots] WARNING: port 1237 is inside this machine's dynamic (ephemeral) port range 1024-15000: any outgoing connection may take it, and Webots then silently listens on another port. Use the default 21235 or another port outside that range.
+[orbit_webots] WARNING: port 1237 was taken while Webots started (it listens on 1238); restarting on a free port.
+07:51:34 PASS launcher_detects_move_and_records_real_port {'info': {'status': 'started', 'port': 1239, 'url': 'tcp://127.0.0.1:1239/orbit_nao', 'pid': 24644, 'selected_by': 'fallback: 1237 was taken at start'}, 'record': {'port': 1239, 'host': '127.0.0.1', 'url': 'tcp://127.0.0.1:1239/orbit_nao', 'pid': 24644, 'world': 'C:\\Users\\mdaki\\Desktop\\LLM_Robot
+07:51:35 PASS launcher_stop_frees_port {'status': 'stopped', 'port': 1239, 'port_free': True}
+07:51:37 PASS default_start_on_21235 {'status': 'started', 'port': 21235, 'url': 'tcp://127.0.0.1:21235/orbit_nao', 'pid': 18812, 'selected_by': 'default'} in 1.4 s
+07:51:37 PASS endpoint_resolves_to_21235 {'url': 'tcp://127.0.0.1:21235/orbit_nao', 'method': 'runtime record (default)'}
+07:51:37.862 INFO  server   Webots controller endpoint tcp://127.0.0.1:21235/orbit_nao (port 21235, selected by: runtime record (default)): listening
+[orbit-mcp] connecting to Webots directly on 127.0.0.1:21235 (extern controller 'orbit_nao', tcp://127.0.0.1:21235/orbit_nao)
+[orbit-mcp] memory: on (db=C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_memory.db, retrieval=True, write_after_task=True, max_records=5000)
+[orbit-mcp] home dock: OFF (ORBIT_HOME_DOCK=0): no charging, no walk home, station shows DOCK SERVICE OFF, and the simulation only advances during commands
+[orbit-mcp] ORBIT ROS 1.00 MCP server on stdio: robot=nao sim=webots; audit log C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_session_20261206T065137Z_4760.jsonl
+07:51:37.968 INFO  server   MCP server ready on stdio: 103 tools, sim=webots, dock=off
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+07:52:04.697 INFO  tool     connection_status -> ok (0.06 s)
+07:52:08.989 INFO  tool     get_pose -> ok (4.29 s)
+07:52:08 PASS mcp_server_found_21235 {'controller_url': 'tcp://127.0.0.1:21235/orbit_nao', 'controller_port': 21235, 'connected': True, 'backend': 'webots'}
+07:52:08 PASS nao_get_pose {'x': 5.451, 'y': 3.45, 'yaw_deg': 180.0, 'fallen': False, 'room': 'living_room', 'house_m': [10.0, 8.0]}
+07:52:08 PASS lock_file_21235 
+07:54:33.661 INFO  tool     go_to_room -> ok (144.67 s)
+07:54:33.737 INFO  tool     get_pose -> ok (0.07 s)
+07:54:33 PASS nao_walks_to_kitchen ok reached the kitchen after 33 motions pose={'x': 4.119, 'y': 5.612, 'yaw_deg': 159.2, 'fallen': False, 'room': 'kitchen', 'house_m': [10.0, 8.0]}
+07:54:35 PASS second_webots_started 21300
+07:54:35.558 INFO  server   Webots controller endpoint tcp://127.0.0.1:21300/orbit_nao (port 21300, selected by: WEBOTS_CONTROLLER_URL): listening
+[orbit-mcp] connecting to Webots directly on 127.0.0.1:21300 (extern controller 'orbit_nao', tcp://127.0.0.1:21300/orbit_nao)
+[orbit-mcp] memory: on (db=C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_memory.db, retrieval=True, write_after_task=True, max_records=5000)
+[orbit-mcp] home dock: OFF (ORBIT_HOME_DOCK=0): no charging, no walk home, station shows DOCK SERVICE OFF, and the simulation only advances during commands
+[orbit-mcp] ORBIT ROS 1.00 MCP server on stdio: robot=nao sim=webots; audit log C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_session_20261206T065435Z_16444.jsonl
+07:54:35.696 INFO  server   MCP server ready on stdio: 103 tools, sim=webots, dock=off
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+The Webots simulation world is not yet ready, pending until loading is done...
+07:54:57.752 INFO  tool     connection_status -> ok (0.05 s)
+07:55:00.656 INFO  tool     get_pose -> ok (2.90 s)
+07:55:00 PASS second_server_own_port {'controller_url': 'tcp://127.0.0.1:21300/orbit_nao', 'controller_port': 21300}
+07:55:01 PASS duplicate_server_on_21235_refused exit 1: RuntimeError: another orbit_nao MCP controller is already running for this project on controller port 21235; stop it first, or start another Webots instance
+[orbit-mcp] RESTART_REQUIRED: Webots connection recovery requires a fresh MCP process (Webots closed (no listener on the controller port)); the interrupted action was not retried. Restart the MCP server, then call load_scene to unlock motion.
+07:55:05.522 INFO  tool     connection_status -> ok (2.02 s)
+[orbit-mcp] RESTART_REQUIRED: closing this MCP process after the error response; the next process will attach in recovery lockout mode.
+07:55:05.523 INFO  server   MCP client disconnected
+07:55:05 PASS second_server_noticed_loss {"status": null, "connected": false, "connection_state": "RESTART_REQUIRED", "recovery_required": true, "detail": "Webots connection recovery requires a fresh MCP process (Webots closed (no listener on the controller port)); the interrupted action was not retried. Restart the MCP server, then call l
+07:55:05.536 INFO  summary  run summary (mcp-server): 30.0 s total
+07:55:05.537 INFO  summary    tasks_ok=0, tasks_failed=0, tasks_rejected=0, tool_calls=3, tool_errors=0, llm_calls=0, retries=0, recoveries=0, recoveries_ok=0, recoveries_failed=0, llm_tokens=0, llm_errors=0, quota_refusals=0, provider_switches=0, key_switches=0, warnings=0, errors=0
+07:55:05.538 INFO  summary    tool_call: n=3 median=2.02s max=2.90s total=5.0s
+07:55:05.539 INFO  summary    resources: cpu_s=0.9, rss_mb=36.8, threads=8, system_cpu_pct=0.0, system_mem_pct=81.5
+07:55:05.539 INFO  summary    log file: C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\logs\mcp-server_20261206T065435Z_16444.log
+07:55:05.671 INFO  tool     connection_status -> ok (0.08 s)
+07:55:05.749 INFO  tool     get_pose -> ok (0.07 s)
+07:55:05 PASS default_server_unaffected {'x': 4.119, 'y': 5.612, 'yaw_deg': 159.2, 'fallen': False, 'room': 'kitchen', 'house_m': [10.0, 8.0]}
+07:55:05.751 INFO  server   MCP client disconnected
+07:55:05.766 INFO  summary  run summary (mcp-server): 207.9 s total
+07:55:05.767 INFO  summary    tasks_ok=0, tasks_failed=0, tasks_rejected=0, tool_calls=6, tool_errors=0, llm_calls=0, retries=0, recoveries=0, recoveries_ok=0, recoveries_failed=0, llm_tokens=0, llm_errors=0, quota_refusals=0, provider_switches=0, key_switches=0, warnings=0, errors=0
+07:55:05.769 INFO  summary    tool_call: n=6 median=0.07s max=144.67s total=149.2s
+07:55:05.772 INFO  summary    resources: cpu_s=16.8, rss_mb=37.9, threads=5, system_cpu_pct=100.0, system_mem_pct=81.3
+07:55:05.773 INFO  summary    log file: C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\logs\mcp-server_20261206T065137Z_4760.log
+07:55:09 PASS default_webots_stopped {'status': 'stopped', 'port': 21235, 'port_free': True}
+07:55:10 PASS default_webots_restarted_same_port {'status': 'started', 'port': 21235, 'url': 'tcp://127.0.0.1:21235/orbit_nao', 'pid': 7908, 'selected_by': 'default'}
+07:55:10.519 INFO  server   Webots controller endpoint tcp://127.0.0.1:21235/orbit_nao (port 21235, selected by: runtime record (default)): listening
+[orbit-mcp] connecting to Webots directly on 127.0.0.1:21235 (extern controller 'orbit_nao', tcp://127.0.0.1:21235/orbit_nao)
+[orbit-mcp] memory: on (db=C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_memory.db, retrieval=True, write_after_task=True, max_records=5000)
+[orbit-mcp] home dock: OFF (ORBIT_HOME_DOCK=0): no charging, no walk home, station shows DOCK SERVICE OFF, and the simulation only advances during commands
+[orbit-mcp] ORBIT ROS 1.00 MCP server on stdio: robot=nao sim=webots; audit log C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_mcp\nao_session_20261206T065510Z_20164.jsonl
+07:55:10.591 INFO  server   MCP server ready on stdio: 103 tools, sim=webots, dock=off
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+The Webots simulation world is not yet ready, pending until loading is done...
+07:55:31.219 INFO  tool     connection_status -> ok (0.05 s)
+07:55:35.804 INFO  tool     go_to_room -> ok (4.58 s)
+07:55:35.857 INFO  tool     get_pose -> ok (0.05 s)
+07:55:35 PASS reconnected_and_walks ok pose={'x': 5.451, 'y': 3.45, 'yaw_deg': 180.0, 'fallen': False, 'room': 'living_room', 'house_m': [10.0, 8.0]}
+07:55:35.859 INFO  server   MCP client disconnected
+07:55:35.903 INFO  summary  run summary (mcp-server): 25.4 s total
+07:55:35.904 INFO  summary    tasks_ok=0, tasks_failed=0, tasks_rejected=0, tool_calls=3, tool_errors=0, llm_calls=0, retries=0, recoveries=0, recoveries_ok=0, recoveries_failed=0, llm_tokens=0, llm_errors=0, quota_refusals=0, provider_switches=0, key_switches=0, warnings=0, errors=0
+07:55:35.905 INFO  summary    tool_call: n=3 median=0.05s max=4.58s total=4.7s
+07:55:35.905 INFO  summary    resources: cpu_s=0.8, rss_mb=36.3, threads=6, system_cpu_pct=0.0, system_mem_pct=80.4
+07:55:35.906 INFO  summary    log file: C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\logs\mcp-server_20261206T065510Z_20164.log
+07:55:41 PASS port_21235_free_after {'status': 'stopped', 'port': 21235, 'port_free': True}
+07:55:42 PASS no_project_webots_left []
+07:55:48 PASS no_server_processes_left []
+07:55:48 PASS no_runtime_record_left 
+07:55:48 PASS lock_21235_released 
+07:55:48 RESULT 27/27 ALL PASS C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v0.16.2_RUN\results_experiments\port_isolation_20261206T065130Z

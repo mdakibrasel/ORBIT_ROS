@@ -1,0 +1,42 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T173309Z_audit_camera_follow_fixed_after.png",
+  "timestamp": "20261124T173309Z",
+  "scenario": "audit_camera_follow_fixed",
+  "instruction": "keep robot in external camera view",
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "camera",
+  "execution_status": "ok",
+  "robot_pose": {
+    "x": 4.8,
+    "y": 3.1,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 7.2,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "ok",
+    "mode": "follow",
+    "zoom": null,
+    "simulator": "webots",
+    "available": true,
+    "builtin_follow": true,
+    "mode_result": {
+      "mode": "follow",
+      "ok": true,
+      "builtin": true,
+      "follow": "orbit_nao",
+      "followType": "Tracking Shot",
+      "followSmoothness": 0.4
+    }
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

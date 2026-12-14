@@ -1,0 +1,60 @@
+{
+ "world_start_pose": {
+  "x": 5.451,
+  "y": 3.45,
+  "yaw": 180.0,
+  "fallen": false,
+  "dist_to_park_m": 0.001,
+  "z": 0.3366
+ },
+ "scene_start_pose": {
+  "x": 5.451,
+  "y": 3.45,
+  "yaw": 180.0,
+  "dist_to_park_m": 0.001
+ },
+ "docked_at_start": "charging",
+ "status_charging": {
+  "state": "charging",
+  "battery_pct": 63.6,
+  "docked": true,
+  "offset_m": 0.001,
+  "auto_return": true,
+  "idle_s": 5.4,
+  "auto_returns": 0,
+  "station": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0
+  },
+  "error": null
+ },
+ "task": {
+  "status": "ok",
+  "message": "reached the kitchen after 33 motions"
+ },
+ "returned_and_charging": false,
+ "status_end": {
+  "state": "undocked",
+  "battery_pct": 54.4,
+  "docked": false,
+  "offset_m": 0.395,
+  "auto_return": true,
+  "idle_s": 0.6,
+  "auto_returns": 27,
+  "station": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0
+  },
+  "error": null
+ },
+ "phases_seen": [
+  "charging",
+  "deployed",
+  "returning",
+  "standby",
+  "task_done",
+  "task_received"
+ ]
+}

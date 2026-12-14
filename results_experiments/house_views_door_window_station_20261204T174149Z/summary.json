@@ -1,0 +1,30 @@
+{
+ "tag": "door_window_station",
+ "started_utc": "20261204T174149Z",
+ "views": {
+  "exterior_west_facade": {
+   "file": "exterior_west_facade.png",
+   "pose_verified": true
+  },
+  "exterior_entrance_close": {
+   "file": "exterior_entrance_close.png",
+   "pose_verified": true
+  },
+  "interior_entrance_from_living_room": {
+   "file": "interior_entrance_from_living_room.png",
+   "pose_verified": true
+  },
+  "interior_kitchen_window": {
+   "file": "interior_kitchen_window.png",
+   "pose_verified": true
+  },
+  "home_station": {
+   "file": "home_station.png",
+   "pose_verified": true
+  },
+  "home_station_wide": {
+   "file": "home_station_wide.png",
+   "pose_verified": true
+  }
+ }
+}

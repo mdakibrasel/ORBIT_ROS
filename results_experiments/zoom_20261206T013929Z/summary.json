@@ -1,0 +1,279 @@
+{
+ "port": 1235,
+ "checks": [
+  {
+   "check": "centre zoom in reduces distance",
+   "passed": true,
+   "steps": [
+    [
+     "in",
+     26.148,
+     19.369
+    ],
+    [
+     "in",
+     19.369,
+     14.347
+    ],
+    [
+     "in",
+     14.347,
+     10.628
+    ]
+   ]
+  },
+  {
+   "check": "centre zoom out increases distance",
+   "passed": true,
+   "steps": [
+    [
+     "out",
+     10.628,
+     14.347
+    ],
+    [
+     "out",
+     14.347,
+     19.369
+    ],
+    [
+     "out",
+     19.369,
+     26.148
+    ]
+   ]
+  },
+  {
+   "check": "in x3 then out x3 returns to the start distance",
+   "passed": true,
+   "start": 26.148,
+   "end": 26.148
+  },
+  {
+   "check": "cursor zoom in at table_1: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    26.543,
+    19.661
+   ],
+   "pixel_1314x627": [
+    702.0,
+    251.1
+   ]
+  },
+  {
+   "check": "cursor zoom in at table_1: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    19.661,
+    14.564
+   ],
+   "pixel_1314x627": [
+    702.0,
+    251.1
+   ]
+  },
+  {
+   "check": "cursor zoom out at table_1: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    14.564,
+    19.661
+   ],
+   "pixel_1314x627": [
+    702.0,
+    251.1
+   ]
+  },
+  {
+   "check": "cursor zoom in at floor: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    18.116,
+    13.42
+   ],
+   "pixel_1314x627": [
+    587.3,
+    450.2
+   ]
+  },
+  {
+   "check": "cursor zoom in at floor: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    13.42,
+    9.94
+   ],
+   "pixel_1314x627": [
+    587.3,
+    450.2
+   ]
+  },
+  {
+   "check": "cursor zoom out at floor: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    9.94,
+    13.42
+   ],
+   "pixel_1314x627": [
+    587.3,
+    450.2
+   ]
+  },
+  {
+   "check": "cursor zoom in at sofa: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    12.411,
+    9.194
+   ],
+   "pixel_1314x627": [
+    543.9,
+    491.8
+   ]
+  },
+  {
+   "check": "cursor zoom in at sofa: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    9.194,
+    6.81
+   ],
+   "pixel_1314x627": [
+    543.9,
+    491.8
+   ]
+  },
+  {
+   "check": "cursor zoom out at sofa: point stays under the cursor",
+   "passed": true,
+   "pixel_drift": 0.0,
+   "direction_change": 0.0,
+   "dist": [
+    6.81,
+    9.194
+   ],
+   "pixel_1314x627": [
+    543.9,
+    491.8
+   ]
+  },
+  {
+   "check": "zoom in stops at the minimum distance",
+   "passed": true,
+   "distance": 0.6,
+   "minimum": 0.6
+  },
+  {
+   "check": "zoom out stops at the maximum distance",
+   "passed": true,
+   "distance": 40.0,
+   "maximum": 40.0
+  },
+  {
+   "check": "invalid zoom input is refused and the view does not move",
+   "passed": true,
+   "replies": [
+    [
+     "error",
+     "invalid zoom amount 'sideways': use 'in', 'out' or a positive number"
+    ],
+    [
+     "error",
+     "invalid zoom amount -2: use 'in', 'out' or a positive number"
+    ],
+    [
+     "error",
+     "invalid zoom amount 0: use 'in', 'out' or a positive number"
+    ],
+    [
+     "error",
+     "invalid zoom point ['a', 1]: give [x, y] or [x, y, z] in metres"
+    ]
+   ]
+  },
+  {
+   "check": "tracker leaves the user's view alone during the hold",
+   "passed": true,
+   "steps": 127,
+   "wall_s": 4.8,
+   "hold_s": 6.0,
+   "max_change_m": 0.0
+  },
+  {
+   "check": "after the hold the tracker glides back without a jump",
+   "passed": true,
+   "moved_m": 1.077,
+   "largest_step_m": 0.128,
+   "user_moves": 5
+  },
+  {
+   "check": "command zoom after a user move starts from the user's view",
+   "passed": true,
+   "distance": [
+    3.992,
+    2.957
+   ]
+  },
+  {
+   "check": "further command zooms keep the user's view direction",
+   "passed": true,
+   "distance": [
+    2.957,
+    3.992
+   ]
+  }
+ ],
+ "passed": 19,
+ "failed": 0,
+ "screenshots": {
+  "start": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T014002535300Z_zoom_start_snapshot.png",
+  "centre_zoomed": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T014006934000Z_zoom_centre_done_snapshot.png",
+  "cursor_zoomed": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T014011850800Z_zoom_cursor_done_snapshot.png",
+  "closest": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T014011413300Z_zoom_closest_snapshot.png",
+  "after_glide": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T014031452000Z_zoom_after_user_glide_snapshot.png",
+  "user_view_zoomed": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v0.16.2_RUN\\screenshots\\03_Robot_Execution\\20261206T014033766700Z_zoom_user_view_snapshot.png"
+ },
+ "log": [
+  "02:39:30 Webots started on port 1235 (default)",
+  "02:40:02 load_scene -> None | tracking: True",
+  "02:40:03 camera overview -> ok",
+  "02:40:06 centre zoom distances: [('in', 26.148, 19.369), ('in', 19.369, 14.347), ('in', 14.347, 10.628), ('out', 10.628, 14.347), ('out', 14.347, 19.369), ('out', 19.369, 26.148)]",
+  "02:40:06 PASS centre zoom in reduces distance {\"steps\": [[\"in\", 26.148, 19.369], [\"in\", 19.369, 14.347], [\"in\", 14.347, 10.628]]}",
+  "02:40:06 PASS centre zoom out increases distance {\"steps\": [[\"out\", 10.628, 14.347], [\"out\", 14.347, 19.369], [\"out\", 19.369, 26.148]]}",
+  "02:40:06 PASS in x3 then out x3 returns to the start distance {\"start\": 26.148, \"end\": 26.148}",
+  "02:40:07 PASS cursor zoom in at table_1: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [26.543, 19.661], \"pixel_1314x627\": [702.0, 251.1]}",
+  "02:40:08 PASS cursor zoom in at table_1: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [19.661, 14.564], \"pixel_1314x627\": [702.0, 251.1]}",
+  "02:40:08 PASS cursor zoom out at table_1: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [14.564, 19.661], \"pixel_1314x627\": [702.0, 251.1]}",
+  "02:40:08 PASS cursor zoom in at floor: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [18.116, 13.42], \"pixel_1314x627\": [587.3, 450.2]}",
+  "02:40:09 PASS cursor zoom in at floor: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [13.42, 9.94], \"pixel_1314x627\": [587.3, 450.2]}",
+  "02:40:09 PASS cursor zoom out at floor: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [9.94, 13.42], \"pixel_1314x627\": [587.3, 450.2]}",
+  "02:40:10 PASS cursor zoom in at sofa: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [12.411, 9.194], \"pixel_1314x627\": [543.9, 491.8]}",
+  "02:40:10 PASS cursor zoom in at sofa: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [9.194, 6.81], \"pixel_1314x627\": [543.9, 491.8]}",
+  "02:40:10 PASS cursor zoom out at sofa: point stays under the cursor {\"pixel_drift\": 0.0, \"direction_change\": 0.0, \"dist\": [6.81, 9.194], \"pixel_1314x627\": [543.9, 491.8]}",
+  "02:40:11 PASS zoom in stops at the minimum distance {\"distance\": 0.6, \"minimum\": 0.6}",
+  "02:40:12 PASS zoom out stops at the maximum distance {\"distance\": 40.0, \"maximum\": 40.0}",
+  "02:40:13 PASS invalid zoom input is refused and the view does not move {\"replies\": [[\"error\", \"invalid zoom amount 'sideways': use 'in', 'out' or a positive number\"], [\"error\", \"invalid zoom amount -2: use 'in', 'out' or a positive number\"], [\"error\", \"invalid zoom amount 0: use 'in', 'out'",
+  "02:40:20 PASS tracker leaves the user's view alone during the hold {\"steps\": 127, \"wall_s\": 4.8, \"hold_s\": 6.0, \"max_change_m\": 0.0}",
+  "02:40:31 PASS after the hold the tracker glides back without a jump {\"moved_m\": 1.077, \"largest_step_m\": 0.128, \"user_moves\": 5}",
+  "02:40:32 PASS command zoom after a user move starts from the user's view {\"distance\": [3.992, 2.957]}",
+  "02:40:32 PASS further command zooms keep the user's view direction {\"distance\": [2.957, 3.992]}"
+ ]
+}

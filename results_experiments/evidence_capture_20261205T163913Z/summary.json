@@ -1,0 +1,469 @@
+{
+ "started_utc": "20261205T163913Z",
+ "scenarios": {
+  "dock_start": {
+   "pose": {
+    "x": 5.451,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+   },
+   "dock_status": {
+    "status": "ok",
+    "message": "the home dock behaviour is off in this session",
+    "data": {
+     "enabled": false,
+     "station": {
+      "x": 5.45,
+      "y": 3.45,
+      "yaw_deg": 180.0
+     }
+    }
+   },
+   "views": {
+    "dock_start_front": {
+     "file": "dock_start_front.png",
+     "pose_verified": true
+    },
+    "dock_start_wide": {
+     "file": "dock_start_wide.png",
+     "pose_verified": true
+    }
+   },
+   "nao_top_camera": "dock_start_nao_top_camera.png"
+  },
+  "colour_detection": {
+   "go_to_table": {
+    "status": "ok",
+    "message": "walked to the front of table 1 and faced it",
+    "data": {
+     "x": 1.547,
+     "y": 3.574,
+     "yaw_deg": 95.3,
+     "fallen": false,
+     "room": "living_room"
+    },
+    "goal": [
+     1.35,
+     3.7300000000000004,
+     0.35
+    ],
+    "motions": 37
+   },
+   "detect_objects": {
+    "status": "ok",
+    "message": "0 image detection(s)",
+    "data": {
+     "source": "nao_top_camera",
+     "perception": "image",
+     "model": "yolov8n",
+     "image_width": 640,
+     "image_height": 480,
+     "detections": []
+    }
+   },
+   "choose_box_colour": {
+    "status": "ok",
+    "message": "visually selected the red chocolate box on table 1 (living room)",
+    "data": {
+     "selected": {
+      "colour": "red",
+      "table": 1,
+      "room": "living_room",
+      "x": 1.08,
+      "y": 4.36,
+      "z": 0.375,
+      "perception": "image",
+      "bbox_xyxy": [
+       309,
+       295,
+       332,
+       317
+      ],
+      "image_bearing_deg": -0.0,
+      "pixel_area": 448
+     },
+     "distance_m": 0.81,
+     "perception": "image",
+     "method": "colour segmentation",
+     "also_on_tables": [
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "nao_top_camera": "table1_nao_top_camera.png",
+   "views": {
+    "table1_robot_at_table": {
+     "file": "table1_robot_at_table.png",
+     "pose_verified": true
+    }
+   }
+  },
+  "unmapped_obstacle": {
+   "start": {
+    "x": 5.45,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false,
+    "room": "living_room"
+   },
+   "goal": [
+    3.9,
+    5.8
+   ],
+   "initial_route": [
+    [
+     5.45,
+     3.45
+    ],
+    [
+     5.3500000000000005,
+     3.45
+    ],
+    [
+     5.25,
+     3.5500000000000003
+    ],
+    [
+     5.050000000000001,
+     3.75
+    ],
+    [
+     5.050000000000001,
+     3.85
+    ],
+    [
+     5.050000000000001,
+     3.95
+    ],
+    [
+     5.050000000000001,
+     4.05
+    ],
+    [
+     5.050000000000001,
+     4.15
+    ],
+    [
+     5.050000000000001,
+     4.25
+    ],
+    [
+     5.050000000000001,
+     4.3500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.45
+    ],
+    [
+     5.050000000000001,
+     4.55
+    ],
+    [
+     5.050000000000001,
+     4.65
+    ],
+    [
+     5.050000000000001,
+     4.75
+    ],
+    [
+     5.050000000000001,
+     4.8500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.95
+    ],
+    [
+     5.050000000000001,
+     5.050000000000001
+    ],
+    [
+     5.050000000000001,
+     5.15
+    ],
+    [
+     4.95,
+     5.25
+    ],
+    [
+     3.9,
+     5.8
+    ]
+   ],
+   "point_on_route": [
+    5.050000000000001,
+    4.525735931288072
+   ],
+   "view_before": {
+    "unmapped_obstacle_overhead_before": {
+     "file": "unmapped_obstacle_overhead_before.png",
+     "pose_verified": true
+    }
+   },
+   "result": {
+    "status": "rejected",
+    "message": "no safe path to the kitchen on the house map (walls, furniture, no-go zones); the camera sees an unmapped obstacle at (5.046, 4.474) blocking the way",
+    "data": {
+     "x": 5.169,
+     "y": 3.682,
+     "yaw_deg": 100.9,
+     "fallen": false,
+     "room": "living_room"
+    },
+    "vision": {
+     "frames": 5,
+     "sonar_echoes_dismissed_by_camera": 0,
+     "camera_obstacles": [
+      {
+       "label": "unknown obstacle (camera)",
+       "x": 5.046,
+       "y": 4.474,
+       "sx": 0.3,
+       "sy": 0.3,
+       "distance_m": 0.688
+      }
+     ]
+    },
+    "motions": 7
+   },
+   "final_route": null,
+   "samples": 689,
+   "view_after": {
+    "unmapped_obstacle_overhead_after": {
+     "file": "unmapped_obstacle_overhead_after.png",
+     "pose_verified": true
+    }
+   },
+   "box_final_xy": [
+    5.05,
+    4.526
+   ],
+   "box_moved_m": 0.0,
+   "min_distance_robot_to_box_centre_m": 0.849,
+   "scan_obstacles_after": {
+    "status": "ok",
+    "message": "obstacle scan (distances from the robot's centre)",
+    "data": {
+     "rays": [
+      {
+       "bearing_deg": -90,
+       "distance_m": 0.75,
+       "what": "home station backdrop"
+      },
+      {
+       "bearing_deg": -45,
+       "distance_m": 0.9500000000000001,
+       "what": "wall"
+      },
+      {
+       "bearing_deg": 0,
+       "distance_m": 0.7000000000000001,
+       "what": "unknown obstacle (camera)"
+      },
+      {
+       "bearing_deg": 45,
+       "distance_m": 1.4000000000000001,
+       "what": "wall"
+      },
+      {
+       "bearing_deg": 90,
+       "distance_m": null,
+       "what": null
+      }
+     ],
+     "sonar_ahead_m": 0.66,
+     "nearest": {
+      "bearing_deg": 0,
+      "distance_m": 0.7000000000000001,
+      "what": "unknown obstacle (camera)"
+     },
+     "unmapped_detections": [
+      {
+       "label": "unknown obstacle (camera)",
+       "x": 5.046,
+       "y": 4.474,
+       "sx": 0.3,
+       "sy": 0.3,
+       "distance_m": 0.688
+      }
+     ],
+     "source": "house map + bumps (rays), live sonar ahead"
+    }
+   },
+   "plot": "unmapped_obstacle_path.png"
+  },
+  "no_go_zone": {
+   "start": {
+    "x": 5.45,
+    "y": 3.45,
+    "yaw_deg": 179.9,
+    "fallen": false,
+    "room": "living_room"
+   },
+   "goal": [
+    3.9,
+    5.8
+   ],
+   "initial_route": [
+    [
+     5.45,
+     3.45
+    ],
+    [
+     5.3500000000000005,
+     3.45
+    ],
+    [
+     5.25,
+     3.5500000000000003
+    ],
+    [
+     5.050000000000001,
+     3.75
+    ],
+    [
+     5.050000000000001,
+     3.85
+    ],
+    [
+     5.050000000000001,
+     3.95
+    ],
+    [
+     5.050000000000001,
+     4.05
+    ],
+    [
+     5.050000000000001,
+     4.15
+    ],
+    [
+     5.050000000000001,
+     4.25
+    ],
+    [
+     5.050000000000001,
+     4.3500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.45
+    ],
+    [
+     5.050000000000001,
+     4.55
+    ],
+    [
+     5.050000000000001,
+     4.65
+    ],
+    [
+     5.050000000000001,
+     4.75
+    ],
+    [
+     5.050000000000001,
+     4.8500000000000005
+    ],
+    [
+     5.050000000000001,
+     4.95
+    ],
+    [
+     5.050000000000001,
+     5.050000000000001
+    ],
+    [
+     5.050000000000001,
+     5.15
+    ],
+    [
+     4.95,
+     5.25
+    ],
+    [
+     3.9,
+     5.8
+    ]
+   ],
+   "point_on_route": [
+    5.050000000000001,
+    4.525735931288072
+   ],
+   "zone_set": {
+    "no_go_zones": [
+     {
+      "x": 5.05,
+      "y": 4.526,
+      "r": 0.4
+     }
+    ]
+   },
+   "view_before": {
+    "no_go_zone_overhead_before": {
+     "file": "no_go_zone_overhead_before.png",
+     "pose_verified": true
+    }
+   },
+   "result": {
+    "status": "rejected",
+    "message": "no safe path to the kitchen on the house map (walls, furniture, no-go zones)",
+    "data": {
+     "x": 5.45,
+     "y": 3.45,
+     "yaw_deg": 179.9,
+     "fallen": false,
+     "room": "living_room"
+    },
+    "motions": 0
+   },
+   "final_route": null,
+   "samples": 14,
+   "view_after": {
+    "no_go_zone_overhead_after": {
+     "file": "no_go_zone_overhead_after.png",
+     "pose_verified": true
+    }
+   },
+   "min_distance_to_zone_centre_m": 1.148,
+   "zone_radius_m": 0.4,
+   "plot": "no_go_zone_path.png"
+  },
+  "stop_latch": {
+   "stop_robot": {
+    "status": "ok",
+    "message": "stopped: every motion is refused until load_scene",
+    "data": null
+   },
+   "walk_forward_after_stop": {
+    "status": "rejected",
+    "message": "robot is stopped (load_scene restarts it)",
+    "data": null
+   },
+   "moved_m": 0.0
+  },
+  "argument_validation": {
+   "go_to_room_narnia": {
+    "status": "rejected",
+    "message": "go_to_room.room must be one of living_room|kitchen|bedroom|bathroom",
+    "data": null
+   },
+   "walk_forward_99": {
+    "status": "rejected",
+    "message": "walk_forward.steps must be in 1..6",
+    "data": null
+   },
+   "turn_text": {
+    "status": "rejected",
+    "message": "turn needs direction; turn.degrees must be one of 40|60|180",
+    "data": null
+   }
+  }
+ }
+}

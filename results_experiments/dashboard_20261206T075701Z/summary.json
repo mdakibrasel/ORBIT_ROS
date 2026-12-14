@@ -1,0 +1,96 @@
+{
+ "exit_codes": [
+  0,
+  0
+ ],
+ "checks": {
+  "charging_phase": true,
+  "tools_listed": true,
+  "regression_reported": true,
+  "heartbeat": true,
+  "command_phase": true,
+  "command_args": true,
+  "command_progress_measured": true,
+  "result_phase": true,
+  "result_message_is_the_tools": true,
+  "result_regression_for_tool": true,
+  "failure_shown_as_returned": true,
+  "standby_after_result": true,
+  "link_fault_state_unchanged": true,
+  "recovered_publishes": true,
+  "closed_phase": true
+ },
+ "passed": 15,
+ "total": 15,
+ "main": {
+  "states": {
+   "charging": {
+    "customData": "charging|59.5|145||ok|hb=6|port=21235|nt=103|src=mcp|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC|rtool=go_to_station|rmsg=parked at the home station, 0 cm from the ring centre, facing into the room|rdur=0.3|regtool=no test names go_to_station",
+    "sim_t": 7.56
+   },
+   "command": {
+    "customData": "deployed|59.9||go_to_room||hb=17|port=21235|nt=103|src=mcp|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC|args=room=kitchen|t0=7.7|prog=0.092|pl=to the kitchen: 2.5 m left|mo=4|rtool=go_to_station|rmsg=parked at the home station, 0 cm from the ring centre, facing into the room|rdur=0.3|regtool=no test names go_to_station",
+    "sim_t": 17.52
+   },
+   "success": {
+    "customData": "task_done|56.0|||ok|hb=96|port=21235|nt=103|src=mcp|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|last=go_to_room: ok|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC|rtool=go_to_room|rargs=room=kitchen|rmsg=reached the kitchen after 36 motions|rdur=89.3|regtool=no test names go_to_room",
+    "sim_t": 97.9
+   },
+   "failure": {
+    "customData": "task_done|56.0|||rejected|hb=97|port=21235|nt=103|src=mcp|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|last=go_to_object: rejected|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC|rtool=go_to_object|rargs=name=piano|rmsg=go_to_object.name must be one of TV remote/TV stand/apple/armchair/bathroom sink/bathtub/bed/blue chocolate box/bookshel|rdur=0.0|regtool=go_to_object: 1 test, all passed",
+    "sim_t": 98.82
+   },
+   "standby": {
+    "customData": "task_done|55.8|||rejected|hb=115|port=21235|nt=103|src=mcp|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|last=go_to_object: rejected|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC|rtool=go_to_object|rargs=name=piano|rmsg=go_to_object.name must be one of TV remote/TV stand/apple/armchair/bathroom sink/bathtub/bed/blue chocolate box/bookshel|rdur=0.0|regtool=go_to_object: 1 test, all passed",
+    "sim_t": 116.9
+   }
+  },
+  "checks": {
+   "charging_phase": true,
+   "tools_listed": true,
+   "regression_reported": true,
+   "heartbeat": true,
+   "command_phase": true,
+   "command_args": true,
+   "command_progress_measured": true,
+   "result_phase": true,
+   "result_message_is_the_tools": true,
+   "result_regression_for_tool": true,
+   "failure_shown_as_returned": true,
+   "standby_after_result": true
+  },
+  "go_to_station": {
+   "status": "ok",
+   "message": "parked at the home station, 0 cm from the ring centre, facing into the room"
+  },
+  "go_to_room": {
+   "status": "ok",
+   "message": "reached the kitchen after 36 motions"
+  },
+  "go_to_object_piano": {
+   "status": "rejected",
+   "message": "go_to_object.name must be one of TV remote|TV stand|apple|armchair|bathroom sink|bathtub|bed|blue chocolate box|bookshelf|carpet|chair|clock|coffee table|desk|desk chair|dining table|floor lamp|fridge|fruit bowl|frying pan|green chocolate box|home station backdrop|home station deck|hot plate|kitchen counter|laptop|orange|orange chocolate box|painting|plate|potted plant|purple chocolate box|red chocolate box|rubber duck|sink|sofa|stove|sunflowers|table 1|table 2|table 3|table 4|television|toilet|wardrobe|washbasin|washing machine|yellow chocolate box"
+  }
+ },
+ "fault": {
+  "states": {
+   "link_fault": {
+    "customData": "task_done|55.8|||rejected|hb=115|port=21235|nt=103|src=mcp|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|last=go_to_object: rejected|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC|rtool=go_to_object|rargs=name=piano|rmsg=go_to_object.name must be one of TV remote/TV stand/apple/armchair/bathroom sink/bathtub/bed/blue chocolate box/bookshel|rdur=0.0|regtool=go_to_object: 1 test, all passed",
+    "sim_t": 125.9
+   },
+   "recovered": {
+    "customData": "standby|50.0||||hb=128|port=21235|nt=59|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC",
+    "sim_t": 129.04
+   },
+   "closed": {
+    "customData": "closed|50.0||||hb=129|port=21235|nt=59|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|reg=590/591 passed, 1 failed|regt=06 Dec 07:29 UTC",
+    "sim_t": 130.02
+   }
+  },
+  "checks": {
+   "link_fault_state_unchanged": true,
+   "recovered_publishes": true,
+   "closed_phase": true
+  }
+ }
+}

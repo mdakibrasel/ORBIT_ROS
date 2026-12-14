@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T001_look_around",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T121244Z",
+ "simulation_time_s": 29.78,
+ "robot_pose": {
+  "x": 4.797,
+  "y": 3.093,
+  "yaw_deg": 173.9,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "26 item(s) seen while turning full circle in the living_room",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.221,
+  2.223,
+  1.4
+ ],
+ "look_at": [
+  4.797,
+  3.093,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 208.9,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

@@ -1,0 +1,308 @@
+[
+ {
+  "file": "retest_20261204T132626Z_T001_clean_room_kitchen_000_before_20261204T132633Z.png",
+  "task_id": "T001_clean_room_kitchen",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T001_clean_room_kitchen_001_entered_room_20261204T132738Z.png",
+  "task_id": "T001_clean_room_kitchen",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "retest_20261204T132626Z_T001_clean_room_kitchen_002_after_ok_20261204T133842Z.png",
+  "task_id": "T001_clean_room_kitchen",
+  "stage": "after_ok",
+  "note": "swept the kitchen (47% floor coverage; requires 34%)"
+ },
+ {
+  "file": "retest_20261204T132626Z_T002_clean_corners_kitchen_003_before_20261204T133843Z.png",
+  "task_id": "T002_clean_corners_kitchen",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T002_clean_corners_kitchen_004_after_ok_20261204T134538Z.png",
+  "task_id": "T002_clean_corners_kitchen",
+  "stage": "after_ok",
+  "note": "cleaned 3 corner(s); blocked by furniture or no safe path: kitchen@(0,8)"
+ },
+ {
+  "file": "retest_20261204T132626Z_T003_run_plan_005_before_20261204T134540Z.png",
+  "task_id": "T003_run_plan",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T003_run_plan_006_entered_room_20261204T134705Z.png",
+  "task_id": "T003_run_plan",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T003_run_plan_007_entered_room_20261204T134845Z.png",
+  "task_id": "T003_run_plan",
+  "stage": "entered_room",
+  "note": "room bedroom"
+ },
+ {
+  "file": "retest_20261204T132626Z_T003_run_plan_008_after_ok_20261204T134920Z.png",
+  "task_id": "T003_run_plan",
+  "stage": "after_ok",
+  "note": "1 of 1 step(s) completed in 71 motions"
+ },
+ {
+  "file": "retest_20261204T132626Z_T004_return_to_start_009_before_20261204T134920Z.png",
+  "task_id": "T004_return_to_start",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T004_return_to_start_010_entered_room_20261204T135023Z.png",
+  "task_id": "T004_return_to_start",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T004_return_to_start_011_after_ok_20261204T135121Z.png",
+  "task_id": "T004_return_to_start",
+  "stage": "after_ok",
+  "note": "reached the starting point after 41 motions"
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_012_before_20261204T135122Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_013_entered_room_20261204T135209Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_014_entered_room_20261204T135414Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_015_entered_room_20261204T135550Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "entered_room",
+  "note": "room bedroom"
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_016_entered_room_20261204T135747Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_017_entered_room_20261204T135927Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_018_entered_room_20261204T140044Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "entered_room",
+  "note": "room bathroom"
+ },
+ {
+  "file": "retest_20261204T132626Z_T005_tour_house_019_after_ok_20261204T140126Z.png",
+  "task_id": "T005_tour_house",
+  "stage": "after_ok",
+  "note": "visited 4 rooms"
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_020_before_20261204T140127Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_021_entered_room_20261204T140227Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_022_entered_room_20261204T140347Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_023_entered_room_20261204T141631Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "entered_room",
+  "note": "room bedroom"
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_024_entered_room_20261204T142012Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_025_entered_room_20261204T142201Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_026_entered_room_20261204T142315Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "entered_room",
+  "note": "room bathroom"
+ },
+ {
+  "file": "retest_20261204T132626Z_T006_clean_house_027_after_ok_20261204T142725Z.png",
+  "task_id": "T006_clean_house",
+  "stage": "after_ok",
+  "note": "house cleaning complete (quick sweep, 50% of the free floor covered)"
+ },
+ {
+  "file": "retest_20261204T132626Z_T007_go_to_room_kitchen_028_before_20261204T142726Z.png",
+  "task_id": "T007_go_to_room_kitchen",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T007_go_to_room_kitchen_029_entered_room_20261204T142814Z.png",
+  "task_id": "T007_go_to_room_kitchen",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "retest_20261204T132626Z_T007_go_to_room_kitchen_030_after_ok_20261204T142909Z.png",
+  "task_id": "T007_go_to_room_kitchen",
+  "stage": "after_ok",
+  "note": "reached the kitchen after 31 motions"
+ },
+ {
+  "file": "retest_20261204T132626Z_T008_move_joints_031_before_20261204T142910Z.png",
+  "task_id": "T008_move_joints",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T008_move_joints_032_after_ok_20261204T142913Z.png",
+  "task_id": "T008_move_joints",
+  "stage": "after_ok",
+  "note": "joint trajectory completed"
+ },
+ {
+  "file": "retest_20261204T132626Z_T009_move_joints_033_before_20261204T142914Z.png",
+  "task_id": "T009_move_joints",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T009_move_joints_034_after_ok_20261204T142916Z.png",
+  "task_id": "T009_move_joints",
+  "stage": "after_ok",
+  "note": "joint trajectory completed"
+ },
+ {
+  "file": "retest_20261204T132626Z_T010_test_grasp_035_before_20261204T142917Z.png",
+  "task_id": "T010_test_grasp",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T010_test_grasp_036_after_failed_20261204T142938Z.png",
+  "task_id": "T010_test_grasp",
+  "stage": "after_failed",
+  "note": "the prop moved away during finger closure"
+ },
+ {
+  "file": "retest_20261204T132626Z_T011_go_to_table_037_before_20261204T142939Z.png",
+  "task_id": "T011_go_to_table",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T011_go_to_table_038_entered_room_20261204T142949Z.png",
+  "task_id": "T011_go_to_table",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T011_go_to_table_039_after_ok_20261204T143108Z.png",
+  "task_id": "T011_go_to_table",
+  "stage": "after_ok",
+  "note": "walked to the front of table 1 and faced it"
+ },
+ {
+  "file": "retest_20261204T132626Z_T012_transfer_chocolate_box_red_1_3_040_before_20261204T143116Z.png",
+  "task_id": "T012_transfer_chocolate_box_red_1_3",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T012_transfer_chocolate_box_red_1_3_041_at_source_table_20261204T143235Z.png",
+  "task_id": "T012_transfer_chocolate_box_red_1_3",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T012_transfer_chocolate_box_red_1_3_042_grasp_lifted_20261204T143337Z.png",
+  "task_id": "T012_transfer_chocolate_box_red_1_3",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "retest_20261204T132626Z_T012_transfer_chocolate_box_red_1_3_043_entered_room_20261204T143658Z.png",
+  "task_id": "T012_transfer_chocolate_box_red_1_3",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "retest_20261204T132626Z_T012_transfer_chocolate_box_red_1_3_044_at_destination_table_20261204T143854Z.png",
+  "task_id": "T012_transfer_chocolate_box_red_1_3",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T012_transfer_chocolate_box_red_1_3_045_after_failed_20261204T144036Z.png",
+  "task_id": "T012_transfer_chocolate_box_red_1_3",
+  "stage": "after_failed",
+  "note": "the box was released but its placement could not be verified"
+ },
+ {
+  "file": "retest_20261204T132626Z_T013_return_chocolate_box_red_046_before_20261204T144037Z.png",
+  "task_id": "T013_return_chocolate_box_red",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T013_return_chocolate_box_red_047_at_source_table_20261204T144210Z.png",
+  "task_id": "T013_return_chocolate_box_red",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "retest_20261204T132626Z_T013_return_chocolate_box_red_048_grasp_lifted_20261204T144319Z.png",
+  "task_id": "T013_return_chocolate_box_red",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "retest_20261204T132626Z_T013_return_chocolate_box_red_049_entered_room_20261204T144458Z.png",
+  "task_id": "T013_return_chocolate_box_red",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "retest_20261204T132626Z_T013_return_chocolate_box_red_050_after_failed_20261204T144852Z.png",
+  "task_id": "T013_return_chocolate_box_red",
+  "stage": "after_failed",
+  "note": "could not settle in front of table 1 within 16 steps"
+ }
+]

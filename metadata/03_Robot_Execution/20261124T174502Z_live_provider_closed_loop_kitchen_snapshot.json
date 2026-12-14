@@ -1,0 +1,29 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261124T174502Z_live_provider_closed_loop_kitchen_snapshot.png",
+  "timestamp": "20261124T174502Z",
+  "scenario": "live_provider_closed_loop_kitchen",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 4.102,
+    "y": 5.654,
+    "yaw_deg": 156.1,
+    "fallen": false,
+    "room": "kitchen"
+  },
+  "simulation_time_s": 478.72,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "live_provider_closed_loop_kitchen"
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

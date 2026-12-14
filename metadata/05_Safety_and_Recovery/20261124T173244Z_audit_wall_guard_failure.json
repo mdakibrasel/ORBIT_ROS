@@ -1,0 +1,38 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\05_Safety_and_Recovery\\20261124T173244Z_audit_wall_guard_failure.png",
+  "timestamp": "20261124T173244Z",
+  "scenario": "audit_wall_guard",
+  "instruction": "attempt forward blocked by wall guard",
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "go_to",
+  "execution_status": "rejected",
+  "robot_pose": {
+    "x": 4.803,
+    "y": 3.101,
+    "yaw_deg": 179.9,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 6.68,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "rejected",
+    "message": "no safe path to (0.2, 3.1) on the house map (walls, furniture, no-go zones)",
+    "data": {
+      "x": 4.803,
+      "y": 3.101,
+      "yaw_deg": 179.9,
+      "fallen": false,
+      "room": "living_room"
+    },
+    "trail": []
+  },
+  "image": {
+    "width": 1314,
+    "height": 607,
+    "bytes": 2397329
+  }
+}

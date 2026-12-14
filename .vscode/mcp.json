@@ -1,0 +1,21 @@
+{
+  "servers": {
+    "orbit-nao-webots": {
+      "type": "stdio",
+      "command": "powershell.exe",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/START_STOP_ORBIT.ps1",
+        "-Mode",
+        "mcp"
+      ],
+      "env": {
+        "WEBOTS_HOME": "${env:ProgramFiles}\\Webots"
+      }
+    }
+  }
+}

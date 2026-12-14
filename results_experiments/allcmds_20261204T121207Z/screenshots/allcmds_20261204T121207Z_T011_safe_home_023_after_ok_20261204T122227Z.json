@@ -1,0 +1,36 @@
+{
+ "experiment_id": "allcmds_20261204T121207Z",
+ "task_id": "T011_safe_home",
+ "stage": "after_ok",
+ "timestamp_utc": "20261204T122227Z",
+ "simulation_time_s": 472.32,
+ "robot_pose": {
+  "x": 4.857,
+  "y": 3.335,
+  "yaw_deg": 261.8,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "note": "reached the safe start position after 34 motions",
+ "table": null,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  5.674,
+  1.724,
+  1.4
+ ],
+ "look_at": [
+  4.862,
+  3.331,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 296.8,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}
