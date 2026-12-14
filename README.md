@@ -16,32 +16,32 @@ clients, persistent task memory, experiment manifests, and evidence capture.
 <table>
   <tr>
     <td align="center">
-      <img src="screenshots/01_Webots_Environment/20261124T222300948500Z_camera_full_audit_overview.png" alt="Webots camera overview" width="420"><br>
-      <strong>Webots camera overview</strong>
+      <img src="screenshots/profile_gallery/01_architecture.svg" alt="ORBIT ROS system architecture" width="420"><br>
+      <strong>System architecture</strong>
     </td>
     <td align="center">
-      <img src="screenshots/01_Webots_Environment/20261124T222300067400Z_camera_full_audit_closeup.png" alt="NAO closeup camera view" width="420"><br>
-      <strong>NAO closeup camera view</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="screenshots/03_Robot_Execution/20261124T081619Z_live_navigation_kitchen_before.png" alt="Navigation before kitchen task" width="420"><br>
-      <strong>Navigation before kitchen task</strong>
-    </td>
-    <td align="center">
-      <img src="screenshots/03_Robot_Execution/20261124T082058Z_live_navigation_kitchen_after.png" alt="Navigation after kitchen task" width="420"><br>
-      <strong>Navigation after kitchen task</strong>
+      <img src="screenshots/profile_gallery/02_live_dashboard.png" alt="ORBIT ROS live operations dashboard" width="420"><br>
+      <strong>Live operations dashboard</strong>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="screenshots/01_Webots_Environment/20261124T222713301900Z_camera_target_wide_fix_target_wide.png" alt="Target camera framing in the Webots house" width="420"><br>
-      <strong>Target camera framing</strong>
+      <img src="screenshots/profile_gallery/03_transfer_results.png" alt="ORBIT ROS verified transfer results" width="420"><br>
+      <strong>Verified transfer results</strong>
     </td>
     <td align="center">
-      <img src="screenshots/03_Robot_Execution/20261124T174502Z_live_provider_closed_loop_kitchen_snapshot.png" alt="Provider-backed closed-loop kitchen navigation" width="420"><br>
-      <strong>Closed-loop kitchen navigation</strong>
+      <img src="screenshots/profile_gallery/04_safety_obstacle_path.png" alt="ORBIT ROS obstacle and safety response" width="420"><br>
+      <strong>Obstacle and safety response</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/profile_gallery/05_living_room.png" alt="ORBIT ROS living-room scene" width="420"><br>
+      <strong>Living-room scene</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/profile_gallery/06_cleaning_complete.png" alt="ORBIT ROS cleaning task completion" width="420"><br>
+      <strong>Cleaning task completion</strong>
     </td>
   </tr>
 </table>
