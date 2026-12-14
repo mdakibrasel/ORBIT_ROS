@@ -1,6 +1,6 @@
 # Phase 14: Core Plan-Constrained MetaTool: Live Acceptance Report
 
-Date: 2026-10-25. Live = real Webots R2027a NAO on tcp://127.0.0.1:1235 (never 1240) + real Groq provider. Code checks are separate.
+Date: 2026-10-25. Live = real Webots R2025a NAO on tcp://127.0.0.1:1235 (never 1240) + real Groq provider. Code checks are separate.
 New evidence: `results_live/phase14_metatool_20261025/`. Historical Phase 8–13 results untouched. Protected files unmodified.
 
 ## 1. Audit finding (important)

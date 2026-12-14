@@ -5,7 +5,7 @@ Historical verification record for 2026-10-27, summarized from `TASKS.md`.
 ## Viewpoint verification
 
 - 52 focused viewpoint, camera, Webots-view, and NAO-memory tests passed.
-- Live Webots R2027a checks passed for overview, follow, closeup, target, demo, reset, and zoom.
+- Live Webots R2025a checks passed for overview, follow, closeup, target, demo, reset, and zoom.
 - Camera operations were display-only: measured pose drift was 0.0001 m, with zero fallbacks and zero Supervisor resets.
 - The `human` camera mode still depends on a world containing `ORBIT_HUMAN`.
 

@@ -46,7 +46,7 @@ upright (independent controllers), judged from the true Supervisor poses.
 The human actor is the Webots `Pedestrian`, which is a genuinely skinned, articulated figure: a **sculpted head mesh with real facial
 geometry** (`PedestrianHead.proto` is an `IndexedFaceSet` of ~200 vertices forming brow, nose, chin and ears), separate hand/foot/neck/torso
 meshes, 13 hinge joints and `PBRAppearance` skin and clothing. This is **not** a texture painted on a sphere. It is the most realistic human
-installed with this Webots R2027a build; no separate photo-real named skin (e.g. a standalone `Robert`/`Sandra` character) is installed, and
+installed with this Webots R2025a build; no separate photo-real named skin (e.g. a standalone `Robert`/`Sandra` character) is installed, and
 pulling an external licensed model into a live professor demo was out of scope.
 
 Phase 16 adds a NEW candidate world **`webots/worlds/orbit_house_human_realistic.wbt`**, generated additively by

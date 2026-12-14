@@ -117,7 +117,7 @@ and all other `_backups_*` / `_human_workspace` snapshots were **preserved**.
 - Measured live 2026-10-26: cold Webots opened port 1235 in **13.2 s** (so the old 8 s sleep under-waited, a correctness fix, not just
   speed). Warm fast-path probe returns in tens of ms.
 
-### Live Webots–NAO verification (2026-10-26, Webots R2027a, .venv Python 3.14)
+### Live Webots–NAO verification (2026-10-26, Webots R2025a, .venv Python 3.14)
 - Started `start_webots.ps1`; port 1235 ready in 13.2 s.
 - Scripted live self-test: 49 tools listed; **15 MCP commands** executed with expected verdicts (ok / rejected / vetoed, argument
   checks, no-go-zone veto, outside-house reject, stop-latch all fired); ended **`SELF-TEST PASSED (245.2 s)`**.

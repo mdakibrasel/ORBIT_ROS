@@ -64,7 +64,7 @@ clothing colours, generated additively by `tools/make_realistic_human_world.py`,
 - Full suite: `pytest -m "not live"` (slow fake-sim guard test deselected per standing practice), **594 passed, 2 skipped, 1 deselected** (226 s). Report: `…/test_reports/phase16_full_code_checks.txt`.
   Report: `…/test_reports/phase16_code_checks.txt`.
 
-### Live checks (Webots R2027a, port 1235, real controller): PASS
+### Live checks (Webots R2025a, port 1235, real controller): PASS
 Runner: `tools/live/phase16_camera_trial.py`. Camera-only evidence: `…T035901Z/camera/`. **Realistic-human world evidence (canonical):**
 `results_live/phase16_realistic_human_20261025T041933Z/`.
 - All **seven** camera modes returned `ok:true`; `zoom in` and `zoom out` ok.

@@ -1,6 +1,6 @@
 # Phase 9 — Live Research Evaluation of LLM Planning & Closed-Loop Control (ORBIT NAO)
 
-Date: 2026-10-24. All experimental numbers below were collected from the **real Webots R2027a** house
+Date: 2026-10-24. All experimental numbers below were collected from the **real Webots R2025a** house
 (`webots/worlds/orbit_house.wbt`) with the real NAO extern controller on **tcp://127.0.0.1:1235** (never port 1240), and —
 for the LLM strategy — **genuine Groq API calls** (model `openai/gpt-oss-120b`). Unit-test results are reported separately in
 "Software tests" and are never counted as live evidence.

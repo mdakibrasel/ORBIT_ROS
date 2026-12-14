@@ -198,7 +198,7 @@ integrity guard restored); `tests/test_humanoid.py` → **50 passed, 0 failed**;
 **623 passed, 0 failed, 2 skipped**. `webots/worlds/orbit_house.wbt` sha256 **unchanged** (`2d6dfcb6…`): the protected
 world was never written.
 
-### Mandatory LIVE verification (real Webots R2027a NAO on port 1235): PASS
+### Mandatory LIVE verification (real Webots R2025a NAO on port 1235): PASS
 Webots was launched via the project's own startup logic (found at `C:\Program Files\Webots\…\webots.exe` by
 `tools/find_webots.ps1`); port **1235** reached LISTENING; the NAO extern controller `orbit_nao` connected. All results
 below are from real execution (logs under `results_live/`); none are fabricated. Webots was gracefully shut down and
@@ -278,7 +278,7 @@ the 2nd is a genuine *inverse-environment* blocker documented with evidence.
 - What it asserts: with `--sim webots` **and no Webots findable**, the MCP server returns a clean tool error
   ("Webots not found") and keeps running: i.e. it verifies the **Webots-ABSENT** code path. It deliberately calls
   `find_webots_home()` with the real scan (no test hooks).
-- Why it cannot run here: Webots R2027a is **genuinely installed** and detected via **three independent channels**
+- Why it cannot run here: Webots R2025a is **genuinely installed** and detected via **three independent channels**
   that `find_webots_home()` scans (evidence, this session):
   - Windows registry (installed programs): `C:\Program Files\Webots`
   - default install folders: `C:\Program Files\Webots`

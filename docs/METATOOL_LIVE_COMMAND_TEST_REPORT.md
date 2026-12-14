@@ -1,7 +1,7 @@
 # MetaTool / MCP: 100% Live Command Test Report (2026-10-25)
 
 Every registered command was discovered from the implementation and live-tested end-to-end through the **real**
-dispatch path `HumanoidMcpServer.call_tool(name, args)` against the **live Webots R2027a NAO** (extern controller on
+dispatch path `HumanoidMcpServer.call_tool(name, args)` against the **live Webots R2025a NAO** (extern controller on
 `tcp://127.0.0.1:1235`). No mocks, stubs, or fake sim were used for the live attempt. All numbers below come from
 actual execution; evidence packs are cited.
 

@@ -83,7 +83,7 @@ No active executable or config reference pointed at the experimental human world
 
 ## 7. Remaining errors
 
-**None.** The restored NAO world loads cleanly in Webots R2027a with no human-related error, and the live NAO + MCP self-test passes. The experimental human model is fully removed from the active tree and archived (recoverable) under `_archive_human_experiment_20261025_124510/`.
+**None.** The restored NAO world loads cleanly in Webots R2025a with no human-related error, and the live NAO + MCP self-test passes. The experimental human model is fully removed from the active tree and archived (recoverable) under `_archive_human_experiment_20261025_124510/`.
 
 To run the restored environment:
 ```

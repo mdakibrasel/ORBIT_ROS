@@ -1,6 +1,6 @@
 # ORBIT Adaptive Webots Viewpoint System (Phase 12)
 
-`orbit_ros/nao/viewpoint.py` adapts the Webots R2027a camera for clear real-time visualization of the NAO in the 3D house. **Display only:**
+`orbit_ros/nao/viewpoint.py` adapts the Webots R2025a camera for clear real-time visualization of the NAO in the 3D house. **Display only:**
 a viewpoint change never calls the LLM, never issues a robot motion command, never resets physics, and never changes the robot pose. It
 writes the Viewpoint node's fields through the **existing** `WebotsNao` Supervisor (no second Supervisor, no competing controller loop).
 

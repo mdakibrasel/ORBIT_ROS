@@ -67,7 +67,7 @@
   without taking the controller slot). Exit 0 = ready, 2 = not ready. Safe to run while the server/AI client owns the controller.
 - Deferred the `subprocess` import (only the self-test spawns a child) so it is no longer imported on the serve path; `numpy` remains
   imported lazily only when Webots actually connects. No functional change.
-- Live verification 2026-10-26 (Webots R2027a): the scripted self-test ran 15 MCP commands (argument checks, safety vetoes and the
+- Live verification 2026-10-26 (Webots R2025a): the scripted self-test ran 15 MCP commands (argument checks, safety vetoes and the
   stop-latch all fired as expected) and ended `SELF-TEST PASSED (245.2 s)`; the `--keep-alive` server held the `orbit_nao` controller on
   port 1235 after the client disconnected (logged "client closed; keeping the Webots controller connected"), confirmed across repeated
   health checks. Targeted suites `tests/test_mcp_server.py`, `tests/test_humanoid.py`, `tests/test_bridge.py`: **84 passed, 1 skipped**.
@@ -120,6 +120,6 @@
 - The per-walk motion limit now grows with the route length (a real NAO drifts and needs about 10 motions per metre).
 - `start_webots.ps1` opens `orbit_house.wbt` by default, refuses to start a second Webots, and keeps the TurtleBot worlds behind `-Benchmark`.
 - New `tools/nao_benchmark.py` (22 tasks; SR, SPL, goal-conditioned success, collisions, falls) and `tools/make_oracle_baseline.py`.
-- Missing Webots R2027a assets (Bed, RubberDuck, skybox textures) are completed from the official sources.
+- Missing Webots R2025a assets (Bed, RubberDuck, skybox textures) are completed from the official sources.
 - Removed stale backups, diagnostics and old result folders; `orbit_c1.wbt` rebuilt after Webots saved `nan` values into it.
 - Tests accept worlds re-saved by Webots (layout and camera pose differ) and expect 26 NAO tools.

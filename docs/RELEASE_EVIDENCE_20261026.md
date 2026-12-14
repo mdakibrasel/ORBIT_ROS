@@ -28,7 +28,7 @@ from historical phase reports and does not convert an unverified result into a r
 | Repeated live calls | MCP `connection_status` and `get_pose` calls | `connected=true`, backend `webots`, correct endpoint and pose |
 | Shutdown cleanup | PID-specific stop of wrapper, MCP, and Webots processes | No remaining ORBIT/Webots process or listener on `1235` |
 | Reconnect regression | `test_webots_reconnect_restores_scene_without_replaying_motion` | Passed; logs `RECONNECTING` then `CONNECTED` |
-| Live wrapper status/pose/motion | `tools\start_orbit_mcp.ps1` with real Webots R2027a; MCP `initialize`, `connection_status`, `get_pose`, `load_scene`, `walk_forward`, repeated `get_pose` | PASS; real pose changed from `(4.800, 3.100, 180.0)` to `(4.703, 3.094, 179.8)`, remained upright; Webots listener cleaned by PID |
+| Live wrapper status/pose/motion | `tools\start_orbit_mcp.ps1` with real Webots R2025a; MCP `initialize`, `connection_status`, `get_pose`, `load_scene`, `walk_forward`, repeated `get_pose` | PASS; real pose changed from `(4.800, 3.100, 180.0)` to `(4.703, 3.094, 179.8)`, remained upright; Webots listener cleaned by PID |
 | Live stale-status guard | Real live restart/replacement investigation plus owner-change regression | Fixed and covered: `connection_status` now invalidates a replaced Webots listener before probing the stale Supervisor |
 
 ## NOT RUN or incomplete

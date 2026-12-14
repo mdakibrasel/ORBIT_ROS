@@ -2,7 +2,7 @@
 
 Date: 2026-10-25. Additive, non-destructive work. Protected files (`webots/worlds/orbit_house.wbt`, `orbit_ros/house.py`,
 `webots/protos/`) were **not modified**. New live evidence: `results_live/phase13_20261025/`. Historical Phase 8–12 results untouched.
-Live = real Webots R2027a NAO on tcp://127.0.0.1:1235 (never 1240); code checks touch no robot/LLM and are reported separately.
+Live = real Webots R2025a NAO on tcp://127.0.0.1:1235 (never 1240); code checks touch no robot/LLM and are reported separately.
 
 ## 1. Assets actually verified (installed R2025a)
 - `projects/humans/pedestrian/protos/Pedestrian.proto`: an **articulated** human (torso/neck/arms/legs/hands/feet via HingeJoints), with

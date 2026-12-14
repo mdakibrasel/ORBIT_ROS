@@ -1,6 +1,6 @@
 # ORBIT ROS NAO — Reliability, Reconnection & Benchmark Report (Phase 8, 2026-10-24)
 
-All results below were executed on this PC against the real Webots R2027a house world (`webots/worlds/orbit_house.wbt`), via the
+All results below were executed on this PC against the real Webots R2025a house world (`webots/worlds/orbit_house.wbt`), via the
 direct extern-controller transport on `tcp://127.0.0.1:1235`. No port 1240 was used. Fake-simulator checks are labelled as such and are
 never presented as live results.
 
@@ -120,5 +120,5 @@ This is best-effort recovery, not a zero-disconnect guarantee. Power loss, OS/ne
 outside ORBIT's control. The real-Webots process-failure/restart path requires live acceptance.
 
 Research references:
-- [Webots R2027a: Running Extern Robot Controllers](https://cyberbotics.com/doc/guide/running-extern-robot-controllers?version=R2025a) — an extern robot already connected to a robot rejects another controller attempt.
+- [Webots R2025a: Running Extern Robot Controllers](https://cyberbotics.com/doc/guide/running-extern-robot-controllers?version=R2025a) — an extern robot already connected to a robot rejects another controller attempt.
 - [MCP stdio transport specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/transports/stdio.mdx) — clients should restart an unexpectedly exited server; in-flight requests may be retried, which is why ORBIT recovery locks motion until an explicit scene reset.

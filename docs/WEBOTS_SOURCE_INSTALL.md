@@ -42,7 +42,7 @@ If Git is not installed:
 
 ## Install Webots
 
-Install [Webots R2027a](https://github.com/cyberbotics/webots/releases/tag/R2025a).
+Install [Webots R2027a](https://github.com/cyberbotics/webots/releases/tag/R2027a).
 The project uses Webots standard-library object PROTOs and the standard NAO
 PROTO, so an installed R2025a distribution is sufficient.
 

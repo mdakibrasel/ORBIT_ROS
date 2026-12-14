@@ -1215,3 +1215,15 @@ Start with the [documentation index](docs/README.md). Key references:
 
 For detailed current implementation status and planned work, see
 [implemented versus proposed features](docs/IMPLEMENTED_VS_PROPOSED.md).
+
+## Licence
+
+ORBIT's own code and documentation are released under the [MIT Licence](LICENSE).
+Third-party material keeps its own terms:
+
+- Texture maps in `webots/protos/textures` come from Webots and stay under
+  [Apache-2.0](webots/protos/textures/LICENSE).
+- Some controllers in `webots/controllers` are adapted from Webots; their source
+  files carry the original notices.
+- The optional object detector uses Ultralytics, offered under AGPL-3.0 or a
+  commercial licence. It is not needed for the core system.
