@@ -17,7 +17,7 @@ class WebotsDiscoveryTests(unittest.TestCase):
     def fake_webots(self):
         temp_home = tempfile.TemporaryDirectory()
         self.addCleanup(temp_home.cleanup)
-        home = temp_home.name; py = os.path.join(home, "lib", "controller", "python"); os.makedirs(py)
+        home = os.path.realpath(temp_home.name); py = os.path.join(home, "lib", "controller", "python"); os.makedirs(py)
         with open(os.path.join(py, "controller.py"), "w") as f: f.write("class Supervisor:\n    STUB = True\n")
         return home
 

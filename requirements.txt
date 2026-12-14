@@ -1,6 +1,8 @@
 # ORBIT ROS (NAO humanoid in Webots R2027a), Python 3.10+.
 # NAO camera detection and reach kinematics:
 numpy>=1.24
+# Webots process and port checks (orbit_webots.py, orbit_ros/ports.py):
+psutil>=5.9
 # Evidence graphs and maps (tools/evidence, tools/live/evidence_capture_live.py):
 matplotlib>=3.7
 # Gemini planner only; the OpenAI-compatible client (Groq etc.) uses the standard library:

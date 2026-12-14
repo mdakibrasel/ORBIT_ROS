@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: ORBIT ROS v1.0.0, Webots R2027a, Python 3.14, Windows 11
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove API keys and personal details first.
+      render: text

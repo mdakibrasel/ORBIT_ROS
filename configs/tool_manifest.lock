@@ -1,6 +1,6 @@
 {
- "sha256": "2bae77136b2265fcd77077e948c0c76997a4310e6e8b753ea5218d91e81298ef",
- "tool_count": 60,
+ "sha256": "e16c49b519cff8b9e017b116ae5a9f091861120245e359db94181d853eeb3973",
+ "tool_count": 59,
  "tools": [
   "choose_box_colour",
   "clean",
@@ -49,7 +49,6 @@
   "smooth_motion",
   "stand_up",
   "stop_robot",
-  "survey_boxes",
   "tai_chi",
   "test_grasp",
   "tour_house",

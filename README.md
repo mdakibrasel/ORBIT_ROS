@@ -1,5 +1,6 @@
 # ORBIT ROS: Autonomous NAO Humanoid Robotics in Webots
 
+[![Tests](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mdakibrasel/ORBIT_ROS/actions/workflows/tests.yml)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.0)
 [![Webots](https://img.shields.io/badge/Webots-R2027a-green)](https://cyberbotics.com/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org/)
