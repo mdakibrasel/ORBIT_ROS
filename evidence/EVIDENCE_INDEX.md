@@ -114,10 +114,10 @@ Copies of genuine experiment outputs (Webots Supervisor exports, NAO camera fram
 
 | File | Shows | Evidence | Source | sha256 |
 |---|---|---|---|---|
-| `09_language_and_llm/cost_trials.jsonl` | 36 stepwise/auto trials with tokens, latency, success, answers (incl. Bengali T6). | live log | `results_experiments/cost_20261205/trials.jsonl` | `9c3f15f3134d9bb4` |
+| `09_language_and_llm/cost_trials.jsonl` | 36 stepwise/auto trials with tokens, latency, success, answers (incl. Bengali T6). | live log | `results_experiments/cost_20261205/trials.jsonl` | `b1d1a6621db1df05` |
 | `09_language_and_llm/cost_trials_meta.json` | Model, provider and task list of the cost run. | live log | `results_experiments/cost_20261205/meta.json` | `c97c469a3c6adb2d` |
-| `09_language_and_llm/cost_completion_trials.jsonl` | Rerun of the trials that hit the Groq quota. | live log | `results_experiments/cost_20261205_completion/trials.jsonl` | `9a52eb5b660e42d2` |
-| `09_language_and_llm/cost_completion_retry1_trials.jsonl` | Retry 1 of the quota-refused trials (2 valid, 5 refused again, all kept). | live log | `results_experiments/cost_20261205_completion_retry1/trials.jsonl` | `2e95f138744c6c34` |
+| `09_language_and_llm/cost_completion_trials.jsonl` | Rerun of the trials that hit the Groq quota. | live log | `results_experiments/cost_20261205_completion/trials.jsonl` | `6d36f6dd4146b51a` |
+| `09_language_and_llm/cost_completion_retry1_trials.jsonl` | Retry 1 of the quota-refused trials (2 valid, 5 refused again, all kept). | live log | `results_experiments/cost_20261205_completion_retry1/trials.jsonl` | `c549fc14e5abd5cc` |
 | `09_language_and_llm/cost_completion_retry2_trials.jsonl` | Retry 2 with three API keys and failover: the last 5 trials, all valid (key per trial recorded). | live log | `results_experiments/cost_20261205_completion_retry2/trials.jsonl` | `734330b3e08408a3` |
 | `09_language_and_llm/cost_ATTEMPTS.md` | Every completion attempt, its outcome and validation; source of the report's cost table (tools/cost_table.py). | live log | `results_experiments/cost_20261205_completion/ATTEMPTS.md` | `23449badbc10d34d` |
 | `09_language_and_llm/terminal_monitor_live_failover.txt` | Live orbit_chat terminal output: provider, model, port, per-key quota, key failover groq#1 -> #2 -> #3, tool progress, run summaries llm_calls=2, key_switches=2 (fix log #64, which names the file ...040249Z, one second later than the file on disk). | live log | `results_live/monitor_live_20261206T040248Z.txt` | `43e16d815bde4661` |
