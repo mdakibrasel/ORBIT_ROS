@@ -1,4 +1,4 @@
-# ORBIT ROS v1.0.0
+# ORBIT ROS: Autonomous NAO Humanoid Robotics in Webots
 
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/mdakibrasel/ORBIT_ROS/releases/tag/v1.0.0)
 [![Webots](https://img.shields.io/badge/Webots-R2027a-green)](https://cyberbotics.com/)
@@ -6,15 +6,16 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](https://microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)]()
+[![MCP](https://img.shields.io/badge/MCP-Enabled-purple)](https://modelcontextprotocol.io/)
+[![NAO](https://img.shields.io/badge/Robot-NAO%20V6-red)](https://www.aldebaran.com/en/nao)
 
-**Safety-gated humanoid robotics research in Webots, operated through MCP.**
+> **ORBIT ROS** — **O**pen **R**obotics **B**enchmark for **I**ntelligent **T**asks — is a safety-gated humanoid robotics framework enabling **autonomous navigation, manipulation, and multi-task execution** for the **NAO V6 humanoid** in **Webots R2027a**, operated via **Model Context Protocol (MCP)** with LLM-powered planning.
 
-ORBIT connects AI clients to a simulated NAO humanoid in a furnished house. Its
-MCP server exposes typed robot tools, while deterministic validation and safety
-checks mediate robot actions. The project also includes optional language-model
-clients, persistent task memory, experiment manifests, and evidence capture.
+**Keywords:** humanoid robotics, NAO robot, Webots simulation, autonomous navigation, robot manipulation, MCP tools, LLM planning, safety-gated robotics, sim-to-real, Model Context Protocol
 
-Runtime stack: **Webots R2027a** (simulation), **Webots NAO V6** (robot), **Python 3.11+** (controller), **MCP** (AI-to-tool communication), **LLM** (planning). **Despite the name, ROS 2 is not integrated at runtime** — no ROS 2 packages, nodes, topics, or services. MCP is not a ROS interface. ROS 2 integration is planned future work.
+ORBIT connects AI clients (LLMs, VS Code Agent, custom agents) to a simulated NAO humanoid in a furnished house environment. Its MCP server exposes **103 typed robot tools** for navigation, manipulation, perception, and system control, while deterministic validation and safety checks mediate every robot action. The framework includes persistent task memory, experiment manifests, and automated evidence capture.
+
+**Runtime stack:** **Webots R2027a** (physics simulation) • **Webots NAO V6** (humanoid model) • **Python 3.11+** (controller) • **MCP** (AI-to-tool communication) • **LLM** (planning & reasoning). **Despite the name, ROS 2 is not integrated at runtime** — no ROS 2 packages, nodes, topics, or services. MCP is not a ROS interface. ROS 2 integration via `webots_ros2_driver` is planned future work.
 
 ![Webots house environment with the NAO robot](screenshots/01_Webots_Environment/20261124T074638Z_live_retry_webots.png)
 
