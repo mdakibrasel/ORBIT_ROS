@@ -7,6 +7,9 @@ psutil>=5.9
 matplotlib>=3.7
 # Gemini planner only; the OpenAI-compatible client (Groq etc.) uses the standard library:
 google-genai>=1.0.0
+# Gemini/Groq MCP clients in scripts/ (gemini_mcp_*.py, groq_mcp_autonomous.py) and their tests:
+python-dotenv>=1.0
+groq>=0.9
 # Optional: `pip install mcp` enables the MCP SDK client test in tests/nao/test_mcp_server.py
 # Test suite:
 pytest>=8.0
