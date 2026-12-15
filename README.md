@@ -24,32 +24,22 @@
 <table>
   <tr>
     <td align="center">
-      <img src="screenshots/profile_gallery/01_architecture.svg" alt="ORBIT ROS system architecture" width="420"><br>
-      <strong>System architecture</strong>
-    </td>
-    <td align="center">
       <img src="screenshots/profile_gallery/02_live_dashboard.png" alt="ORBIT ROS live operations dashboard" width="420"><br>
       <strong>Live operations dashboard</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="screenshots/profile_gallery/03_transfer_results.png" alt="ORBIT ROS verified transfer results" width="420"><br>
       <strong>Verified transfer results</strong>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="screenshots/profile_gallery/04_safety_obstacle_path.png" alt="ORBIT ROS obstacle and safety response" width="420"><br>
       <strong>Obstacle and safety response</strong>
     </td>
-  </tr>
-  <tr>
     <td align="center">
       <img src="screenshots/profile_gallery/05_living_room.png" alt="ORBIT ROS living-room scene" width="420"><br>
       <strong>Living-room scene</strong>
-    </td>
-    <td align="center">
-      <img src="screenshots/profile_gallery/06_cleaning_complete.png" alt="ORBIT ROS cleaning task completion" width="420"><br>
-      <strong>Cleaning task completion</strong>
     </td>
   </tr>
   <tr>
@@ -63,15 +53,19 @@
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <img src="screenshots/profile_gallery/09_live_cleaning.png" alt="Live ORBIT ROS cleaning task" width="900"><br>
+    <td align="center">
+      <img src="screenshots/profile_gallery/06_cleaning_complete.png" alt="ORBIT ROS cleaning task completion" width="420"><br>
+      <strong>Cleaning task completion</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/profile_gallery/09_live_cleaning.png" alt="Live ORBIT ROS cleaning task" width="420"><br>
       <strong>Live cleaning task</strong>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="screenshots/profile_gallery/11_full_house_clean.png" alt="ORBIT ROS 3D overview showing all four rooms" width="900"><br>
-      <strong>Live four-room 3D overview</strong>
+      <img src="screenshots/profile_gallery/10_live_full_house.png" alt="Top-down view of the ORBIT ROS house during a live run" width="900"><br>
+      <strong>Live top-down view of the house</strong>
     </td>
   </tr>
 </table>
@@ -152,7 +146,7 @@ few to show that it is more reliable.
 
 What is **not** shown: getting up from lying on the back (40 live attempts, none
 worked), picking a box up from the floor, a complete run over all 16 table routes,
-a task completed through live plan repair (nine live attempts, none completed it), a physical NAO,
+a task completed through live plan repair (ten live attempts, none completed it), a physical NAO,
 and ROS 2 at run time for the NAO. See
 [Limitations](#limitations).
 
@@ -1258,9 +1252,11 @@ Start with the [documentation index](docs/README.md). Key references:
 - The standard YOLO model recognises little of the simulated furniture (2 of 8).
   The detector trained for this house named 26 of 34 items in view in one live
   run (14 December), but its training images come from the same house.
-- No task has been completed through plan repair. In nine live attempts a repaired
-  plan ran twice; in the last one the robot fetched the moved box but did not put
-  it down. Observation-driven replanning is shown in offline tests only.
+- No task has been completed through plan repair. In ten live attempts a repaired
+  plan ran three times. In the last one (15 December) the robot brought the moved
+  box back to its home slot but turned 37 degrees (limit 20), and the next repair
+  moved table 2's own red box instead: a colour and a table do not identify one
+  box. Observation-driven replanning is shown in offline tests only.
 - Most live experiments have few trials, and the same person wrote and tested the
   system. The robot's pose comes from the simulator, and a simulated connector
   completes the grip after finger contact, so the tasks are easier than on a real
