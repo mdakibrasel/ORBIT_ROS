@@ -1,0 +1,95 @@
+{
+ "date_utc": "2026-12-08",
+ "what": "Live verification of orbit_dashboard.py beside real Webots R2027a runs (grasp_ab_live.py 3 pairs, yolo_live.py), headless Chrome screenshots",
+ "browser": "Google Chrome headless (--headless=new), --window-size and --force-device-scale-factor per shot",
+ "live_data_seen": {
+  "robot_status_writer": "yolo_live (session status, home dock off: battery shown as no data)",
+  "experiment": "test_grasp A/B (3 pairs): 6/6 cycles, A_old 0/3, B_squeeze 3/3 (results_experiments/grasp_ab_20261208T032926Z)",
+  "webots": "running, port 21235, listening",
+  "llm_latest": "groq / openai/gpt-oss-120b, key groq#2, 4483 tokens, 1.13 s (plan_repair run)",
+  "tests": "latest report shown with its selection (PARTIAL when narrowed); latest whole-suite run 597/597 (7 Dec)"
+ },
+ "views": {
+  "01_default_1366x768.png": "default size, 100 % text",
+  "02_fullscreen_1920x1080.png": "full-screen layout (1920x1080 viewport; the Fullscreen API itself is not captured headless)",
+  "03_zoom150_dsf.png": "browser zoom 150 % (device scale factor 1.5)",
+  "04_scale160_textsize.png": "dashboard text size 160 % (?scale=1.6)",
+  "05_narrow_800x1200.png": "narrow window, single column",
+  "06_long_log_motions.png / 06b_long_log_crop.png": "Motions log filter, live events",
+  "07_no_data_state.png": "empty live folder and no LLM database: every panel says no data, no zeros invented",
+  "08_wide_2560x1440.png": "wide screen",
+  "09_full_page_all_events.png": "whole page, all events",
+  "10_load_test_60k_events_synthetic.png / 10b": "SYNTHETIC load test: 60,000 generated events (14 MB) in a separate folder, labelled SYNTHETIC_LOAD_TEST; not robot data"
+ },
+ "load_test": {
+  "events": 60000,
+  "file_bytes": 14044266,
+  "snapshot_cold_s": 0.52,
+  "snapshot_cached_s": 0.011,
+  "csv_export_s": 1.5,
+  "csv_bytes": 5074327,
+  "note": "synthetic rows, deleted after the test"
+ },
+ "issues_found_and_fixed": [
+  "status.json was never written by live scripts: the home dock (the only writer) is enabled only by the MCP server -> session-level status writer (HumanoidSession._live_session_status), battery None",
+  "a 556-test run of tests/nao + tests/metatool was reported as the latest full run -> regression.selects_whole_suite (also used by the station monitor)",
+  "'live' meant 'written in the last 5 s'; a quiet but running robot looked stale -> live = writer process running (PID reuse checked against the write time)",
+  "key tile wrapped (groq#\n2), sub-headings without spacing, empty arguments shown as 'no data', page did not scroll to #logs after rendering",
+  "CSV export: cells starting with = + - @ are prefixed with ' (no formula execution in spreadsheets)"
+ ],
+ "limitations": [
+  "Headless screenshots cannot show the browser's own full-screen mode or interactive clicking; scaling was exercised through ?scale= and device scale factor",
+  "Battery and charging are only available when the home dock runs (MCP server sessions); live scripts show no data",
+  "Retry and replan counts cover the loaded event window, not all history"
+ ],
+ "screenshots": {
+  "01_default_1366x768.png": {
+   "bytes": 90572,
+   "sha256": "a3d1dfede166bd9d4b8bbb8f7cc12b225fad729ed3c247c0e019662e33495444"
+  },
+  "02_fullscreen_1920x1080.png": {
+   "bytes": 223977,
+   "sha256": "50d6498e0ef56e7207d3b8bafd6cb928f246be5b50323c040ec67414640b27e4"
+  },
+  "03_zoom150_dsf.png": {
+   "bytes": 453545,
+   "sha256": "af7020bc1872b6b6785aa3e5990741db3adca0e8eb61bf541cd74ed9b725f44e"
+  },
+  "04_scale160_textsize.png": {
+   "bytes": 83542,
+   "sha256": "edfea201e40dc5fa69674f102645785c1a6a669e6ff881f71b471417f2eaff68"
+  },
+  "05_narrow_800x1200.png": {
+   "bytes": 90646,
+   "sha256": "a67513136fb2657ace886ac0482dd9191f29e88aa8c6fe8665652cd15d5c2412"
+  },
+  "06_long_log_motions.png": {
+   "bytes": 468446,
+   "sha256": "6e4b26096f65d6a343b6aa4ba28d6b7ca3a7d93c1149f0e1da81fb6ea54a2ff9"
+  },
+  "06b_long_log_crop.png": {
+   "bytes": 140768,
+   "sha256": "356c8c7bc85618ddc229b55bdb534110b2dcca13599c4f31ee73d8b6de054bcb"
+  },
+  "07_no_data_state.png": {
+   "bytes": 110225,
+   "sha256": "f37d01cd9bf82a7ffbd17d07167406a111974b22927b4dbff66f7cad778474d4"
+  },
+  "08_wide_2560x1440.png": {
+   "bytes": 261942,
+   "sha256": "2dd78b0d7cb785042e65b5e5bf84addf0f63cc6a5b9c9a7f044487a70e2a1398"
+  },
+  "09_full_page_all_events.png": {
+   "bytes": 491246,
+   "sha256": "c114d6b7bd14baca553df69fdce1db97985e8fe9848707b5234e2dbe7ac2ae62"
+  },
+  "10_load_test_60k_events_synthetic.png": {
+   "bytes": 250628,
+   "sha256": "341ddee16a8c811db0e03322868e099b09c5e9910445623752ec50c852bbac66"
+  },
+  "10b_load_test_crop.png": {
+   "bytes": 127188,
+   "sha256": "5bbfdcb40d7e23645e40958d4e12b722685e77fc88779fef1f43f0afa7f94083"
+  }
+ }
+}

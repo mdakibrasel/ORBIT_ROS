@@ -44,6 +44,30 @@ class SafetyAndMetrics(unittest.TestCase):
         self.assertEqual(s.collisions, 0)
         self.assertTrue(s.robot_call("verify_task")["data"]["passed"])
 
+    def test_short_turn_steps_back_and_replans_instead_of_failing(self):
+        # fix log #78: a turn that comes out short with the robot upright (a sole caught on the station deck's edge)
+        s = session()
+        real, stuck = s.nao.play, {"n": 0}
+        def play(motion):
+            if motion.startswith("turn_") and stuck["n"] == 0:
+                stuck["n"] += 1; return None                 # this turn does not turn at all
+            return real(motion)
+        s.nao.play = play
+        r = s.robot_call("go_to", {"x": 3.5, "y": 2.9})
+        self.assertEqual(r["status"], "ok", r["message"])
+        self.assertEqual(stuck["n"], 1)
+        self.assertTrue(any("degrees instead of" in m for m in s.replan_log), s.replan_log)
+        self.assertEqual(s.collisions, 0)
+
+    def test_short_turns_are_bounded(self):
+        s = session()
+        real = s.nao.play
+        s.nao.play = lambda motion: None if motion.startswith("turn_") else real(motion)     # no turn ever turns
+        r = s.robot_call("go_to", {"x": 3.5, "y": 2.9})
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("degrees instead of", r["message"])
+        self.assertLessEqual(sum("degrees instead of" in m for m in s.replan_log), 6)
+
     def test_brush_and_coverage(self):
         s = session()
         s.robot_call("clean", {"mode": "vacuum"}); s.robot_call("walk_forward", {"steps": 2})

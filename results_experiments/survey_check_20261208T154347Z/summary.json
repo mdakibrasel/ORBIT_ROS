@@ -1,0 +1,46 @@
+{
+ "started_utc": "20261208T154347Z",
+ "correct": 21,
+ "missed": 1,
+ "wrong": 0,
+ "extra": 1,
+ "boxes_on_tables": 22,
+ "tables_surveyed": [
+  3,
+  4,
+  1,
+  2
+ ],
+ "not_correct": [
+  {
+   "table": 3,
+   "slot": 0,
+   "supervisor": "red",
+   "camera": null,
+   "result": "missed"
+  },
+  {
+   "table": 2,
+   "slot": 2,
+   "supervisor": null,
+   "camera": "green",
+   "result": "extra"
+  }
+ ],
+ "survey_status": "ok",
+ "survey_message": "camera survey of 4 table(s): 22 box(es) identified",
+ "tables": [
+  {
+   "table": 3
+  },
+  {
+   "table": 4
+  },
+  {
+   "table": 1
+  },
+  {
+   "table": 2
+  }
+ ]
+}

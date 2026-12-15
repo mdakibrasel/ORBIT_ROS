@@ -1,0 +1,31 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261202T060534076100Z_camera-diagnostic-wide_snapshot.png",
+  "timestamp": "20261202T060534076100Z",
+  "experiment_id": "3bebfff5d8d940aa95f247cbcf4cdd7e",
+  "scenario": "camera-diagnostic-wide",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 6.894,
+    "y": 2.754,
+    "yaw_deg": 69.6,
+    "fallen": false,
+    "room": "bedroom"
+  },
+  "simulation_time_s": 452.04,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "camera-diagnostic-wide"
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  },
+  "moved_to_central": "2026-12-09 (from orbit_ros/screenshots, the capture location before the 2026-12-04 root fix)"
+}

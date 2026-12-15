@@ -20,7 +20,11 @@ from orbit_ros.nao.humanoid import HumanoidSession, HUMANOID_TOOLS
 from orbit_ros.nao.mcp_server import HumanoidMcpServer, H_SESSION_TOOLS
 
 RESUME = "--from-clean-house" in sys.argv
-OUT = os.path.join("results_live", ("allcmds_resume_" if RESUME else "allcmds_") + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
+# --grasp-subset: preflight, then only the calls a grasp miss can fail (transfer, return_chocolate_box with its home
+# check, recover_missing_boxes) and lie_down + stand_up; a targeted rerun after a grasp fix, not a coverage sweep.
+SUBSET = "--grasp-subset" in sys.argv
+OUT = os.path.join("results_live", ("allcmds_resume_" if RESUME else "allcmds_grasp_" if SUBSET else "allcmds_")
+                   + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
 RESULTS = []
 _trace = None
 
@@ -108,6 +112,8 @@ def main():
         raise RuntimeError("live controller is not ready; no further commands will be attempted")
     if RESUME:
         return _tail(srv, s)
+    if SUBSET:
+        return _grasp_subset(srv, s)
 
     before_clarification = pose(s)
     motions_before_clarification = s.motions
@@ -353,6 +359,21 @@ def _verify_walk(a, b, result, fallbacks_before, fallbacks_after):
                         "fallbacks_before": fallbacks_before, "fallbacks_after": fallbacks_after}}
 
 
+def _grasp_subset(srv, s):
+    """The same calls, arguments and checks as the full sweep for the commands a grasp miss can fail."""
+    record("transfer_chocolate_box", "invalid", {"colour": "black", "from_table": 1, "to_table": 3, "experimental": True},
+           call(srv, "transfer_chocolate_box", {"colour": "black", "from_table": 1, "to_table": 3, "experimental": True}), "no black box")
+    record("transfer_chocolate_box", "valid", {"colour": "red", "from_table": 1, "to_table": 3, "experimental": True},
+           call(srv, "transfer_chocolate_box", {"colour": "red", "from_table": 1, "to_table": 3, "experimental": True}), "table 1 -> 3")
+    record("return_chocolate_box", "valid", {"colour": "red", "experimental": True},
+           call(srv, "return_chocolate_box", {"colour": "red", "experimental": True}), "back to its home slot")
+    record("object_locations", "verify", {}, _red_box_home(call(srv, "object_locations", {})), "red box home again")
+    record("recover_missing_boxes", "valid", {"table": 1, "experimental": True},
+           call(srv, "recover_missing_boxes", {"table": 1, "experimental": True}), "nothing missing -> no motion")
+    record("lie_down", "valid", {"experimental": True}, call(srv, "lie_down", {"experimental": True}), "lie on the back")
+    record("stand_up", "valid", {}, call(srv, "stand_up", {}), "recover posture")
+
+
 def _red_box_home(res):
     """The verify passes only when the red box is MEASURED on its home table, upright and not held (a successful reply
     alone is not enough: it also answers when the box is elsewhere)."""
@@ -419,7 +440,8 @@ def _finish():
         "call_failures_exceptions": [r["command"] for r in RESULTS if not r["call_ok"]],
     }
     with open(os.path.join(OUT, "results.json"), "w", encoding="utf-8") as f:
-        json.dump({"summary": summary, "results": RESULTS, "resumed_from_clean_house": RESUME}, f, indent=1, default=str)
+        json.dump({"summary": summary, "results": RESULTS, "resumed_from_clean_house": RESUME,
+                   "grasp_subset_only": SUBSET}, f, indent=1, default=str)
     if "--merge-with" in sys.argv:
         _merge(sys.argv[sys.argv.index("--merge-with") + 1], allnames)
     print("\n==== COVERAGE ====")

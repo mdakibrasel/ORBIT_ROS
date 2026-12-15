@@ -93,6 +93,18 @@ class Reporter:
             return str(exc)
         return None
 
+    def write_card(self):
+        """PASS/FAIL card of this report (orbit_ros/auto_evidence.py -> graphs/tests/), only for reports in the
+        project's own logs folder (test sessions with a temporary ORBIT_LOG_DIR get none). ORBIT_TEST_CARDS=0: off."""
+        if os.environ.get("ORBIT_TEST_CARDS", "1").strip() == "0": return None
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        if os.path.normcase(os.path.abspath(monitor.LOG_DIR)) != os.path.normcase(os.path.join(root, "logs")): return None
+        try:
+            from orbit_ros import auto_evidence
+            return auto_evidence.test_report_card(self.path)
+        except Exception as exc:                       # a figure problem never changes the test result
+            return f"not drawn ({type(exc).__name__}: {exc})"
+
     def pytest_terminal_summary(self, terminalreporter, exitstatus):
         rows, counts = self.results()
         problem = None if os.environ.get("ORBIT_TEST_REPORT") == "0" else self.write_json(rows, counts, exitstatus)
@@ -110,6 +122,8 @@ class Reporter:
             tr.write_line("  slowest: " + ", ".join(f"{r['nodeid'].rsplit('::', 1)[-1]} {r['duration_s']:.1f}s" for r in slow))
         if self.path:
             tr.write_line(f"  report: {self.path}")
+            card = self.write_card()
+            if card: tr.write_line(f"  card:   {card}")
         elif problem:
             tr.write_line(f"  report not written: {problem}")
 

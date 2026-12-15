@@ -1,0 +1,14 @@
+06:21:36.021 INFO  server   Webots controller endpoint tcp://127.0.0.1:21235/orbit_nao (port 21235, selected by: WEBOTS_CONTROLLER_URL): listening
+[orbit-mcp] connecting to Webots directly on 127.0.0.1:21235 (extern controller 'orbit_nao', tcp://127.0.0.1:21235/orbit_nao)
+[orbit-mcp] memory: on (db=C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN\results_mcp\nao_memory.db, retrieval=True, write_after_task=True, max_records=5000)
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+[orbit-mcp] home dock: on (ORBIT_HOME_DOCK=0 turns it off)
+[orbit-mcp] ORBIT ROS 1.00 MCP server on stdio: robot=nao sim=webots; audit log C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN\results_mcp\nao_session_20261208T052136Z_14448.jsonl
+06:21:36.745 INFO  server   MCP server ready on stdio: 104 tools, sim=webots, dock=on
+06:21:37.028 INFO  tool     connection_status -> ok (0.28 s)
+06:24:54.352 INFO  server   MCP client disconnected
+06:24:54.432 INFO  summary  run summary (mcp-server): 198.4 s total
+06:24:54.433 INFO  summary    tasks_ok=0, tasks_failed=0, tasks_rejected=0, tool_calls=1, tool_errors=0, llm_calls=0, retries=0, recoveries=0, recoveries_ok=0, recoveries_failed=0, llm_tokens=0, llm_errors=0, quota_refusals=0, provider_switches=0, key_switches=0, warnings=0, errors=0
+06:24:54.442 INFO  summary    tool_call: n=1 median=0.28s max=0.28s total=0.3s
+06:24:54.443 INFO  summary    resources: cpu_s=15.0, rss_mb=36.8, threads=6, system_cpu_pct=0.0, system_mem_pct=76.8
+06:24:54.444 INFO  summary    log file: C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN\logs\mcp-server_20261208T052136Z_14448.log

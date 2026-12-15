@@ -281,7 +281,11 @@ STATION_OUTER_RADIUS, STATION_OUTER_SEGMENTS = 0.185, 48    # outer RGB flow rin
 STATION_INNER_RADIUS, STATION_INNER_SEGMENTS = 0.115, 32    # inner energy-flow ring (DEF ST_ILED_<k>)
 STATION_PLATFORM_RADIUS = 0.372                             # gunmetal platform disc, chrome bezel 1 cm wider
 STATION_DOCK_RADIUS = 0.46                                  # reach of the three modules (floor camera skips it)
-STATION_MONITOR_SIZE, STATION_MONITOR_Z, STATION_DISPLAY_PX = (0.40, 0.25), 0.98, (512, 320)   # the original screen (kept unchanged on purpose)
+# The physical screen keeps its original 0.40 x 0.25 m. Its Display has 1536 x 960 device pixels (2026-12-08, fix log
+# #101): the dashboard is laid out in 768 x 480 layout pixels and drawn at 2 device pixels each (orbit_station.c SC,
+# tools/make_station_font.py SCALE), with no resampling; before, 512 x 320 pixels made blurry, blocky text.
+STATION_MONITOR_SIZE, STATION_MONITOR_Z, STATION_DISPLAY_PX = (0.40, 0.25), 0.98, (1536, 960)
+STATION_TEXTURE_FILTERING = 5
 _SX, _SY = 5.49, 3.45                        # deck centre: x 5.04 to the wall face, y 2.95-3.95
 STATION_DECK_H = 0.004
 # The deck collides (a thin box whose top is level with the inlaid ring's oak disc), so a robot parked on the ring stands
@@ -292,6 +296,31 @@ STATION_STAND_Z = 0.0036
 def floor_z(x: float, y: float) -> float:
     """Height of the walkable surface at (x, y): the station deck top on the deck, else the floor (0)."""
     return STATION_STAND_Z if abs(x - _SX) <= 0.45 and abs(y - _SY) <= 0.5 else 0.0
+
+
+def box_support(x: float, y: float, z: float, tolerance: float = 0.06):
+    """What a chocolate box whose centre is at (x, y, z) can be resting on: "floor" (upright or tipped, centre within
+    `tolerance` of the walkable surface), the label of an item whose footprint holds (x, y) and whose top is within
+    `tolerance` below the centre, or None when nothing in the house is at that height: the box is held up by the robot
+    (live 8 Dec: a box wedged against the palm at z 0.18 m, touching no finger, was not recognised as held)."""
+    if z - floor_z(x, y) <= tolerance: return "floor"
+    for it in ITEMS:
+        if abs(x - it["x"]) <= it["sx"] / 2 and abs(y - it["y"]) <= it["sy"] / 2:
+            if -0.01 <= z - (it["z"] + it["sz"]) <= tolerance: return it["label"]
+    return None
+
+
+def landing_surface(x: float, y: float, z: float):
+    """What a box let go at (x, y, z) would fall onto: the label of the highest item whose footprint holds (x, y) and
+    whose top is at or below z (+1 cm), else "floor" (fix log #102: the scene-start release let a box held over the
+    bedroom floor fall there)."""
+    best, top = "floor", floor_z(x, y)
+    for it in ITEMS:
+        if it.get("sz") is None or it["label"].endswith(" chocolate box"): continue
+        if abs(x - it["x"]) <= it["sx"] / 2 and abs(y - it["y"]) <= it["sy"] / 2:
+            t = it["z"] + it["sz"]
+            if top < t <= z + 0.01: best, top = it["label"], t
+    return best
 
 
 # the saved world starts the robot parked on the charging ring, facing the room (no runtime teleport needed)
@@ -876,9 +905,12 @@ def world_text(view_pos, view_rot, nao_start) -> str:
              # rotation that turns the Plane (normal +z) to face the room (+x), texture right = +y, up = +z
              f'Display {{ translation 0.0116 0 0 rotation 0.57735 0.57735 0.57735 2.0944 name "station display" '
              f'width {STATION_DISPLAY_PX[0]} height {STATION_DISPLAY_PX[1]} children [ '
-             # black base colour: the room lights must not wash the screen out; the picture comes only from the emissive map
+             # black base colour: the room lights must not wash the screen out; the picture comes only from the emissive map.
+             # filtering 5: trilinear, mipmapped and anisotropic sampling of the Display texture. filtering 0 (before
+             # 2026-12-08) sampled the nearest texel with no mipmaps: blocky up close, shimmering and aliased from afar.
              f'Shape {{ appearance PBRAppearance {{ baseColor 0 0 0 roughness 0.35 metalness 0 '
-             f'baseColorMap ImageTexture {{ filtering 0 }} emissiveColorMap ImageTexture {{ filtering 0 }} emissiveIntensity 1.5 }} '
+             f'baseColorMap ImageTexture {{ filtering {STATION_TEXTURE_FILTERING} }} '
+             f'emissiveColorMap ImageTexture {{ filtering {STATION_TEXTURE_FILTERING} }} emissiveIntensity 1.5 }} '
              f'geometry Plane {{ size {_n(mw)} {_n(mh)} }} }} ] }} ] }}')
     L.append(f"DEF HOME_STATION_LIGHT SpotLight {{ location 5.86 {_n(py)} 1.44 direction -0.3 0 -1 color 1 0.86 0.66 intensity 0.35 "
              f"attenuation 0 0 1 beamWidth 0.4 cutOffAngle 0.6 radius 3 castShadows FALSE }}")

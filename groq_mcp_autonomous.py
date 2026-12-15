@@ -1,7 +1,9 @@
 
 import os
+import re
 import sys
 import json
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -34,6 +36,19 @@ def active_mcp_processes():
         ) from exc
 
     return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
+def record_usage(result, latency_s):
+    """Log the call's tokens to logs/llm_usage.db so tools/token_cost_report.py prices it."""
+    u = getattr(result, "usage", None)
+    if u is None:
+        return
+    try:
+        from orbit_ros import quota
+        quota.record("groq", MODEL, u.prompt_tokens, u.completion_tokens, u.total_tokens, latency_s, None,
+                     operation="groq_autonomous")
+    except Exception as exc:                      # usage logging must never stop the robot task
+        print(f"(token usage not logged: {exc})", file=sys.stderr)
 
 
 def compact_schema(schema):
@@ -123,8 +138,8 @@ def choose_tool(instruction, tools):
             args = find_room_argument(tool, room)
             return tool, args
 
-    # Clear turn instructions are routed to the turn tool.
-    if "turn" in text or "rotate" in text:
+    # Clear turn instructions are routed to the turn tool (whole words only: "return to start" is not a turn).
+    if re.search(r"\b(turn|rotate)\b", text):
         if "turn" in by_name:
             tool = by_name["turn"]
             schema = tool.get("inputSchema", {})
@@ -146,11 +161,8 @@ def choose_tool(instruction, tools):
                     args[name] = direction
                 elif name.lower() in ("degrees", "angle", "angle_deg"):
                     allowed = spec.get("enum", [])
-                    requested = 40 if "40" in text else (
-                        60 if "60" in text else (
-                            180 if "180" in text else None
-                        )
-                    )
+                    number = re.search(r"\b(40|60|180)\b", text)
+                    requested = int(number.group(1)) if number else None
                     if requested is None:
                         requested = allowed[0] if allowed else 40
                     if allowed and requested not in allowed:
@@ -243,6 +255,7 @@ def main():
             ]
 
             groq = Groq(api_key=api_key)
+            t0 = time.time()
             result = groq.chat.completions.create(
                 model=MODEL,
                 messages=[
@@ -267,8 +280,12 @@ def main():
                 ],
                 response_format={"type": "json_object"},
                 temperature=0,
-                max_completion_tokens=250,
+                # gpt-oss-120b is a reasoning model: reasoning tokens count against this limit, and 250 could
+                # leave no room for the JSON answer (empty content). Low effort keeps the selection cheap.
+                reasoning_effort="low",
+                max_completion_tokens=2048,
             )
+            record_usage(result, time.time() - t0)
 
             content = result.choices[0].message.content
             if not content:

@@ -1,0 +1,8 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/01_Webots_Environment/20261206T081555Z_station_dashboard_figure_6dec.png",
+  "copied_from": "_work_backup/station_768x480_20261207/station_dashboard_figure_6dec.png",
+  "timestamp_from": "file modification time (2026-12-06 08:15:55 UTC); capture time not recorded",
+  "scenario": "station dashboard figure, 6 Dec 2026 (768x480 station screen work)",
+  "note": "copied 2026-12-09; the original stays in _work_backup/ with the world file and station controller it belongs to"
+}

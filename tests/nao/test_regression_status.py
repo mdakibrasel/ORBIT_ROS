@@ -38,3 +38,31 @@ class RegressionStatusTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_selected_folders_or_filters_are_not_a_full_run():
+    from orbit_ros.nao.regression import selects_whole_suite as whole
+    assert whole(None) and whole([]) and whole(["-q"]) and whole(["tests", "-q", "-p", "no:cacheprovider", "-x"])
+    assert whole(["-p", "no:cacheprovider", "--tb", "short", "."])
+    assert not whole(["tests/nao", "tests/metatool", "-q", "-p", "no:cacheprovider", "-x"])
+    assert not whole(["tests/test_dashboard.py"]) and not whole(["tests/nao/test_x.py::test_y"])
+    # -k / -m are judged by the report itself: what they deselect is recorded as NOT RUN (and a full run has none)
+    assert whole(["-m", "not live", "-q"]) and whole(["-k", "grasp"])
+
+
+def test_latest_full_run_skips_a_large_partial_run(tmp_path):
+    import json, os, time
+    from orbit_ros.nao import regression
+    def rep(name, args, n, mtime):
+        p = tmp_path / name
+        p.write_text(json.dumps({"started": name, "args": args, "counts": {"PASSED": n}, "tests": []}))
+        os.utime(p, (mtime, mtime))
+    now = time.time()
+    rep("tests_full.json", ["-q"], 600, now - 100)
+    rep("tests_partial.json", ["tests/nao", "-q"], 556, now)
+    run = regression.latest_full_run(str(tmp_path))
+    assert run["started"] == "tests_full.json" and run["total"] == 600
+    p = tmp_path / "tests_k.json"                       # -k that deselected tests: NOT RUN > 0, not a full run
+    p.write_text(json.dumps({"started": "k", "args": ["-k", "grasp"], "counts": {"PASSED": 400, "NOT RUN": 200}, "tests": []}))
+    os.utime(p, (now + 10, now + 10))
+    assert regression.latest_full_run(str(tmp_path))["started"] == "tests_full.json"

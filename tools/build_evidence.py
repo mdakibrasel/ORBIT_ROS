@@ -1,4 +1,7 @@
-"""Assemble evidence/: copies (never moves) of genuine experiment outputs under meaningful names, plus EVIDENCE_INDEX.md.
+"""Assemble the curated evidence: copies (never moves) of genuine experiment outputs under meaningful names, plus
+evidence/EVIDENCE_INDEX.md. Images go to the central screenshot folder (screenshots/<category>/, the one place for all
+project images), named <run UTC time>_<name> so each folder lists them in the order they were made; logs, JSON and other
+records go to evidence/<category>/.
 
 Every entry names its source file; the copy is byte-identical. Sources are Webots Supervisor exports, the NAO's own camera
 frames, plots drawn from logged measurements, and the logs themselves. Nothing here is generated or edited.
@@ -6,9 +9,17 @@ Capabilities without supporting files are listed as such at the end of the index
 
     python tools/build_evidence.py
 """
-import glob, hashlib, os, shutil, sys
+import glob, hashlib, os, re, shutil, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "evidence")
+SHOTS = os.path.join(ROOT, "screenshots")
+IMAGE_EXT = (".png", ".gif", ".jpg", ".jpeg")
+CENTRAL = {"01_environment_and_dock": "01_Webots_Environment", "02_walking_and_navigation": "03_Robot_Execution",
+           "03_obstacles_and_safety": "05_Safety_and_Recovery", "04_grasp_and_transfer": "04_Task_Execution",
+           "05_cleaning_and_coverage": "04_Task_Execution", "06_camera_and_perception": "03_Robot_Execution",
+           "07_dock_leds_and_monitor": "01_Webots_Environment", "08_motion_and_routines": "03_Robot_Execution",
+           "09_language_and_llm": "02_System_Architecture", "10_mcp_tools_and_logs": "02_System_Architecture"}
+PLOT_CATEGORY = "06_Benchmark_Results"         # plots drawn from logged measurements
 R, L = "results_experiments", "results_live"
 
 # (category, new name, source glob relative to ROOT (newest match is used), what it shows, evidence level)
@@ -187,41 +198,61 @@ def sha(p):
     return h.hexdigest()[:16]
 
 
+def rel(p):
+    return os.path.relpath(p, ROOT).replace("\\", "/")
+
+
+def run_stamp(src):
+    """UTC time of the source's run: the last YYYYMMDDTHHMMSS in its path, else the file's modification time."""
+    m = re.findall(r"(\d{8}T\d{6})", rel(src))
+    return (m[-1] + "Z") if m else time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(os.path.getmtime(src)))
+
+
+def destination(cat, name, src, level):
+    """Images: screenshots/<category>/<run stamp>_<name>; other files: evidence/<cat>/<name>."""
+    if name.lower().endswith(IMAGE_EXT):
+        folder = PLOT_CATEGORY if level.startswith("plot") else CENTRAL[cat]
+        return os.path.join(SHOTS, folder, f"{run_stamp(src)}_{name}")
+    return os.path.join(OUT, cat, name)
+
+
 def main():
     rows, missing, superseded = [], [], []
     for cat, name, pattern, what, level in E:
         hits = sorted(glob.glob(os.path.join(ROOT, pattern)), key=os.path.getmtime)
         if not hits: missing.append((cat, name, pattern)); continue
         src = hits[-1]
-        dst = os.path.join(OUT, cat, name)
+        dst = destination(cat, name, src, level)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         if os.path.exists(dst) and sha(dst) != sha(src):
             # an earlier copy may be the only remaining copy of a regenerated file: keep it, never overwrite it
-            stem, ext = os.path.splitext(name)
-            old = os.path.join(OUT, "_superseded", cat, f"{stem}_{sha(dst)}{ext}")
+            stem, ext = os.path.splitext(os.path.basename(dst))
+            old = os.path.join(os.path.dirname(dst), "_superseded", f"{stem}_{sha(dst)}{ext}")
             os.makedirs(os.path.dirname(old), exist_ok=True)
             if not os.path.exists(old): shutil.move(dst, old)
             else: os.remove(dst)
-            superseded.append((f"{cat}/{name}", os.path.relpath(old, OUT).replace("\\", "/")))
+            superseded.append((rel(dst), rel(old)))
         if not os.path.exists(dst): shutil.copy2(src, dst)
         if sha(dst) != sha(src): raise SystemExit(f"copy differs from its source: {dst}")
-        rows.append((cat, name, os.path.relpath(src, ROOT).replace("\\", "/"), what, level, sha(dst)))
+        rows.append((cat, rel(dst), rel(src), what, level, sha(dst)))
     with open(os.path.join(OUT, "EVIDENCE_INDEX.md"), "w", encoding="utf-8") as f:
         f.write("# ORBIT ROS evidence index\n\nCopies of genuine experiment outputs (Webots Supervisor exports, NAO camera frames, "
                 "plots of logged measurements, logs). Each copy is byte-identical to the source listed (sha256 prefix given). "
-                "Built by `python tools/build_evidence.py`; the originals stay where they are.\n\n")
+                "Built by `python tools/build_evidence.py`; the originals stay where they are. Images are kept in the central "
+                "screenshot folder (`screenshots/<category>/`, named `<run UTC time>_<name>`); logs and other records are kept "
+                "here in `evidence/`. Paths are relative to the project root.\n\n")
         cur = None
-        for cat, name, src, what, level, h in rows:
+        for cat, path, src, what, level, h in rows:
             if cat != cur:
                 f.write(f"\n## {cat.replace('_', ' ')[3:].capitalize()}\n\n| File | Shows | Evidence | Source | sha256 |\n|---|---|---|---|---|\n"); cur = cat
-            f.write(f"| `{cat}/{name}` | {what} | {level} | `{src}` | `{h}` |\n")
+            f.write(f"| `{path}` | {what} | {level} | `{src}` | `{h}` |\n")
         f.write("\n## Capabilities without visual evidence\n\n")
         for cap, why in NOT_COVERED: f.write(f"- **{cap}**: {why}\n")
         if missing:
             f.write("\n## Expected files not found when the index was built\n\n")
             for cat, name, pattern in missing: f.write(f"- `{cat}/{name}` (pattern `{pattern}`)\n")
-        kept = sorted(os.path.relpath(os.path.join(dp, x), OUT).replace("\\", "/")
-                      for dp, _, fn in os.walk(os.path.join(OUT, "_superseded")) for x in fn)
+        kept = sorted(rel(os.path.join(dp, x)) for top in (OUT, SHOTS) for dp, _, fn in os.walk(top)
+                      if "_superseded" in rel(dp).split("/") for x in fn)
         if kept:
             f.write("\n## Earlier copies kept after their source changed\n\nNot current evidence; kept so no earlier copy is lost. "
                     "The file name ends with the copy's sha256 prefix.\n\n")

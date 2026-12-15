@@ -1,0 +1,34 @@
+05:19:35.396 INFO  server   Webots controller endpoint tcp://127.0.0.1:21235/orbit_nao (port 21235, selected by: WEBOTS_CONTROLLER_URL): listening
+[orbit-mcp] connecting to Webots directly on 127.0.0.1:21235 (extern controller 'orbit_nao', tcp://127.0.0.1:21235/orbit_nao)
+[orbit-mcp] memory: on (db=C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN\results_mcp\nao_memory.db, retrieval=True, write_after_task=True, max_records=5000)
+[webots] using Webots at C:\Program Files\Webots (extern controller): start the NAO house with START_STOP_ORBIT.ps1 -Mode server first
+[orbit-mcp] home dock: on (ORBIT_HOME_DOCK=0 turns it off)
+[orbit-mcp] ORBIT ROS 1.00 MCP server on stdio: robot=nao sim=webots; audit log C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN\results_mcp\nao_session_20261208T041935Z_15516.jsonl
+05:19:35.915 INFO  server   MCP server ready on stdio: 103 tools, sim=webots, dock=on
+[voice] READY: press Enter (empty line) to speak, or type a command; 'quit' or Ctrl+C stops.
+
+you (Enter = speak)> 05:19:40.806 WARN  quota    KEY CHANGE groq#1 -> groq#2 for groq/openai/gpt-oss-120b (key failover: rate limit (per minute): tokens per minute limit 8000, used 5859, this request needs 4308)
+05:19:40.824 WARN  quota    groq/openai/gpt-oss-120b key groq#1: rate limit (per minute): tokens per minute limit 8000, used 5859, this request needs 4308, provider says retry in 16s | recovery: retrying
+05:19:42.140 WARN  quota    KEY CHANGE groq#2 -> groq#3 for groq/openai/gpt-oss-120b (key failover: rate limit (per minute): tokens per minute limit 8000, used 4353, this request needs 4705)
+05:19:42.164 WARN  quota    groq/openai/gpt-oss-120b key groq#2: rate limit (per minute): tokens per minute limit 8000, used 4353, this request needs 4705, provider says retry in 8s | recovery: retrying
+05:23:13.535 INFO  tool     plan_and_execute -> ok (216.58 s)
+you [speech, English]> Go to the kitchen.
+  [plan] instruction: go_to_room kitchen
+  [plan] done    1: go_to_room({"room": "kitchen"})
+  [plan] status=done success=True tool_calls=1 repairs=0 llm_calls=3
+NAO [en]> I’ve moved to the kitchen.
+
+you (Enter = speak)> 05:23:15.546 INFO  tool     recall_memory -> ok (0.05 s)
+05:23:16.191 INFO  tool     get_pose -> ok (0.12 s)
+you [speech, English]> Where are you right now?
+  [memory] brief added
+  [MCP] get_pose {} -> ok
+NAO [en]> I’m currently in the kitchen at coordinates (4.14 m east, 5.71 m north) facing roughly 138°.
+
+you (Enter = speak)> 05:23:16.913 INFO  server   MCP client disconnected
+05:23:16.981 INFO  summary  run summary (mcp-server): 221.6 s total
+05:23:16.982 INFO  summary    tasks_ok=0, tasks_failed=0, tasks_rejected=0, tool_calls=3, tool_errors=0, llm_calls=3, retries=0, recoveries=0, recoveries_ok=0, recoveries_failed=0, llm_tokens=13605, llm_errors=2, quota_refusals=2, provider_switches=0, key_switches=2, warnings=4, errors=0
+05:23:16.983 INFO  summary    tool_call: n=3 median=0.12s max=216.58s total=216.8s
+05:23:16.984 INFO  summary    resources: cpu_s=19.8, rss_mb=49.4, threads=7, system_cpu_pct=0.0, system_mem_pct=73.7
+05:23:16.985 INFO  summary    log file: C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN\logs\mcp-server_20261208T041935Z_15516.log
+NAO [en]> Voice conversation stopped.

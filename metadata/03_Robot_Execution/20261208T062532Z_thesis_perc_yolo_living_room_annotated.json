@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/03_Robot_Execution/20261208T062532Z_thesis_perc_yolo_living_room_annotated.png",
+  "copied_from_thesis_figure": "docs/report/figures/perc_yolo_living_room_annotated.png",
+  "original_source": "graphs/runs/20261208T061216Z_yolo_view_live_404/camera/20261208T062532568Z_detect_annotated.png",
+  "used_in_thesis": true,
+  "timestamp_from": "source run",
+  "sha256": "74e1b38107261298afb3c3988d18b638ef2d9601f58a79a56148c1939657aa5a",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

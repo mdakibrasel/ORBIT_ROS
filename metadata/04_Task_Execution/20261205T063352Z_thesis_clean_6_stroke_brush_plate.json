@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/04_Task_Execution/20261205T063352Z_thesis_clean_6_stroke_brush_plate.png",
+  "copied_from_thesis_figure": "docs/report/figures/clean_6_stroke_brush_plate.png",
+  "original_source": "results_experiments/camera_after_20261205T063352Z/screenshots/camera_after_clean_stroke_01_t2s.png",
+  "used_in_thesis": true,
+  "timestamp_from": "source run",
+  "sha256": "013a33cb6fd583f07d97f6d981f4e514832857b7b74fdac3c00beffcbab2251c",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

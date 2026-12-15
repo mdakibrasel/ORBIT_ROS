@@ -1,0 +1,307 @@
+{
+ "tag": "thesis_clean",
+ "started_utc": "20261214T175319Z",
+ "tile_z_m": 150.0,
+ "tile_ground_m": [
+  3.6,
+  1.718
+ ],
+ "tile_px": [
+  1314,
+  627
+ ],
+ "px_per_m": 365.0,
+ "tiles": {
+  "tile_00": {
+   "file": "tile_00.png",
+   "pose_verified": true,
+   "centre": [
+    1.5,
+    0.559
+   ]
+  },
+  "tile_01": {
+   "file": "tile_01.png",
+   "pose_verified": true,
+   "centre": [
+    3.833,
+    0.559
+   ]
+  },
+  "tile_02": {
+   "file": "tile_02.png",
+   "pose_verified": true,
+   "centre": [
+    6.167,
+    0.559
+   ]
+  },
+  "tile_03": {
+   "file": "tile_03.png",
+   "pose_verified": true,
+   "centre": [
+    8.5,
+    0.559
+   ]
+  },
+  "tile_04": {
+   "file": "tile_04.png",
+   "pose_verified": true,
+   "centre": [
+    1.5,
+    1.935
+   ]
+  },
+  "tile_05": {
+   "file": "tile_05.png",
+   "pose_verified": true,
+   "centre": [
+    3.833,
+    1.935
+   ]
+  },
+  "tile_06": {
+   "file": "tile_06.png",
+   "pose_verified": true,
+   "centre": [
+    6.167,
+    1.935
+   ]
+  },
+  "tile_07": {
+   "file": "tile_07.png",
+   "pose_verified": true,
+   "centre": [
+    8.5,
+    1.935
+   ]
+  },
+  "tile_08": {
+   "file": "tile_08.png",
+   "pose_verified": true,
+   "centre": [
+    1.5,
+    3.312
+   ]
+  },
+  "tile_09": {
+   "file": "tile_09.png",
+   "pose_verified": true,
+   "centre": [
+    3.833,
+    3.312
+   ]
+  },
+  "tile_10": {
+   "file": "tile_10.png",
+   "pose_verified": true,
+   "centre": [
+    6.167,
+    3.312
+   ]
+  },
+  "tile_11": {
+   "file": "tile_11.png",
+   "pose_verified": true,
+   "centre": [
+    8.5,
+    3.312
+   ]
+  },
+  "tile_12": {
+   "file": "tile_12.png",
+   "pose_verified": true,
+   "centre": [
+    1.5,
+    4.688
+   ]
+  },
+  "tile_13": {
+   "file": "tile_13.png",
+   "pose_verified": true,
+   "centre": [
+    3.833,
+    4.688
+   ]
+  },
+  "tile_14": {
+   "file": "tile_14.png",
+   "pose_verified": true,
+   "centre": [
+    6.167,
+    4.688
+   ]
+  },
+  "tile_15": {
+   "file": "tile_15.png",
+   "pose_verified": true,
+   "centre": [
+    8.5,
+    4.688
+   ]
+  },
+  "tile_16": {
+   "file": "tile_16.png",
+   "pose_verified": true,
+   "centre": [
+    1.5,
+    6.065
+   ]
+  },
+  "tile_17": {
+   "file": "tile_17.png",
+   "pose_verified": true,
+   "centre": [
+    3.833,
+    6.065
+   ]
+  },
+  "tile_18": {
+   "file": "tile_18.png",
+   "pose_verified": true,
+   "centre": [
+    6.167,
+    6.065
+   ]
+  },
+  "tile_19": {
+   "file": "tile_19.png",
+   "pose_verified": true,
+   "centre": [
+    8.5,
+    6.065
+   ]
+  },
+  "tile_20": {
+   "file": "tile_20.png",
+   "pose_verified": true,
+   "centre": [
+    1.5,
+    7.441
+   ]
+  },
+  "tile_21": {
+   "file": "tile_21.png",
+   "pose_verified": true,
+   "centre": [
+    3.833,
+    7.441
+   ]
+  },
+  "tile_22": {
+   "file": "tile_22.png",
+   "pose_verified": true,
+   "centre": [
+    6.167,
+    7.441
+   ]
+  },
+  "tile_23": {
+   "file": "tile_23.png",
+   "pose_verified": true,
+   "centre": [
+    8.5,
+    7.441
+   ]
+  }
+ },
+ "all_tile_poses_verified": true,
+ "house_plan_px": [
+  3869,
+  3139
+ ],
+ "rooms": {
+  "living_room": {
+   "plan": "room_living_room_plan.png",
+   "crop_px": [
+    66,
+    1343,
+    2343,
+    3073
+   ],
+   "view": {
+    "file": "room_living_room_view.png",
+    "pose_verified": true
+   }
+  },
+  "kitchen": {
+   "plan": "room_kitchen_plan.png",
+   "crop_px": [
+    66,
+    66,
+    2343,
+    1431
+   ],
+   "view": {
+    "file": "room_kitchen_view.png",
+    "pose_verified": true
+   }
+  },
+  "bedroom": {
+   "plan": "room_bedroom_plan.png",
+   "crop_px": [
+    2256,
+    1343,
+    3803,
+    3073
+   ],
+   "view": {
+    "file": "room_bedroom_view.png",
+    "pose_verified": true
+   }
+  },
+  "bathroom": {
+   "plan": "room_bathroom_plan.png",
+   "crop_px": [
+    2256,
+    66,
+    3803,
+    1431
+   ],
+   "view": {
+    "file": "room_bathroom_view.png",
+    "pose_verified": true
+   }
+  }
+ },
+ "robot_pose": {
+  "x": 5.451,
+  "y": 3.45,
+  "yaw_deg": 180.0,
+  "fallen": false
+ },
+ "labels_cleared": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ]
+}

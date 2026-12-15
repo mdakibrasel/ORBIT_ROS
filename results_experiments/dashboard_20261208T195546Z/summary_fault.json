@@ -1,0 +1,21 @@
+{
+ "states": {
+  "link_fault": {
+   "customData": "task_done|55.6|||rejected|hb=211|port=21235|nt=104|src=mcp|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|last=go_to_object: rejected|reg=655/655 passed|regt=08 Dec 18:31 UTC|rtool=go_to_object|rargs=name=piano|rmsg=go_to_object.name must be one of TV remote/TV stand/apple/armchair/bathroom sink/bathtub/bed/blue chocolate box/bookshel|rdur=0.0|regtool=go_to_object: 2 tests, all passed",
+   "sim_t": 221.42
+  },
+  "recovered": {
+   "customData": "standby|50.0||||hb=223|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|reg=655/655 passed|regt=08 Dec 18:31 UTC",
+   "sim_t": 224.2
+  },
+  "closed": {
+   "customData": "closed|50.0||||hb=224|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=kitchen|reg=655/655 passed|regt=08 Dec 18:31 UTC",
+   "sim_t": 225.18
+  }
+ },
+ "checks": {
+  "link_fault_state_unchanged": true,
+  "recovered_publishes": true,
+  "closed_phase": true
+ }
+}

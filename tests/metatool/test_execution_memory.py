@@ -204,3 +204,36 @@ class TestCancelAndResume(unittest.TestCase):
         d = {"steps": [{"id": "a", "tool": "get_pose", "status": "done"}, {"id": "b", "tool": "get_pose", "status": "running"}]}
         self.assertEqual([st.status for st in Plan.from_dict(d).steps], ["pending", "pending"])
         self.assertEqual([st.status for st in Plan.from_dict(d, keep_progress=True).steps], ["done", "pending"])
+
+
+class TestAbortStepRejectedBeforeActing(unittest.TestCase):
+    """Fix log #105 (live plan_repair_20261208T032619Z): a step marked on_fail "abort" that is REFUSED before anything
+    moves is repaired; a step that acted and failed still aborts."""
+    GOAL = {"goal": "go to the kitchen", "goal_struct": {"verb": "go", "targets": ["kitchen"]}}
+
+    def _run(self, first_result):
+        s = session()
+        plan = {**self.GOAL, "steps": [{"id": "s1", "tool": "go_to_room", "args": {"room": "kitchen"}, "on_fail": "abort"}]}
+        fixed = {**self.GOAL, "steps": [{"id": "f1", "tool": "go_to_room", "args": {"room": "kitchen"}}]}
+        real, n = s.robot_call, {"calls": 0}
+
+        def call(tool, args):
+            n["calls"] += 1
+            return first_result if n["calls"] == 1 else real(tool, args)
+        s.robot_call = call
+        llm = ScriptedPlanner(fixed)
+        agent = agent_for(s, llm, "")
+        agent._plan = lambda instruction: Plan.from_dict(plan)
+        return agent.run("go to the kitchen"), s, llm
+
+    def test_rejected_step_is_repaired(self):
+        rr, s, llm = self._run({"status": "rejected", "message": "the plan's precondition no longer holds"})
+        self.assertTrue(rr.success, rr.steps)
+        self.assertEqual(len(llm.prompts), 1)                            # one repair request
+        self.assertEqual(s._pose()["room"], "kitchen")
+
+    def test_failed_step_that_acted_still_aborts(self):
+        rr, s, llm = self._run({"status": "failed", "message": "stopped half way"})
+        self.assertFalse(rr.success)
+        self.assertEqual(rr.status, "aborted")
+        self.assertEqual(llm.prompts, [])

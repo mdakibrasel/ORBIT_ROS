@@ -1,0 +1,174 @@
+{
+ "started_utc": "20261214T135256Z",
+ "setup_boxes_reset_to_home": {},
+ "transfers": 10,
+ "transfers_verified": 8,
+ "transfers_in_predicted_slot": 10,
+ "full_table_refused": true,
+ "already_in_slot_not_moved": true,
+ "final_boxes_in_a_slot": 22,
+ "final_boxes_not_in_a_slot": {
+  "green_chocolate_box_43": {
+   "colour": "green",
+   "center": [
+    9.8591,
+    5.8095,
+    0.375
+   ],
+   "table": 2,
+   "slot": 7,
+   "slot_error_m": 0.001,
+   "yaw_off_deg": 26.4,
+   "upright": true
+  },
+  "orange_chocolate_box_51": {
+   "colour": "orange",
+   "center": [
+    3.0903,
+    4.6412,
+    0.375
+   ],
+   "table": 3,
+   "slot": 7,
+   "slot_error_m": 0.0012,
+   "yaw_off_deg": 24.3,
+   "upright": true
+  }
+ },
+ "final_duplicate_slots": [],
+ "final_layout": {
+  "1": [
+   [
+    1,
+    "blue"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "blue"
+   ],
+   [
+    7,
+    "orange"
+   ]
+  ],
+  "2": [
+   [
+    0,
+    "red"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "red"
+   ],
+   [
+    7,
+    "green"
+   ]
+  ],
+  "3": [
+   [
+    0,
+    "purple"
+   ],
+   [
+    1,
+    "blue"
+   ],
+   [
+    2,
+    "purple"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "blue"
+   ],
+   [
+    7,
+    "orange"
+   ]
+  ],
+  "4": [
+   [
+    0,
+    "red"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "red"
+   ],
+   [
+    7,
+    "green"
+   ]
+  ]
+ },
+ "max_slot_error_m": 0.0038,
+ "max_yaw_off_deg": 26.4,
+ "falls": 0,
+ "camera_initial": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "camera_final": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   1,
+   4,
+   2
+  ]
+ }
+}

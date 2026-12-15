@@ -1,0 +1,39 @@
+{
+ "experiment_id": "return_repro_20261208",
+ "task_id": "T004_return_chocolate_box_red",
+ "stage": "at_source_table",
+ "timestamp_utc": "20261208T013311Z",
+ "simulation_time_s": 1387.62,
+ "robot_pose": {
+  "x": 3.229,
+  "y": 4.897,
+  "yaw_deg": 280.0,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": null,
+ "table": 3,
+ "focus": [
+  3.1787365055030175,
+  4.641989252346511
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "table 3",
+ "camera": [
+  4.659,
+  4.75,
+  1.3
+ ],
+ "look_at": [
+  3.204,
+  4.769,
+  0.42
+ ],
+ "distance_m": 1.46,
+ "bearing_deg": 335,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

@@ -1,6 +1,6 @@
 """Report Figure 4.4: four live monitor photographs of one dashboard_live.py run, tiled 2 x 2.
 
-    python tools/make_dashboard_figure.py [RUN_DIR]
+    python tools/make_dashboard_figure.py [RUN_DIR [OUT_NAME]]
 
 Each tile is a fixed crop around the monitor of a Webots Supervisor export (monitor_<state>.png, 1314 x 627) from RUN_DIR;
 pixels are copied unchanged (no scaling, no retouching). Writes docs/report/figures/station_dashboard.png and, next to it,
@@ -14,7 +14,7 @@ RUN = sys.argv[1] if len(sys.argv) > 1 else os.path.join("results_experiments", 
 STATES = ("charging", "command", "success", "link_fault")
 CROP = (380, 200, 935, 542)  # around the 0.40 x 0.25 m monitor in the straight-on view
 GAP = 8
-OUT = os.path.join(ROOT, "docs", "report", "figures", "station_dashboard.png")
+OUT = os.path.join(ROOT, "docs", "report", "figures", sys.argv[2] if len(sys.argv) > 2 else "station_dashboard.png")
 
 
 def sha(p):

@@ -1,0 +1,1362 @@
+[
+ {
+  "sim_t": 2915.54,
+  "customData": "charging|40.0|195|||hb=2915|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2915.86,
+  "customData": "charging|40.1|195|||hb=2915|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2916.0,
+  "customData": "charging|40.2|195|||hb=2915|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2916.18,
+  "customData": "charging|40.2|195|||hb=2916|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2916.36,
+  "customData": "charging|40.3|195|||hb=2916|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2916.5,
+  "customData": "charging|40.4|195|||hb=2916|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2916.88,
+  "customData": "charging|40.5|195|||hb=2916|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2917.02,
+  "customData": "charging|40.6|195|||hb=2917|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2917.18,
+  "customData": "charging|40.7|195|||hb=2917|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2917.42,
+  "customData": "charging|40.8|195|||hb=2917|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2917.72,
+  "customData": "charging|40.9|195|||hb=2917|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2917.96,
+  "customData": "charging|41.0|195|||hb=2917|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2918.02,
+  "customData": "charging|41.0|195|||hb=2918|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2918.2,
+  "customData": "charging|41.1|195|||hb=2918|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2918.44,
+  "customData": "charging|41.2|195|||hb=2918|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2918.68,
+  "customData": "charging|41.3|195|||hb=2918|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2918.92,
+  "customData": "charging|41.4|195|||hb=2918|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2919.04,
+  "customData": "charging|41.4|195|||hb=2919|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2919.22,
+  "customData": "charging|41.5|190|||hb=2919|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2919.46,
+  "customData": "charging|41.6|190|||hb=2919|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2919.7,
+  "customData": "charging|41.7|190|||hb=2919|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2919.94,
+  "customData": "charging|41.8|190|||hb=2919|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2920.0,
+  "customData": "charging|41.8|190|||hb=2920|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2920.18,
+  "customData": "charging|41.9|190|||hb=2920|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2920.42,
+  "customData": "charging|42.0|190|||hb=2920|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2920.72,
+  "customData": "charging|42.1|190|||hb=2920|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2920.96,
+  "customData": "charging|42.2|190|||hb=2920|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2921.02,
+  "customData": "charging|42.2|190|||hb=2921|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2921.2,
+  "customData": "charging|42.3|190|||hb=2921|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2921.44,
+  "customData": "charging|42.4|190|||hb=2921|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2921.68,
+  "customData": "charging|42.5|190|||hb=2921|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2921.92,
+  "customData": "charging|42.6|190|||hb=2921|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2922.04,
+  "customData": "charging|42.6|190|||hb=2922|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2922.22,
+  "customData": "charging|42.7|190|||hb=2922|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2922.46,
+  "customData": "charging|42.8|190|||hb=2922|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2922.7,
+  "customData": "charging|42.9|190|||hb=2922|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2922.94,
+  "customData": "charging|43.0|190|||hb=2922|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2923.0,
+  "customData": "charging|43.0|190|||hb=2923|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2923.18,
+  "customData": "charging|43.1|190|||hb=2923|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2923.42,
+  "customData": "charging|43.2|190|||hb=2923|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2923.72,
+  "customData": "charging|43.3|190|||hb=2923|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2923.96,
+  "customData": "charging|43.4|190|||hb=2923|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2924.02,
+  "customData": "charging|43.4|190|||hb=2924|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2924.2,
+  "customData": "charging|43.5|185|||hb=2924|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2924.44,
+  "customData": "charging|43.6|185|||hb=2924|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2924.68,
+  "customData": "charging|43.7|185|||hb=2924|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2924.92,
+  "customData": "charging|43.8|185|||hb=2924|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2925.04,
+  "customData": "charging|43.8|185|||hb=2925|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2925.22,
+  "customData": "charging|43.9|185|||hb=2925|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2925.46,
+  "customData": "charging|44.0|185|||hb=2925|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2925.7,
+  "customData": "charging|44.1|185|||hb=2925|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2925.94,
+  "customData": "charging|44.2|185|||hb=2925|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2926.0,
+  "customData": "charging|44.2|185|||hb=2926|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2926.18,
+  "customData": "charging|44.3|185|||hb=2926|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2926.42,
+  "customData": "charging|44.4|185|||hb=2926|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2926.72,
+  "customData": "charging|44.5|185|||hb=2926|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2926.96,
+  "customData": "charging|44.6|185|||hb=2926|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2927.02,
+  "customData": "charging|44.6|185|||hb=2927|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2927.2,
+  "customData": "charging|44.7|185|||hb=2927|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2927.44,
+  "customData": "charging|44.8|185|||hb=2927|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2927.68,
+  "customData": "charging|44.9|185|||hb=2927|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2927.92,
+  "customData": "charging|45.0|185|||hb=2927|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2928.04,
+  "customData": "charging|45.0|185|||hb=2928|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2928.22,
+  "customData": "charging|45.1|185|||hb=2928|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2928.46,
+  "customData": "charging|45.2|185|||hb=2928|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2928.7,
+  "customData": "charging|45.3|185|||hb=2928|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2928.94,
+  "customData": "charging|45.4|185|||hb=2928|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2929.0,
+  "customData": "charging|45.4|185|||hb=2929|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2929.18,
+  "customData": "charging|45.5|185|||hb=2929|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2929.24,
+  "customData": "charging|45.5|180|||hb=2929|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2929.42,
+  "customData": "charging|45.6|180|||hb=2929|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2929.72,
+  "customData": "charging|45.7|180|||hb=2929|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2929.96,
+  "customData": "charging|45.8|180|||hb=2929|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2930.02,
+  "customData": "charging|45.8|180|||hb=2930|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2930.2,
+  "customData": "charging|45.9|180|||hb=2930|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2930.44,
+  "customData": "charging|46.0|180|||hb=2930|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2930.68,
+  "customData": "charging|46.1|180|||hb=2930|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2930.92,
+  "customData": "charging|46.2|180|||hb=2930|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2931.04,
+  "customData": "charging|46.2|180|||hb=2931|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2931.22,
+  "customData": "charging|46.3|180|||hb=2931|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2931.46,
+  "customData": "charging|46.4|180|||hb=2931|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2931.7,
+  "customData": "charging|46.5|180|||hb=2931|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2931.94,
+  "customData": "charging|46.6|180|||hb=2931|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2932.0,
+  "customData": "charging|46.6|180|||hb=2932|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2932.38,
+  "customData": "charging|46.7|180|||hb=2932|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2932.6,
+  "customData": "charging|46.8|180|||hb=2932|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2932.76,
+  "customData": "charging|46.9|180|||hb=2932|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2933.02,
+  "customData": "charging|47.0|180|||hb=2932|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2933.24,
+  "customData": "charging|47.1|180|||hb=2933|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2933.54,
+  "customData": "task_received|47.1|180|walk_forward||hb=2933|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2933.66,
+  "customData": "task_received|47.2|180|walk_forward||hb=2933|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2933.92,
+  "customData": "task_received|47.4|180|walk_forward||hb=2933|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2934.18,
+  "customData": "task_received|47.5|180|walk_forward||hb=2934|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2934.44,
+  "customData": "task_received|47.6|175|walk_forward||hb=2934|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2934.7,
+  "customData": "task_received|47.7|175|walk_forward||hb=2934|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2934.96,
+  "customData": "task_received|47.8|175|walk_forward||hb=2934|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2935.22,
+  "customData": "task_received|47.9|175|walk_forward||hb=2935|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2935.48,
+  "customData": "task_received|48.0|175|walk_forward||hb=2935|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2935.74,
+  "customData": "deployed|48.0||walk_forward||hb=2935|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2936.0,
+  "customData": "deployed|48.0||walk_forward||hb=2936|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2936.26,
+  "customData": "deployed|47.9||walk_forward||hb=2936|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=0",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2936.78,
+  "customData": "deployed|47.9||walk_forward||hb=2936|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=1",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2937.04,
+  "customData": "deployed|47.9||walk_forward||hb=2937|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=1",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2938.08,
+  "customData": "deployed|47.8||walk_forward||hb=2938|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=1",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2938.86,
+  "customData": "deployed|47.8||walk_forward||hb=2938|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|reg=762/762 passed|regt=09 Dec 08:07 UTC|args=steps=2|t0=2933.5|mo=2",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2938.88,
+  "customData": "task_done|47.8|||ok|hb=2938|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2939.0,
+  "customData": "task_done|47.8|||ok|hb=2939|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2940.02,
+  "customData": "task_done|47.8|||ok|hb=2940|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2941.04,
+  "customData": "task_done|47.8|||ok|hb=2941|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2942.22,
+  "customData": "task_done|47.8|||ok|hb=2942|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2942.92,
+  "customData": "deployed|47.8||go_to_station||hb=2942|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2943.18,
+  "customData": "deployed|47.8||go_to_station||hb=2943|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2943.44,
+  "customData": "deployed|47.7||go_to_station||hb=2943|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.006|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2943.7,
+  "customData": "deployed|47.7||go_to_station||hb=2943|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2944.22,
+  "customData": "deployed|47.7||go_to_station||hb=2944|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2944.48,
+  "customData": "deployed|47.7||go_to_station||hb=2944|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.052|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2944.74,
+  "customData": "deployed|47.7||go_to_station||hb=2944|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.125|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2945.0,
+  "customData": "deployed|47.7||go_to_station||hb=2945|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.163|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2945.26,
+  "customData": "deployed|47.6||go_to_station||hb=2945|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.078|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2945.52,
+  "customData": "deployed|47.6||go_to_station||hb=2945|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2946.04,
+  "customData": "deployed|47.6||go_to_station||hb=2946|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2946.3,
+  "customData": "deployed|47.6||go_to_station||hb=2946|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.152|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2946.56,
+  "customData": "deployed|47.6||go_to_station||hb=2946|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.296|pl=to the home station: 0.1 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2946.82,
+  "customData": "deployed|47.6||go_to_station||hb=2946|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.245|pl=to the home station: 0.1 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2947.08,
+  "customData": "deployed|47.6||go_to_station||hb=2947|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2947.34,
+  "customData": "deployed|47.5||go_to_station||hb=2947|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2948.12,
+  "customData": "deployed|47.5||go_to_station||hb=2948|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.232|pl=to the home station: 0.1 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2948.38,
+  "customData": "deployed|47.5||go_to_station||hb=2948|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.267|pl=to the home station: 0.1 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2948.64,
+  "customData": "deployed|47.5||go_to_station||hb=2948|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.079|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2948.9,
+  "customData": "deployed|47.5||go_to_station||hb=2948|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2949.16,
+  "customData": "deployed|47.5||go_to_station||hb=2949|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2949.42,
+  "customData": "deployed|47.4||go_to_station||hb=2949|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2949.68,
+  "customData": "deployed|47.4||go_to_station||hb=2949|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.074|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2949.94,
+  "customData": "deployed|47.4||go_to_station||hb=2949|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.095|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2950.2,
+  "customData": "deployed|47.4||go_to_station||hb=2950|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.053|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2950.46,
+  "customData": "deployed|47.4||go_to_station||hb=2950|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2951.24,
+  "customData": "deployed|47.3||go_to_station||hb=2951|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2952.02,
+  "customData": "deployed|47.3||go_to_station||hb=2952|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=0|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2952.28,
+  "customData": "deployed|47.3||go_to_station||hb=2952|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.007|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2952.54,
+  "customData": "deployed|47.3||go_to_station||hb=2952|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.017|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2952.8,
+  "customData": "deployed|47.3||go_to_station||hb=2952|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.013|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2953.06,
+  "customData": "deployed|47.3||go_to_station||hb=2953|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.000|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2953.32,
+  "customData": "deployed|47.2||go_to_station||hb=2953|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.003|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2953.58,
+  "customData": "deployed|47.2||go_to_station||hb=2953|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.142|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2953.84,
+  "customData": "deployed|47.2||go_to_station||hb=2953|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.193|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2954.1,
+  "customData": "deployed|47.2||go_to_station||hb=2954|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.210|pl=to the home station: 0.1 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2954.36,
+  "customData": "deployed|47.2||go_to_station||hb=2954|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.181|pl=to the home station: 0.2 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2954.62,
+  "customData": "deployed|47.2||go_to_station||hb=2954|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.204|pl=to the home station: 0.1 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2954.88,
+  "customData": "deployed|47.2||go_to_station||hb=2954|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.221|pl=to the home station: 0.1 m left|mo=1|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2955.14,
+  "customData": "deployed|47.2||go_to_station||hb=2955|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.227|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2955.4,
+  "customData": "deployed|47.1||go_to_station||hb=2955|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.223|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2955.66,
+  "customData": "deployed|47.1||go_to_station||hb=2955|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.214|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2955.92,
+  "customData": "deployed|47.1||go_to_station||hb=2955|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.185|pl=to the home station: 0.2 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2956.18,
+  "customData": "deployed|47.1||go_to_station||hb=2956|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.221|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2956.44,
+  "customData": "deployed|47.1||go_to_station||hb=2956|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.377|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2956.7,
+  "customData": "deployed|47.1||go_to_station||hb=2956|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.416|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2956.96,
+  "customData": "deployed|47.1||go_to_station||hb=2956|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.390|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2957.22,
+  "customData": "deployed|47.1||go_to_station||hb=2957|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.362|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2957.48,
+  "customData": "deployed|47.0||go_to_station||hb=2957|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.392|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2957.74,
+  "customData": "deployed|47.0||go_to_station||hb=2957|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.420|pl=to the home station: 0.1 m left|mo=2|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2958.0,
+  "customData": "deployed|47.0||go_to_station||hb=2958|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.417|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2958.26,
+  "customData": "deployed|47.0||go_to_station||hb=2958|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.427|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2958.52,
+  "customData": "deployed|47.0||go_to_station||hb=2958|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.459|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2958.78,
+  "customData": "deployed|47.0||go_to_station||hb=2958|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.451|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2959.04,
+  "customData": "deployed|47.0||go_to_station||hb=2959|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.458|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2959.3,
+  "customData": "deployed|46.9||go_to_station||hb=2959|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.380|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2959.56,
+  "customData": "deployed|46.9||go_to_station||hb=2959|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.194|pl=to the home station: 0.2 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2959.82,
+  "customData": "deployed|46.9||go_to_station||hb=2959|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.135|pl=to the home station: 0.2 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2960.08,
+  "customData": "deployed|46.9||go_to_station||hb=2960|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.333|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2960.34,
+  "customData": "deployed|46.9||go_to_station||hb=2960|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.577|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2960.6,
+  "customData": "deployed|46.9||go_to_station||hb=2960|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.657|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2960.86,
+  "customData": "deployed|46.9||go_to_station||hb=2960|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.562|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2961.12,
+  "customData": "deployed|46.9||go_to_station||hb=2961|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.257|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2961.38,
+  "customData": "deployed|46.8||go_to_station||hb=2961|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.113|pl=to the home station: 0.2 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2961.64,
+  "customData": "deployed|46.8||go_to_station||hb=2961|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.191|pl=to the home station: 0.2 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2961.9,
+  "customData": "deployed|46.8||go_to_station||hb=2961|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.504|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2962.16,
+  "customData": "deployed|46.8||go_to_station||hb=2962|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.694|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2962.42,
+  "customData": "deployed|46.8||go_to_station||hb=2962|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.689|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2962.68,
+  "customData": "deployed|46.8||go_to_station||hb=2962|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.431|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2962.94,
+  "customData": "deployed|46.8||go_to_station||hb=2962|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.211|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2963.2,
+  "customData": "deployed|46.8||go_to_station||hb=2963|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.189|pl=to the home station: 0.2 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2963.46,
+  "customData": "deployed|46.7||go_to_station||hb=2963|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.377|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2963.72,
+  "customData": "deployed|46.7||go_to_station||hb=2963|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.527|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2963.98,
+  "customData": "deployed|46.7||go_to_station||hb=2963|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.548|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2964.24,
+  "customData": "deployed|46.7||go_to_station||hb=2964|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.507|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2964.5,
+  "customData": "deployed|46.7||go_to_station||hb=2964|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.371|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2964.76,
+  "customData": "deployed|46.7||go_to_station||hb=2964|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.333|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2965.02,
+  "customData": "deployed|46.7||go_to_station||hb=2965|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.407|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2965.28,
+  "customData": "deployed|46.6||go_to_station||hb=2965|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.378|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2965.54,
+  "customData": "deployed|46.6||go_to_station||hb=2965|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.338|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2965.8,
+  "customData": "deployed|46.6||go_to_station||hb=2965|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.475|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2966.06,
+  "customData": "deployed|46.6||go_to_station||hb=2966|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.522|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2966.32,
+  "customData": "deployed|46.6||go_to_station||hb=2966|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.526|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2966.58,
+  "customData": "deployed|46.6||go_to_station||hb=2966|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.506|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2966.84,
+  "customData": "deployed|46.6||go_to_station||hb=2966|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.453|pl=to the home station: 0.1 m left|mo=3|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2967.1,
+  "customData": "deployed|46.6||go_to_station||hb=2967|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.427|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2967.36,
+  "customData": "deployed|46.5||go_to_station||hb=2967|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.428|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2967.62,
+  "customData": "deployed|46.5||go_to_station||hb=2967|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.450|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2967.88,
+  "customData": "deployed|46.5||go_to_station||hb=2967|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.476|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2968.14,
+  "customData": "deployed|46.5||go_to_station||hb=2968|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.483|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2968.4,
+  "customData": "deployed|46.5||go_to_station||hb=2968|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.453|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2968.66,
+  "customData": "deployed|46.5||go_to_station||hb=2968|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.368|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2968.92,
+  "customData": "deployed|46.5||go_to_station||hb=2968|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.333|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2969.18,
+  "customData": "deployed|46.5||go_to_station||hb=2969|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.333|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2969.44,
+  "customData": "deployed|46.4||go_to_station||hb=2969|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.333|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2969.7,
+  "customData": "deployed|46.4||go_to_station||hb=2969|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.357|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2969.96,
+  "customData": "deployed|46.4||go_to_station||hb=2969|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.376|pl=to the home station: 0.1 m left|mo=4|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2970.22,
+  "customData": "deployed|46.4||go_to_station||hb=2970|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.378|pl=to the home station: 0.1 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2970.48,
+  "customData": "deployed|46.4||go_to_station||hb=2970|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.383|pl=to the home station: 0.1 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2970.74,
+  "customData": "deployed|46.4||go_to_station||hb=2970|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.403|pl=to the home station: 0.1 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2971.0,
+  "customData": "deployed|46.4||go_to_station||hb=2971|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.461|pl=to the home station: 0.1 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2971.26,
+  "customData": "deployed|46.3||go_to_station||hb=2971|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.543|pl=to the home station: 0.1 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "undocked"
+ },
+ {
+  "sim_t": 2971.52,
+  "customData": "task_received|46.5|180|go_to_station||hb=2971|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.577|pl=to the home station: 0.1 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2971.78,
+  "customData": "task_received|46.6|180|go_to_station||hb=2971|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.634|pl=to the home station: 0.1 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2972.04,
+  "customData": "task_received|46.7|180|go_to_station||hb=2972|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.909|pl=to the home station: 0.0 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2972.3,
+  "customData": "task_received|46.8|180|go_to_station||hb=2972|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.979|pl=to the home station: 0.0 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2972.56,
+  "customData": "task_received|46.9|180|go_to_station||hb=2972|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.924|pl=to the home station: 0.0 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2972.82,
+  "customData": "task_received|47.0|180|go_to_station||hb=2972|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.821|pl=to the home station: 0.0 m left|mo=5|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2973.04,
+  "customData": "task_received|47.1|180|go_to_station||hb=2973|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=walk_forward: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|t0=2942.9|prog=0.811|pl=to the home station: 0.0 m left|mo=6|rtool=walk_forward|rargs=steps=2|rmsg=forward x2|rdur=5.3|regtool=no test names walk_forward",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2973.04,
+  "customData": "charging|47.1|180||ok|hb=2973|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2973.5,
+  "customData": "charging|47.2|180||ok|hb=2973|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2973.68,
+  "customData": "charging|47.3|180||ok|hb=2973|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2973.98,
+  "customData": "charging|47.4|180||ok|hb=2973|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2974.2,
+  "customData": "charging|47.5|175||ok|hb=2974|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2974.38,
+  "customData": "charging|47.6|175||ok|hb=2974|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2974.56,
+  "customData": "charging|47.7|175||ok|hb=2974|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2974.8,
+  "customData": "charging|47.8|175||ok|hb=2974|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2975.04,
+  "customData": "charging|47.9|175||ok|hb=2975|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2975.28,
+  "customData": "charging|48.0|175||ok|hb=2975|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2975.52,
+  "customData": "charging|48.1|175||ok|hb=2975|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2975.82,
+  "customData": "charging|48.2|175||ok|hb=2975|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2976.0,
+  "customData": "charging|48.2|175||ok|hb=2976|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2976.06,
+  "customData": "charging|48.3|175||ok|hb=2976|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2976.3,
+  "customData": "charging|48.4|175||ok|hb=2976|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2976.54,
+  "customData": "charging|48.5|175||ok|hb=2976|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2976.78,
+  "customData": "charging|48.6|175||ok|hb=2976|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2977.02,
+  "customData": "charging|48.7|175||ok|hb=2977|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2977.32,
+  "customData": "charging|48.8|175||ok|hb=2977|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2977.56,
+  "customData": "charging|48.9|175||ok|hb=2977|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2977.8,
+  "customData": "charging|49.0|175||ok|hb=2977|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2978.04,
+  "customData": "charging|49.1|175||ok|hb=2978|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2978.28,
+  "customData": "charging|49.2|175||ok|hb=2978|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2978.52,
+  "customData": "charging|49.3|175||ok|hb=2978|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2978.82,
+  "customData": "charging|49.4|175||ok|hb=2978|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2979.0,
+  "customData": "charging|49.4|175||ok|hb=2979|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2979.06,
+  "customData": "charging|49.5|170||ok|hb=2979|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2979.3,
+  "customData": "charging|49.6|170||ok|hb=2979|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2979.54,
+  "customData": "charging|49.7|170||ok|hb=2979|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2979.78,
+  "customData": "charging|49.8|170||ok|hb=2979|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2980.02,
+  "customData": "charging|49.9|170||ok|hb=2980|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2980.32,
+  "customData": "charging|50.0|170||ok|hb=2980|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2980.56,
+  "customData": "charging|50.1|170||ok|hb=2980|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2980.8,
+  "customData": "charging|50.2|170||ok|hb=2980|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2981.04,
+  "customData": "charging|50.3|170||ok|hb=2981|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2981.28,
+  "customData": "charging|50.4|170||ok|hb=2981|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2981.52,
+  "customData": "charging|50.5|170||ok|hb=2981|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2981.82,
+  "customData": "charging|50.6|170||ok|hb=2981|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2982.0,
+  "customData": "charging|50.6|170||ok|hb=2982|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2982.06,
+  "customData": "charging|50.7|170||ok|hb=2982|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2982.3,
+  "customData": "charging|50.8|170||ok|hb=2982|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2982.54,
+  "customData": "charging|50.9|170||ok|hb=2982|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2982.78,
+  "customData": "charging|51.0|170||ok|hb=2982|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2983.02,
+  "customData": "charging|51.1|170||ok|hb=2983|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2983.32,
+  "customData": "charging|51.2|170||ok|hb=2983|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2983.56,
+  "customData": "charging|51.3|170||ok|hb=2983|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2983.8,
+  "customData": "charging|51.4|170||ok|hb=2983|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2984.08,
+  "customData": "charging|51.5|165||ok|hb=2984|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2984.44,
+  "customData": "charging|51.6|165||ok|hb=2984|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2984.68,
+  "customData": "charging|51.7|165||ok|hb=2984|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2984.82,
+  "customData": "charging|51.8|165||ok|hb=2984|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2985.08,
+  "customData": "charging|51.9|165||ok|hb=2985|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ },
+ {
+  "sim_t": 2985.08,
+  "customData": "closed|51.9|165||ok|hb=2985|port=21235|nt=60|src=session|tl=go_to_room,go_to_table,go_to_object,transfer_chocolate_box,clean_room,clean_house,patrol_rooms,tour_house,go_to_station,look,detect_objects,describe_view,dock_status,run_plan,stop_robot|room=living_room|last=go_to_station: ok|reg=762/762 passed|regt=09 Dec 08:07 UTC|rtool=go_to_station|rmsg=parked at the home station, 3 cm from the ring centre, facing into the room|rdur=30.1|regtool=no test names go_to_station",
+  "state": "charging"
+ }
+]

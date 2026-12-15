@@ -74,6 +74,15 @@ def _clean(v):
     return "".join(c if 32 <= ord(c) < 127 and c != "|" else ("/" if c == "|" else " ") for c in str(v)).strip()
 
 
+RESULT_MSG_MAX = 159          # the station's rmsg buffer (char rmsg[160] in orbit_station.c)
+
+
+def _shorten(text, n):
+    """At most n characters; a cut text ends with "..." so the monitor never shows a word cut off with no sign (live
+    2026-12-08: a rejection message cut at 120 characters ended in "...blue chocolate box/bookshel")."""
+    return text if len(text) <= n else text[:n - 3].rstrip() + "..."
+
+
 def _args_text(args):
     if not isinstance(args, dict): return ""
     return ", ".join(f"{k}={v}" for k, v in args.items() if v is not None and not isinstance(v, (dict, list)))[:80]
@@ -107,6 +116,9 @@ class HomeDock:
         self._stop = threading.Event()
         self._thread = None
         self.task = None                          # the moving command in progress (station display)
+        self._depth = 0                           # moving calls open now: the MCP wrapper, the session call and any call
+                                                  # nested in them (the scene load a first command does); only the
+                                                  # outermost one names the task and ends it
         self.task_result = None                   # status of the last finished command, until the robot docks again
         self.returning = False                    # the automatic walk home is running
         self._station = None                      # customData field of DEF ORBIT_STATION (None: not looked up yet)
@@ -227,7 +239,9 @@ class HomeDock:
         server's tool list), tl featured tool names, room, last (last command and status), reg/regt latest full test run,
         and while a command runs args, t0 (start, simulated s), prog (0..1, only when measured), pl (progress text),
         mo (motions); after it rtool, rargs, rmsg (the result's own message), rdur (simulated s), regtool (tests naming
-        the tool); ek error kind (fallen | service). Every value comes from the session, the call or a test report."""
+        the tool); ek error kind (fallen | service). Every value comes from the session, the call or a test report.
+        The same state also goes to logs/live/status.json for the monitoring dashboard (live_status.write_status)."""
+        self._write_live_status(phase)
         if self._station is False: return
         try:
             if self._station is None:
@@ -245,6 +259,51 @@ class HomeDock:
                 self._station.setSFString(text); self._published = text
         except Exception:
             self._station = False                 # display only: never let the station stop the dock
+
+    def _write_live_status(self, phase=None):
+        """Structured copy of the station state for orbit_dashboard.py (display only: never raises)."""
+        try:
+            from orbit_ros import live_status
+            if not live_status.enabled(): return
+            now = time.monotonic()
+            key = (phase or self.phase(), self.task, self.result_tool, self.task_result, self.last_cmd)
+            if now - getattr(self, "_live_t", 0.0) < 0.4 and key == getattr(self, "_live_key", None):
+                return                                                  # at most ~2 writes/s, but never drop a change
+            self._live_t, self._live_key = now, key
+            fields = {}
+            for item in self._fields():
+                k, _, v = item.partition("=")
+                fields[k] = v
+            s = self.s
+            carry = getattr(s, "_carry_state", None)
+            eta = time_to_full(self.level) if self.state == "charging" else None
+            live_status.write_status({
+                "phase": phase or self.phase(), "dock_state": self.state, "battery_pct": round(self.level, 1),
+                "seconds_to_full": None if eta is None else int(round(eta)), "docked": self.state in ("charging", "full"),
+                "task": self.task, "task_result": self.task_result, "error": self.error,
+                "fallen": bool(getattr(self, "fallen", False)), "returning": bool(self.returning),
+                "in_flight": int(self.in_flight), "sim_time_s": self._now(),
+                "xy": None if self._xy is None else [round(self._xy[0], 3), round(self._xy[1], 3)],
+                "room": fields.get("room"), "motions_total": int(getattr(s, "motions", 0) or 0),
+                "carrying": None if carry is None else {"colour": carry.get("colour"), "from_table": carry.get("from_table")},
+                "stopped": bool(getattr(s, "stopped", False)), "scene": getattr(s, "scene", None),
+                "posture": getattr(s, "posture", None), "connection_state": getattr(s, "connection_state", None),
+                "port": fields.get("port"), "tool_count": fields.get("nt"), "tool_source": fields.get("src"),
+                "last_command": fields.get("last"),
+                "command": None if not self.task else {"tool": self.task, "args": fields.get("args"),
+                                                        "started_sim_s": fields.get("t0"), "progress": fields.get("prog"),
+                                                        "progress_label": fields.get("pl"), "motions": fields.get("mo")},
+                "result": None if not self.result_tool else {"tool": self.result_tool, "args": self.result_args,
+                                                             "status": self.task_result, "message": self.result_msg,
+                                                             "duration_sim_s": None if self.result_dur is None
+                                                             else round(self.result_dur, 2)},
+                "auto_returns": self.auto_returns,
+            })
+        except Exception as exc:                     # display only, but say once why the dashboard gets no status
+            if not getattr(self, "_live_err", False):
+                self._live_err = True
+                import sys
+                print(f"[live_status] dock status not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
     def on_step(self):
         """Called by WebotsNao.step: keeps the battery and the docked state measured while a command or the walk home
@@ -328,6 +387,8 @@ class HomeDock:
         self.preempt = True
         if tool in self.QUICK_TOOLS:
             return (False, None, None)
+        if moves:
+            with self._flight: self._depth += 1
         with self.lock:                          # waits for the idle slice (or the walk-home leg) in progress to end
             try:
                 self.account(active=False)
@@ -337,8 +398,14 @@ class HomeDock:
                         self.cmd_t0 = self._now(); self._m0 = int(getattr(self.s, "motions", 0) or 0)
                         self._tgt0 = (getattr(self.s, "_dbg", None) or {}).get("target"); self._dist0 = None
                         self.cmd_args = ""
-                    if args: self.cmd_args = _args_text(args)
-                    self.task, self.task_result = tool, None
+                        self.task = tool
+                        if args: self.cmd_args = _args_text(args)
+                    elif tool == self.task and args and not self.cmd_args:
+                        self.cmd_args = _args_text(args)
+                    # a call nested in a running command (live 2026-12-08: the scene load done by the first go_to_room
+                    # of an MCP session) used to replace the task and end it, so the dashboard showed no command
+                    # running for the rest of go_to_room; the outer command stays the task until it ends
+                    self.task_result = None
                     t = self._now()
                     self.events.append((round(t, 2) if t else None, f"new task received: {tool} ({self.state} at {self.level:.1f} %)"))
                     self.publish()
@@ -351,6 +418,11 @@ class HomeDock:
     def after_call(self, token, result=None):
         moves, t0 = token[0], token[1]
         tool = token[2] if len(token) > 2 else None
+        outermost = False
+        if moves:                                    # counted whatever happens below, so the depth never sticks
+            with self._flight:
+                self._depth = max(0, self._depth - 1)
+                outermost = self._depth == 0
         try:
             if not moves and tool and isinstance(result, dict) and result.get("status"):
                 self.last_cmd = f"{tool}: {result['status']}"; self.publish()
@@ -358,17 +430,17 @@ class HomeDock:
                 self.account(active=True)           # charge or drain up to now, from the measured docked state
                 # the command has ended, whatever it returned: load_scene and the MCP-level wrapper pass no result, and
                 # leaving the task set kept the station on "task_received" while the robot stood idle on the dock
-                if self.task is not None and (self.task_result is None or isinstance(result, dict)):
-                    now = self._now()
-                    self.result_tool, self.result_args = self.task, self.cmd_args
-                    self.result_dur = None if now is None or self.cmd_t0 is None else max(0.0, now - self.cmd_t0)
-                    self.result_msg = _clean(result.get("message", ""))[:120] if isinstance(result, dict) else ""
-                if isinstance(result, dict) and result.get("status"):
+                if isinstance(result, dict) and result.get("status") and (outermost or tool == self.task):
                     self.task_result = str(result["status"])
-                elif self.task is not None and self.task_result is None:
-                    self.task_result = "ok"
-                if self.task is not None: self.last_cmd = f"{self.task}: {self.task_result}"
-                self.task = None
+                    self.result_msg = _shorten(_clean(result.get("message", "")), RESULT_MSG_MAX)
+                if outermost:
+                    if self.task is not None:
+                        now = self._now()
+                        self.result_tool, self.result_args = self.task, self.cmd_args
+                        self.result_dur = None if now is None or self.cmd_t0 is None else max(0.0, now - self.cmd_t0)
+                        if self.task_result is None: self.task_result, self.result_msg = "ok", ""
+                        self.last_cmd = f"{self.task}: {self.task_result}"
+                    self.task = None
                 self.account(active=False)
                 self.publish()
         except Exception as exc:                 # any bookkeeping error: the command count must still be released below,

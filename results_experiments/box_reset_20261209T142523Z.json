@@ -1,0 +1,17 @@
+{
+ "purpose": "setup before the final verification runs",
+ "moved_to_home": {
+  "red_chocolate_box_41": {
+   "from": [
+    9.86,
+    5.9,
+    0.375
+   ],
+   "to": [
+    1.08,
+    4.36,
+    0.375
+   ]
+  }
+ }
+}

@@ -8,8 +8,8 @@ centralWidgetVisible: 1
 orthographicViewHeight: 1
 textFiles: -1
 consoles: Console:All:All
-renderingDevicePerspectives: home station monitor:station display;0;0.63125;0.51834;0.304625
+renderingDevicePerspectives: home station monitor:station display;0;0.63125;0.260578;0.030303
 renderingDevicePerspectives: laptop_31:display;1;0.29;0.857;0.68
-renderingDevicePerspectives: orbit_nao:CameraBottom;1;0.28;0.857;0.29
-renderingDevicePerspectives: orbit_nao:CameraTop;1;0.28;0.857;0.06
+renderingDevicePerspectives: orbit_nao:CameraBottom;1;0.28;0.8621;0.00637958
+renderingDevicePerspectives: orbit_nao:CameraTop;1;0.28;0.8621;0.22268
 renderingDevicePerspectives: television_6:display;1;0.35;0.857;0.52

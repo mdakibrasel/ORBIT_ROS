@@ -1,0 +1,5 @@
+{"case": "hu", "tool": "go_to_room", "args": {"room": "kitchen"}, "status": "ok", "message": "reached the kitchen after 34 motions", "wall_s": 138.1}
+{"case": "zh", "tool": "go_to_room", "args": {"room": "bathroom"}, "status": "ok", "message": "reached the bathroom after 35 motions", "wall_s": 156.6}
+{"case": "zh", "tool": "turn", "args": {"direction": "right", "degrees": 40}, "status": "ok", "message": "turn_right_40", "wall_s": 5.4}
+{"case": "fr", "tool": "turn", "args": {"direction": "left", "degrees": 60}, "status": "ok", "message": "turn_left_60", "wall_s": 7.9}
+{"case": "tr", "tool": "go_to_room", "args": {"room": "bedroom"}, "status": "ok", "message": "reached the bedroom after 100 motions", "wall_s": 386.1}

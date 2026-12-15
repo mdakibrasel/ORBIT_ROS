@@ -1,0 +1,152 @@
+{
+ "started_utc": "20261209T115838Z",
+ "setup_boxes_reset_to_home": {},
+ "transfers": 5,
+ "transfers_verified": 4,
+ "transfers_in_predicted_slot": 4,
+ "full_table_refused": false,
+ "already_in_slot_not_moved": false,
+ "final_boxes_in_a_slot": 23,
+ "final_boxes_not_in_a_slot": {
+  "green_chocolate_box_43": {
+   "colour": "green",
+   "center": [
+    9.1449,
+    5.5485,
+    0.4617
+   ],
+   "table": null,
+   "slot": null,
+   "slot_error_m": null,
+   "yaw_off_deg": null,
+   "upright": false
+  }
+ },
+ "final_duplicate_slots": [],
+ "final_layout": {
+  "1": [
+   [
+    1,
+    "blue"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "blue"
+   ]
+  ],
+  "2": [
+   [
+    0,
+    "red"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "red"
+   ]
+  ],
+  "3": [
+   [
+    1,
+    "blue"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "blue"
+   ]
+  ],
+  "4": [
+   [
+    0,
+    "red"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "red"
+   ]
+  ]
+ },
+ "max_slot_error_m": 0.0016,
+ "max_yaw_off_deg": 9.5,
+ "falls": 0,
+ "camera_initial": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "camera_final": {
+  "correct": 0,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 23,
+  "tables_surveyed": []
+ }
+}

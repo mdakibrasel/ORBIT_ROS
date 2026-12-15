@@ -111,7 +111,7 @@ def draw_house(ax, labels=True):
     for name, (_, (x1, y1, x2, y2), mat) in house.ROOMS.items():
         ax.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, facecolor=ROOM_FILL.get(mat, "#f1f3f4"), edgecolor="none", zorder=0))
         if labels:
-            ax.text(x1 + 0.12, y1 + 0.1, name.replace("_", " ").upper(), ha="left", va="bottom", fontsize=7.5,
+            ax.text(x1 + 0.12, y1 + 0.1, name.replace("_", " ").upper(), ha="left", va="bottom", fontsize=9.5,
                     color="#5f6368", fontweight="bold", zorder=6,
                     bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#dadce0", alpha=0.9))
     for it in house.ITEMS:
@@ -126,22 +126,34 @@ def draw_house(ax, labels=True):
         # sx / sy are the world-aligned footprint (the planner's obstacle box); "rot" only turns the Webots model
         ax.add_patch(Rectangle((it["x"] - it["sx"] / 2, it["y"] - it["sy"] / 2), it["sx"], it["sy"], facecolor=face, edgecolor=edge, lw=0.6,
                                ls="-" if it.get("obstacle") or table else "--", zorder=2 if it.get("obstacle") else 1))
-        if labels and (table or (it.get("obstacle") and it["sx"] * it["sy"] > 0.45)):
-            ax.text(it["x"], it["y"], ("T" + label.split()[1]) if table else label, ha="center", va="center",
-                    fontsize=6.5 if table else 5.5, color="#5f6368", zorder=3, fontweight="bold" if table else None)
+        if labels and table:
+            # beside the table on the side facing the middle of its room, so the label never covers the boxes
+            rx1, ry1, rx2, ry2 = next((r for _, r, _ in house.ROOMS.values()
+                                       if r[0] <= it["x"] <= r[2] and r[1] <= it["y"] <= r[3]), (0, 0, house.W, house.H))
+            if it["sx"] >= it["sy"]:
+                below = it["y"] > (ry1 + ry2) / 2
+                ax.text(it["x"], it["y"] + (-1 if below else 1) * (it["sy"] / 2 + 0.06), label, ha="center",
+                        va="top" if below else "bottom", fontsize=8, color="#7a5a32", zorder=6, fontweight="bold")
+            else:
+                left = it["x"] > (rx1 + rx2) / 2
+                ax.text(it["x"] + (-1 if left else 1) * (it["sx"] / 2 + 0.06), it["y"], label, ha="right" if left else "left",
+                        va="center", fontsize=8, color="#7a5a32", zorder=6, fontweight="bold", rotation=90)
+        elif labels and it.get("obstacle") and it["sx"] * it["sy"] > 0.45:
+            text = label.replace(" ", "\n") if it["sx"] < 1.2 and len(label) > 9 else label   # keep inside narrow items
+            ax.text(it["x"], it["y"], text, ha="center", va="center", fontsize=7.5, color="#5f6368", zorder=3)
     for x1, y1, x2, y2 in house.WALLS:
         ax.plot([x1, x2], [y1, y2], color="#3c4043", lw=3.2, solid_capstyle="butt", zorder=5)
     for x1, y1, x2, y2, *_ in house.WINDOWS:
         ax.plot([x1, x2], [y1, y2], color="#8ab4f8", lw=3.2, solid_capstyle="butt", zorder=6)
     for x1, y1, x2, y2, *_ in house.DOORS:
         ax.plot([x1, x2], [y1, y2], color="#8d5524", lw=3.2, solid_capstyle="butt", zorder=6)
-        if labels: ax.text(x1 - 0.12, (y1 + y2) / 2, "entrance", rotation=90, ha="right", va="center", fontsize=6, color="#8d5524")
+        if labels: ax.text(x1 - 0.12, (y1 + y2) / 2, "entrance", rotation=90, ha="right", va="center", fontsize=8, color="#8d5524")
     hx, hy = house.HOME_STATION["park"]
     ax.add_patch(Circle((hx, hy), 0.21, facecolor="#cdeee9", edgecolor="#12a4a4", lw=1.0, zorder=3))
-    if labels: ax.text(hx, hy - 0.32, "home station", ha="center", va="top", fontsize=5.5, color="#0b7f7f", zorder=3)
+    if labels: ax.text(hx, hy - 0.32, "home station", ha="center", va="top", fontsize=8, color="#0b7f7f", zorder=3)
     ax.set_xlim(-0.35, house.W + 0.35); ax.set_ylim(-0.35, house.H + 0.35); ax.set_aspect("equal")
-    ax.set_xlabel("x (m, Webots world)"); ax.set_ylabel("y (m, Webots world)")
-    ax.tick_params(labelsize=7); ax.grid(False)
+    ax.set_xlabel("x (m, Webots world)", fontsize=10); ax.set_ylabel("y (m, Webots world)", fontsize=10)
+    ax.tick_params(labelsize=9); ax.grid(False)
 
 
 def _route_line(ax, pts, colour, lw, z, label=None, ls="-"):
@@ -154,7 +166,7 @@ def draw_navigation(a, title, out_png, caveat=None, source=None):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    fig, ax = plt.subplots(figsize=(11, 7.4), dpi=170)
+    fig, ax = plt.subplots(figsize=(9.6, 8.6), dpi=200)
     draw_house(ax)
     m = a["metrics"]
     for r in a["all_routes"]:
@@ -182,24 +194,26 @@ def draw_navigation(a, title, out_png, caveat=None, source=None):
     if m["goal_xy"]:
         ax.plot(*m["goal_xy"], marker="v", ms=13, color=RED, mec="white", mew=1.4, zorder=14)
         ax.text(m["goal_xy"][0], m["goal_xy"][1] + 0.22, "B", ha="center", va="bottom", fontsize=7.5, color=RED, fontweight="bold", zorder=15)
-    handles = [Line2D([], [], color=BLUE, lw=2.6, label="planned route (A*, one per leg)"),
-               Line2D([], [], color=BLUE, lw=1.4, ls=(0, (3, 2)), label="re-planned route"),
-               Line2D([], [], color=GREEN, lw=2.0, label="actual path (Supervisor pose per motion)"),
-               Line2D([], [], marker="o", ls="", color=GREEN, ms=8, label="A start"),
-               Line2D([], [], marker="v", ls="", color=RED, ms=9, label="B goal"),
-               Line2D([], [], marker="o", ls="", color="#202124", ms=6, label="final pose (arrow: heading)"),
-               Line2D([], [], marker="o", ls="", color=ORANGE, ms=8, label="replanning point"),
-               Line2D([], [], marker="X", ls="", color=RED, ms=8, label="obstacle sighting / bump")]
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=7, frameon=False)
-    ax.set_title(title, fontsize=9.5, loc="left")
+    # the legend lists only what this map really contains
+    handles = [Line2D([], [], color=BLUE, lw=2.6, label="planned route (A*)"),
+               Line2D([], [], color=GREEN, lw=2.0, label="measured path (Supervisor pose after each motion)"),
+               Line2D([], [], marker="o", ls="", color=GREEN, ms=9, label="A: start"),
+               Line2D([], [], marker="v", ls="", color=RED, ms=10, label="B: goal"),
+               Line2D([], [], marker="o", ls="", color="#202124", ms=7, label="final pose (arrow: heading)")]
+    if a["all_routes"]: handles.insert(1, Line2D([], [], color=BLUE, lw=1.4, ls=(0, (3, 2)), label="re-planned route"))
+    if a["replans"]: handles.append(Line2D([], [], marker="o", ls="", color=ORANGE, ms=9, label="replanning point"))
+    if a["obstacles"]: handles.append(Line2D([], [], marker="X", ls="", color=RED, ms=9, label="obstacle sighting / bump"))
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.075), ncol=2, fontsize=9, frameon=False,
+              handlelength=2.2, columnspacing=2.0)
+    ax.set_title(title, fontsize=11, loc="left")
     facts = (f"status: {m['status']}   motions: {m['motions']}   replans: {m['replans']}   "
              f"planned: {m['planned_length_m']} m   travelled: {m['actual_length_m']} m   "
              f"time: {m['duration_s']} s   final error: {m['final_error_m']} m")
-    fig.text(0.01, 0.015, facts + (f"\nsource: {source}" if source else ""), fontsize=6.5, color="#5f6368", va="bottom")
+    fig.text(0.01, 0.012, facts + (f"\nsource: {source}" if source else ""), fontsize=8.5, color="#5f6368", va="bottom")
     if caveat:
         ax.text(0.5, 0.5, caveat, transform=ax.transAxes, ha="center", va="center", fontsize=10, color=RED, alpha=0.55,
                 rotation=25, zorder=20, fontweight="bold")
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.955, bottom=0.215)
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     fig.savefig(out_png); plt.close(fig)
 

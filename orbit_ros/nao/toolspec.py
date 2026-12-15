@@ -40,6 +40,6 @@ class ToolSpec:
     pre: tuple = ()              # names of RegistryContext predicates that must hold
     side_effect: bool = False    # changes the world or the robot state
     retry_safe: bool = False     # may be repeated after a transient failure without changing the outcome
-    timeout_s: float = 10.0      # wall-clock limit per call for adapters that can block (Webots, ROS 2)
+    timeout_s: float = 10.0      # wall-clock limit per call for adapters that can block (Webots)
     robot: bool = True           # sent to the robot adapter (False: handled by the agent runtime)
     prompt: str = ""             # the tool's line in a planner prompt (M6 prompts are generated from these)

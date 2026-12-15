@@ -1,0 +1,26 @@
+{
+ "tag": "thesis",
+ "started_utc": "20261209T064721Z",
+ "views": {
+  "house_top_down": {
+   "file": "house_top_down.png",
+   "pose_verified": true
+  },
+  "house_bird_eye_southwest": {
+   "file": "house_bird_eye_southwest.png",
+   "pose_verified": true
+  },
+  "house_bird_eye_southeast": {
+   "file": "house_bird_eye_southeast.png",
+   "pose_verified": true
+  }
+ },
+ "robot_pose": {
+  "x": 5.45,
+  "y": 3.45,
+  "yaw_deg": 180.0,
+  "fallen": false
+ },
+ "scene_loaded": true,
+ "note": "images are unedited Supervisor exports; box positions are recorded by box_state_evidence_live.py run just before"
+}

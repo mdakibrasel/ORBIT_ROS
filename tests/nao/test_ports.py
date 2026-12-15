@@ -131,6 +131,9 @@ class LauncherTest(unittest.TestCase):
         # test sockets get OS-assigned (dynamic-range) ports; the risk check is tested in PortRiskTest
         self.risk = mock.patch.object(ports, "port_risk", return_value=None); self.risk.start()
         self.addCleanup(self.risk.stop)
+        # no test may write a Webots console file into the real logs/webots/
+        self.console = mock.patch.object(orbit_webots, "_console_log", return_value=None); self.console.start()
+        self.addCleanup(self.console.stop)
 
     def test_webots_executable_per_platform(self):
         with tempfile.TemporaryDirectory() as home:
@@ -212,6 +215,7 @@ class LauncherTest(unittest.TestCase):
              mock.patch.object(orbit_webots, "find_webots", return_value="webots"), \
              mock.patch.object(orbit_webots, "_listener_pid", return_value=99), \
              mock.patch.object(orbit_webots, "_kill_tree") as kill, \
+             mock.patch.object(orbit_webots, "_console_log", return_value=None), \
              mock.patch.object(ports, "choose_port", side_effect=lambda p=None, *a, **k: p):
             asked = []
             def fake_popen(args, **kw):
@@ -227,6 +231,28 @@ class LauncherTest(unittest.TestCase):
             self.assertEqual(r["port"], 21237)
             self.assertIn("taken at start", r["selected_by"])
             self.assertEqual(ports.read_runtime()["port"], 21237)
+
+    def test_start_keeps_the_webots_console_in_a_log_file(self):
+        # The Webots console (motor-limit warnings, extern controller connect/disconnect) used to go to DEVNULL, so a
+        # warning or a dropped connection could not be checked after a run. It now goes to a file.
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ports, "RUNTIME_FILE", os.path.join(d, "rt.json")), \
+             mock.patch.object(orbit_webots, "find_webots", return_value="webots"), \
+             mock.patch.object(orbit_webots, "_listener_pid", return_value=99), \
+             mock.patch.object(ports, "choose_port", side_effect=lambda p=None, *a, **k: p):
+            log = open(os.path.join(d, "console.log"), "ab")
+            seen = {}
+            def fake_popen(args, **kw):
+                seen.update(args=args, stdout=kw.get("stdout"), stderr=kw.get("stderr"))
+                return mock.Mock(poll=lambda: None, pid=1)
+            with mock.patch.object(orbit_webots, "_console_log", return_value=log), \
+                 mock.patch.object(orbit_webots.subprocess, "Popen", side_effect=fake_popen), \
+                 mock.patch.object(orbit_webots, "_tree", return_value=[]), \
+                 mock.patch.object(ports, "listening_ports", return_value=[21235]):
+                r = orbit_webots.start(port=21235, timeout=5)
+            self.assertIn("--stdout", seen["args"]); self.assertIn("--stderr", seen["args"])
+            self.assertIs(seen["stdout"], log); self.assertIs(seen["stderr"], log)
+            self.assertEqual(r["console_log"], log.name)
+            self.assertTrue(log.closed)
 
 
 if __name__ == "__main__":

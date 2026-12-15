@@ -1,24 +1,72 @@
+"""Gemini plans NAO movement/cleaning over the ORBIT MCP server (Webots), runs the plan, and summarises it in Bengali.
+
+    python gemini_mcp_autonomous.py "Go to the kitchen and clean it"
+
+Checked against Google's official docs on 9 Dec 2026 (aistudio.google.com/docs/troubleshooting, /docs/models,
+googleapis.github.io/python-genai): 429/503 are retried with exponential backoff (HttpRetryOptions), JSON replies use
+response_mime_type + response_json_schema, and both models below are listed as stable. Token usage of every call is
+written to logs/llm_usage.db (provider "gemini"), so tools/token_cost_report.py prices it.
+"""
 from dotenv import load_dotenv
 import json
 import os
-import re
 import sys
+import time
 from pathlib import Path
 
 from google import genai
+from google.genai import types
 from orbit_mcp_server import _Client
 
 ROOT = Path(__file__).resolve().parent
-MODEL_CANDIDATES = ["gemini-3.6-flash", "gemini-3.8-flash"]
+# GEMINI_MODEL from .env first (the priced model in configs/pricing.json), then the other stable Flash model.
+MODEL_CANDIDATES = ["gemini-3.8-flash", "gemini-3.6-flash"]
 MAX_ACTIONS_PER_PLAN = 6
+REQUEST_TIMEOUT_MS = 120_000
+RETRY = types.HttpRetryOptions(attempts=5, initial_delay=1.0, max_delay=60.0, exp_base=2.0, jitter=1.0,
+                               http_status_codes=[408, 429, 500, 502, 503, 504])
 
-# Read-only tools are always permitted. Action tools must also match the
-# movement/cleaning/stop name rules below and pass their MCP JSON schema.
+# Explicit allowlist (a name-substring rule admitted move_joints and return_chocolate_box).
 READ_ONLY_NAMES = {"get_pose", "get_status", "get_capabilities", "house_info", "scan_obstacles"}
-ACTION_KEYWORDS = (
-    "walk", "move", "turn", "side_step", "sidestep", "go_to", "navigate",
-    "clean", "vacuum", "mop", "brush", "stop_robot", "stop_motion"
-)
+EXTRA_READ_ONLY = {"clean_status", "verify_cleaning"}
+ACTION_NAMES = {
+    "walk_forward", "walk_backward", "turn", "side_step", "go_to", "go_to_room", "go_to_object", "go_to_table",
+    "turn_to_object", "return_to_start", "go_to_station",
+    "clean", "clean_room", "clean_house", "clean_corners", "clean_direction", "pause_cleaning", "resume_cleaning",
+    "stop_robot",
+}
+def plan_schema(tool_names):
+    """Reply schema. Arguments travel as a JSON string: an open {"type": "object"} made Gemini return {} (9 Dec,
+    go_to_room without its required room). The string is parsed and checked against the tool's inputSchema."""
+    return {
+        "type": "object",
+        "properties": {
+            "actions": {"type": "array", "maxItems": MAX_ACTIONS_PER_PLAN, "items": {
+                "type": "object",
+                "properties": {"tool": {"type": "string", "enum": sorted(tool_names)},
+                               "arguments_json": {"type": "string",
+                                                  "description": "the tool arguments as one JSON object, matching its inputSchema"}},
+                "required": ["tool", "arguments_json"]}},
+            "message": {"type": "string"},
+        },
+        "required": ["actions", "message"],
+    }
+
+
+def action_arguments(action):
+    """Arguments of one planned action: arguments_json (string) or, from older replies, arguments (object)."""
+    if "arguments_json" in action:
+        raw = action["arguments_json"] or "{}"
+        try:
+            args = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"arguments_json for {action.get('tool')} is not JSON: {raw!r}") from exc
+    else:
+        args = action.get("arguments", {})
+    if not isinstance(args, dict):
+        raise RuntimeError(f"Arguments for {action.get('tool')} must be a JSON object.")
+    return args
+SUMMARY_SCHEMA = {"type": "object", "properties": {"message": {"type": "string"}}, "required": ["message"]}
 
 
 def mcp_call(client, name, arguments=None):
@@ -58,8 +106,27 @@ def start_mcp():
 
 
 def is_action_tool(name):
-    lower = name.lower()
-    return any(word in lower for word in ACTION_KEYWORDS)
+    return name in ACTION_NAMES
+
+
+def is_allowed(name):
+    return name in READ_ONLY_NAMES or name in EXTRA_READ_ONLY or name in ACTION_NAMES
+
+
+def tool_failed(result):
+    """MCP tools/call reports failure with isError; ORBIT results also carry status/success."""
+    if not isinstance(result, dict):
+        return False
+    if result.get("isError") is True:
+        return True
+    for item in result.get("content") or []:
+        try:
+            body = json.loads(item.get("text", ""))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if isinstance(body, dict) and (body.get("success") is False or body.get("status") in ("error", "failed", "rejected")):
+            return True
+    return False
 
 
 def tool_catalog(tools):
@@ -67,7 +134,7 @@ def tool_catalog(tools):
     catalog = []
     for tool in tools:
         name = tool.get("name", "")
-        if name in READ_ONLY_NAMES or is_action_tool(name):
+        if is_allowed(name):
             catalog.append({
                 "name": name,
                 "description": tool.get("description", ""),
@@ -132,13 +199,13 @@ def find_tool(catalog, name):
 
 
 def safety_check(action, tool):
-    name = action["tool"].lower()
+    name = action["tool"]
     args = action.get("arguments", {})
 
     # Never execute arbitrary/non-advertised tools.
     if tool is None:
         raise ValueError("Tool is not advertised by the connected MCP server.")
-    if name not in READ_ONLY_NAMES and not is_action_tool(name):
+    if not is_allowed(name):
         raise ValueError("Tool is outside the movement/cleaning safety allowlist.")
 
     # Restrict navigation coordinates to the known 10 m x 8 m house.
@@ -153,33 +220,52 @@ def safety_check(action, tool):
     validate_value(args, tool.get("inputSchema", {"type": "object", "properties": {}}))
 
 
-def gemini_json(gemini, prompt):
+def model_candidates():
+    first = os.environ.get("GEMINI_MODEL", "").split("#")[0].strip()
+    return [first] + [m for m in MODEL_CANDIDATES if m != first] if first else list(MODEL_CANDIDATES)
+
+
+def record_usage(model, response, latency_s):
+    """Log the call's tokens to logs/llm_usage.db; thinking tokens are billed as output (configs/pricing.json note)."""
+    u = getattr(response, "usage_metadata", None)
+    if u is None:
+        return
+    prompt = u.prompt_token_count or 0
+    output = (u.candidates_token_count or 0) + (u.thoughts_token_count or 0)
+    try:
+        from orbit_ros import quota
+        quota.record("gemini", model, prompt, output, prompt + output, latency_s, None, operation="gemini_autonomous")
+    except Exception as exc:                      # usage logging must never stop the robot task
+        print(f"(token usage not logged: {exc})", file=sys.stderr)
+
+
+def gemini_json(gemini, prompt, schema):
+    """JSON reply from the first model that answers. The SDK retries 408/429/5xx with backoff (RETRY);
+    a model still unavailable after that, or not found, falls back to the next stable model."""
     last_error = None
-    for index, model in enumerate(MODEL_CANDIDATES):
+    models = model_candidates()
+    for index, model in enumerate(models):
         print(f"\nGemini model: {model}")
+        t0 = time.time()
         try:
             response = gemini.models.generate_content(
                 model=model,
                 contents=prompt,
-                config={"response_mime_type": "application/json"},
+                config=types.GenerateContentConfig(response_mime_type="application/json", response_json_schema=schema),
             )
-            if not response.text:
-                raise RuntimeError(f"{model} returned an empty response.")
-            try:
-                return model, json.loads(response.text)
-            except json.JSONDecodeError as exc:
-                raise RuntimeError(f"Gemini did not return valid JSON: {response.text}") from exc
-        except Exception as exc:
+        except genai.errors.APIError as exc:
             last_error = exc
-            msg = str(exc).lower()
-            unavailable = any(s in msg for s in (
-                "model not found", "not supported for generatecontent",
-                "is not found", "unsupported model", "unknown model",
-            ))
-            if unavailable and index < len(MODEL_CANDIDATES) - 1:
-                print(f"{model} unavailable; trying fallback.")
+            if exc.code in (404, 408, 429, 500, 502, 503, 504) and index < len(models) - 1:
+                print(f"{model} unavailable ({exc.code}); trying {models[index + 1]}.")
                 continue
-            raise
+            raise RuntimeError(f"Gemini {model} error {exc.code}: {exc.message}") from None
+        record_usage(model, response, time.time() - t0)
+        if not response.text:
+            raise RuntimeError(f"{model} returned an empty response.")
+        try:
+            return model, json.loads(response.text)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"Gemini did not return valid JSON: {response.text}") from exc
     raise RuntimeError(f"All configured models failed: {last_error}")
 
 
@@ -187,7 +273,7 @@ def call_gemini_for_plan(gemini, catalog, user_command, observations, history):
     prompt = f"""
 You are a cautious Webots NAO robot task planner. Return ONLY valid JSON:
 {{
-  "actions": [{{"tool": "exact_MCP_tool_name", "arguments": {{}}}}],
+  "actions": [{{"tool": "exact_MCP_tool_name", "arguments_json": "{{\\"arg\\": value}}"}}],
   "message": "short user-facing explanation"
 }}
 
@@ -212,7 +298,7 @@ Rules:
 - If required information is unavailable, use a read-only tool or return an empty actions list and explain.
 - Never issue repeated movement blindly. If an action fails, stop and explain rather than retrying indefinitely.
 """
-    return gemini_json(gemini, prompt)
+    return gemini_json(gemini, prompt, plan_schema([t["name"] for t in catalog]))
 
 
 def main():
@@ -228,7 +314,7 @@ def main():
         print("No instruction provided.")
         return
 
-    gemini = genai.Client(api_key=api_key)
+    gemini = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS, retry_options=RETRY))
     client, raw_tools = start_mcp()
     try:
         catalog = tool_catalog(raw_tools)
@@ -262,10 +348,8 @@ def main():
             if not isinstance(action, dict) or not isinstance(action.get("tool"), str):
                 raise RuntimeError(f"Invalid action at index {index}.")
             name = action["tool"]
-            args = action.get("arguments", {})
+            args = action_arguments(action)
             tool = find_tool(catalog, name)
-            if not isinstance(args, dict):
-                raise RuntimeError(f"Arguments for {name} must be a JSON object.")
             safety_check({"tool": name, "arguments": args}, tool)
 
             # Stop is always available as an emergency action when advertised.
@@ -276,8 +360,7 @@ def main():
             history.append({"tool": name, "arguments": args, "result": result})
 
             # Stop on tool-level failures instead of blindly continuing.
-            result_text = json.dumps(result, ensure_ascii=False, default=str).lower()
-            if any(word in result_text for word in ('"iserror": true', '"error":', '"success": false')):
+            if tool_failed(result):
                 print("Possible tool failure detected; stopping the action sequence.")
                 break
 
@@ -298,8 +381,9 @@ Planned message: {plan.get('message', '')}
 Executed tool history: {json.dumps(history, ensure_ascii=False, default=str)}
 Final observations: {json.dumps(final_observations, ensure_ascii=False, default=str)}
 Do not say the room is clean unless the tool results explicitly establish that.
+Return JSON: {{"message": "<the Bengali summary>"}}
 """
-        _, final_response = gemini_json(gemini, final_prompt)
+        _, final_response = gemini_json(gemini, final_prompt, SUMMARY_SCHEMA)
         if isinstance(final_response, dict):
             print("\n")
             print(final_response.get("message", json.dumps(final_response, ensure_ascii=False)))

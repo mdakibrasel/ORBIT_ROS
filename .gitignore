@@ -77,3 +77,13 @@ graphs/**/*.png
 /logs/
 # local plagiarism-check cache: full text of cited papers (copyright of their authors)
 .plagiarism_cache/
+# local-only large, generated or private files (kept on disk, not in the repository)
+yolov8s-worldv2.pt
+results_experiments/**/weights/
+results_experiments/**/_chrome_*/
+/graphs/
+webots/controllers/orbit_station/orbit_station_*.exe
+scratchpad_*.py
+# screenshots: only images that the README, docs or evidence index link to are committed (git add -f);
+# the full capture set (about 1.4 GB) stays on the author's machine
+screenshots/0*/**

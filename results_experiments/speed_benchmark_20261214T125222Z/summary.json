@@ -1,0 +1,198 @@
+{
+ "stamp": "20261214T125222Z",
+ "open_spot": [
+  4.45,
+  3.35,
+  1.05
+ ],
+ "repeats": 3,
+ "real_time_factor": 0.701,
+ "real_time_factor_by_view_fps": {
+  "realtime_fps60": 0.692,
+  "realtime_fps20": 0.692,
+  "fast_fps20": 1.011
+ },
+ "per_motion_scale": {
+  "turn_left_40@1.0": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.0,
+   "sim_s_mean": 3.08,
+   "yaw_error_deg_max": 0.62,
+   "move_m_mean": 0.0124,
+   "tilt_end_deg_max": 0.03
+  },
+  "turn_right_40@1.0": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.0,
+   "sim_s_mean": 3.04,
+   "yaw_error_deg_max": 0.49,
+   "move_m_mean": 0.0099,
+   "tilt_end_deg_max": 0.06
+  },
+  "turn_left_40@1.3": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.3,
+   "sim_s_mean": 2.42,
+   "yaw_error_deg_max": 0.79,
+   "move_m_mean": 0.0112,
+   "tilt_end_deg_max": 0.02
+  },
+  "turn_right_40@1.3": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.3,
+   "sim_s_mean": 2.4,
+   "yaw_error_deg_max": 0.76,
+   "move_m_mean": 0.0108,
+   "tilt_end_deg_max": 0.05
+  },
+  "turn_left_40@1.6": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.6,
+   "sim_s_mean": 2.0,
+   "yaw_error_deg_max": 1.09,
+   "move_m_mean": 0.0111,
+   "tilt_end_deg_max": 0.03
+  },
+  "turn_right_40@1.6": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.6,
+   "sim_s_mean": 1.98,
+   "yaw_error_deg_max": 1.0,
+   "move_m_mean": 0.011,
+   "tilt_end_deg_max": 0.06
+  },
+  "turn_left_60@1.0": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.0,
+   "sim_s_mean": 4.72,
+   "yaw_error_deg_max": 1.17,
+   "move_m_mean": 0.0101,
+   "tilt_end_deg_max": 0.05
+  },
+  "turn_right_60@1.0": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.0,
+   "sim_s_mean": 4.72,
+   "yaw_error_deg_max": 1.01,
+   "move_m_mean": 0.0108,
+   "tilt_end_deg_max": 0.05
+  },
+  "turn_left_60@1.3": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.3,
+   "sim_s_mean": 3.68,
+   "yaw_error_deg_max": 1.57,
+   "move_m_mean": 0.0113,
+   "tilt_end_deg_max": 0.06
+  },
+  "turn_right_60@1.3": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.3,
+   "sim_s_mean": 3.68,
+   "yaw_error_deg_max": 1.69,
+   "move_m_mean": 0.0112,
+   "tilt_end_deg_max": 0.06
+  },
+  "turn_left_60@1.6": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.6,
+   "sim_s_mean": 3.04,
+   "yaw_error_deg_max": 2.08,
+   "move_m_mean": 0.011,
+   "tilt_end_deg_max": 0.05
+  },
+  "turn_right_60@1.6": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.6,
+   "sim_s_mean": 3.04,
+   "yaw_error_deg_max": 2.04,
+   "move_m_mean": 0.011,
+   "tilt_end_deg_max": 0.05
+  },
+  "side_left@1.0": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.0,
+   "sim_s_mean": 5.12,
+   "yaw_error_deg_max": 0,
+   "move_m_mean": 0.0707,
+   "tilt_end_deg_max": 0.11
+  },
+  "side_right@1.0": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.0,
+   "sim_s_mean": 5.96,
+   "yaw_error_deg_max": 0,
+   "move_m_mean": 0.0709,
+   "tilt_end_deg_max": 0.09
+  },
+  "side_left@1.3": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.3,
+   "sim_s_mean": 4.0,
+   "yaw_error_deg_max": 0,
+   "move_m_mean": 0.0693,
+   "tilt_end_deg_max": 0.11
+  },
+  "side_right@1.3": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.3,
+   "sim_s_mean": 4.64,
+   "yaw_error_deg_max": 0,
+   "move_m_mean": 0.0696,
+   "tilt_end_deg_max": 0.09
+  },
+  "side_left@1.6": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.597,
+   "sim_s_mean": 3.28,
+   "yaw_error_deg_max": 0,
+   "move_m_mean": 0.0683,
+   "tilt_end_deg_max": 0.12
+  },
+  "side_right@1.6": {
+   "n": 3,
+   "falls": 0,
+   "errors": 0,
+   "scale_applied": 1.535,
+   "sim_s_mean": 3.96,
+   "yaw_error_deg_max": 0,
+   "move_m_mean": 0.0684,
+   "tilt_end_deg_max": 0.09
+  }
+ },
+ "banned_after_fall_or_error": []
+}

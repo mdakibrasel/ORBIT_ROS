@@ -1,0 +1,347 @@
+{
+ "model": "coco",
+ "split": "test",
+ "images": 87,
+ "device": "cpu",
+ "classes_scored": 13,
+ "classes_not_supported": [
+  "armchair",
+  "bathtub",
+  "bookshelf",
+  "box table",
+  "charging station",
+  "chocolate box",
+  "coffee table",
+  "desk",
+  "door",
+  "doorway",
+  "flowers",
+  "frying pan",
+  "hot plate",
+  "kitchen counter",
+  "lamp",
+  "painting",
+  "rug",
+  "tv stand",
+  "wardrobe",
+  "washing machine",
+  "window"
+ ],
+ "mAP50_scored": 0.1452,
+ "mAP50_95_scored": 0.0636,
+ "inference_ms_mean": 250.4,
+ "inference_ms_p95": 465.6,
+ "per_class": {
+  "armchair": {
+   "supported": false,
+   "gt": 14
+  },
+  "bathtub": {
+   "supported": false,
+   "gt": 10
+  },
+  "bed": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 0.0,
+   "AP50_95": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/3",
+    "dim": "0/3",
+    "normal": "0/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "0/5",
+    ">=3m": "0/6"
+   }
+  },
+  "bookshelf": {
+   "supported": false,
+   "gt": 9
+  },
+  "bowl": {
+   "supported": true,
+   "gt": 4,
+   "AP50": 0.0,
+   "AP50_95": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/2",
+    "dim": "0/1",
+    "normal": "0/1"
+   },
+   "recall_by_distance": {
+    ">=3m": "0/4"
+   }
+  },
+  "box table": {
+   "supported": false,
+   "gt": 24
+  },
+  "chair": {
+   "supported": true,
+   "gt": 18,
+   "AP50": 0.1954,
+   "AP50_95": 0.1073,
+   "precision": 0.2105,
+   "recall": 0.2222,
+   "recall_by_light": {
+    "bright": "2/11",
+    "dim": "1/2",
+    "normal": "1/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "2/3",
+    "<1.5m": "0/5",
+    ">=3m": "2/10"
+   }
+  },
+  "charging station": {
+   "supported": false,
+   "gt": 9
+  },
+  "chocolate box": {
+   "supported": false,
+   "gt": 5
+  },
+  "clock": {
+   "supported": true,
+   "gt": 5,
+   "AP50": 0.0,
+   "AP50_95": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/2",
+    "dim": "0/1",
+    "normal": "0/2"
+   },
+   "recall_by_distance": {
+    ">=3m": "0/5"
+   }
+  },
+  "coffee table": {
+   "supported": false,
+   "gt": 8
+  },
+  "desk": {
+   "supported": false,
+   "gt": 5
+  },
+  "dining table": {
+   "supported": true,
+   "gt": 7,
+   "AP50": 0.0261,
+   "AP50_95": 0.0069,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/4",
+    "dim": "0/1",
+    "normal": "0/2"
+   },
+   "recall_by_distance": {
+    "<1.5m": "0/2",
+    ">=3m": "0/5"
+   }
+  },
+  "door": {
+   "supported": false,
+   "gt": 13
+  },
+  "doorway": {
+   "supported": false,
+   "gt": 37
+  },
+  "flowers": {
+   "supported": false,
+   "gt": 7
+  },
+  "frying pan": {
+   "supported": false,
+   "gt": 0
+  },
+  "hot plate": {
+   "supported": false,
+   "gt": 4
+  },
+  "kitchen counter": {
+   "supported": false,
+   "gt": 6
+  },
+  "lamp": {
+   "supported": false,
+   "gt": 9
+  },
+  "laptop": {
+   "supported": true,
+   "gt": 0
+  },
+  "painting": {
+   "supported": false,
+   "gt": 10
+  },
+  "potted plant": {
+   "supported": true,
+   "gt": 15,
+   "AP50": 0.4222,
+   "AP50_95": 0.0598,
+   "precision": 0.6,
+   "recall": 0.4,
+   "recall_by_light": {
+    "bright": "2/6",
+    "dim": "1/5",
+    "normal": "3/4"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "5/10",
+    "<1.5m": "0/2",
+    ">=3m": "1/3"
+   }
+  },
+  "refrigerator": {
+   "supported": true,
+   "gt": 4,
+   "AP50": 0.1591,
+   "AP50_95": 0.112,
+   "precision": 0.1667,
+   "recall": 0.25,
+   "recall_by_light": {
+    "bright": "1/4"
+   },
+   "recall_by_distance": {
+    "<1.5m": "0/1",
+    ">=3m": "1/3"
+   }
+  },
+  "remote": {
+   "supported": true,
+   "gt": 4,
+   "AP50": 0.0,
+   "AP50_95": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/1",
+    "dim": "0/2",
+    "normal": "0/1"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "0/2",
+    "<1.5m": "0/2"
+   }
+  },
+  "rug": {
+   "supported": false,
+   "gt": 19
+  },
+  "sink": {
+   "supported": true,
+   "gt": 12,
+   "AP50": 0.0,
+   "AP50_95": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/2",
+    "dim": "0/6",
+    "normal": "0/4"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "0/5",
+    "<1.5m": "0/6",
+    ">=3m": "0/1"
+   }
+  },
+  "sofa": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 0.3897,
+   "AP50_95": 0.2366,
+   "precision": 0.5,
+   "recall": 0.0909,
+   "recall_by_light": {
+    "bright": "1/3",
+    "dim": "0/3",
+    "normal": "0/5"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "1/8",
+    ">=3m": "0/3"
+   }
+  },
+  "stove": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 0.0,
+   "AP50_95": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "recall_by_light": {
+    "bright": "0/5",
+    "dim": "0/5",
+    "normal": "0/1"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "0/3",
+    "<1.5m": "0/6",
+    ">=3m": "0/2"
+   }
+  },
+  "toilet": {
+   "supported": true,
+   "gt": 8,
+   "AP50": 0.5833,
+   "AP50_95": 0.2917,
+   "precision": 1.0,
+   "recall": 0.375,
+   "recall_by_light": {
+    "bright": "0/1",
+    "dim": "1/4",
+    "normal": "2/3"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "0/1",
+    "<1.5m": "3/5",
+    ">=3m": "0/2"
+   }
+  },
+  "tv": {
+   "supported": true,
+   "gt": 11,
+   "AP50": 0.1119,
+   "AP50_95": 0.0127,
+   "precision": 0.2727,
+   "recall": 0.2727,
+   "recall_by_light": {
+    "bright": "2/6",
+    "dim": "1/3",
+    "normal": "0/2"
+   },
+   "recall_by_distance": {
+    "1.5-3m": "3/5",
+    "<1.5m": "0/1",
+    ">=3m": "0/5"
+   }
+  },
+  "tv stand": {
+   "supported": false,
+   "gt": 14
+  },
+  "wardrobe": {
+   "supported": false,
+   "gt": 5
+  },
+  "washing machine": {
+   "supported": false,
+   "gt": 8
+  },
+  "window": {
+   "supported": false,
+   "gt": 20
+  }
+ }
+}

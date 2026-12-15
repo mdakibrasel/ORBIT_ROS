@@ -1,0 +1,171 @@
+{
+ "load_scene_released": null,
+ "pose": {
+  "x": 5.45,
+  "y": 3.446,
+  "yaw_deg": 180.0,
+  "fallen": false,
+  "room": "living_room"
+ },
+ "boxes_after_load_scene": [
+  {
+   "center": [
+    5.34,
+    3.554,
+    0.18
+   ],
+   "to_hand_m": 0.036
+  },
+  {
+   "center": [
+    9.86,
+    6.44,
+    0.375
+   ],
+   "to_hand_m": 5.36
+  },
+  {
+   "center": [
+    3.72,
+    4.64,
+    0.375
+   ],
+   "to_hand_m": 1.957
+  },
+  {
+   "center": [
+    7.73,
+    4.36,
+    0.375
+   ],
+   "to_hand_m": 2.523
+  }
+ ],
+ "all_boxes_after_load_scene": {
+  "red_chocolate_box_41": [
+   5.3399,
+   3.5538,
+   0.1797
+  ],
+  "blue_chocolate_box_42": [
+   1.17,
+   4.36,
+   0.375
+  ],
+  "green_chocolate_box_43": [
+   1.26,
+   4.36,
+   0.375
+  ],
+  "orange_chocolate_box_44": [
+   1.35,
+   4.36,
+   0.375
+  ],
+  "purple_chocolate_box_45": [
+   1.44,
+   4.36,
+   0.375
+  ],
+  "yellow_chocolate_box_46": [
+   1.53,
+   4.36,
+   0.375
+  ],
+  "red_chocolate_box_48": [
+   9.86,
+   6.44,
+   0.375
+  ],
+  "blue_chocolate_box_49": [
+   9.86,
+   6.35,
+   0.375
+  ],
+  "green_chocolate_box_50": [
+   9.86,
+   6.26,
+   0.375
+  ],
+  "orange_chocolate_box_51": [
+   9.86,
+   6.17,
+   0.375
+  ],
+  "purple_chocolate_box_52": [
+   9.86,
+   6.08,
+   0.375
+  ],
+  "yellow_chocolate_box_53": [
+   9.86,
+   5.99,
+   0.375
+  ],
+  "red_chocolate_box_55": [
+   3.72,
+   4.64,
+   0.375
+  ],
+  "blue_chocolate_box_56": [
+   3.63,
+   4.64,
+   0.375
+  ],
+  "green_chocolate_box_57": [
+   3.54,
+   4.64,
+   0.375
+  ],
+  "orange_chocolate_box_58": [
+   3.45,
+   4.64,
+   0.375
+  ],
+  "purple_chocolate_box_59": [
+   3.36,
+   4.64,
+   0.375
+  ],
+  "yellow_chocolate_box_60": [
+   3.27,
+   4.64,
+   0.375
+  ],
+  "red_chocolate_box_62": [
+   7.73,
+   4.36,
+   0.375
+  ],
+  "blue_chocolate_box_63": [
+   7.82,
+   4.36,
+   0.375
+  ],
+  "green_chocolate_box_64": [
+   7.91,
+   4.36,
+   0.375
+  ],
+  "orange_chocolate_box_65": [
+   8.0,
+   4.36,
+   0.375
+  ],
+  "purple_chocolate_box_66": [
+   8.09,
+   4.36,
+   0.375
+  ],
+  "yellow_chocolate_box_67": [
+   8.18,
+   4.36,
+   0.375
+  ]
+ },
+ "test_grasp_after": {
+  "status": "failed",
+  "message": "the test prop moved away before the grasp attempt",
+  "lift_m": null
+ }
+}

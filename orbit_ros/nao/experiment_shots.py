@@ -37,7 +37,11 @@ class ExperimentCamera:
         if getattr(session, "sim", None) != "webots":
             raise RuntimeError("experiment screenshots need a live Webots session")
         self.s, self.experiment_id = session, _safe(experiment_id)
-        self.out = os.path.join(out_root or os.path.join(ROOT, "results_experiments", self.experiment_id), "screenshots")
+        # screenshots go to the project's central folder (screenshots/04_Task_Execution/<experiment id>/) unless a caller
+        # names its own folder; videos and other records stay with the experiment (results_experiments/<experiment id>/)
+        self.out = (os.path.join(out_root, "screenshots") if out_root else
+                    os.path.join(ROOT, "screenshots", "04_Task_Execution", self.experiment_id))
+        self.record_dir = out_root or os.path.join(ROOT, "results_experiments", self.experiment_id)
         os.makedirs(self.out, exist_ok=True)
         self.vp = getattr(session, "_vp", None) or Viewpoint(session.nao)   # share the session's camera (tracking state)
         self.max_during, self.task_id, self.during = max_during, None, 0
@@ -151,7 +155,7 @@ class ExperimentCamera:
         sup = self.s.nao.sup
         if getattr(self, "_video", None) or not hasattr(sup, "movieStartRecording"):
             return None
-        vdir = os.path.join(os.path.dirname(self.out), "videos"); os.makedirs(vdir, exist_ok=True)
+        vdir = os.path.join(self.record_dir, "videos"); os.makedirs(vdir, exist_ok=True)
         stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
         path = os.path.abspath(os.path.join(vdir, f"{self.experiment_id}_{_safe(task_id)}_{stamp}.mp4"))
         w, h = self.VIDEO_SIZE

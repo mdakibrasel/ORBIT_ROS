@@ -1,0 +1,13 @@
+{
+ "started_utc": "20261208T031934Z",
+ "exit_code": 2,
+ "wall_s": 0.0,
+ "spoken": [
+  "Go to the kitchen.",
+  "Where are you right now?"
+ ],
+ "heard": [],
+ "answers": [],
+ "mcp_session_logs": [],
+ "robot_calls": []
+}

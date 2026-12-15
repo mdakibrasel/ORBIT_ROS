@@ -1,0 +1,667 @@
+{
+ "copied": [
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T060507007300Z_camera-diagnostic_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261202T060507007300Z_camera-diagnostic_snapshot.png",
+   "sha256": "5103a8b63071a3f0d309af0096f92614c1f25434453416e1c11e27a8556d40c0"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T060534076100Z_camera-diagnostic-wide_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261202T060534076100Z_camera-diagnostic-wide_snapshot.png",
+   "sha256": "7e76c8889ed0a30de747c807b202a96ee79b17c0ba0f385dca9a564123b4133a"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T060605977200Z_camera-diagnostic-wider_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261202T060605977200Z_camera-diagnostic-wider_snapshot.png",
+   "sha256": "52f213ff1477ce4e6bf131bcf889fe2369b48a6b57329ef9efc8f7f1f1b245e8"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T060627691600Z_camera-diagnostic-closeup_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261202T060627691600Z_camera-diagnostic-closeup_snapshot.png",
+   "sha256": "87900fe16dac738f24cc016933579b1fde55e3ce5c77f570e1d5e9635dee87cb"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T063756833000Z_led-closeup-check_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261202T063756833000Z_led-closeup-check_snapshot.png",
+   "sha256": "005c297e4b222bb8ec4a380f0fd7b5d172e8d560c03643c030720ee90c1367ec"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T125549892300Z_numbered-table-navigation_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T125549892300Z_numbered-table-navigation_before.png",
+   "sha256": "56e3a1103e635c6c4c68e19d7d2f0a43735565293354e1e5e1d7333d0bf145ff"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T130149842100Z_numbered-table-navigation_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T130149842100Z_numbered-table-navigation_after.png",
+   "sha256": "7c78bb2e51c461a276fd0a9073119a1065cb8eb56b097ef08716968938575f17"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T215232159700Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T215232159700Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "eb4d475cbe2482ae5e23f697a9a60c4c25675944958a76c81d6eb4768bf0408d"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T215232616200Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T215232616200Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "d01f6e04daca3659a25c75e574b2d9a2efe4211e00865b18dc20cf075424da80"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T215244901500Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T215244901500Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "5c35249dcdb480e379c7cb7d5a9a260840fc9b163a2c84a5adc6878f4ad07cd3"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T215350938600Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T215350938600Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "293ec753db1b819e45ecd1ca453c0c68a610c47d8381871fea72ae9851445a99"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T215643406200Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T215643406200Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "d81d6efca9b3c63afead88c9471e7ad21b95f00045e6f1ce0b619fe310e6ccd1"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T215758364600Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T215758364600Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "73fc3c678a7fa1358ed9d23861d9237eb34dedebab0d0d4d98d9bdf916384470"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T220105062100Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T220105062100Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "6198d610b9889dc0d1b3ea2558321760e5cb0ae74eed4b9d642640d15b428d34"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T220141579300Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T220141579300Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "8b2813d3744ccb20045f8e9682bede4b807ad589b87ad59d5439988734cc5160"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T220236661600Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T220236661600Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "24357f3765ea83c6aff35dc2171602845a2f4d91ac1bd9e30f0e91ddb261cd98"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T220356903100Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T220356903100Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "4ed0292c0cbd5aecc4c0989d0cafb0c2915aac8cb6da08980940cb2125fffb93"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T220652767100Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T220652767100Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "fdae6de93b222f7be6b929c9ca9d852999c6fc00a865c70df2bc171bf9a46846"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T220759432400Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T220759432400Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "f8c51d7587318add4578a843d703848eb5a7840d6d6b5ab6b0d5a15a2c7ba8f7"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T220906310100Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T220906310100Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "9edc7e2e60393f7e3bbf1d65f8c8ea0f36ffe1d96fa06336992252a15db7d9a4"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221019052400Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221019052400Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "2622a0adb8748e8b83bedfdb896d93ade3a3704627b1ee7eb075050837bf6b98"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221200099300Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221200099300Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "d65288663e584b62df5fe27194aeeacf479e13cbf1d3a7dbf2c1164a0576041f"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221236571600Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221236571600Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "64a034d4507b7893e6204ecd0cde4f47f3dca89a86a7a8707092946feccc436d"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221428619600Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221428619600Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "dbeed2e8936f000960b45f6612ccd07131ce67698d9021ec51cdbe1f9cb3e2cc"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221535147000Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221535147000Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "3f8c6f79f6a2459adf45c3cf3ab2adc5ebbb651c3441e60e3ac191f44ac4e1b2"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221747814100Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221747814100Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "196fd70f9e8da9fe4d4f493049ed3a81191c943ef7bfd649b281c605b19ddac8"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221855187200Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221855187200Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "04683dd8cb97e9bdeda741dd9654dd3f86eec5d547601a255c3fb5b199810657"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T221939041500Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T221939041500Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "281eab3f642c80fadbe7394fe97141f3838295d64e60ce7f8074985bb172761a"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T222046099600Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T222046099600Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "0db5cd77d696685b94a9009d554ebe7da18d64ac5bda250b81478aae0cca143b"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T222454943300Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T222454943300Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "82b26875ba0c77050b7abfde4d18e9a658256ab536ccc418171b91ecae59909d"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T222634860500Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T222634860500Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "f8b4f9fb03fc3f9bdee926c0bfc22aae711885dd24c51e24c4d6589067013d2a"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T222813846300Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T222813846300Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "aefbcea2e1843b4aaae08989e64782060217c598fe9be56091f0b9cf5c75f5ff"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T222913406200Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T222913406200Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "2ecfae1c5a528348badc845b9fa295ea3ab1bad3ba86152b06af19ee92ed66cf"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T223044441700Z_table4-to-table1-live-transfer_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T223044441700Z_table4-to-table1-live-transfer_before.png",
+   "sha256": "8f27cb17cc038b1b815af92c9bc47338e0562c61f35e098a0c35346ccdf2f1f7"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T223212228700Z_table4-to-table1-live-transfer_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T223212228700Z_table4-to-table1-live-transfer_after.png",
+   "sha256": "c58f92296f4ac6ed8ce97c02374279e92bd8615e8715e0f58604ff9d4905e411"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T223607780000Z_table4-red-to-table1_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T223607780000Z_table4-red-to-table1_before.png",
+   "sha256": "c58f92296f4ac6ed8ce97c02374279e92bd8615e8715e0f58604ff9d4905e411"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T223608346500Z_table4-red-to-table1_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T223608346500Z_table4-red-to-table1_after.png",
+   "sha256": "4bf8bef25a9614b822d1f12cc95b332e1974710b27f14da8c7502ef3e7fbc4fc"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T223626725600Z_table4-red-to-table1_before.png",
+   "to": "screenshots/03_Robot_Execution/20261202T223626725600Z_table4-red-to-table1_before.png",
+   "sha256": "d1038c5ee1bfc18bb777c6d3db8112f15817eee4c80edb6c7a819abddcb09f93"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261202T223842143200Z_table4-red-to-table1_after.png",
+   "to": "screenshots/03_Robot_Execution/20261202T223842143200Z_table4-red-to-table1_after.png",
+   "sha256": "99ba3a9ff6b0e1f5028ab42710bc885c3016c8fa1ba606f44529f457382615d6"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261203T120257190600Z_live-evidence_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261203T120257190600Z_live-evidence_snapshot.png",
+   "sha256": "4cb31326dbfad9ef423035c99bb51a184d1a293d20fd2cf1da23bdd45f1ace4e"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261204T120747810400Z_live-evidence_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261204T120747810400Z_live-evidence_snapshot.png",
+   "sha256": "fde369f80142a6fbb6758bb8dd4e7ac933594042056067a1fc6624ca0bc15145"
+  },
+  {
+   "from": "orbit_ros/screenshots/03_Robot_Execution/20261204T121247893300Z_live-evidence_snapshot.png",
+   "to": "screenshots/03_Robot_Execution/20261204T121247893300Z_live-evidence_snapshot.png",
+   "sha256": "2c51531be26f5ee6882902eb2496ea5462a83b9632582a7f3783a19aff7dadd5"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T215232986900Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T215232986900Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "d01f6e04daca3659a25c75e574b2d9a2efe4211e00865b18dc20cf075424da80"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T215350585800Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T215350585800Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "293ec753db1b819e45ecd1ca453c0c68a610c47d8381871fea72ae9851445a99"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T215758342900Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T215758342900Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "73fc3c678a7fa1358ed9d23861d9237eb34dedebab0d0d4d98d9bdf916384470"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T220141825300Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T220141825300Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "8b2813d3744ccb20045f8e9682bede4b807ad589b87ad59d5439988734cc5160"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T220356270600Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T220356270600Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "4ed0292c0cbd5aecc4c0989d0cafb0c2915aac8cb6da08980940cb2125fffb93"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T220759085900Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T220759085900Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "f8c51d7587318add4578a843d703848eb5a7840d6d6b5ab6b0d5a15a2c7ba8f7"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T221019777300Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T221019777300Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "2622a0adb8748e8b83bedfdb896d93ade3a3704627b1ee7eb075050837bf6b98"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T221236205700Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T221236205700Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "64a034d4507b7893e6204ecd0cde4f47f3dca89a86a7a8707092946feccc436d"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T221535116000Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T221535116000Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "3f8c6f79f6a2459adf45c3cf3ab2adc5ebbb651c3441e60e3ac191f44ac4e1b2"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T221855816600Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T221855816600Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "04683dd8cb97e9bdeda741dd9654dd3f86eec5d547601a255c3fb5b199810657"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T222046109800Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T222046109800Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "0db5cd77d696685b94a9009d554ebe7da18d64ac5bda250b81478aae0cca143b"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T222634013800Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T222634013800Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "f8b4f9fb03fc3f9bdee926c0bfc22aae711885dd24c51e24c4d6589067013d2a"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T222914482000Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T222914482000Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "2ecfae1c5a528348badc845b9fa295ea3ab1bad3ba86152b06af19ee92ed66cf"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T223212635400Z_table4-to-table1-live-transfer_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T223212635400Z_table4-to-table1-live-transfer_failure.png",
+   "sha256": "c58f92296f4ac6ed8ce97c02374279e92bd8615e8715e0f58604ff9d4905e411"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T223608546800Z_table4-red-to-table1_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T223608546800Z_table4-red-to-table1_failure.png",
+   "sha256": "4bf8bef25a9614b822d1f12cc95b332e1974710b27f14da8c7502ef3e7fbc4fc"
+  },
+  {
+   "from": "orbit_ros/screenshots/05_Safety_and_Recovery/20261202T223842270200Z_table4-red-to-table1_failure.png",
+   "to": "screenshots/05_Safety_and_Recovery/20261202T223842270200Z_table4-red-to-table1_failure.png",
+   "sha256": "99ba3a9ff6b0e1f5028ab42710bc885c3016c8fa1ba606f44529f457382615d6"
+  }
+ ],
+ "identical_already_central": [
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261126T122210886800Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261126T123848973000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261127T001628209300Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261128T035705567000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T060449858600Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T060748369900Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T060825721100Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T073716582400Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T073856481600Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T111626052700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T112253832000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T225416742900Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T230213980700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T231406145100Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T234256296500Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261202T234956147700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T000122401200Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T001154457400Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T121420485600Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T125113999800Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T143401291000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T144650669700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T145813472300Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T150813868700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T151925445900Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T153007347000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T154414884700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T155612740000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261203T160505154200Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T002054823800Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T002953839300Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T003743573800Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T004630282900Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T005530039300Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T020302063200Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T021535697700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T034743926400Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T040757717800Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T041721718300Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T043022139900Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T044828971100Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T050035903100Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T050917279500Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T065709045700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T072257225100Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T073609719900Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T084656440000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T100415335700Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T105912477100Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T111622608000Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  },
+  {
+   "old": "orbit_ros/screenshots/01_Webots_Environment/20261204T122003354200Z_trial_webots.png",
+   "central": "screenshots/01_Webots_Environment/20261125T011011263700Z_trial_webots.png"
+  }
+ ],
+ "sidecars": [
+  "metadata/03_Robot_Execution/20261202T060507007300Z_camera-diagnostic_snapshot.json",
+  "metadata/03_Robot_Execution/20261202T060534076100Z_camera-diagnostic-wide_snapshot.json",
+  "metadata/03_Robot_Execution/20261202T060605977200Z_camera-diagnostic-wider_snapshot.json",
+  "metadata/03_Robot_Execution/20261202T060627691600Z_camera-diagnostic-closeup_snapshot.json",
+  "metadata/03_Robot_Execution/20261202T063756833000Z_led-closeup-check_snapshot.json",
+  "metadata/03_Robot_Execution/20261202T125549892300Z_numbered-table-navigation_before.json",
+  "metadata/03_Robot_Execution/20261202T130149842100Z_numbered-table-navigation_after.json",
+  "metadata/03_Robot_Execution/20261202T215232159700Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T215232616200Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T215244901500Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T215350938600Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T215643406200Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T215758364600Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T220105062100Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T220141579300Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T220236661600Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T220356903100Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T220652767100Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T220759432400Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T220906310100Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T221019052400Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T221200099300Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T221236571600Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T221428619600Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T221535147000Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T221747814100Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T221855187200Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T221939041500Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T222046099600Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T222454943300Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T222634860500Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T222813846300Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T222913406200Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T223044441700Z_table4-to-table1-live-transfer_before.json",
+  "metadata/03_Robot_Execution/20261202T223212228700Z_table4-to-table1-live-transfer_after.json",
+  "metadata/03_Robot_Execution/20261202T223607780000Z_table4-red-to-table1_before.json",
+  "metadata/03_Robot_Execution/20261202T223608346500Z_table4-red-to-table1_after.json",
+  "metadata/03_Robot_Execution/20261202T223626725600Z_table4-red-to-table1_before.json",
+  "metadata/03_Robot_Execution/20261202T223842143200Z_table4-red-to-table1_after.json",
+  "metadata/03_Robot_Execution/20261203T120257190600Z_live-evidence_snapshot.json",
+  "metadata/03_Robot_Execution/20261204T120747810400Z_live-evidence_snapshot.json",
+  "metadata/03_Robot_Execution/20261204T121247893300Z_live-evidence_snapshot.json",
+  "metadata/05_Safety_and_Recovery/20261202T215232986900Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T215350585800Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T215758342900Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T220141825300Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T220356270600Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T220759085900Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T221019777300Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T221236205700Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T221535116000Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T221855816600Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T222046109800Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T222634013800Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T222914482000Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T223212635400Z_table4-to-table1-live-transfer_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T223608546800Z_table4-red-to-table1_failure.json",
+  "metadata/05_Safety_and_Recovery/20261202T223842270200Z_table4-red-to-table1_failure.json"
+ ],
+ "errors": [],
+ "sidecars_removed_wrong_name": [
+  "metadata/01_Webots_Environment/20261126T122210886800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261126T123848973000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261127T001628209300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261128T035705567000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T060449858600Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T060748369900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T060825721100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T073716582400Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T073856481600Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T111626052700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T112253832000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T225416742900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T230213980700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T231406145100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T234256296500Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T234956147700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T000122401200Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T001154457400Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T121420485600Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T125113999800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T143401291000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T144650669700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T145813472300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T150813868700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T151925445900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T153007347000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T154414884700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T155612740000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T160505154200Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T002054823800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T002953839300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T003743573800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T004630282900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T005530039300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T020302063200Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T021535697700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T034743926400Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T040757717800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T041721718300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T043022139900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T044828971100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T050035903100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T050917279500Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T065709045700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T072257225100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T073609719900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T084656440000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T100415335700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T105912477100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T111622608000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T122003354200Z_trial_webots.json"
+ ],
+ "sidecars_of_identical_frames": [
+  "metadata/01_Webots_Environment/20261126T122210886800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261126T123848973000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261127T001628209300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261128T035705567000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T060449858600Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T060748369900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T060825721100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T073716582400Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T073856481600Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T111626052700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T112253832000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T225416742900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T230213980700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T231406145100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T234256296500Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261202T234956147700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T000122401200Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T001154457400Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T121420485600Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T125113999800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T143401291000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T144650669700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T145813472300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T150813868700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T151925445900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T153007347000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T154414884700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T155612740000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261203T160505154200Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T002054823800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T002953839300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T003743573800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T004630282900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T005530039300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T020302063200Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T021535697700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T034743926400Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T040757717800Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T041721718300Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T043022139900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T044828971100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T050035903100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T050917279500Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T065709045700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T072257225100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T073609719900Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T084656440000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T100415335700Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T105912477100Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T111622608000Z_trial_webots.json",
+  "metadata/01_Webots_Environment/20261204T122003354200Z_trial_webots.json"
+ ]
+}

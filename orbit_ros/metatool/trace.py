@@ -7,8 +7,9 @@ EVENTS = ("start", "preview_start", "llm", "validate", "plan", "rejected", "guar
 
 
 class Trace:
-    def __init__(self, path=None):
+    def __init__(self, path=None, live=False):
         self.path = path
+        self.live = live                             # also send events to the live dashboard feed (orbit_ros/live_status)
         self.records = []
         self._f = None
         if path:
@@ -22,6 +23,12 @@ class Trace:
         rec = {"t": round(time.time() - self._t0, 3), "event": kind, **kw}
         self.records.append(rec)
         if self._f: self._f.write(json.dumps(rec, default=str) + "\n"); self._f.flush()
+        if self.live:                                # a run on the live Webots robot: also to the dashboard feed
+            try:
+                from orbit_ros import live_status
+                live_status.event("plan." + kind, **kw)
+            except Exception:
+                pass
         if kind == "tool":
             self.counts["tool"] += 1
             if kw.get("status") == "ok": self.counts["tool_ok"] += 1

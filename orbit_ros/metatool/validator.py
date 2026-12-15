@@ -123,7 +123,9 @@ def validate(plan, registry, facts, done_ids=(), check_refusal=True, check_compl
     for s in steps:
         if s.id in seen: issues.append(Issue(s.id, "DUP_ID", f"duplicate step id {s.id!r}", "give every step a unique id"))
         seen.add(s.id)
-    idset = set(ids)
+    # a repaired plan may wait for steps that already finished (fix log #120: live 9 Dec, plan_repair3, the repair of s2 kept
+    # "after: [s1]" with s1 done and was refused as "depends on unknown step 's1'")
+    idset = set(ids) | set(done_ids)
 
     for s in steps:
         if s.on_fail not in ("repair", "skip", "abort"):
@@ -165,7 +167,6 @@ def validate(plan, registry, facts, done_ids=(), check_refusal=True, check_compl
                 issues.append(Issue(s.id, code, f"{s.tool}.{name} {err}", hint))
 
     # ${ref} legality: only to an ancestor in `after`
-    pos = {s.id: i for i, s in enumerate(steps)}
     for s in steps:
         anc = _ancestors(plan, s.id)
         for sid, _fld in s.refs():

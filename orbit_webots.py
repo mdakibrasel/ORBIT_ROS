@@ -80,9 +80,14 @@ def start(port=None, mode="realtime", minimize=False, timeout=90):
     chosen = ports.choose_port(preferred)
     how = ("--port" if port is not None else "default") if chosen == preferred else f"fallback: {preferred} was busy"
     kw = {"creationflags": getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)} if os.name == "nt" else {"start_new_session": True}
+    console = _console_log()
     for attempt in range(1, 4):
-        args = [exe, f"--mode={mode}", f"--port={chosen}"] + (["--minimize"] if minimize else []) + [WORLD]
-        proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **kw)
+        # --stdout/--stderr copy the Webots console (motor-limit warnings, extern controller connect/disconnect) to the
+        # launcher's streams, which go to logs/webots/ so they can be checked after a run instead of being lost.
+        args = ([exe, f"--mode={mode}", f"--port={chosen}"] + (["--stdout", "--stderr"] if console else [])
+                + (["--minimize"] if minimize else []) + [WORLD])
+        out = console or subprocess.DEVNULL
+        proc = subprocess.Popen(args, stdout=out, stderr=out, **kw)
         opened = _wait_listen(proc, chosen, timeout)
         if opened == chosen:
             break
@@ -97,7 +102,20 @@ def start(port=None, mode="realtime", minimize=False, timeout=90):
         how, chosen = f"fallback: {chosen} was taken at start", ports.choose_port(opened + 1)
     pid = _listener_pid(chosen) or proc.pid
     ports.write_runtime(chosen, pid=pid, world=WORLD, selected_by=how)
-    return {"status": "started", "port": chosen, "url": ports.url_for(chosen), "pid": pid, "selected_by": how}
+    if console:
+        console.close()     # Webots holds its own copy of the handle
+    return {"status": "started", "port": chosen, "url": ports.url_for(chosen), "pid": pid, "selected_by": how,
+            "console_log": getattr(console, "name", None)}
+
+
+def _console_log():
+    """An open file in logs/webots/ for the Webots console, or None (then the console is discarded as before)."""
+    try:
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "webots")
+        os.makedirs(d, exist_ok=True)
+        return open(os.path.join(d, time.strftime("webots_console_%Y%m%dT%H%M%S.log")), "ab")
+    except OSError:
+        return None
 
 
 def _wait_listen(proc, chosen, timeout):

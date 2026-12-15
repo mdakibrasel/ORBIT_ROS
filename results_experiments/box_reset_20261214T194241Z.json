@@ -1,0 +1,53 @@
+{
+ "purpose": "setup before the final verification runs",
+ "moved_to_home": {
+  "red_chocolate_box_41": {
+   "from": [
+    9.8582,
+    5.8987,
+    0.375
+   ],
+   "to": [
+    1.08,
+    4.36,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_42": {
+   "from": [
+    9.8582,
+    5.8103,
+    0.375
+   ],
+   "to": [
+    1.17,
+    4.36,
+    0.375
+   ]
+  },
+  "green_chocolate_box_50": {
+   "from": [
+    3.1802,
+    4.6397,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.26,
+    0.375
+   ]
+  },
+  "orange_chocolate_box_51": {
+   "from": [
+    3.0838,
+    4.6442,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.17,
+    0.375
+   ]
+  }
+ }
+}

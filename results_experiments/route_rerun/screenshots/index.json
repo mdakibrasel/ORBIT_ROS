@@ -1,0 +1,260 @@
+[
+ {
+  "file": "route_rerun_T001_survey_boxes_000_before_20261209T003535Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T001_survey_boxes_001_entered_room_20261209T003543Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "route_rerun_T001_survey_boxes_002_entered_room_20261209T003714Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "route_rerun_T001_survey_boxes_003_entered_room_20261209T004240Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "route_rerun_T001_survey_boxes_004_entered_room_20261209T004552Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "entered_room",
+  "note": "room bedroom"
+ },
+ {
+  "file": "route_rerun_T001_survey_boxes_005_entered_room_20261209T005224Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "route_rerun_T001_survey_boxes_006_entered_room_20261209T010244Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "route_rerun_T001_survey_boxes_007_after_ok_20261209T010725Z.png",
+  "task_id": "T001_survey_boxes",
+  "stage": "after_ok",
+  "note": "camera survey of 4 table(s): 21 box(es) identified"
+ },
+ {
+  "file": "route_rerun_T002_transfer_chocolate_box_red_2_1_008_before_20261209T010726Z.png",
+  "task_id": "T002_transfer_chocolate_box_red_2_1",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T002_transfer_chocolate_box_red_2_1_009_after_rejected_20261209T010727Z.png",
+  "task_id": "T002_transfer_chocolate_box_red_2_1",
+  "stage": "after_rejected",
+  "note": "the blue box of table 2 stands 5.1 cm from the red box on the robot's right, where the right wrist comes down; move that box into a free slot first; nothing was"
+ },
+ {
+  "file": "route_rerun_T003_transfer_chocolate_box_yellow_1_1_010_before_20261209T010728Z.png",
+  "task_id": "T003_transfer_chocolate_box_yellow_1_1",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T003_transfer_chocolate_box_yellow_1_1_011_entered_room_20261209T011032Z.png",
+  "task_id": "T003_transfer_chocolate_box_yellow_1_1",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "route_rerun_T003_transfer_chocolate_box_yellow_1_1_012_entered_room_20261209T011257Z.png",
+  "task_id": "T003_transfer_chocolate_box_yellow_1_1",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "route_rerun_T003_transfer_chocolate_box_yellow_1_1_013_at_source_table_20261209T011742Z.png",
+  "task_id": "T003_transfer_chocolate_box_yellow_1_1",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T003_transfer_chocolate_box_yellow_1_1_014_grasp_lifted_20261209T011846Z.png",
+  "task_id": "T003_transfer_chocolate_box_yellow_1_1",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "route_rerun_T003_transfer_chocolate_box_yellow_1_1_015_at_destination_table_20261209T012045Z.png",
+  "task_id": "T003_transfer_chocolate_box_yellow_1_1",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T003_transfer_chocolate_box_yellow_1_1_016_after_failed_20261209T012301Z.png",
+  "task_id": "T003_transfer_chocolate_box_yellow_1_1",
+  "stage": "after_failed",
+  "note": "the box was released on the table but not in its slot: 1.1 mm from the slot centre (limit 20 mm), turned 42.6 degrees from the table axis (limit 20)"
+ },
+ {
+  "file": "route_rerun_T004_survey_boxes_017_before_20261209T012302Z.png",
+  "task_id": "T004_survey_boxes",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T004_survey_boxes_018_after_ok_20261209T012425Z.png",
+  "task_id": "T004_survey_boxes",
+  "stage": "after_ok",
+  "note": "camera survey of 1 table(s): 7 box(es) identified"
+ },
+ {
+  "file": "route_rerun_T005_transfer_chocolate_box_blue_2_2_019_before_20261209T012427Z.png",
+  "task_id": "T005_transfer_chocolate_box_blue_2_2",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T005_transfer_chocolate_box_blue_2_2_020_entered_room_20261209T012856Z.png",
+  "task_id": "T005_transfer_chocolate_box_blue_2_2",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "route_rerun_T005_transfer_chocolate_box_blue_2_2_021_entered_room_20261209T013057Z.png",
+  "task_id": "T005_transfer_chocolate_box_blue_2_2",
+  "stage": "entered_room",
+  "note": "room bathroom"
+ },
+ {
+  "file": "route_rerun_T005_transfer_chocolate_box_blue_2_2_022_at_source_table_20261209T013453Z.png",
+  "task_id": "T005_transfer_chocolate_box_blue_2_2",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T005_transfer_chocolate_box_blue_2_2_023_grasp_lifted_20261209T013551Z.png",
+  "task_id": "T005_transfer_chocolate_box_blue_2_2",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "route_rerun_T005_transfer_chocolate_box_blue_2_2_024_at_destination_table_20261209T013732Z.png",
+  "task_id": "T005_transfer_chocolate_box_blue_2_2",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T005_transfer_chocolate_box_blue_2_2_025_after_failed_20261209T013946Z.png",
+  "task_id": "T005_transfer_chocolate_box_blue_2_2",
+  "stage": "after_failed",
+  "note": "the box was released on the table but not in its slot: 1.6 mm from the slot centre (limit 20 mm), turned 31.5 degrees from the table axis (limit 20)"
+ },
+ {
+  "file": "route_rerun_T006_survey_boxes_026_before_20261209T013948Z.png",
+  "task_id": "T006_survey_boxes",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T006_survey_boxes_027_after_ok_20261209T014013Z.png",
+  "task_id": "T006_survey_boxes",
+  "stage": "after_ok",
+  "note": "camera survey of 1 table(s): 6 box(es) identified"
+ },
+ {
+  "file": "route_rerun_T007_transfer_chocolate_box_purple_2_2_028_before_20261209T014015Z.png",
+  "task_id": "T007_transfer_chocolate_box_purple_2_2",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T007_transfer_chocolate_box_purple_2_2_029_at_source_table_20261209T014115Z.png",
+  "task_id": "T007_transfer_chocolate_box_purple_2_2",
+  "stage": "at_source_table",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T007_transfer_chocolate_box_purple_2_2_030_grasp_lifted_20261209T014227Z.png",
+  "task_id": "T007_transfer_chocolate_box_purple_2_2",
+  "stage": "grasp_lifted",
+  "note": "chocolate box gripped from both sides, locked to the hand and lifted"
+ },
+ {
+  "file": "route_rerun_T007_transfer_chocolate_box_purple_2_2_031_at_destination_table_20261209T014428Z.png",
+  "task_id": "T007_transfer_chocolate_box_purple_2_2",
+  "stage": "at_destination_table",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T007_transfer_chocolate_box_purple_2_2_032_after_failed_20261209T014608Z.png",
+  "task_id": "T007_transfer_chocolate_box_purple_2_2",
+  "stage": "after_failed",
+  "note": "the box was released on the table but not in its slot: 1.9 mm from the slot centre (limit 20 mm), turned 23.8 degrees from the table axis (limit 20)"
+ },
+ {
+  "file": "route_rerun_T008_survey_boxes_033_before_20261209T014611Z.png",
+  "task_id": "T008_survey_boxes",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T008_survey_boxes_034_after_ok_20261209T014732Z.png",
+  "task_id": "T008_survey_boxes",
+  "stage": "after_ok",
+  "note": "camera survey of 1 table(s): 7 box(es) identified"
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_035_before_20261209T014733Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "before",
+  "note": null
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_036_entered_room_20261209T015004Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_037_entered_room_20261209T015216Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_038_entered_room_20261209T015446Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "entered_room",
+  "note": "room bedroom"
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_039_entered_room_20261209T020017Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_040_entered_room_20261209T020301Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "entered_room",
+  "note": "room kitchen"
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_041_entered_room_20261209T020731Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "entered_room",
+  "note": "room living_room"
+ },
+ {
+  "file": "route_rerun_T009_survey_boxes_042_after_ok_20261209T021106Z.png",
+  "task_id": "T009_survey_boxes",
+  "stage": "after_ok",
+  "note": "camera survey of 4 table(s): 24 box(es) identified"
+ }
+]

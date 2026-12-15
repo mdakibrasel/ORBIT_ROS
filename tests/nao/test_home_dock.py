@@ -79,6 +79,41 @@ class HomeDockTest(unittest.TestCase):
         self.assertIsNone(d.task)
         self.assertTrue(nao.sup.field.value.startswith("charging|"))
 
+    def test_a_nested_scene_load_does_not_end_the_outer_command(self):
+        # live 2026-12-08 (results_experiments/dashboard_mcp_live_20261208T042319Z): the first go_to_room of an MCP
+        # session loads the scene inside the call; that nested load_scene replaced the task and ended it, so the
+        # dashboard showed "no command running" and the last result "load_scene" for the whole walk to the kitchen
+        d, nao = dock(60.0)
+        d.account(active=False); nao.sup.t = 1.0
+        outer = d.before_call("go_to_room", moves=True, args={"room": "kitchen"})   # MCP-level wrapper
+        scene = d.before_call("load_scene", moves=True)                             # lazy scene load inside it
+        nao.sup.t = 2.0; d.after_call(scene)
+        self.assertEqual(d.task, "go_to_room")                                      # still the running command
+        self.assertEqual(d.cmd_args, "room=kitchen")
+        inner = d.before_call("go_to_room", moves=True, args={"room": "kitchen"})   # session-level call
+        nao.sup.t = 30.0; d.after_call(inner, {"status": "ok", "message": "reached the kitchen"})
+        self.assertEqual(d.task, "go_to_room")
+        nao.sup.t = 30.5; d.after_call(outer)
+        self.assertIsNone(d.task)
+        self.assertEqual((d.result_tool, d.result_args, d.task_result), ("go_to_room", "room=kitchen", "ok"))
+        self.assertEqual(d.result_msg, "reached the kitchen")
+        self.assertAlmostEqual(d.result_dur, 29.5)
+
+    def test_a_long_result_message_is_shortened_with_a_visible_mark(self):
+        # live 2026-12-08 (dashboard_hires, failure screen): a 160+ character rejection was cut at 120 characters and the
+        # monitor ended the message in "...blue chocolate box/bookshel" with no sign that text was missing
+        d, nao = dock(60.0)
+        d.account(active=False); nao.sup.t = 1.0
+        msg = ("go_to_object.name must be one of TV remote/TV stand/apple/armchair/bathroom sink/bathtub/bed/blue "
+               "chocolate box/bookshelf/coffee table/cooker/dining table/fridge/green chocolate box/kitchen counter")
+        tok = d.before_call("go_to_object", moves=True, args={"name": "piano"})
+        nao.sup.t = 1.1; d.after_call(tok, {"status": "rejected", "message": msg})
+        self.assertLessEqual(len(d.result_msg), hd.RESULT_MSG_MAX)
+        self.assertTrue(d.result_msg.endswith("..."))
+        self.assertTrue(msg.startswith(d.result_msg[:-3]))
+        self.assertEqual(hd._shorten("short", 159), "short")
+        self.assertEqual(d._depth, 0)
+
     def test_no_charging_off_the_ring_or_badly_aligned(self):
         d, nao = dock(60.0)
         nao.yaw += 40.0

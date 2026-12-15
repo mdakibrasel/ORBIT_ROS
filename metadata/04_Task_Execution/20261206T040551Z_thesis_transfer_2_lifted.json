@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/04_Task_Execution/20261206T040551Z_thesis_transfer_2_lifted.png",
+  "copied_from_thesis_figure": "docs/report/figures/transfer_2_lifted.png",
+  "original_source": null,
+  "used_in_thesis": false,
+  "timestamp_from": "file time",
+  "sha256": "d8b97943dfef4ee4b5609297a2fa4067762ee8f095746427f27b88749119f42d",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

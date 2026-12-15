@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/01_Webots_Environment/20261208T203356Z_thesis_station_readability_before_d060.png",
+  "copied_from_thesis_figure": "docs/report/figures/station_readability_before_d060.png",
+  "original_source": null,
+  "used_in_thesis": true,
+  "timestamp_from": "file time",
+  "sha256": "99eef0293df9078feb83aba6a03fc258be566e62f41cc63c5ed7f677476d7429",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

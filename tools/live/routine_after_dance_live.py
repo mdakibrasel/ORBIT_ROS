@@ -50,18 +50,25 @@ def main():
 
     def rec(cond, name, args, res, leg):
         p = res.get("payload")
+        try:
+            feet = [round(f, 1) for f, _, _ in s.nao._foot_state()]
+        except Exception:
+            feet = None
         row = {"condition": cond, "command": name, "args": args, "call_ok": res.get("ok_call"), "is_error": res.get("is_error"),
                "status": p.get("status") if isinstance(p, dict) else None,
                "message": p.get("message") if isinstance(p, dict) else res.get("error"),
-               "stance_settled": p.get("stance_settled") if isinstance(p, dict) else None, "legs_before": leg}
+               "stance_settled": p.get("stance_settled") if isinstance(p, dict) else None, "legs_before": leg,
+               "foot_forces_after_N": feet, "data": (p.get("data") if isinstance(p, dict) else None)}
         trace.write(json.dumps(row, default=str) + "\n"); trace.flush()
         results.setdefault(cond, []).append(row)
         print(f"[{cond}] {name:14} -> {row['status']}  {str(row['message'])[:110]}")
 
-    for cond in ("A_rested", "B_after_dance"):
+    cycles = int(os.environ.get("ROUTINE_CYCLES", "0"))       # 8 Dec: repeat condition B to measure a failure rate
+    conds = ("A_rested", "B_after_dance") if not cycles else tuple(f"B_after_dance_{k + 1}" for k in range(cycles))
+    for cond in conds:
         for name, args in (("load_scene", {"scene": "living_room"}), ("go_to_room", {"room": "bedroom"})):
             rec(cond, name, args, call(srv, name, args), None)
-        if cond == "B_after_dance":
+        if cond.startswith("B_after_dance"):
             rec(cond, "dance", {}, call(srv, "dance", {}), legs(srv))
         for name, args in CALLS:
             leg = legs(srv)

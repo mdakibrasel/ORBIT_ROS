@@ -1,0 +1,132 @@
+{
+ "rows": [
+  {
+   "lookahead": false,
+   "room": "kitchen",
+   "status": "ok",
+   "message": "reached the kitchen after 34 motions",
+   "sim_s": 81.7,
+   "wall_s": 134.1,
+   "motions": 34,
+   "forward_long": 1,
+   "forward": 26,
+   "fallen": false,
+   "pose": [
+    4.126,
+    5.604,
+    158.0
+   ],
+   "room_reached": "kitchen"
+  },
+  {
+   "lookahead": false,
+   "room": "bedroom",
+   "status": "ok",
+   "message": "reached the bedroom after 67 motions",
+   "sim_s": 152.8,
+   "wall_s": 250.8,
+   "motions": 67,
+   "forward_long": 1,
+   "forward": 59,
+   "fallen": false,
+   "pose": [
+    6.961,
+    2.651,
+    54.0
+   ],
+   "room_reached": "bedroom"
+  },
+  {
+   "lookahead": false,
+   "room": "living_room",
+   "status": "ok",
+   "message": "reached the living room after 44 motions",
+   "sim_s": 110.7,
+   "wall_s": 187.3,
+   "motions": 44,
+   "forward_long": 0,
+   "forward": 32,
+   "fallen": false,
+   "pose": [
+    5.332,
+    3.252,
+    94.2
+   ],
+   "room_reached": "living_room"
+  },
+  {
+   "lookahead": true,
+   "room": "kitchen",
+   "status": "ok",
+   "message": "reached the kitchen after 33 motions",
+   "sim_s": 78.7,
+   "wall_s": 125.9,
+   "motions": 33,
+   "forward_long": 1,
+   "forward": 26,
+   "fallen": false,
+   "pose": [
+    4.164,
+    5.727,
+    141.8
+   ],
+   "room_reached": "kitchen"
+  },
+  {
+   "lookahead": true,
+   "room": "bedroom",
+   "status": "ok",
+   "message": "reached the bedroom after 71 motions",
+   "sim_s": 175.7,
+   "wall_s": 283.3,
+   "motions": 71,
+   "forward_long": 2,
+   "forward": 56,
+   "fallen": false,
+   "pose": [
+    6.838,
+    2.734,
+    62.2
+   ],
+   "room_reached": "bedroom"
+  },
+  {
+   "lookahead": true,
+   "room": "living_room",
+   "status": "ok",
+   "message": "reached the living room after 36 motions",
+   "sim_s": 96.2,
+   "wall_s": 152.0,
+   "motions": 36,
+   "forward_long": 1,
+   "forward": 25,
+   "fallen": false,
+   "pose": [
+    5.344,
+    3.224,
+    90.8
+   ],
+   "room_reached": "living_room"
+  }
+ ],
+ "summary": {
+  "False": {
+   "legs_ok": 3,
+   "legs": 3,
+   "sim_s": 345.2,
+   "wall_s": 572.2,
+   "motions": 145,
+   "forward_long": 2,
+   "falls": 0
+  },
+  "True": {
+   "legs_ok": 3,
+   "legs": 3,
+   "sim_s": 350.6,
+   "wall_s": 561.2,
+   "motions": 140,
+   "forward_long": 4,
+   "falls": 0
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "started_utc": "20261208T052458Z",
+ "hold_exit_code": 0,
+ "held": {
+  "carry_state_set": false,
+  "seconds": 2.0,
+  "transfer_result": {
+   "status": "rejected",
+   "message": "red chocolate box is tipped over and cannot be safely grasped",
+   "data": null
+  }
+ },
+ "released_at_scene_start": false,
+ "box_left_hand": false,
+ "released_boxes": [],
+ "boxes_compared": 0,
+ "boxes_moved_more_than_5mm": {},
+ "only_the_held_box_moved": true,
+ "test_grasp_after": {
+  "status": "failed",
+  "message": "the test prop moved away before the grasp attempt",
+  "lift_m": null
+ }
+}

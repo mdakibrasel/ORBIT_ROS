@@ -1,0 +1,151 @@
+{
+ "departure": {
+  "status": "ok",
+  "message": "forward x2"
+ },
+ "return": {
+  "status": "ok",
+  "message": "parked at the home station, 3 cm from the ring centre, facing into the room"
+ },
+ "stages": [
+  {
+   "sim_t": 2915.6,
+   "state": "charging",
+   "battery_pct": 40.0,
+   "docked": true,
+   "offset_m": 0.0,
+   "pose": {
+    "x": 5.45,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false
+   },
+   "stage": "docked_charging",
+   "images": {
+    "wide": {
+     "file": "01_docked_charging_wide.png",
+     "pose_verified": true
+    },
+    "monitor": {
+     "file": "01_docked_charging_monitor.png",
+     "pose_verified": true
+    }
+   }
+  },
+  {
+   "sim_t": 2932.16,
+   "state": "charging",
+   "battery_pct": 46.6,
+   "docked": true,
+   "offset_m": 0.0,
+   "pose": {
+    "x": 5.45,
+    "y": 3.45,
+    "yaw_deg": 180.0,
+    "fallen": false
+   },
+   "stage": "charged_more",
+   "images": {
+    "wide": {
+     "file": "02_charged_more_wide.png",
+     "pose_verified": true
+    },
+    "monitor": {
+     "file": "02_charged_more_monitor.png",
+     "pose_verified": true
+    }
+   }
+  },
+  {
+   "sim_t": 2941.52,
+   "state": "undocked",
+   "battery_pct": 47.8,
+   "docked": false,
+   "offset_m": 0.189,
+   "pose": {
+    "x": 5.261,
+    "y": 3.441,
+    "yaw_deg": 179.5,
+    "fallen": false
+   },
+   "stage": "departed_not_charging",
+   "images": {
+    "wide": {
+     "file": "03_departed_not_charging_wide.png",
+     "pose_verified": true
+    },
+    "monitor": {
+     "file": "03_departed_not_charging_monitor.png",
+     "pose_verified": true
+    }
+   }
+  },
+  {
+   "sim_t": 2973.04,
+   "state": "charging",
+   "battery_pct": 47.1,
+   "docked": true,
+   "offset_m": 0.035,
+   "pose": {
+    "x": 5.43,
+    "y": 3.479,
+    "yaw_deg": 190.4,
+    "fallen": false
+   },
+   "stage": "redocked_charging",
+   "images": {
+    "wide": {
+     "file": "04_redocked_charging_wide.png",
+     "pose_verified": true
+    },
+    "monitor": {
+     "file": "04_redocked_charging_monitor.png",
+     "pose_verified": true
+    }
+   }
+  },
+  {
+   "sim_t": 2983.78,
+   "state": "charging",
+   "battery_pct": 51.3,
+   "docked": true,
+   "offset_m": 0.035,
+   "pose": {
+    "x": 5.431,
+    "y": 3.48,
+    "yaw_deg": 190.8,
+    "fallen": false
+   },
+   "stage": "recharging",
+   "images": {
+    "wide": {
+     "file": "05_recharging_wide.png",
+     "pose_verified": true
+    },
+    "monitor": {
+     "file": "05_recharging_monitor.png",
+     "pose_verified": true
+    }
+   }
+  }
+ ],
+ "phases_seen": [
+  "charging",
+  "closed",
+  "deployed",
+  "task_done",
+  "task_received"
+ ],
+ "battery_rise_docked_pct": 5.5,
+ "sim_s_docked_window": 13.62,
+ "model_charge_rate_pct_per_sim_s": 0.4,
+ "station": {
+  "park": [
+   5.45,
+   3.45
+  ],
+  "yaw": 180.0,
+  "tolerance_m": 0.05,
+  "room": "living_room"
+ }
+}

@@ -27,7 +27,7 @@ def save(fig, out, name, data, sources, note):
     os.makedirs(out, exist_ok=True)
     fig.text(0.01, 0.01, "source: " + "; ".join(rel(s) for s in sources), fontsize=6.5, color="#5f6368")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    path = os.path.join(out, name + ".png"); fig.savefig(path); plt.close(fig)
+    path = os.path.join(out, name + ".png"); fig.savefig(path, bbox_inches="tight", pad_inches=0.12); plt.close(fig)
     with open(os.path.join(out, name + ".json"), "w", encoding="utf-8") as fh:
         json.dump({"figure": rel(path), "sources": [rel(s) for s in sources], "note": note, "data": data}, fh, indent=1)
     MADE.append(rel(path))
@@ -45,7 +45,6 @@ def sweep(out):
             if "commands_with_successful_valid_call" in json.load(open(p, encoding="utf-8")).get("summary", {})]
     if not runs: return SKIPPED.append({"chart": "sweep", "missing": ["results_live/allcmds_*/results.json"]})
     last = runs[-1]; d = json.load(open(last, encoding="utf-8"))
-    rows = d.get("results") or d.get("rows") or []
     s = d["summary"]
     ok = s["commands_with_successful_valid_call"]; tot = s["total_commands"]
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
@@ -110,7 +109,6 @@ def matrix(out):
 # ------------------------------------------------------------------------------------------------ balance guard
 def balance(out):
     runs = sorted(glob.glob(os.path.join(ROOT, "results_experiments", "routine_balance_*", "summary.json")))
-    sweep_log = os.path.join(ROOT, "results_mcp", "nao_session_20261204T222125Z_3752.jsonl")
     pts = []
     for p in runs:
         for r in json.load(open(p, encoding="utf-8")):

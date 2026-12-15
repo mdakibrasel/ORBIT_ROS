@@ -1,0 +1,357 @@
+[
+ {
+  "from": "evidence/01_environment_and_dock/house_exterior_west_facade.png",
+  "to": "screenshots/01_Webots_Environment/20261204T174149Z_house_exterior_west_facade.png",
+  "sha256_16": "60bbc86274ab41f0"
+ },
+ {
+  "from": "evidence/01_environment_and_dock/house_living_room_from_entrance.png",
+  "to": "screenshots/01_Webots_Environment/20261204T174149Z_house_living_room_from_entrance.png",
+  "sha256_16": "1e79fada01a63799"
+ },
+ {
+  "from": "evidence/01_environment_and_dock/nao_docked_start_overview.png",
+  "to": "screenshots/01_Webots_Environment/20261205T043702Z_nao_docked_start_overview.png",
+  "sha256_16": "f21955460c385c4b"
+ },
+ {
+  "from": "evidence/01_environment_and_dock/nao_docked_feet_on_slab_side.png",
+  "to": "screenshots/01_Webots_Environment/20261205T043702Z_nao_docked_feet_on_slab_side.png",
+  "sha256_16": "64e2705b1581f7ea"
+ },
+ {
+  "from": "evidence/01_environment_and_dock/nao_docked_start_current_build.png",
+  "to": "screenshots/01_Webots_Environment/20261205T163913Z_nao_docked_start_current_build.png",
+  "sha256_16": "29bc213e11869ba5"
+ },
+ {
+  "from": "evidence/01_environment_and_dock/nao_docked_start_side_view.png",
+  "to": "screenshots/01_Webots_Environment/20261205T164411Z_nao_docked_start_side_view.png",
+  "sha256_16": "a2ec4700e0a0647a"
+ },
+ {
+  "from": "evidence/02_walking_and_navigation/planned_vs_travelled_paths.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T015942Z_planned_vs_travelled_paths.png",
+  "sha256_16": "80810ad4ad670f6e"
+ },
+ {
+  "from": "evidence/02_walking_and_navigation/go_to_room_kitchen_path_map.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T090812Z_go_to_room_kitchen_path_map.png",
+  "sha256_16": "4d3446c609b1c592"
+ },
+ {
+  "from": "evidence/02_walking_and_navigation/navigate_kitchen_camera_t08s.png",
+  "to": "screenshots/03_Robot_Execution/20261205T063352Z_navigate_kitchen_camera_t08s.png",
+  "sha256_16": "84ba95d4a3882bc1"
+ },
+ {
+  "from": "evidence/02_walking_and_navigation/navigate_kitchen_camera_end.png",
+  "to": "screenshots/03_Robot_Execution/20261205T063352Z_navigate_kitchen_camera_end.png",
+  "sha256_16": "2ad1fe1b9504a81e"
+ },
+ {
+  "from": "evidence/02_walking_and_navigation/tour_house_entered_room.png",
+  "to": "screenshots/03_Robot_Execution/20261204T135550Z_tour_house_entered_room.png",
+  "sha256_16": "ffae19d4f5c4432c"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/unmapped_obstacle_path.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T163913Z_unmapped_obstacle_path.png",
+  "sha256_16": "f67c7000526a242e"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/unmapped_obstacle_detour_path.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T164411Z_unmapped_obstacle_detour_path.png",
+  "sha256_16": "d1c757e573ed9e61"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/unmapped_obstacle_detour_overhead_after.png",
+  "to": "screenshots/05_Safety_and_Recovery/20261205T164411Z_unmapped_obstacle_detour_overhead_after.png",
+  "sha256_16": "aef5e02eed9fc4c3"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/no_go_zone_detour_path.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T164411Z_no_go_zone_detour_path.png",
+  "sha256_16": "d9d5d53d0387935d"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/unmapped_obstacle_overhead_before.png",
+  "to": "screenshots/05_Safety_and_Recovery/20261205T163913Z_unmapped_obstacle_overhead_before.png",
+  "sha256_16": "b9ab7fb7de91b091"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/unmapped_obstacle_overhead_after.png",
+  "to": "screenshots/05_Safety_and_Recovery/20261205T163913Z_unmapped_obstacle_overhead_after.png",
+  "sha256_16": "ab8695deefeafede"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/no_go_zone_path.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T163913Z_no_go_zone_path.png",
+  "sha256_16": "7938257df7844e47"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/no_go_zone_overhead_after.png",
+  "to": "screenshots/05_Safety_and_Recovery/20261205T163913Z_no_go_zone_overhead_after.png",
+  "sha256_16": "467448d320c1b91b"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/brush_collision_before_fix.png",
+  "to": "screenshots/05_Safety_and_Recovery/20261204T145751Z_brush_collision_before_fix.png",
+  "sha256_16": "fab5909662296979"
+ },
+ {
+  "from": "evidence/03_obstacles_and_safety/brush_collision_after_fix_house.png",
+  "to": "screenshots/05_Safety_and_Recovery/20261204T152353Z_brush_collision_after_fix_house.png",
+  "sha256_16": "c542073449afd1a3"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/transfer_red_1to3_a_before.png",
+  "to": "screenshots/04_Task_Execution/20261205T060731Z_transfer_red_1to3_a_before.png",
+  "sha256_16": "86da1bf7e7a59cca"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/transfer_red_1to3_b_at_source_table.png",
+  "to": "screenshots/04_Task_Execution/20261205T061040Z_transfer_red_1to3_b_at_source_table.png",
+  "sha256_16": "a434530bcf223192"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/transfer_red_1to3_c_grasp_lifted.png",
+  "to": "screenshots/04_Task_Execution/20261205T061150Z_transfer_red_1to3_c_grasp_lifted.png",
+  "sha256_16": "082794cb9ba19967"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/transfer_red_1to3_d_at_destination.png",
+  "to": "screenshots/04_Task_Execution/20261205T061657Z_transfer_red_1to3_d_at_destination.png",
+  "sha256_16": "83514f63cdfebc4c"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/transfer_red_1to3_e_placed.png",
+  "to": "screenshots/04_Task_Execution/20261205T061830Z_transfer_red_1to3_e_placed.png",
+  "sha256_16": "0632346c0633b73c"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/transfer_green_3to4_placed.png",
+  "to": "screenshots/04_Task_Execution/20261205T072247Z_transfer_green_3to4_placed.png",
+  "sha256_16": "818f056ee5292ae4"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/matrix3_outcomes_before_fixes.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T015939Z_matrix3_outcomes_before_fixes.png",
+  "sha256_16": "e1bd4e903b926d72"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/colour_detection_robot_at_table1.png",
+  "to": "screenshots/04_Task_Execution/20261205T163913Z_colour_detection_robot_at_table1.png",
+  "sha256_16": "a1ad1b257c3f66f3"
+ },
+ {
+  "from": "evidence/04_grasp_and_transfer/colour_detection_table1_camera.png",
+  "to": "screenshots/04_Task_Execution/20261205T163913Z_colour_detection_table1_camera.png",
+  "sha256_16": "96c75df549432fe5"
+ },
+ {
+  "from": "evidence/05_cleaning_and_coverage/coverage_four_rooms_live.png",
+  "to": "screenshots/06_Benchmark_Results/20261206T040532Z_coverage_four_rooms_live.png",
+  "sha256_16": "0ad2c5d73d071b50"
+ },
+ {
+  "from": "evidence/05_cleaning_and_coverage/coverage_whole_house_live.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T095640Z_coverage_whole_house_live.png",
+  "sha256_16": "bc242b41f9a5d136"
+ },
+ {
+  "from": "evidence/05_cleaning_and_coverage/coverage_kinematic_before.png",
+  "to": "screenshots/04_Task_Execution/20261205T043904Z_coverage_kinematic_before.png",
+  "sha256_16": "9e1b82bbb6b7ba6e"
+ },
+ {
+  "from": "evidence/05_cleaning_and_coverage/coverage_kinematic_after.png",
+  "to": "screenshots/04_Task_Execution/20261205T045633Z_coverage_kinematic_after.png",
+  "sha256_16": "2ef6b3af8d2c1291"
+ },
+ {
+  "from": "evidence/05_cleaning_and_coverage/clean_stroke_camera.png",
+  "to": "screenshots/04_Task_Execution/20261205T063352Z_clean_stroke_camera.png",
+  "sha256_16": "c6c3f3b94689785a"
+ },
+ {
+  "from": "evidence/06_camera_and_perception/nao_top_camera_from_dock.png",
+  "to": "screenshots/03_Robot_Execution/20261205T163913Z_nao_top_camera_from_dock.png",
+  "sha256_16": "779b6ba12f801eb2"
+ },
+ {
+  "from": "evidence/06_camera_and_perception/display_camera_table_approach_t16s.png",
+  "to": "screenshots/03_Robot_Execution/20261205T063352Z_display_camera_table_approach_t16s.png",
+  "sha256_16": "d6b33c80a9b80059"
+ },
+ {
+  "from": "evidence/06_camera_and_perception/display_camera_before_fix_t16s.png",
+  "to": "screenshots/03_Robot_Execution/20261205T060642Z_display_camera_before_fix_t16s.png",
+  "sha256_16": "d10a8f50c0801bdd"
+ },
+ {
+  "from": "evidence/06_camera_and_perception/lighting_walls_before_after.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T015940Z_lighting_walls_before_after.png",
+  "sha256_16": "61675a115dca1ce9"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_state_charging.png",
+  "to": "screenshots/01_Webots_Environment/20261205T055337Z_dock_state_charging.png",
+  "sha256_16": "eca5635d7131e412"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_state_full.png",
+  "to": "screenshots/01_Webots_Environment/20261205T055337Z_dock_state_full.png",
+  "sha256_16": "69f1eda47f664697"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_state_task_received.png",
+  "to": "screenshots/01_Webots_Environment/20261205T055337Z_dock_state_task_received.png",
+  "sha256_16": "1b30c3e70aad99f0"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_state_standby.png",
+  "to": "screenshots/01_Webots_Environment/20261205T055337Z_dock_state_standby.png",
+  "sha256_16": "81245df282422744"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_state_error.png",
+  "to": "screenshots/01_Webots_Environment/20261205T055337Z_dock_state_error.png",
+  "sha256_16": "47f51a4bb9264121"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/station_monitor_charging.png",
+  "to": "screenshots/01_Webots_Environment/20261205T054352Z_station_monitor_charging.png",
+  "sha256_16": "62cc56fb70707cee"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/station_monitor_task_done.png",
+  "to": "screenshots/01_Webots_Environment/20261205T054352Z_station_monitor_task_done.png",
+  "sha256_16": "6cb3517b7ac26ac9"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/station_monitor_charging_again.png",
+  "to": "screenshots/01_Webots_Environment/20261205T054352Z_station_monitor_charging_again.png",
+  "sha256_16": "20c53f394f0d9cf2"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_workflow_timeline.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T015941Z_dock_workflow_timeline.png",
+  "sha256_16": "5ca15f99e2512e7d"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_anim_charging.gif",
+  "to": "screenshots/01_Webots_Environment/20261205T221457Z_dock_anim_charging.gif",
+  "sha256_16": "b5a296323f6add50"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_anim_full.gif",
+  "to": "screenshots/01_Webots_Environment/20261205T221457Z_dock_anim_full.gif",
+  "sha256_16": "03d791e9d6d49830"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_anim_error.gif",
+  "to": "screenshots/01_Webots_Environment/20261205T221457Z_dock_anim_error.gif",
+  "sha256_16": "52ee3a6bcf0289a6"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_anim_standby.gif",
+  "to": "screenshots/01_Webots_Environment/20261205T221457Z_dock_anim_standby.gif",
+  "sha256_16": "d2b09f8ad0050593"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_anim_real_left.png",
+  "to": "screenshots/01_Webots_Environment/20261205T221457Z_dock_anim_real_left.png",
+  "sha256_16": "17fe7098c9f2aeaa"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dock_anim_after_reset.png",
+  "to": "screenshots/01_Webots_Environment/20261205T221457Z_dock_anim_after_reset.png",
+  "sha256_16": "512a30895c4eb9d7"
+ },
+ {
+  "from": "evidence/08_motion_and_routines/dance_after.png",
+  "to": "screenshots/03_Robot_Execution/20261205T015343Z_dance_after.png",
+  "sha256_16": "9028e778a03619f1"
+ },
+ {
+  "from": "evidence/08_motion_and_routines/tai_chi_support_margin.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T015940Z_tai_chi_support_margin.png",
+  "sha256_16": "f402213f5e7af985"
+ },
+ {
+  "from": "evidence/08_motion_and_routines/sit_down_after.png",
+  "to": "screenshots/03_Robot_Execution/20261204T123156Z_sit_down_after.png",
+  "sha256_16": "9f7ec0d5d2bf7562"
+ },
+ {
+  "from": "evidence/08_motion_and_routines/lie_down_after.png",
+  "to": "screenshots/03_Robot_Execution/20261204T130200Z_lie_down_after.png",
+  "sha256_16": "077efa5a1019958a"
+ },
+ {
+  "from": "evidence/06_camera_and_perception/camera_tracking_kitchen.png",
+  "to": "screenshots/03_Robot_Execution/20261206T033855Z_camera_tracking_kitchen.png",
+  "sha256_16": "57831496aaf43f50"
+ },
+ {
+  "from": "evidence/06_camera_and_perception/camera_free_after_mouse.png",
+  "to": "screenshots/03_Robot_Execution/20261206T034150Z_camera_free_after_mouse.png",
+  "sha256_16": "363f3b785afa4341"
+ },
+ {
+  "from": "evidence/06_camera_and_perception/zoom_cursor_done.png",
+  "to": "screenshots/03_Robot_Execution/20261206T014326Z_zoom_cursor_done.png",
+  "sha256_16": "ca0b14ec39869c30"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_charging.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191957Z_dashboard_charging.png",
+  "sha256_16": "fc469e56b50d8bf3"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_executing.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191957Z_dashboard_executing.png",
+  "sha256_16": "fa084301d9190550"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_completed.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191957Z_dashboard_completed.png",
+  "sha256_16": "9fb51e660e9931d7"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_rejected.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191957Z_dashboard_rejected.png",
+  "sha256_16": "1983288a7302b90e"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_link_fault.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191957Z_dashboard_link_fault.png",
+  "sha256_16": "7bdfd6df2a4de120"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_session_closed.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191957Z_dashboard_session_closed.png",
+  "sha256_16": "cb29e6b5d5a00967"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_selftest_overview_fixture.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191816Z_dashboard_selftest_overview_fixture.png",
+  "sha256_16": "e073f325267f70c5"
+ },
+ {
+  "from": "evidence/07_dock_leds_and_monitor/dashboard_selftest_fault_fixture.png",
+  "to": "screenshots/01_Webots_Environment/20261207T191911Z_dashboard_selftest_fault_fixture.png",
+  "sha256_16": "786d057622779c9b"
+ },
+ {
+  "from": "evidence/10_mcp_tools_and_logs/mcp_sweep_history.png",
+  "to": "screenshots/06_Benchmark_Results/20261205T015939Z_mcp_sweep_history.png",
+  "sha256_16": "0dbbae57a5ff01f1"
+ },
+ {
+  "from": "evidence/_superseded/05_cleaning_and_coverage/coverage_four_rooms_live_4cb2e5ea2ffc00b3.png",
+  "to": "screenshots/06_Benchmark_Results/_superseded/20261205T121917Z_coverage_four_rooms_live_4cb2e5ea2ffc00b3.png",
+  "sha256_16": "4cb2e5ea2ffc00b3"
+ }
+]

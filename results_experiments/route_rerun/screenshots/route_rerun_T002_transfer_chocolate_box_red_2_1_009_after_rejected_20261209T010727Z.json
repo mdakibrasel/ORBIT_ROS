@@ -1,0 +1,36 @@
+{
+ "experiment_id": "route_rerun",
+ "task_id": "T002_transfer_chocolate_box_red_2_1",
+ "stage": "after_rejected",
+ "timestamp_utc": "20261209T010727Z",
+ "simulation_time_s": 8186.38,
+ "robot_pose": {
+  "x": 9.006,
+  "y": 6.228,
+  "yaw_deg": 359.9,
+  "fallen": false,
+  "room": "bathroom"
+ },
+ "note": "the blue box of table 2 stands 5.1 cm from the red box on the robot's right, where the right wrist comes down; move that box into a free slot first; nothing was",
+ "table": 1,
+ "focus": null,
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "table 1",
+ "camera": [
+  8.342,
+  7.75,
+  1.45
+ ],
+ "look_at": [
+  5.178,
+  5.294,
+  0.42
+ ],
+ "distance_m": 4.01,
+ "bearing_deg": 60,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

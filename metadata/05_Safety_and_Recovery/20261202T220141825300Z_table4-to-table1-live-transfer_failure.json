@@ -1,0 +1,58 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\05_Safety_and_Recovery\\20261202T220141825300Z_table4-to-table1-live-transfer_failure.png",
+  "timestamp": "20261202T220141825300Z",
+  "experiment_id": "b61cd0b9ebed4d8c9544586b7f3ce478",
+  "scenario": "table4-to-table1-live-transfer",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "transfer_chocolate_box",
+  "execution_status": "failed",
+  "robot_pose": {
+    "x": 7.285,
+    "y": 3.439,
+    "yaw_deg": 58.5,
+    "fallen": false,
+    "room": "bedroom"
+  },
+  "simulation_time_s": 159.74,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "failed",
+    "message": "stopped on the way to table 4 after 11 motions: cannot safely reach the final waypoint: would come too close to the table 4 at (7.45, 4.10)",
+    "data": {
+      "x": 7.285,
+      "y": 3.439,
+      "yaw_deg": 58.5,
+      "fallen": false,
+      "room": "bedroom"
+    },
+    "trail": [
+      "turn_left_40",
+      "forward",
+      "forward",
+      "forward",
+      "turn_left_40",
+      "forward",
+      "forward",
+      "forward",
+      "forward",
+      "turn_right_60",
+      "turn_left_40"
+    ],
+    "goal": [
+      7.335,
+      3.56,
+      0.45
+    ],
+    "replans": 0
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  },
+  "moved_to_central": "2026-12-09 (from orbit_ros/screenshots, the capture location before the 2026-12-04 root fix)"
+}

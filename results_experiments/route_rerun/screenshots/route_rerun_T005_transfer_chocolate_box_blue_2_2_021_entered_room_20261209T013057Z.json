@@ -1,0 +1,39 @@
+{
+ "experiment_id": "route_rerun",
+ "task_id": "T005_transfer_chocolate_box_blue_2_2",
+ "stage": "entered_room",
+ "timestamp_utc": "20261209T013057Z",
+ "simulation_time_s": 8850.08,
+ "robot_pose": {
+  "x": 6.061,
+  "y": 6.484,
+  "yaw_deg": 5.5,
+  "fallen": false,
+  "room": "bathroom"
+ },
+ "note": "room bathroom",
+ "table": null,
+ "focus": [
+  6.064,
+  6.49
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  7.433,
+  7.659,
+  1.4
+ ],
+ "look_at": [
+  6.064,
+  6.49,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 40.5,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

@@ -1,0 +1,37 @@
+{
+ "started_utc": "20261208T052927Z",
+ "laps": 2,
+ "legs_planned": 9,
+ "legs_done": 9,
+ "passed": 9,
+ "failed": 0,
+ "falls": 0,
+ "groups": {
+  "kitchen": {
+   "done": 2,
+   "passed": 2,
+   "failed": 0
+  },
+  "bathroom": {
+   "done": 2,
+   "passed": 2,
+   "failed": 0
+  },
+  "bedroom": {
+   "done": 2,
+   "passed": 2,
+   "failed": 0
+  },
+  "living_room": {
+   "done": 2,
+   "passed": 2,
+   "failed": 0
+  },
+  "station": {
+   "done": 1,
+   "passed": 1,
+   "failed": 0
+  }
+ },
+ "total_replans": 0
+}

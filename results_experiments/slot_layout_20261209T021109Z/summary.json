@@ -1,0 +1,333 @@
+{
+ "started_utc": "20261209T021109Z",
+ "setup_boxes_reset_to_home": {
+  "red_chocolate_box_41": {
+   "from": [
+    3.0848,
+    4.6454,
+    0.375
+   ],
+   "to": [
+    1.08,
+    4.36,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_42": {
+   "from": [
+    1.6199,
+    4.3597,
+    0.375
+   ],
+   "to": [
+    1.1701,
+    4.36,
+    0.375
+   ]
+  },
+  "orange_chocolate_box_44": {
+   "from": [
+    9.8561,
+    5.8043,
+    0.375
+   ],
+   "to": [
+    1.35,
+    4.36,
+    0.375
+   ]
+  },
+  "yellow_chocolate_box_46": {
+   "from": [
+    1.1709,
+    4.3595,
+    0.375
+   ],
+   "to": [
+    1.5298,
+    4.36,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_49": {
+   "from": [
+    9.8586,
+    5.9007,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.35,
+    0.375
+   ]
+  },
+  "green_chocolate_box_50": {
+   "from": [
+    1.7115,
+    4.3588,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.26,
+    0.375
+   ]
+  },
+  "purple_chocolate_box_52": {
+   "from": [
+    9.8581,
+    6.3505,
+    0.375
+   ],
+   "to": [
+    9.86,
+    6.08,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_56": {
+   "from": [
+    3.6253,
+    4.6461,
+    0.375
+   ],
+   "to": [
+    3.63,
+    4.64,
+    0.375
+   ]
+  },
+  "purple_chocolate_box_59": {
+   "from": [
+    1.3499,
+    4.3584,
+    0.375
+   ],
+   "to": [
+    3.36,
+    4.64,
+    0.375
+   ]
+  },
+  "yellow_chocolate_box_60": {
+   "from": [
+    9.8604,
+    6.2624,
+    0.375
+   ],
+   "to": [
+    3.27,
+    4.64,
+    0.375
+   ]
+  },
+  "blue_chocolate_box_63": {
+   "from": [
+    1.0824,
+    4.3573,
+    0.375
+   ],
+   "to": [
+    7.82,
+    4.36,
+    0.375
+   ]
+  }
+ },
+ "transfers": 10,
+ "transfers_verified": 6,
+ "transfers_in_predicted_slot": 10,
+ "full_table_refused": true,
+ "already_in_slot_not_moved": true,
+ "final_boxes_in_a_slot": 20,
+ "final_boxes_not_in_a_slot": {
+  "orange_chocolate_box_51": {
+   "colour": "orange",
+   "center": [
+    3.09,
+    4.6417,
+    0.375
+   ],
+   "table": 3,
+   "slot": 7,
+   "slot_error_m": 0.0017,
+   "yaw_off_deg": 22.2,
+   "upright": true
+  },
+  "blue_chocolate_box_63": {
+   "colour": "blue",
+   "center": [
+    1.62,
+    4.3599,
+    0.375
+   ],
+   "table": 1,
+   "slot": 6,
+   "slot_error_m": 0.0001,
+   "yaw_off_deg": 36.6,
+   "upright": true
+  },
+  "orange_chocolate_box_65": {
+   "colour": "orange",
+   "center": [
+    1.707,
+    4.3573,
+    0.375
+   ],
+   "table": 1,
+   "slot": 7,
+   "slot_error_m": 0.004,
+   "yaw_off_deg": 41.3,
+   "upright": true
+  },
+  "purple_chocolate_box_66": {
+   "colour": "purple",
+   "center": [
+    3.7183,
+    4.6435,
+    0.375
+   ],
+   "table": 3,
+   "slot": 0,
+   "slot_error_m": 0.0039,
+   "yaw_off_deg": 25.7,
+   "upright": true
+  }
+ },
+ "final_duplicate_slots": [],
+ "final_layout": {
+  "1": [
+   [
+    1,
+    "blue"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "blue"
+   ],
+   [
+    7,
+    "orange"
+   ]
+  ],
+  "2": [
+   [
+    0,
+    "red"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "red"
+   ],
+   [
+    7,
+    "green"
+   ]
+  ],
+  "3": [
+   [
+    0,
+    "purple"
+   ],
+   [
+    1,
+    "blue"
+   ],
+   [
+    2,
+    "purple"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "blue"
+   ],
+   [
+    7,
+    "orange"
+   ]
+  ],
+  "4": [
+   [
+    0,
+    "red"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "red"
+   ],
+   [
+    7,
+    "green"
+   ]
+  ]
+ },
+ "max_slot_error_m": 0.004,
+ "max_yaw_off_deg": 41.3,
+ "falls": 0,
+ "camera_initial": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "camera_final": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   1,
+   4,
+   2
+  ]
+ }
+}

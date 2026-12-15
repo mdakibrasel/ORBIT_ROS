@@ -46,11 +46,13 @@ class Plan:
             status = str(s.get("status", "pending")) if keep_progress else "pending"
             steps.append(Step(id=str(s.get("id", "")), tool=str(s.get("tool", "")), args=dict(s.get("args", {}) or {}),
                               after=list(s.get("after", []) or []), on_fail=str(s.get("on_fail", "repair")),
-                              why=str(s.get("why", "")),
+                              why=str(s.get("why") or ""),
                               status=status if status in ("done", "skipped") else "pending"))
-        return Plan(goal=str(d.get("goal", "")), goal_struct=dict(d.get("goal_struct", {}) or {}),
-                    feasible=bool(d.get("feasible", True)), refusal_reason=str(d.get("refusal_reason", "")),
-                    steps=steps, done_when=str(d.get("done_when", "")), revision=int(d.get("revision", 0)))
+        # JSON null means "no text": str(None) made refusal_reason the word "None", so validation took every such plan
+        # for a refusal (fix log #135)
+        return Plan(goal=str(d.get("goal") or ""), goal_struct=dict(d.get("goal_struct", {}) or {}),
+                    feasible=bool(d.get("feasible", True)), refusal_reason=str(d.get("refusal_reason") or ""),
+                    steps=steps, done_when=str(d.get("done_when") or ""), revision=int(d.get("revision") or 0))
 
     def to_dict(self) -> dict:
         return {"goal": self.goal, "goal_struct": self.goal_struct, "feasible": self.feasible,

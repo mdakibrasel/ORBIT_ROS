@@ -49,7 +49,10 @@ def summary(s, pattern):
         done = [c for c in total if c in s.covered]
         rooms[room] = {"reachable_cells": len(total), "cleaned_cells": len(done),
                        "coverage": round(len(done) / len(total), 4) if total else None,
-                       "cleaned_m2": round(len(done) * hm.CELL ** 2, 2), "missed_m2": round((len(total) - len(done)) * hm.CELL ** 2, 2)}
+                       "cleaned_m2": round(len(done) * hm.CELL ** 2, 2), "missed_m2": round((len(total) - len(done)) * hm.CELL ** 2, 2),
+                       # cell centres (m) of the reachable cells the plate never passed over: where to look next
+                       "missed_cells_xy": sorted([round((i + 0.5) * hm.CELL, 2), round((j + 0.5) * hm.CELL, 2)]
+                                                 for (i, j) in total if (i, j) not in s.covered)}
     return {"rooms": rooms, "house_coverage": cov["house_covered"], "skipped_sweep_points": s.sweep_skipped}
 
 

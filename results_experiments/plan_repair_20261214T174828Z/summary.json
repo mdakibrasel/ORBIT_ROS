@@ -1,0 +1,237 @@
+{
+ "started_utc": "20261214T174828Z",
+ "instruction": "Move the red box from table 1 to table 3.",
+ "red_boxes": 4,
+ "red_box_before": [
+  1,
+  1.0800041219686867,
+  4.359995878552333,
+  true
+ ],
+ "wall_s": 162.1,
+ "is_error": true,
+ "result": {
+  "status": "failed",
+  "result": {
+   "success": false,
+   "status": "failed",
+   "steps": [
+    {
+     "id": "step1",
+     "tool": "go_to_table",
+     "status": "done",
+     "result_status": "ok"
+    },
+    {
+     "id": "step2",
+     "tool": "transfer_chocolate_box",
+     "status": "failed",
+     "result_status": "rejected"
+    },
+    {
+     "id": "step3",
+     "tool": "go_to_table",
+     "status": "pending",
+     "result_status": null
+    }
+   ],
+   "said": [],
+   "metrics": {
+    "tool_calls": 2,
+    "tool_ok": 1,
+    "repeated_pct": 0.0,
+    "invalid_pct": 50.0,
+    "blocked_calls": 0,
+    "llm_calls": 3,
+    "repairs": 1,
+    "validation_rounds": 2,
+    "falls": 0,
+    "verified_steps": 1,
+    "wall_s": 161.89,
+    "status": "failed",
+    "revision": 0,
+    "llm_tokens": {
+     "prompt_tokens": 12837,
+     "completion_tokens": 2322,
+     "total_tokens": 15159
+    },
+    "llm_latency_s": 6.21,
+    "llm_retries": 0,
+    "llm_wait_s": 0.0,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "key_id": "groq#2",
+    "reused_calls": 0,
+    "observation_replans": 0,
+    "drift_rejected": 1,
+    "loop_blocked": 0,
+    "scratchpad": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v1.0.0_RUN\\results_mcp\\scratchpad_latest.json"
+   },
+   "plan": {
+    "goal": "Move the red box from table 1 to table 3.",
+    "goal_struct": {
+     "verb": "move",
+     "targets": [
+      "red chocolate box"
+     ],
+     "constraints": {
+      "from_table": 1,
+      "to_table": 3
+     },
+     "negations": []
+    },
+    "feasible": true,
+    "refusal_reason": "",
+    "done_when": "red chocolate box is located on table 3",
+    "revision": 0,
+    "steps": [
+     {
+      "id": "step1",
+      "tool": "go_to_table",
+      "args": {
+       "table": 1
+      },
+      "after": [],
+      "on_fail": "repair",
+      "why": "Navigate to table 1 to be near the red chocolate box.",
+      "status": "done"
+     },
+     {
+      "id": "step2",
+      "tool": "transfer_chocolate_box",
+      "args": {
+       "colour": "red",
+       "from_table": 1,
+       "to_table": 3,
+       "experimental": true
+      },
+      "after": [
+       "step1"
+      ],
+      "on_fail": "repair",
+      "why": "Transfer the red chocolate box from table 1 to table 3.",
+      "status": "failed"
+     },
+     {
+      "id": "step3",
+      "tool": "go_to_table",
+      "args": {
+       "table": 3
+      },
+      "after": [
+       "step2"
+      ],
+      "on_fail": "repair",
+      "why": "Move to table 3 to confirm placement of the red chocolate box.",
+      "status": "pending"
+     }
+    ]
+   },
+   "certificate": {
+    "schema": "orbit.task_certificate/v1",
+    "success": false,
+    "status": "failed",
+    "goal": "Move the red box from table 1 to table 3.",
+    "revision": 0,
+    "steps": [
+     {
+      "id": "step1",
+      "tool": "go_to_table",
+      "status": "done",
+      "result_status": "ok"
+     },
+     {
+      "id": "step2",
+      "tool": "transfer_chocolate_box",
+      "status": "failed",
+      "result_status": "rejected"
+     },
+     {
+      "id": "step3",
+      "tool": "go_to_table",
+      "status": "pending",
+      "result_status": null
+     }
+    ],
+    "metrics": {
+     "tool_calls": 2,
+     "tool_ok": 1,
+     "repeated_pct": 0.0,
+     "invalid_pct": 50.0,
+     "blocked_calls": 0,
+     "llm_calls": 3,
+     "repairs": 1,
+     "validation_rounds": 2,
+     "falls": 0,
+     "verified_steps": 1,
+     "wall_s": 161.89,
+     "status": "failed",
+     "revision": 0,
+     "llm_tokens": {
+      "prompt_tokens": 12837,
+      "completion_tokens": 2322,
+      "total_tokens": 15159
+     },
+     "llm_latency_s": 6.21,
+     "llm_retries": 0,
+     "llm_wait_s": 0.0,
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "key_id": "groq#2",
+     "reused_calls": 0,
+     "observation_replans": 0,
+     "drift_rejected": 1,
+     "loop_blocked": 0,
+     "scratchpad": "C:\\Users\\mdaki\\Desktop\\LLM_Robot_Project\\ORBIT_ROS_v1.0.0_RUN\\results_mcp\\scratchpad_latest.json"
+    },
+    "root_causes": [
+     {
+      "t": 159.349,
+      "event": "root_cause",
+      "category": "planning",
+      "label": "missing_step",
+      "earliest_step": "step2",
+      "evidence": "rejected expected one red box on table 1, found 0; the source must be unambiguous and the box must be upright",
+      "supported": true
+     }
+    ],
+    "final_pose": {
+     "x": 1.543,
+     "y": 3.493,
+     "yaw_deg": 92.8,
+     "fallen": false,
+     "room": "living_room"
+    },
+    "safety": {
+     "deterministic_guard_applied": true
+    }
+   }
+  }
+ },
+ "perturbation": {
+  "done": true,
+  "to": [
+   9.86,
+   5.9
+  ],
+  "before_call": "transfer_chocolate_box",
+  "call_args": {
+   "colour": "red",
+   "from_table": 1,
+   "to_table": 3,
+   "experimental": true
+  },
+  "location_after_move": [
+   2,
+   9.85997548030436,
+   5.899995728149821,
+   true
+  ]
+ },
+ "red_box_after": [
+  2,
+  9.859967802067828,
+  5.899994390438854,
+  true
+ ]
+}

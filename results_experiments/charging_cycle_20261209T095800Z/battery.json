@@ -1,0 +1,268 @@
+[
+ {
+  "sim_t": 2917.12,
+  "state": "charging",
+  "battery_pct": 40.6,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2918.74,
+  "state": "charging",
+  "battery_pct": 41.3,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2920.44,
+  "state": "charging",
+  "battery_pct": 41.9,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2921.92,
+  "state": "charging",
+  "battery_pct": 42.5,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2923.44,
+  "state": "charging",
+  "battery_pct": 43.2,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2924.96,
+  "state": "charging",
+  "battery_pct": 43.7,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2926.36,
+  "state": "charging",
+  "battery_pct": 44.3,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2927.76,
+  "state": "charging",
+  "battery_pct": 44.9,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2929.3,
+  "state": "charging",
+  "battery_pct": 45.5,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2930.74,
+  "state": "charging",
+  "battery_pct": 46.1,
+  "docked": true,
+  "offset_m": 0.0,
+  "pose": {
+   "x": 5.45,
+   "y": 3.45,
+   "yaw_deg": 180.0,
+   "fallen": false
+  },
+  "phase": "docked"
+ },
+ {
+  "sim_t": 2938.88,
+  "state": "undocked",
+  "battery_pct": 47.8,
+  "docked": false,
+  "offset_m": 0.19,
+  "pose": {
+   "x": 5.26,
+   "y": 3.44,
+   "yaw_deg": 179.7,
+   "fallen": false
+  },
+  "phase": "away"
+ },
+ {
+  "sim_t": 2940.14,
+  "state": "undocked",
+  "battery_pct": 47.8,
+  "docked": false,
+  "offset_m": 0.189,
+  "pose": {
+   "x": 5.261,
+   "y": 3.441,
+   "yaw_deg": 179.6,
+   "fallen": false
+  },
+  "phase": "away"
+ },
+ {
+  "sim_t": 2974.48,
+  "state": "charging",
+  "battery_pct": 47.6,
+  "docked": true,
+  "offset_m": 0.035,
+  "pose": {
+   "x": 5.43,
+   "y": 3.48,
+   "yaw_deg": 190.5,
+   "fallen": false
+  },
+  "phase": "redocked"
+ },
+ {
+  "sim_t": 2975.82,
+  "state": "charging",
+  "battery_pct": 48.1,
+  "docked": true,
+  "offset_m": 0.035,
+  "pose": {
+   "x": 5.431,
+   "y": 3.48,
+   "yaw_deg": 190.5,
+   "fallen": false
+  },
+  "phase": "redocked"
+ },
+ {
+  "sim_t": 2977.28,
+  "state": "charging",
+  "battery_pct": 48.7,
+  "docked": true,
+  "offset_m": 0.035,
+  "pose": {
+   "x": 5.431,
+   "y": 3.48,
+   "yaw_deg": 190.6,
+   "fallen": false
+  },
+  "phase": "redocked"
+ },
+ {
+  "sim_t": 2978.64,
+  "state": "charging",
+  "battery_pct": 49.3,
+  "docked": true,
+  "offset_m": 0.035,
+  "pose": {
+   "x": 5.431,
+   "y": 3.48,
+   "yaw_deg": 190.7,
+   "fallen": false
+  },
+  "phase": "redocked"
+ },
+ {
+  "sim_t": 2979.9,
+  "state": "charging",
+  "battery_pct": 49.8,
+  "docked": true,
+  "offset_m": 0.035,
+  "pose": {
+   "x": 5.431,
+   "y": 3.48,
+   "yaw_deg": 190.7,
+   "fallen": false
+  },
+  "phase": "redocked"
+ },
+ {
+  "sim_t": 2981.2,
+  "state": "charging",
+  "battery_pct": 50.3,
+  "docked": true,
+  "offset_m": 0.035,
+  "pose": {
+   "x": 5.431,
+   "y": 3.48,
+   "yaw_deg": 190.7,
+   "fallen": false
+  },
+  "phase": "redocked"
+ },
+ {
+  "sim_t": 2982.48,
+  "state": "charging",
+  "battery_pct": 50.8,
+  "docked": true,
+  "offset_m": 0.035,
+  "pose": {
+   "x": 5.431,
+   "y": 3.48,
+   "yaw_deg": 190.7,
+   "fallen": false
+  },
+  "phase": "redocked"
+ }
+]

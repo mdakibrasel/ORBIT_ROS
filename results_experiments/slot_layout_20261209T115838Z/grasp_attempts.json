@@ -1,0 +1,1515 @@
+[
+ {
+  "colour": "red",
+  "table": 1,
+  "attempt": 1,
+  "status": "ok",
+  "message": "chocolate box gripped from both sides, locked to the hand and lifted",
+  "pickup_stance_offset_deg": 0.0,
+  "pickup_stance_fallback": "forearm_side_neighbour_when_turned",
+  "box_target_robot_frame_m": [
+   0.238,
+   -0.105,
+   0.069
+  ],
+  "box_after_approach_robot_frame_m": [
+   0.238,
+   -0.105,
+   0.069
+  ],
+  "box_held_robot_frame_m": [
+   0.236,
+   -0.091,
+   0.069
+  ],
+  "lift_m": 0.083,
+  "finger_contacts": 2,
+  "diagnostics": {
+   "phases": {
+    "start": {
+     "hand_world": [
+      1.0571,
+      4.3666,
+      0.4524
+     ],
+     "hand_robot": [
+      0.2436,
+      -0.082,
+      0.1464
+     ],
+     "hand_rpy_robot_deg": [
+      97.4,
+      -9.4,
+      -58.3
+     ],
+     "box_world": [
+      1.08,
+      4.36,
+      0.375
+     ],
+     "box_robot": [
+      0.2377,
+      -0.1052,
+      0.069
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      -0.0059,
+      -0.0232,
+      -0.0774
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0037,
+      -0.0762,
+      0.0272
+     ],
+     "hand_box_distance_m": 0.081,
+     "lateral_offset_m": -0.0232,
+     "forward_offset_m": -0.0059,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_approach": {
+     "hand_world": [
+      1.0775,
+      4.3545,
+      0.392
+     ],
+     "hand_robot": [
+      0.2321,
+      -0.1028,
+      0.0859
+     ],
+     "hand_rpy_robot_deg": [
+      85.5,
+      -1.6,
+      -51.3
+     ],
+     "box_world": [
+      1.08,
+      4.36,
+      0.375
+     ],
+     "box_robot": [
+      0.2377,
+      -0.1051,
+      0.0689
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0056,
+      -0.0023,
+      -0.017
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0048,
+      -0.0168,
+      -0.0042
+     ],
+     "hand_box_distance_m": 0.018,
+     "lateral_offset_m": -0.0023,
+     "forward_offset_m": 0.0056,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_close": {
+     "hand_world": [
+      1.074,
+      4.3458,
+      0.3921
+     ],
+     "hand_robot": [
+      0.2233,
+      -0.0995,
+      0.086
+     ],
+     "hand_rpy_robot_deg": [
+      85.2,
+      -0.2,
+      -34.2
+     ],
+     "box_world": [
+      1.0659,
+      4.3584,
+      0.375
+     ],
+     "box_robot": [
+      0.2356,
+      -0.091,
+      0.0689
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      -0.2,
+      -6.4
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0123,
+      0.0086,
+      -0.0171
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0053,
+      -0.0159,
+      -0.0154
+     ],
+     "hand_box_distance_m": 0.0227,
+     "lateral_offset_m": 0.0086,
+     "forward_offset_m": 0.0123,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    },
+    "after_lift": {
+     "hand_world": [
+      1.0736,
+      4.3369,
+      0.4695
+     ],
+     "hand_robot": [
+      0.2145,
+      -0.0995,
+      0.1634
+     ],
+     "hand_rpy_robot_deg": [
+      96.8,
+      -16.7,
+      -35.9
+     ],
+     "box_world": [
+      1.0657,
+      4.3547,
+      0.4577
+     ],
+     "box_robot": [
+      0.2319,
+      -0.091,
+      0.1516
+     ],
+     "box_rpy_world_deg": [
+      20.0,
+      1.3,
+      -6.2
+     ],
+     "box_upright_cos": 0.9393,
+     "box_minus_hand_robot_m": [
+      0.0174,
+      0.0086,
+      -0.0118
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0053,
+      -0.0159,
+      -0.0154
+     ],
+     "hand_box_distance_m": 0.0227,
+     "lateral_offset_m": 0.0086,
+     "forward_offset_m": 0.0174,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   },
+   "close_steps": [
+    {
+     "finger_target_rad": 0.9,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.8,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.7,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "colour": "blue",
+  "table": 2,
+  "attempt": 1,
+  "status": "ok",
+  "message": "chocolate box gripped from both sides, locked to the hand and lifted",
+  "pickup_stance_offset_deg": 0.0,
+  "pickup_stance_fallback": "forearm_side_neighbour_when_turned",
+  "box_target_robot_frame_m": [
+   0.231,
+   -0.124,
+   0.069
+  ],
+  "box_after_approach_robot_frame_m": [
+   0.231,
+   -0.123,
+   0.069
+  ],
+  "box_held_robot_frame_m": [
+   0.229,
+   -0.108,
+   0.069
+  ],
+  "lift_m": 0.081,
+  "finger_contacts": 2,
+  "diagnostics": {
+   "phases": {
+    "start": {
+     "hand_world": [
+      9.8712,
+      6.3925,
+      0.452
+     ],
+     "hand_robot": [
+      0.2436,
+      -0.082,
+      0.1464
+     ],
+     "hand_rpy_robot_deg": [
+      97.4,
+      -9.4,
+      -58.3
+     ],
+     "box_world": [
+      9.86,
+      6.35,
+      0.375
+     ],
+     "box_robot": [
+      0.2307,
+      -0.124,
+      0.0694
+     ],
+     "box_rpy_world_deg": [
+      -0.0,
+      -0.0,
+      -90.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      -0.0128,
+      -0.042,
+      -0.077
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.016,
+      -0.0758,
+      0.0431
+     ],
+     "hand_box_distance_m": 0.0886,
+     "lateral_offset_m": -0.042,
+     "forward_offset_m": -0.0128,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_approach": {
+     "hand_world": [
+      9.8532,
+      6.3517,
+      0.3923
+     ],
+     "hand_robot": [
+      0.2246,
+      -0.1211,
+      0.0862
+     ],
+     "hand_rpy_robot_deg": [
+      85.4,
+      -1.6,
+      -53.1
+     ],
+     "box_world": [
+      9.86,
+      6.35,
+      0.375
+     ],
+     "box_robot": [
+      0.2314,
+      -0.123,
+      0.069
+     ],
+     "box_rpy_world_deg": [
+      -0.0,
+      -0.0,
+      -90.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0068,
+      -0.002,
+      -0.0173
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0051,
+      -0.017,
+      -0.0056
+     ],
+     "hand_box_distance_m": 0.0187,
+     "lateral_offset_m": -0.002,
+     "forward_offset_m": 0.0068,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_close": {
+     "hand_world": [
+      9.8443,
+      6.3549,
+      0.3924
+     ],
+     "hand_robot": [
+      0.2158,
+      -0.1175,
+      0.0864
+     ],
+     "hand_rpy_robot_deg": [
+      85.2,
+      -0.2,
+      -36.0
+     ],
+     "box_world": [
+      9.8571,
+      6.3645,
+      0.3751
+     ],
+     "box_robot": [
+      0.229,
+      -0.1084,
+      0.0691
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      -0.7,
+      -101.0
+     ],
+     "box_upright_cos": 0.9999,
+     "box_minus_hand_robot_m": [
+      0.0132,
+      0.0091,
+      -0.0173
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0052,
+      -0.016,
+      -0.0165
+     ],
+     "hand_box_distance_m": 0.0235,
+     "lateral_offset_m": 0.0091,
+     "forward_offset_m": 0.0132,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    },
+    "after_lift": {
+     "hand_world": [
+      9.8359,
+      6.3546,
+      0.4672
+     ],
+     "hand_robot": [
+      0.2074,
+      -0.1175,
+      0.1612
+     ],
+     "hand_rpy_robot_deg": [
+      97.3,
+      -16.3,
+      -37.8
+     ],
+     "box_world": [
+      9.8538,
+      6.3644,
+      0.4555
+     ],
+     "box_robot": [
+      0.2257,
+      -0.1084,
+      0.1495
+     ],
+     "box_rpy_world_deg": [
+      19.6,
+      3.9,
+      -100.5
+     ],
+     "box_upright_cos": 0.9401,
+     "box_minus_hand_robot_m": [
+      0.0183,
+      0.0091,
+      -0.0117
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0052,
+      -0.016,
+      -0.0165
+     ],
+     "hand_box_distance_m": 0.0235,
+     "lateral_offset_m": 0.0091,
+     "forward_offset_m": 0.0183,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   },
+   "close_steps": [
+    {
+     "finger_target_rad": 0.9,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.8,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.7,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "colour": "red",
+  "table": 3,
+  "attempt": 1,
+  "status": "ok",
+  "message": "chocolate box gripped from both sides, locked to the hand and lifted",
+  "pickup_stance_offset_deg": 0.0,
+  "pickup_stance_fallback": "forearm_side_neighbour_when_turned",
+  "box_target_robot_frame_m": [
+   0.239,
+   -0.105,
+   0.07
+  ],
+  "box_after_approach_robot_frame_m": [
+   0.241,
+   -0.102,
+   0.069
+  ],
+  "box_held_robot_frame_m": [
+   0.238,
+   -0.09,
+   0.069
+  ],
+  "lift_m": 0.083,
+  "finger_contacts": 2,
+  "diagnostics": {
+   "phases": {
+    "start": {
+     "hand_world": [
+      3.7423,
+      4.6343,
+      0.4516
+     ],
+     "hand_robot": [
+      0.2436,
+      -0.082,
+      0.1464
+     ],
+     "hand_rpy_robot_deg": [
+      97.4,
+      -9.4,
+      -58.3
+     ],
+     "box_world": [
+      3.72,
+      4.64,
+      0.375
+     ],
+     "box_robot": [
+      0.2397,
+      -0.1046,
+      0.0697
+     ],
+     "box_rpy_world_deg": [
+      -0.0,
+      0.0,
+      180.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      -0.0039,
+      -0.0226,
+      -0.0766
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0044,
+      -0.0758,
+      0.0251
+     ],
+     "hand_box_distance_m": 0.08,
+     "lateral_offset_m": -0.0226,
+     "forward_offset_m": -0.0039,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_approach": {
+     "hand_world": [
+      3.7204,
+      4.6469,
+      0.3926
+     ],
+     "hand_robot": [
+      0.2345,
+      -0.1023,
+      0.0865
+     ],
+     "hand_rpy_robot_deg": [
+      85.6,
+      -1.7,
+      -52.3
+     ],
+     "box_world": [
+      3.72,
+      4.64,
+      0.375
+     ],
+     "box_robot": [
+      0.2415,
+      -0.1021,
+      0.0689
+     ],
+     "box_rpy_world_deg": [
+      -0.0,
+      0.0,
+      180.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0069,
+      0.0001,
+      -0.0176
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0036,
+      -0.0172,
+      -0.0069
+     ],
+     "hand_box_distance_m": 0.0189,
+     "lateral_offset_m": 0.0001,
+     "forward_offset_m": 0.0069,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_close": {
+     "hand_world": [
+      3.7243,
+      4.6555,
+      0.3927
+     ],
+     "hand_robot": [
+      0.2257,
+      -0.0989,
+      0.0867
+     ],
+     "hand_rpy_robot_deg": [
+      85.3,
+      -0.4,
+      -35.2
+     ],
+     "box_world": [
+      3.7319,
+      4.6426,
+      0.375
+     ],
+     "box_robot": [
+      0.238,
+      -0.0904,
+      0.069
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      -0.0,
+      169.4
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0123,
+      0.0085,
+      -0.0177
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0051,
+      -0.0165,
+      -0.0154
+     ],
+     "hand_box_distance_m": 0.0232,
+     "lateral_offset_m": 0.0085,
+     "forward_offset_m": 0.0123,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    },
+    "after_lift": {
+     "hand_world": [
+      3.7251,
+      4.6645,
+      0.4709
+     ],
+     "hand_robot": [
+      0.2166,
+      -0.0989,
+      0.1649
+     ],
+     "hand_rpy_robot_deg": [
+      97.2,
+      -16.6,
+      -37.0
+     ],
+     "box_world": [
+      3.7322,
+      4.6463,
+      0.4585
+     ],
+     "box_robot": [
+      0.2342,
+      -0.0904,
+      0.1525
+     ],
+     "box_rpy_world_deg": [
+      19.9,
+      2.2,
+      169.8
+     ],
+     "box_upright_cos": 0.9394,
+     "box_minus_hand_robot_m": [
+      0.0177,
+      0.0085,
+      -0.0124
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0051,
+      -0.0165,
+      -0.0154
+     ],
+     "hand_box_distance_m": 0.0232,
+     "lateral_offset_m": 0.0085,
+     "forward_offset_m": 0.0177,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   },
+   "close_steps": [
+    {
+     "finger_target_rad": 0.9,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.8,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.7,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "colour": "blue",
+  "table": 4,
+  "attempt": 1,
+  "status": "failed",
+  "message": "opposing finger contacts with the chocolate box were not detected",
+  "pickup_stance_offset_deg": 0.0,
+  "pickup_stance_fallback": "forearm_side_neighbour_when_turned",
+  "box_target_robot_frame_m": [
+   0.248,
+   -0.09,
+   0.073
+  ],
+  "box_after_approach_robot_frame_m": [
+   0.248,
+   -0.09,
+   0.073
+  ],
+  "box_in_robot_frame_m": [
+   0.225,
+   -0.065,
+   0.073
+  ],
+  "hand_in_robot_frame_m": [
+   0.212,
+   -0.086,
+   0.091
+  ],
+  "arm_rad": {
+   "RShoulderPitch": 0.031,
+   "RShoulderRoll": -0.14,
+   "RElbowYaw": -0.0,
+   "RElbowRoll": 0.208,
+   "RWristYaw": 1.5
+  },
+  "finger_contacts": 0,
+  "diagnostics": {
+   "phases": {
+    "start": {
+     "hand_world": [
+      7.813,
+      4.3541,
+      0.4485
+     ],
+     "hand_robot": [
+      0.2436,
+      -0.082,
+      0.1464
+     ],
+     "hand_rpy_robot_deg": [
+      97.4,
+      -9.4,
+      -58.3
+     ],
+     "box_world": [
+      7.82,
+      4.36,
+      0.375
+     ],
+     "box_robot": [
+      0.2485,
+      -0.0897,
+      0.0728
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0049,
+      -0.0076,
+      -0.0735
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      -0.0031,
+      -0.0734,
+      0.0094
+     ],
+     "hand_box_distance_m": 0.0741,
+     "lateral_offset_m": -0.0076,
+     "forward_offset_m": 0.0049,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_approach": {
+     "hand_world": [
+      7.8181,
+      4.3534,
+      0.3924
+     ],
+     "hand_robot": [
+      0.2422,
+      -0.0869,
+      0.0902
+     ],
+     "hand_rpy_robot_deg": [
+      86.4,
+      -2.3,
+      -53.3
+     ],
+     "box_world": [
+      7.82,
+      4.36,
+      0.375
+     ],
+     "box_robot": [
+      0.2485,
+      -0.0896,
+      0.0728
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0063,
+      -0.0027,
+      -0.0174
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0052,
+      -0.0174,
+      -0.0045
+     ],
+     "hand_box_distance_m": 0.0187,
+     "lateral_offset_m": -0.0027,
+     "forward_offset_m": 0.0063,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_close": {
+     "hand_world": [
+      7.8211,
+      4.3232,
+      0.3931
+     ],
+     "hand_robot": [
+      0.2119,
+      -0.0858,
+      0.0909
+     ],
+     "hand_rpy_robot_deg": [
+      86.1,
+      1.8,
+      3.9
+     ],
+     "box_world": [
+      7.799,
+      4.3334,
+      0.375
+     ],
+     "box_robot": [
+      0.2249,
+      -0.0652,
+      0.0728
+     ],
+     "box_rpy_world_deg": [
+      -0.0,
+      0.0,
+      -90.9
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.013,
+      0.0206,
+      -0.0181
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0149,
+      -0.0162,
+      -0.0208
+     ],
+     "hand_box_distance_m": 0.0303,
+     "lateral_offset_m": 0.0206,
+     "forward_offset_m": 0.013,
+     "finger_side": [],
+     "thumb_side": []
+    }
+   },
+   "close_steps": [
+    {
+     "finger_target_rad": 0.9,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.8,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.7,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.6,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.5,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.4,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.3,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.2,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.1,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.0,
+     "finger_side": [],
+     "thumb_side": []
+    }
+   ]
+  }
+ },
+ {
+  "colour": "blue",
+  "table": 4,
+  "attempt": 1,
+  "status": "ok",
+  "message": "chocolate box gripped from both sides, locked to the hand and lifted",
+  "pickup_stance_offset_deg": 0.0,
+  "pickup_stance_fallback": null,
+  "box_target_robot_frame_m": [
+   0.225,
+   -0.119,
+   0.069
+  ],
+  "box_after_approach_robot_frame_m": [
+   0.225,
+   -0.119,
+   0.069
+  ],
+  "box_held_robot_frame_m": [
+   0.225,
+   -0.112,
+   0.069
+  ],
+  "lift_m": 0.079,
+  "finger_contacts": 2,
+  "diagnostics": {
+   "phases": {
+    "start": {
+     "hand_world": [
+      7.7366,
+      4.347,
+      0.4524
+     ],
+     "hand_robot": [
+      0.2436,
+      -0.082,
+      0.1464
+     ],
+     "hand_rpy_robot_deg": [
+      97.4,
+      -9.4,
+      -58.3
+     ],
+     "box_world": [
+      7.7726,
+      4.327,
+      0.375
+     ],
+     "box_robot": [
+      0.2252,
+      -0.1189,
+      0.069
+     ],
+     "box_rpy_world_deg": [
+      -0.0,
+      -0.0,
+      -116.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      -0.0184,
+      -0.0369,
+      -0.0774
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0087,
+      -0.0747,
+      0.045
+     ],
+     "hand_box_distance_m": 0.0877,
+     "lateral_offset_m": -0.0369,
+     "forward_offset_m": -0.0184,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_approach": {
+     "hand_world": [
+      7.7701,
+      4.3214,
+      0.392
+     ],
+     "hand_robot": [
+      0.2195,
+      -0.1166,
+      0.0859
+     ],
+     "hand_rpy_robot_deg": [
+      85.4,
+      -1.4,
+      -49.9
+     ],
+     "box_world": [
+      7.7726,
+      4.327,
+      0.375
+     ],
+     "box_robot": [
+      0.2252,
+      -0.1188,
+      0.0689
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      0.0,
+      -116.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0057,
+      -0.0022,
+      -0.017
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0049,
+      -0.0169,
+      -0.0043
+     ],
+     "hand_box_distance_m": 0.0181,
+     "lateral_offset_m": -0.0022,
+     "forward_offset_m": 0.0057,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_close": {
+     "hand_world": [
+      7.7676,
+      4.3156,
+      0.3921
+     ],
+     "hand_robot": [
+      0.2137,
+      -0.1142,
+      0.086
+     ],
+     "hand_rpy_robot_deg": [
+      85.2,
+      -0.5,
+      -38.5
+     ],
+     "box_world": [
+      7.7655,
+      4.3268,
+      0.375
+     ],
+     "box_robot": [
+      0.2248,
+      -0.1117,
+      0.0689
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      -0.0,
+      -113.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0111,
+      0.0026,
+      -0.0172
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.007,
+      -0.0164,
+      -0.0104
+     ],
+     "hand_box_distance_m": 0.0206,
+     "lateral_offset_m": 0.0026,
+     "forward_offset_m": 0.0111,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    },
+    "after_lift": {
+     "hand_world": [
+      7.7672,
+      4.3074,
+      0.4662
+     ],
+     "hand_robot": [
+      0.2055,
+      -0.1142,
+      0.1602
+     ],
+     "hand_rpy_robot_deg": [
+      98.1,
+      -16.0,
+      -40.4
+     ],
+     "box_world": [
+      7.7654,
+      4.3239,
+      0.4539
+     ],
+     "box_robot": [
+      0.2218,
+      -0.1117,
+      0.1479
+     ],
+     "box_rpy_world_deg": [
+      -7.2,
+      18.8,
+      -114.2
+     ],
+     "box_upright_cos": 0.9395,
+     "box_minus_hand_robot_m": [
+      0.0164,
+      0.0026,
+      -0.0123
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.007,
+      -0.0164,
+      -0.0104
+     ],
+     "hand_box_distance_m": 0.0206,
+     "lateral_offset_m": 0.0026,
+     "forward_offset_m": 0.0164,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   },
+   "close_steps": [
+    {
+     "finger_target_rad": 0.9,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.8,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "colour": "green",
+  "table": 1,
+  "attempt": 1,
+  "status": "ok",
+  "message": "chocolate box gripped from both sides, locked to the hand and lifted",
+  "pickup_stance_offset_deg": 0.0,
+  "pickup_stance_fallback": "forearm_side_neighbour_when_turned",
+  "box_target_robot_frame_m": [
+   0.25,
+   -0.085,
+   0.07
+  ],
+  "box_after_approach_robot_frame_m": [
+   0.252,
+   -0.083,
+   0.069
+  ],
+  "box_held_robot_frame_m": [
+   0.248,
+   -0.071,
+   0.069
+  ],
+  "lift_m": 0.087,
+  "finger_contacts": 2,
+  "diagnostics": {
+   "phases": {
+    "start": {
+     "hand_world": [
+      1.2575,
+      4.3533,
+      0.4516
+     ],
+     "hand_robot": [
+      0.2436,
+      -0.082,
+      0.1464
+     ],
+     "hand_rpy_robot_deg": [
+      97.4,
+      -9.4,
+      -58.3
+     ],
+     "box_world": [
+      1.26,
+      4.36,
+      0.375
+     ],
+     "box_robot": [
+      0.2503,
+      -0.0852,
+      0.0698
+     ],
+     "box_rpy_world_deg": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0067,
+      -0.0031,
+      -0.0766
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      -0.0065,
+      -0.0764,
+      0.0058
+     ],
+     "hand_box_distance_m": 0.0769,
+     "lateral_offset_m": -0.0031,
+     "forward_offset_m": 0.0067,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_approach": {
+     "hand_world": [
+      1.2607,
+      4.3519,
+      0.3932
+     ],
+     "hand_robot": [
+      0.2437,
+      -0.0826,
+      0.0871
+     ],
+     "hand_rpy_robot_deg": [
+      85.8,
+      -1.9,
+      -53.6
+     ],
+     "box_world": [
+      1.26,
+      4.36,
+      0.375
+     ],
+     "box_robot": [
+      0.2519,
+      -0.0827,
+      0.069
+     ],
+     "box_rpy_world_deg": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "box_upright_cos": 1.0,
+     "box_minus_hand_robot_m": [
+      0.0082,
+      -0.0001,
+      -0.0182
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.0043,
+      -0.0178,
+      -0.0079
+     ],
+     "hand_box_distance_m": 0.0199,
+     "lateral_offset_m": -0.0001,
+     "forward_offset_m": 0.0082,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    "after_close": {
+     "hand_world": [
+      1.258,
+      4.3428,
+      0.3932
+     ],
+     "hand_robot": [
+      0.235,
+      -0.079,
+      0.0872
+     ],
+     "hand_rpy_robot_deg": [
+      85.4,
+      -0.6,
+      -36.5
+     ],
+     "box_world": [
+      1.2484,
+      4.3546,
+      0.3752
+     ],
+     "box_robot": [
+      0.2476,
+      -0.0706,
+      0.0692
+     ],
+     "box_rpy_world_deg": [
+      0.8,
+      -0.0,
+      -13.7
+     ],
+     "box_upright_cos": 0.9999,
+     "box_minus_hand_robot_m": [
+      0.0127,
+      0.0085,
+      -0.018
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.005,
+      -0.0169,
+      -0.0157
+     ],
+     "hand_box_distance_m": 0.0236,
+     "lateral_offset_m": 0.0085,
+     "forward_offset_m": 0.0127,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    },
+    "after_lift": {
+     "hand_world": [
+      1.2588,
+      4.333,
+      0.4746
+     ],
+     "hand_robot": [
+      0.2251,
+      -0.079,
+      0.1685
+     ],
+     "hand_rpy_robot_deg": [
+      97.7,
+      -16.6,
+      -38.4
+     ],
+     "box_world": [
+      1.2487,
+      4.3502,
+      0.462
+     ],
+     "box_robot": [
+      0.2432,
+      -0.0706,
+      0.1559
+     ],
+     "box_rpy_world_deg": [
+      19.9,
+      6.4,
+      -12.6
+     ],
+     "box_upright_cos": 0.9347,
+     "box_minus_hand_robot_m": [
+      0.0181,
+      0.0085,
+      -0.0126
+     ],
+     "box_minus_hand_in_hand_frame_m": [
+      0.005,
+      -0.0169,
+      -0.0157
+     ],
+     "hand_box_distance_m": 0.0236,
+     "lateral_offset_m": 0.0085,
+     "forward_offset_m": 0.0181,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   },
+   "close_steps": [
+    {
+     "finger_target_rad": 0.9,
+     "finger_side": [],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.8,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": []
+    },
+    {
+     "finger_target_rad": 0.7,
+     "finger_side": [
+      "RPhalanx3"
+     ],
+     "thumb_side": [
+      "RPhalanx8"
+     ]
+    }
+   ]
+  }
+ }
+]

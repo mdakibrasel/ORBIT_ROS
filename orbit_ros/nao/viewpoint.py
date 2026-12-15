@@ -241,7 +241,7 @@ def fit_robot(pos, look, robot_xy, fov=None, aspect=VIEW_ASPECT, margin_deg=FIT_
     for z in ROBOT_SPAN_Z:
         vx, vy, vz = robot_xy[0] - pos[0], robot_xy[1] - pos[1], z - pos[2]
         pts.append((_wrap_deg(math.degrees(math.atan2(vy, vx)) - yaw), math.degrees(math.atan2(-vz, math.hypot(vx, vy)))))
-    az = [p[0] for p in pts]; el = [p[1] for p in pts]
+    el = [p[1] for p in pts]
 
     def halves(f):
         return math.degrees(f / 2), math.degrees(math.atan(math.tan(f / 2) * aspect))

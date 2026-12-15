@@ -1,0 +1,40 @@
+{
+ "incident_pose": [
+  8.124,
+  3.608,
+  16.1
+ ],
+ "echo_reported_at": [
+  8.82,
+  3.82
+ ],
+ "sonar": {
+  "arms_down": {
+   "Sonar/Left": {
+    "min": 0.664,
+    "median": 0.664,
+    "max": 0.664,
+    "n": 100
+   },
+   "Sonar/Right": {
+    "min": 1.22,
+    "median": 1.22,
+    "max": 1.22,
+    "n": 100
+   }
+  },
+  "arms_down_min_used_by_guard": 0.6637582004752851
+ },
+ "reach": {},
+ "sonar_devices": [
+  "Sonar/Left",
+  "Sonar/Right"
+ ],
+ "boxes_near_incident_pose": [],
+ "placed_pose": [
+  8.124,
+  3.608,
+  16.1,
+  false
+ ]
+}

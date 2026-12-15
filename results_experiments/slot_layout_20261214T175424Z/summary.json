@@ -1,0 +1,147 @@
+{
+ "started_utc": "20261214T175424Z",
+ "setup_boxes_reset_to_home": {},
+ "transfers": 4,
+ "transfers_verified": 4,
+ "transfers_in_predicted_slot": 4,
+ "full_table_refused": true,
+ "already_in_slot_not_moved": true,
+ "final_boxes_in_a_slot": 24,
+ "final_boxes_not_in_a_slot": {},
+ "final_duplicate_slots": [],
+ "final_layout": {
+  "1": [
+   [
+    2,
+    "green"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ]
+  ],
+  "2": [
+   [
+    0,
+    "red"
+   ],
+   [
+    1,
+    "blue"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "red"
+   ],
+   [
+    7,
+    "blue"
+   ]
+  ],
+  "3": [
+   [
+    0,
+    "red"
+   ],
+   [
+    1,
+    "blue"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ],
+   [
+    6,
+    "green"
+   ],
+   [
+    7,
+    "orange"
+   ]
+  ],
+  "4": [
+   [
+    0,
+    "red"
+   ],
+   [
+    1,
+    "blue"
+   ],
+   [
+    2,
+    "green"
+   ],
+   [
+    3,
+    "orange"
+   ],
+   [
+    4,
+    "purple"
+   ],
+   [
+    5,
+    "yellow"
+   ]
+  ]
+ },
+ "max_slot_error_m": 0.0075,
+ "max_yaw_off_deg": 6.2,
+ "falls": 0,
+ "camera_initial": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "camera_final": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   3,
+   1,
+   4,
+   2
+  ]
+ }
+}

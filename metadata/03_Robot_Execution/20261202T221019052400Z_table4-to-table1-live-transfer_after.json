@@ -1,0 +1,42 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261202T221019052400Z_table4-to-table1-live-transfer_after.png",
+  "timestamp": "20261202T221019052400Z",
+  "experiment_id": "5af05eb2a2b4433cae69be34a23c0a83",
+  "scenario": "table4-to-table1-live-transfer",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "transfer_chocolate_box",
+  "execution_status": "failed",
+  "robot_pose": {
+    "x": 7.308,
+    "y": 3.819,
+    "yaw_deg": 177.0,
+    "fallen": false,
+    "room": "bedroom"
+  },
+  "simulation_time_s": 359.90000000000003,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "failed",
+    "message": "the final table 4 side-step did not reduce the approach error",
+    "data": {
+      "position_error_m": 0.045,
+      "pose": {
+        "x": 7.308,
+        "y": 3.819,
+        "yaw_deg": 177.0,
+        "fallen": false,
+        "room": "bedroom"
+      }
+    }
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  },
+  "moved_to_central": "2026-12-09 (from orbit_ros/screenshots, the capture location before the 2026-12-04 root fix)"
+}

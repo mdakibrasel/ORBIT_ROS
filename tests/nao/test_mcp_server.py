@@ -185,7 +185,6 @@ class TestClientConfigs(unittest.TestCase):
         import tempfile
         import orbit_mcp_server
         with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, "orbit.lock")
             # the lock file is per port under ROOT: isolate both, so a live session's real lock is never touched
             with mock.patch.object(orbit_mcp_server, "ROOT", d):
                 first = orbit_mcp_server._WebotsControllerLock().acquire()

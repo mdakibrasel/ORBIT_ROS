@@ -4,7 +4,7 @@ import json, math, os, subprocess, sys, tempfile, threading, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 from unittest import mock
-from orbit_ros.nao.humanoid import (HUMANOID_TOOLS, JOINT_NAMES, REACH, SWEEP_SPACING, FakeNao, HumanoidGuard, HumanoidSession, WebotsNao, validate_humanoid_call)
+from orbit_ros.nao.humanoid import (HUMANOID_TOOLS, JOINT_NAMES, REACH, SWEEP_SPACING, TURN_DEG, FakeNao, HumanoidGuard, HumanoidSession, WebotsNao, validate_humanoid_call)
 from orbit_ros.nao.mcp_server import HumanoidMcpServer
 from orbit_ros.nao import house
 
@@ -198,6 +198,35 @@ class TestHouse(unittest.TestCase):
         self.assertEqual(len(spots), 2)
         self.assertEqual([round(x - table_item["x"], 3) for x, _ in spots], [0.27, 0.36])
 
+    def test_placement_puts_spots_with_a_box_under_the_right_wrist_last(self):
+        # live 8 Dec (fix log #97): orange into slot 1 of table 2 (facing +x, robot's right = -y): the wrist hit green in
+        # slot 2; slot 1 must rank after a spot whose right-hand side is clear
+        from orbit_ros.nao.table_manipulation import placement_risk
+        t2 = next(item for item in house.ITEMS if item["label"] == "table 2")
+        slot = [house.table_slot_xy(t2, o) for o in house.TABLE_BOX_SLOTS]
+        box = lambda k: {"x": slot[k][0], "y": slot[k][1], "sx": 0.025, "sy": 0.025}
+        occupied = [box(0), box(2), box(3), box(4), box(5)]          # slot 1 and slots 6, 7 free
+        r1 = placement_risk(slot[1], occupied, 0)
+        r7 = placement_risk(slot[7], occupied, 0)
+        r6 = placement_risk(slot[6], occupied, 0)
+        self.assertEqual(r1, (True, 2))                             # green (slot 2) on the wrist side
+        self.assertEqual(r7, (False, 0))
+        self.assertEqual(r6, (False, 1))                            # slot 5 is on its LEFT (higher y)
+        self.assertEqual(sorted([(r1, 1), (r6, 6), (r7, 7)])[0][1], 7)
+
+    def test_a_slot_next_to_a_pushed_box_is_not_free(self):
+        # live 8 Dec (fix log #94): orange pushed from slot 3 of table 2 to 5.0 cm from it; slot 3 was offered, the purple
+        # box placed there, and picking purple up again pushed orange 2 cm
+        from orbit_ros.nao.table_manipulation import free_table_spots
+        t2 = next(item for item in house.ITEMS if item["label"] == "table 2")
+        bsx, bsy = house.box_world_size(t2)
+        slot3 = house.table_slot_xy(t2, house.TABLE_BOX_SLOTS[3])
+        pushed = {"x": 9.8309, "y": 6.2109, "sx": bsx, "sy": bsy}
+        self.assertAlmostEqual(math.dist(slot3, (pushed["x"], pushed["y"])), 0.050, places=3)
+        spots = free_table_spots(t2, [pushed])
+        self.assertNotIn(tuple(round(v, 4) for v in slot3), {tuple(round(v, 4) for v in s) for s in spots})
+        self.assertEqual(len(free_table_spots(t2, [])), 8)
+
     def test_all_table_boxes_and_placement_slots_have_safe_approaches(self):
         from orbit_ros.nao.reach_kinematics import ARM_JOINTS
         from orbit_ros.nao.table_manipulation import GRASP_HEIGHT_OFFSET, find_approach, free_table_spots
@@ -269,6 +298,39 @@ class TestJointTrajectories(unittest.TestCase):
         nao.node.getOrientation.return_value = [1, 0, 0, 0, 1, 0, 0, 0, 1]
         nao.step = mock.Mock()
         return nao
+
+    def _box_nodes(self, tipped_name):
+        def node_for(item, tipped):
+            n = mock.Mock()
+            size = mock.Mock(); size.getTypeName.return_value = "Box"
+            size.getField.return_value.getSFVec3f.return_value = [*house.CHOCOLATE_BOX_SIZE, item["sz"]]
+            pose = mock.Mock(); pose.getTypeName.return_value = "Pose"
+            fields = {"translation": mock.Mock(getSFVec3f=mock.Mock(return_value=[0, 0, house.CHOCOLATE_BOX_HEIGHT / 2])),
+                      "children": mock.Mock(getCount=mock.Mock(return_value=1), getMFNode=mock.Mock(return_value=size))}
+            pose.getField.side_effect = fields.get
+            phys = mock.Mock(); phys.getField.return_value.getSFFloat.return_value = item["mass"]
+            top = {"boundingObject": mock.Mock(getSFNode=mock.Mock(return_value=pose)),
+                   "physics": mock.Mock(getSFNode=mock.Mock(return_value=phys))}
+            n.getField.side_effect = top.get
+            n.getPosition.return_value = [item["x"], item["y"], item["z"]]
+            n.getOrientation.return_value = [1, 0, 0, 0, 0, -1, 0, 1, 0] if tipped else [1, 0, 0, 0, 1, 0, 0, 0, 1]
+            return n
+        out = {}
+        for i, it in enumerate(house.ITEMS):
+            if it["label"].endswith(" chocolate box"):
+                name = f"{it['label'].replace(' ', '_')}_{i}"
+                out[name] = node_for(it, name == tipped_name)
+        return out
+
+    def test_one_tipped_box_does_not_block_records_when_allowed(self):
+        # live 8 Dec (fix log #96): a red box knocked off table 2 made every later transfer fail
+        nodes = self._box_nodes("red_chocolate_box_48")
+        nao = self.nao()
+        with self.assertRaises(ValueError):
+            nao.chocolate_box_records(nodes)                   # default unchanged: callers that need all upright
+        recs = nao.chocolate_box_records(nodes, allow_tipped=True)
+        self.assertEqual(len(recs), 24)
+        self.assertEqual([r["name"] for r in recs if r["tipped"]], ["red_chocolate_box_48"])
 
     def test_minimum_jerk_starts_slowly_and_reaches_target(self):
         motor = self.Motor()
@@ -581,7 +643,148 @@ class TestJointTrajectories(unittest.TestCase):
                 if expected == "ok":
                     closing_calls = [call for call in nao.move_joints.call_args_list
                                      if call.kwargs.get("allow_contact_stop")]
-                    self.assertEqual(len(closing_calls), 1)
+                    # one closure step (contacts found at once) + the squeeze past the contact (fix log #77)
+                    self.assertEqual(len(closing_calls), 2)
+                    closure, squeeze = closing_calls[0].args[0], closing_calls[1].args[0]
+                    for name, value in squeeze.items():
+                        self.assertAlmostEqual(value, max(0.0, closure[name] - nao.GRASP_TEST_SQUEEZE_RAD))
+
+    def _grasp_nao(self, contacts_by_call):
+        nao = self.nao()
+        nao.sup = mock.Mock()
+        nao.node.getPosition.return_value = [4.8, 3.1, 0.334]
+        prop, stand = mock.Mock(), mock.Mock()
+        positions = {name: 0.0 for name in JOINT_NAMES}
+        positions["RShoulderPitch"] = 1.4
+        prop.getPosition.side_effect = lambda: [4.617, 3.1, 0.185 + (0.03 if positions["RShoulderPitch"] < 0.6 else 0)]
+        nao.sup.getFromDef.side_effect = [None, None, stand, prop]
+        wrist = nao.sup.getFromDevice.return_value.getParentNode.return_value.getField.return_value.getSFNode.return_value
+        wrist.getPosition.return_value = [4.55, 3.1, 0.2]
+        wrist.getOrientation.return_value = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+        nao.joint_positions = mock.Mock(side_effect=lambda: {n: {"position_rad": v} for n, v in positions.items()})
+        def move(targets, duration, stopped, allow_contact_stop=False):
+            positions.update(targets)
+            return {"status": "ok"}
+        nao.move_joints = mock.Mock(side_effect=move)
+        nao._finger_node_ids = mock.Mock(return_value={1: "RPhalanx1", 2: "RPhalanx7"})
+        nao._grasp_contacts = mock.Mock(side_effect=contacts_by_call)
+        nao._grasp_contact_debug = mock.Mock(return_value={})
+        return nao, prop, stand
+
+    def test_grasp_without_squeeze_keeps_the_old_single_closure(self):
+        nao, prop, stand = self._grasp_nao(lambda *a: ["RPhalanx1", "RPhalanx7"])
+        with mock.patch.object(type(nao), "GRASP_TEST_SQUEEZE_RAD", 0.0):
+            result = nao.test_grasp(lambda: False)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(len([c for c in nao.move_joints.call_args_list if c.kwargs.get("allow_contact_stop")]), 1)
+        prop.remove.assert_called_once(); stand.remove.assert_called_once()
+
+    def test_grasp_fails_when_the_squeeze_loses_the_prop(self):
+        replies = iter([["RPhalanx1", "RPhalanx7"], ["RPhalanx1"]])        # contact at closure, one finger left after
+        nao, prop, stand = self._grasp_nao(lambda *a: next(replies))
+        result = nao.test_grasp(lambda: False)
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("squeezing", result["message"])
+        prop.remove.assert_called_once(); stand.remove.assert_called_once()
+
+    def _stray_nao(self, box_center, contacts):
+        nao = self.nao()
+        nao.sup = mock.Mock()
+        box = mock.Mock()
+        nao._named_root_nodes = mock.Mock(return_value={"red_chocolate_box_" + str(i): box for i in range(200)})
+        centre = {"c": list(box_center)}
+        nao._box_center = mock.Mock(side_effect=lambda node: list(centre["c"]))
+        nao._right_grasp_center = mock.Mock(return_value=[3.0, 4.0, 0.38])
+        nao._finger_node_ids = mock.Mock(return_value={1: "RPhalanx1"})
+        nao._grasp_contacts = mock.Mock(return_value=contacts)
+        nao.release_held_box = mock.Mock()
+        fingers = {f"RPhalanx{i}": 0.02 for i in range(1, 9)}   # clamped shut, as live
+        nao.joint_positions = mock.Mock(side_effect=lambda: {n: {"position_rad": v} for n, v in fingers.items()})
+        def moved(targets, *a, **k):
+            for n, v in targets.items():                     # the real trajectory limit (live 8 Dec: it raised here)
+                if abs(v - fingers[n]) > 0.35: raise ValueError(f"{n} change exceeds 0.35 radians")
+            fingers.update(targets)
+            if all(v >= 0.99 for v in fingers.values()):
+                centre["c"] = [3.1, 4.1, 0.05]              # the box drops once the fingers are open
+            return {"status": "ok"}
+        nao.move_joints = mock.Mock(side_effect=moved)
+        nao.step = mock.Mock()
+        nao._fingers = fingers
+        return nao
+
+    def test_scene_start_releases_a_box_left_in_the_hand_over_a_table(self):
+        from orbit_ros.nao import house
+        b = house.CHOCOLATE_BOXES[0]                         # the hand holds a box just above its own table
+        nao = self._stray_nao([b["x"], b["y"], 0.40], ["RPhalanx1"])
+        nao._right_grasp_center = mock.Mock(return_value=[b["x"] + 0.01, b["y"], 0.41])
+        out = nao.release_stray_box()
+        self.assertTrue(out and out[0]["box"] == "red chocolate box" and out[0]["still_in_hand"] is False)
+        self.assertEqual(out[0]["after"], [3.1, 4.1, 0.05])
+        nao.release_held_box.assert_called_once_with(force=True)
+        targets = nao.move_joints.call_args[0][0]
+        self.assertEqual(set(targets), {f"RPhalanx{i}" for i in range(1, 9)})
+        self.assertTrue(all(abs(v - 1.0) < 1e-9 for v in targets.values()))      # fully open at the end
+        self.assertGreater(nao.move_joints.call_count, 1)                         # in steps under the 0.35 rad limit
+
+    def test_a_box_near_the_hand_without_finger_contact_is_left_alone(self):
+        from orbit_ros.nao import house
+        b = house.CHOCOLATE_BOXES[0]                         # a box standing on its table beside the hanging hand
+        nao = self._stray_nao([b["x"], b["y"], house.CHOCOLATE_BOX_CENTER_Z], [])
+        nao._right_grasp_center = mock.Mock(return_value=[b["x"] + 0.03, b["y"], 0.40])
+        self.assertIsNone(nao.release_stray_box())
+        nao.move_joints.assert_not_called(); nao.release_held_box.assert_not_called()
+
+    def test_a_box_wedged_in_the_hand_over_the_station_deck_is_kept_not_dropped(self):
+        # live 8 Dec: the box hung at z 0.18 m against the palm, touching no finger, above the station deck. It is held
+        # (nothing in the house is that high there) but letting it go would drop it on the deck: since #102 it is kept
+        nao = self._stray_nao([5.34, 3.554, 0.18], [])
+        nao._right_grasp_center = mock.Mock(return_value=[5.37, 3.52, 0.19])
+        out = nao.release_stray_box()
+        self.assertTrue(out and out[0]["kept_in_hand"] and out[0]["still_in_hand"])
+        self.assertEqual(out[0]["would_land_on"], "home station deck")
+        nao.release_held_box.assert_not_called(); nao.move_joints.assert_not_called()
+
+    def test_a_box_held_over_the_bedroom_floor_is_kept_in_the_hand(self):
+        # fix log #102, live 8 Dec: box_routes4 left the blue box of table 3 in the hand at (8.38, 3.57, 0.459); the next
+        # scene start let it go and it fell to the bedroom floor, out of the hand's reach
+        nao = self._stray_nao([8.3806, 3.5727, 0.4593], ["RPhalanx2", "RPhalanx7"])
+        nao._right_grasp_center = mock.Mock(return_value=[8.39, 3.56, 0.46])
+        out = nao.release_stray_box()
+        self.assertTrue(out and out[0]["kept_in_hand"])
+        self.assertEqual(out[0]["would_land_on"], "floor")
+        self.assertTrue(out[0]["name"].startswith("red_chocolate_box_"))
+        nao.release_held_box.assert_not_called(); nao.move_joints.assert_not_called()
+
+    def test_landing_surface_is_the_highest_top_under_the_box(self):
+        from orbit_ros.nao import house
+        b = house.CHOCOLATE_BOXES[0]
+        self.assertEqual(house.landing_surface(b["x"], b["y"], 0.45), f"table {b['table']}")
+        self.assertEqual(house.landing_surface(8.38, 3.57, 0.459), "floor")
+        self.assertEqual(house.landing_surface(3.0, 4.0, 0.6), "TV stand")
+        self.assertEqual(house.landing_surface(3.0, 4.0, 0.379), "floor")     # below the TV stand's top: under it
+
+    def test_forced_release_unlocks_a_connector_this_process_thinks_is_open(self):
+        # a lock made by an earlier process reads isLocked() False in this one (initialised from the world file)
+        nao = self.nao()
+        conn = mock.Mock(); conn.isLocked.return_value = False
+        nao.hand_connector = mock.Mock(return_value=conn); nao.step = mock.Mock()
+        nao.release_held_box()
+        conn.unlock.assert_not_called()
+        nao.release_held_box(force=True)
+        conn.unlock.assert_called_once()
+
+    def test_box_support_finds_tables_and_floor_and_nothing_in_mid_air(self):
+        from orbit_ros.nao import house
+        b = house.CHOCOLATE_BOXES[0]
+        self.assertEqual(house.box_support(b["x"], b["y"], house.CHOCOLATE_BOX_CENTER_Z), f"table {b['table']}")
+        self.assertEqual(house.box_support(2.6, 2.9, 0.0125), "floor")
+        self.assertEqual(house.box_support(2.6, 2.9, 0.02), "floor")        # tipped on its side
+        self.assertIsNone(house.box_support(5.34, 3.554, 0.18))              # live 8 Dec: wedged in the hand
+
+    def test_no_box_near_the_hand_does_nothing(self):
+        nao = self._stray_nao([5.0, 5.0, 0.375], ["RPhalanx1"])
+        self.assertIsNone(nao.release_stray_box())
+        nao.move_joints.assert_not_called()
 
 
 class TestMotionAudit(unittest.TestCase):
@@ -695,6 +898,31 @@ class TestCameraDetection(unittest.TestCase):
         self.assertEqual(result["status"], "error")
         self.assertIn("model missing", result["message"])
         self.assertFalse(s.restart_required)
+
+    def test_detect_objects_adds_scene_from_the_measured_camera_pose(self):
+        # Webots: the picture comes with the camera's measured pose; each detection gets a 3D position only from the map
+        # or a ray cast, a room and a track id, and is marked observed, not reached. The robot does not move.
+        from orbit_ros.nao import scene_labels
+        from tests.nao.test_scene_labels import R_of
+        s = session(sim="fake"); s.sim = "webots"
+        x, y, yaw = house.ROOMS["living_room"][0]
+        pos, R = (x, y, 0.51), R_of(yaw)
+        tv = next(e for e in scene_labels.label_view(pos, R, 640, 480, 1.0) if e["cls"] == "tv")
+        data = {"source": "nao_top_camera", "perception": "image", "model": "yolov8n", "image_width": 640,
+                "image_height": 480, "detections": [{"label": "tv", "confidence": 0.8, "bbox_xyxy": tv["bbox_xyxy"]}]}
+        before = s.nao.pose()
+        s.nao.camera_view = mock.Mock(return_value=(b"frame", 640, 480, 1.0, pos, R))
+        with mock.patch("orbit_ros.nao.camera_detection.CameraDetector.detect", return_value=data) as detect, \
+             mock.patch("orbit_ros.auto_evidence.annotate_detection", return_value=None):
+            r = s.robot_call("detect_objects", {})
+        detect.assert_called_once_with(b"frame")
+        self.assertEqual(r["status"], "ok")
+        self.assertEqual(r["data"]["detections"], data["detections"])
+        o = r["data"]["scene"]["objects"][0]
+        self.assertEqual((o["position_source"], o["map_id"], o["position_m"]), ("map_association", tv["id"], tv["centre_world"]))
+        self.assertEqual(o["room"], "living_room")
+        self.assertTrue(o["observed"]); self.assertFalse(o["reached"]); self.assertTrue(o["track_id"])
+        self.assertEqual(s.nao.pose(), before)
 
     def test_detect_objects_obeys_stop_latch(self):
         s = session(sim="fake")
@@ -839,7 +1067,7 @@ class TestValidationAndGuard(unittest.TestCase):
         self.assertIn("fallen", " ".join(validate_humanoid_call("walk_forward", {"steps": 1}, False, True)))
         self.assertEqual(validate_humanoid_call("stand_up", {}, False, True), [])
 
-    def test_transfer_requires_explicit_consent_distinct_tables_and_webots(self):
+    def test_transfer_requires_explicit_consent_and_webots(self):
         good = {"colour": "red", "from_table": 4, "to_table": 1, "experimental": True}
         self.assertEqual(validate_humanoid_call("transfer_chocolate_box", good, False, False), [])
         out_of_range = len(house.TABLES) + 1
@@ -848,8 +1076,8 @@ class TestValidationAndGuard(unittest.TestCase):
                 "transfer_chocolate_box", {**good, field: out_of_range}, False, False))
         self.assertIn("experimental", " ".join(validate_humanoid_call(
             "transfer_chocolate_box", {k: v for k, v in good.items() if k != "experimental"}, False, False)))
-        self.assertIn("different", " ".join(validate_humanoid_call(
-            "transfer_chocolate_box", {**good, "to_table": 4}, False, False)))
+        # same table: allowed since 8 Dec (the box goes to another free slot of that table)
+        self.assertEqual(validate_humanoid_call("transfer_chocolate_box", {**good, "to_table": 4}, False, False), [])
         self.assertTrue(validate_humanoid_call("transfer_chocolate_box", {**good, "colour": "cyan"}, False, False))
         s = session(sim="fake")
         result = s.robot_call("transfer_chocolate_box", good)
@@ -921,6 +1149,57 @@ class TestValidationAndGuard(unittest.TestCase):
         self.assertTrue(result["data"]["settle_exhausted"])
         self.assertEqual(len(result["data"]["settle_trace"]), 16)
 
+    def test_recovery_summary_says_where_an_unverified_box_is_now(self):
+        # Fix log #145, live 15 Dec plan_repair10: the box was back in its slot on table 1 but turned 37 deg; "recovered:
+        # none" alone made the planner fetch another red box from table 2.
+        from orbit_ros.nao.humanoid import recovery_summary
+        failed = {"object": "red box of table 1", "status": "failed", "measured_after": [1, 1.08, 4.36],
+                  "message": "the box was released on the table but not in its slot: turned 37.0 degrees"}
+        text = recovery_summary(1, 1, [failed], [])
+        self.assertTrue(text.startswith("table 1: 1 box(es) missing; recovered: none; red box of table 1 not verified"))
+        self.assertIn("turned 37.0 degrees", text)
+        self.assertTrue(text.endswith("it is now measured on table 1"))
+        self.assertIn("off every table", recovery_summary(1, 1, [{**failed, "measured_after": [None, 0, 0]}], []))
+        ok = {"object": "blue box of table 2", "status": "ok", "measured_after": [2, 9.9, 6.0], "message": "done"}
+        self.assertEqual(recovery_summary(2, 1, [ok], []), "table 2: 1 box(es) missing; recovered: blue box of table 2")
+        self.assertEqual(recovery_summary(2, 2, [ok], [{"object": "x"}]),
+                         "table 2: 2 box(es) missing; recovered: blue box of table 2; not recovered: x")
+
+    def test_destination_settle_exhaustion_is_retried_once_after_stepping_back(self):
+        # Fix log #144, live 14 Dec plan_repair9: the settle in front of the destination ran out of steps with the box
+        # held and the transfer failed at once. Now it steps back (box kept) and makes one fresh approach.
+        s = session(sim="fake")
+        exhausted = {"status": "failed", "message": "could not settle in front of table 1 within 16 steps",
+                     "data": {"settle_trace": [(0.3, -0.1)] * 16, "settle_exhausted": True}}
+        s._front_approach = mock.Mock(side_effect=[exhausted, {"status": "ok", "data": {}}])
+        s._back_off = mock.Mock(return_value={"status": "ok"})
+        result = s._destination_front_approach("approach", "table 1")
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(s._front_approach.call_count, 2)
+        s._front_approach.assert_called_with("approach", "table 1")          # no raise_hand: the hand holds the box
+        s._back_off.assert_called_once_with("table 1")
+
+    def test_destination_settle_retry_is_bounded_and_only_for_exhaustion(self):
+        s = session(sim="fake")
+        exhausted = {"status": "failed", "message": "could not settle", "data": {"settle_exhausted": True}}
+        s._front_approach = mock.Mock(return_value=exhausted)
+        s._back_off = mock.Mock(return_value={"status": "ok"})
+        self.assertIs(s._destination_front_approach("a", "table 3"), exhausted)
+        self.assertEqual(s._front_approach.call_count, s.GRASP_ATTEMPTS)
+        # any other failure (veto, fall, walk failed) is returned at once, without stepping back
+        other = {"status": "failed", "message": "could not settle in front of table 3: vetoed", "data": {}}
+        s._front_approach = mock.Mock(return_value=other)
+        s._back_off = mock.Mock()
+        self.assertIs(s._destination_front_approach("a", "table 3"), other)
+        s._back_off.assert_not_called()
+        # a failed step back ends the retry with the settle trace kept
+        s._front_approach = mock.Mock(return_value=exhausted | {"data": {"settle_exhausted": True, "settle_trace": [1]}})
+        s._back_off = mock.Mock(return_value={"status": "failed", "message": "could not step back from table 3"})
+        result = s._destination_front_approach("a", "table 3")
+        self.assertEqual(result["message"], "could not step back from table 3")
+        self.assertEqual(result["data"]["settle_trace"], [1])
+        self.assertEqual(s._front_approach.call_count, 1)
+
     def test_table_side_step_guard_uses_measured_motion_distance(self):
         s = session(sim="fake")
         obstacles = s.known_obstacles()
@@ -945,6 +1224,120 @@ class TestValidationAndGuard(unittest.TestCase):
 
         self.assertEqual(result["status"], "failed")
         self.assertIn("cannot safely reach the final waypoint", result["message"])
+
+    def test_follow_turns_toward_a_blocked_final_waypoint_before_failing(self):
+        # Fix log #126, live slot_layout3 9 Dec (logs/live/events.jsonl, green 1->2): 0.123 m from the pre-position of
+        # table 2, heading 301.5 deg, waypoint 17.5 deg to the left; forward and forward_short were vetoed by the washing
+        # machine and the transfer failed holding the box. With the real guard: turn left 20, then short steps arrive.
+        s = session(sim="fake")
+        s.sonar_obs, s.bumps, s.zones = [], [], []
+        pose = {"x": 9.078, "y": 5.793, "yaw_deg": 301.5, "fallen": False}
+        s._pose = mock.Mock(side_effect=lambda: dict(pose))
+        run = []
+
+        def fake_run(motion, trail, *args, **kwargs):
+            run.append(motion)
+            trail.append(motion)
+            if motion in TURN_DEG:
+                pose["yaw_deg"] = (pose["yaw_deg"] + TURN_DEG[motion]) % 360
+            else:
+                step = {"forward_short": 0.042, "forward": 0.097}[motion]
+                yaw = math.radians(pose["yaw_deg"])
+                pose["x"] += step * math.cos(yaw)
+                pose["y"] += step * math.sin(yaw)
+            return {"status": "ok"}
+
+        s._run = mock.Mock(side_effect=fake_run)
+        goal = (9.1713, 5.7134)
+        self.assertIsNotNone(s.guard.check("forward_short", (9.078, 5.793, 301.5), s.room, s.known_obstacles(), []))
+
+        result = s._follow([goal], [], max_motions=20, arrival_tolerance=0.12)
+
+        self.assertIsNone(result)
+        self.assertEqual(run[0], "turn_left_20")
+        self.assertNotIn("forward", run)
+        self.assertLessEqual(math.dist((pose["x"], pose["y"]), goal), 0.12)
+        for motion in run[1:]:
+            self.assertEqual(motion, "forward_short")
+        # second live case (return_check2 9 Dec 14:41, events.jsonl): 0.142 m short of the table-3 pre-position, only
+        # 9.7 deg off (rounds to no turn); forward_short vetoed by the dining table. One 20 deg turn toward it, then arrive.
+        pose.update(x=3.175, y=5.119, yaw_deg=150.6)
+        run.clear()
+        goal = (3.0409, 5.1669)
+        self.assertIsNotNone(s.guard.check("forward_short", (3.175, 5.119, 150.6), s.room, s.known_obstacles(), []))
+
+        result = s._follow([goal], [], max_motions=20, arrival_tolerance=0.12)
+
+        self.assertIsNone(result)
+        self.assertEqual(run[0], "turn_left_20")
+        # after the turn the guard itself admits the step the walk chooses (here a full step at 170.6 deg)
+        self.assertIsNone(s.guard.check(run[1], (3.175, 5.119, 170.6), s.room, s.known_obstacles(), []))
+        self.assertLessEqual(math.dist((pose["x"], pose["y"]), goal), 0.12)
+
+    def test_follow_takes_a_safe_short_step_before_turning_at_the_final_waypoint(self):
+        # Fix log #138, live mcp_grasp_subset3 14 Dec 17:25 UTC (return red 3->1): 0.181 m from the table-3 pre-position at
+        # heading 142.9 deg the full step was vetoed by the dining table but the short step was safe. The #126 turn came
+        # first, measured (3.149, 5.037, 123.8) after it, and there the short step is vetoed too: the return failed.
+        s = session(sim="fake")
+        s.sonar_obs, s.bumps, s.zones = [], [], []
+        pose = {"x": 3.145, "y": 5.028, "yaw_deg": 142.9, "fallen": False}
+        s._pose = mock.Mock(side_effect=lambda: dict(pose))
+        run, goal = [], (3.032130839, 5.169793623)
+        at = lambda: (pose["x"], pose["y"], pose["yaw_deg"])
+        check = lambda motion: s.guard.check(motion, at(), s.room, s.known_obstacles(), [])
+        self.assertIsNotNone(check("forward"))
+        self.assertIsNone(check("forward_short"))
+
+        def fake_run(motion, trail, *args, **kwargs):
+            self.assertIsNone(check(motion), f"guard-vetoed {motion} at {at()}")
+            run.append(motion); trail.append(motion)
+            if motion == "turn_right_20" and len(run) == 1:
+                pose.update(x=3.149, y=5.037, yaw_deg=123.8)                      # the live outcome of this turn
+            elif motion in TURN_DEG:
+                pose["yaw_deg"] = (pose["yaw_deg"] + TURN_DEG[motion]) % 360
+            else:
+                step, yaw = {"forward_short": 0.042, "forward": 0.097}[motion], math.radians(pose["yaw_deg"])
+                pose["x"] += step * math.cos(yaw); pose["y"] += step * math.sin(yaw)
+            return {"status": "ok"}
+
+        s._run = mock.Mock(side_effect=fake_run)
+        result = s._follow([goal], [], max_motions=20, arrival_tolerance=0.12)
+
+        self.assertIsNone(result)
+        self.assertEqual(run[0], "forward_short")
+        self.assertLessEqual(math.dist((pose["x"], pose["y"]), goal), 0.12)
+
+    def test_follow_sidesteps_a_blocked_straight_line_to_the_final_waypoint(self):
+        # Fix log #141, live mcp_grasp_subset4 14 Dec (return and recover red 3->1): after safe short steps the robot faced
+        # the table-3 pre-position (0.2 and 7 deg off), 0.148 and 0.133 m away, with the short step vetoed by the dining
+        # table. The #126 turn had nothing to correct (first pose) or was vetoed (second pose), so both calls failed.
+        s = session(sim="fake")
+        s.sonar_obs, s.bumps, s.zones = [], [], []
+        pose = {"fallen": False}
+        s._pose = mock.Mock(side_effect=lambda: dict(pose))
+        at = lambda: (pose["x"], pose["y"], pose["yaw_deg"])
+        check = lambda motion: s.guard.check(motion, at(), s.room, s.known_obstacles(), [])
+        run = []
+
+        def fake_run(motion, trail, *args, **kwargs):
+            self.assertIsNone(check(motion), f"guard-vetoed {motion} at {at()}")
+            run.append(motion); trail.append(motion)
+            if motion in TURN_DEG:
+                pose["yaw_deg"] = (pose["yaw_deg"] + TURN_DEG[motion]) % 360
+            else:
+                step, yaw = {"forward_short": 0.042, "forward": 0.097}[motion], math.radians(pose["yaw_deg"])
+                pose["x"] += step * math.cos(yaw); pose["y"] += step * math.sin(yaw)
+            return {"status": "ok"}
+
+        s._run = mock.Mock(side_effect=fake_run)
+        for start, goal in (((3.259, 5.106, 145.4), (3.1373461216, 5.1906808694)), ((3.262, 5.222, 179.2), (3.13, 5.24))):
+            with self.subTest(start=start):
+                pose.update(x=start[0], y=start[1], yaw_deg=start[2]); run.clear()
+                self.assertIsNotNone(check("forward_short"))
+                result = s._follow([goal], [], max_motions=20, arrival_tolerance=0.12)
+                self.assertIsNone(result)
+                self.assertEqual(run, ["turn_left_20", "forward_short"])
+                self.assertLessEqual(math.dist((pose["x"], pose["y"]), goal), 0.12)
 
     def test_guard(self):
         g, room, obs = HumanoidGuard(), (house.W, house.H), house.obstacles()
@@ -1165,6 +1558,101 @@ class TestSession(unittest.TestCase):
         self.assertLess(math.hypot(p["x"] - fridge["x"], p["y"] - fridge["y"]), 1.6)
         b = (math.degrees(math.atan2(fridge["y"] - p["y"], fridge["x"] - p["x"])) - p["yaw_deg"] + 180) % 360 - 180
         self.assertLessEqual(abs(b), 10.5)
+
+    # go_to_object distance="view" (live 8 Dec, yolo_live_20261208T033715Z: from the near spot the top camera saw only
+    # upholstery or one face of most furniture and YOLO recognised 2 of 8 items)
+    def test_view_distance_fits_the_item_in_the_top_camera(self):
+        hh = math.radians(60.95) / 2
+        d = HumanoidSession.view_distance(1.8, 0.8)                   # the sofa's width across the line of sight
+        self.assertGreaterEqual(d, (1.8 / 2) / math.tan(math.radians(61.0) / 2))
+        self.assertGreaterEqual(HumanoidSession.view_distance(0.3, 0.3), 1.1)   # small items: the foot is still in view
+        self.assertLessEqual(HumanoidSession.view_distance(9.0, 3.0), HumanoidSession.VIEW_MAX_FROM_FACE_M)
+        self.assertGreater(hh, 0)
+
+    def test_view_spot_is_far_enough_in_the_room_and_not_hidden(self):
+        s = session("living_room")
+        spots = {}
+        for name in ("sofa", "armchair", "television", "fridge", "bed", "toilet", "dining table"):
+            found = s._object_view_spot(name)
+            self.assertIsNotNone(found, name)
+            (gx, gy), item, view = found
+            spots[name] = (gx, gy)
+            self.assertEqual(house.room_of(gx, gy), house.room_of(item["x"], item["y"]), name)
+            self.assertFalse(house.blocks_view(gx, gy, item["x"], item["y"]), name)
+            self.assertFalse(s._view_occluded(gx, gy, item), name)
+            self.assertLessEqual(view["shortfall_m"], 0.3, name)
+            near = s._object_spot(name)[0]
+            self.assertGreater(math.hypot(gx - item["x"], gy - item["y"]),
+                               math.hypot(near[0] - item["x"], near[1] - item["y"]), name)   # farther than the near spot
+        self.assertNotEqual(spots["sofa"], spots["armchair"])        # footprint() would merge the two touching pieces
+        tv = next(i for i in house.ITEMS if i["label"] == "television")
+        self.assertLess(spots["television"][1], tv["y"] - 0.8)       # in front of the screen, not beside its edge
+
+    def test_occlusion_by_a_neighbour_but_not_by_the_stand(self):
+        sofa = next(i for i in house.ITEMS if i["label"] == "sofa")
+        arm = next(i for i in house.ITEMS if i["label"] == "armchair")
+        behind_arm = (arm["x"] + 1.5 * (arm["x"] - sofa["x"]), arm["y"] + 1.5 * (arm["y"] - sofa["y"]))
+        self.assertTrue(HumanoidSession._view_occluded(*behind_arm, sofa))
+        tv = next(i for i in house.ITEMS if i["label"] == "television")
+        self.assertFalse(HumanoidSession._view_occluded(tv["x"], tv["y"] - 1.5, tv))      # the TV stand is its support
+
+    def test_go_to_object_view_walks_to_the_viewing_spot_and_faces_the_item(self):
+        s = session("living_room")
+        r = s.robot_call("go_to_object", {"name": "sofa", "distance": "view"})
+        self.assertEqual(r["status"], "ok", r["message"])
+        sofa = next(i for i in house.ITEMS if i["label"] == "sofa")
+        p = r["data"]
+        self.assertGreater(math.hypot(p["x"] - sofa["x"], p["y"] - sofa["y"]), 1.8)
+        self.assertIn("viewing distance", r["message"])
+        self.assertEqual(r["data"]["view"]["shortfall_m"], 0.0)
+        b = (math.degrees(math.atan2(sofa["y"] - p["y"], sofa["x"] - p["x"])) - p["yaw_deg"] + 180) % 360 - 180
+        self.assertLessEqual(abs(b), 10.5)
+        near = s.robot_call("go_to_object", {"name": "sofa"})          # default unchanged: the near spot
+        self.assertEqual(near["status"], "ok", near["message"])
+        self.assertNotIn("view", near["data"])
+        bad = s.robot_call("go_to_object", {"name": "sofa", "distance": "far"})
+        self.assertEqual(bad["status"], "rejected")
+
+    # box confirmation with both head cameras by projection (live 8 Dec, return_rerun_20261208: the top-camera bearing
+    # check failed at 0.46 m with the box on the table)
+    @staticmethod
+    def _camera_stub(red_in):
+        import io
+        from PIL import Image, ImageDraw
+
+        class Cams(FakeNao):
+            calls = []
+            def camera_view(self, name="CameraTop"):
+                self.calls.append(name)
+                img = Image.new("RGB", (640, 480), (90, 90, 90))
+                if name in red_in:
+                    u, v = red_in[name]
+                    ImageDraw.Draw(img).rectangle([u - 13, v - 13, u + 13, v + 13], fill=(220, 20, 20))
+                buf = io.BytesIO(); img.save(buf, "PNG")
+                # camera at (0, 0, 0.5) looking along world +x (identity orientation), 61 deg horizontal view
+                return buf.getvalue(), 640, 480, math.radians(61.0), (0.0, 0.0, 0.5), (1, 0, 0, 0, 1, 0, 0, 0, 1)
+        return Cams
+
+    def test_box_confirmed_by_the_bottom_camera_at_its_projected_pixel(self):
+        f = 320 / math.tan(math.radians(30.5))
+        expect = (0.5, 0.0, 0.375)
+        px = (320, 240 + f * 0.125 / 0.5)                                 # where the box centre projects
+        s = HumanoidSession(log_dir=False, backend=self._camera_stub({"CameraBottom": px})()); s.load_scene("living_room")
+        box = next(b for b in house.CHOCOLATE_BOXES if b["colour"] == "red")
+        r = s._confirm_box_by_projection("red", box["table"], expect)
+        self.assertIsNotNone(r)
+        self.assertEqual(r["status"], "ok"); self.assertIn("bottom camera", r["message"])
+        self.assertEqual(s.selected_box["camera"], "CameraBottom")
+        self.assertEqual([c["result"] for c in r["data"]["checks"]],
+                         ["no blob of the box's size at the projected pixel", "confirmed"])
+
+    def test_a_blob_away_from_the_projected_box_is_not_accepted(self):
+        s = HumanoidSession(log_dir=False, backend=self._camera_stub({"CameraTop": (100, 100), "CameraBottom": (600, 60)})())
+        s.load_scene("living_room")                                       # red, but elsewhere in both images
+        box = next(b for b in house.CHOCOLATE_BOXES if b["colour"] == "red")
+        self.assertIsNone(s._confirm_box_by_projection("red", box["table"], (0.5, 0.0, 0.375)))
+        self.assertEqual([c["result"] for c in s._projection_checks],
+                         ["no blob of the box's size at the projected pixel"] * 2)
 
     def test_go_to_table_walks_from_source_table_to_target(self):
         nao = SpyNao(self); s = HumanoidSession(log_dir=False, backend=nao)
@@ -1454,6 +1942,8 @@ class TestMcp(unittest.TestCase):
         self.assertEqual(set(tools["go_to_room"]["inputSchema"]["properties"]["room"]["enum"]), set(house.ROOMS))
         self.assertIn("fridge", tools["go_to_object"]["inputSchema"]["properties"]["name"]["enum"])
         self.assertNotIn("resident", tools["go_to_object"]["inputSchema"]["properties"]["name"]["enum"])
+        self.assertEqual(tools["go_to_object"]["inputSchema"]["properties"]["distance"]["enum"], ["near", "view"])
+        self.assertNotIn("distance", tools["go_to_object"]["inputSchema"].get("required", []))
         self.assertIn("turn_to_object", tools)
         self.assertEqual(set(tools["go_to_table"]["inputSchema"]["properties"]["table"].keys()), {"type", "minimum", "maximum", "description"})
         self.assertEqual(set(tools["choose_box_colour"]["inputSchema"]["properties"]["colour"]["enum"]), set(house.CHOCOLATE_COLOURS))
@@ -1961,3 +2451,90 @@ class TestAsyncHumanoidTasks(unittest.TestCase):
         self.assertIn("pose", final["progress"])
 
 if __name__ == "__main__": unittest.main()
+
+
+class TestSurveyStand(unittest.TestCase):
+    """live 8 Dec (box_routes): after placing a box the robot stood 0.17 m past table 2's viewing stand (a walk arrives
+    within 0.3 m), and the survey picture lost slots 3-7. The census now steps back to the stand first."""
+
+    def test_census_steps_back_to_the_viewing_stand_when_too_close(self):
+        s = session("bathroom", sim="fake", log_dir=False, memory=False)
+        (sx, sy), yaw = s._table_front(2)
+        s.nao.set_pose(sx + 0.20, sy, yaw)                  # 0.20 m past the stand, facing table 2
+        self.assertAlmostEqual(s._stand_depth(2), 0.20, places=3)
+        r = s._back_to_table_stand(2)
+        self.assertGreaterEqual(r["steps_back"], 1)
+        self.assertLessEqual(r["past_stand_after_m"], s.STAND_TOO_CLOSE_M)
+        self.assertAlmostEqual(s._pose()["yaw_deg"] % 360, yaw % 360, places=1)
+
+    def test_no_step_when_at_or_behind_the_stand(self):
+        s = session("bathroom", sim="fake", log_dir=False, memory=False)
+        (sx, sy), yaw = s._table_front(2)
+        s.nao.set_pose(sx - 0.10, sy, yaw)                  # 0.10 m behind the stand: already far enough
+        self.assertEqual(s._back_to_table_stand(2)["steps_back"], 0)
+
+    def test_census_side_steps_onto_the_row_centre_line(self):
+        # live 8 Dec: the robot stood to one side of table 1 and slot 0 (red) was outside the survey picture
+        s = session("living_room", sim="fake", log_dir=False, memory=False)
+        (sx, sy), yaw = s._table_front(1)                    # table 1: facing +y (90 deg); left is -x
+        s.nao.set_pose(sx + 0.25, sy, yaw)                   # 0.25 m to the right of the stand
+        depth, lateral = s._stand_offset(1)
+        self.assertAlmostEqual(lateral, -0.25, places=3)
+        r = s._back_to_table_stand(1)
+        self.assertGreaterEqual(r["side_steps"], 1)
+        self.assertLessEqual(abs(r["lateral_after_m"]), s.STAND_LATERAL_M)
+
+    def test_row_bearing_points_at_the_slot_row_centre_not_the_table_centre(self):
+        # table 3: the row's centre is 4.5 cm off the table centre (the badge); from the stand it lies ~4 deg to the right
+        s = session("kitchen", sim="fake", log_dir=False, memory=False)
+        (sx, sy), yaw = s._table_front(3)
+        s.nao.set_pose(sx, sy, yaw)
+        b = s._row_bearing(3)
+        self.assertLess(b, -3.0); self.assertGreater(b, -5.5)
+        self.assertEqual(s._row_aim_deg(3), 0.0)              # no head joints in the fake: never turned
+
+    def test_slots_outside_the_first_picture_are_judged_from_a_head_turned_second_one(self):
+        # live 8 Dec: end slots fell at or past the frame edge and placed boxes went "unconfirmed"; a slot not inside the
+        # first picture now gets a second picture with the head turned toward it
+        import io
+        from PIL import Image, ImageDraw
+        from orbit_ros.nao.vision_nav import project_point
+        t2 = next(item for item in house.ITEMS if item["label"] == "table 2")
+        slot_xy = [house.table_slot_xy(t2, o) for o in house.TABLE_BOX_SLOTS]
+        layout = {0: (217, 20, 20), 1: (25, 64, 230), 2: (20, 158, 46), 3: (250, 128, 20), 4: (140, 38, 184),
+                  5: (247, 217, 20), 7: (217, 20, 20)}
+        names = {0: "red", 1: "blue", 2: "green", 3: "orange", 4: "purple", 5: "yellow", 7: "red"}
+        HFOV = math.radians(40.0)                                      # narrower than the real 61 deg: one picture is not enough
+
+        class Cam(FakeNao):
+            head = 0.0
+            shots = []
+            def move_joints(self, targets, duration, stopped, allow_contact_stop=False, monitor=None):
+                self.head = targets.get("HeadYaw", self.head); return {"status": "ok"}
+            def camera_view(self, name="CameraTop"):
+                x, y, yaw, _ = self.pose()
+                a = math.radians(yaw) + self.head
+                R = (math.cos(a), -math.sin(a), 0, math.sin(a), math.cos(a), 0, 0, 0, 1)
+                pos = (x, y, 0.51)
+                img = Image.new("RGB", (640, 480), (200, 200, 200)); dr = ImageDraw.Draw(img)
+                for k, rgb in layout.items():
+                    uv = project_point(pos, R, (*slot_xy[k], house.CHOCOLATE_BOX_CENTER_Z), 640, 480, HFOV)
+                    if uv: dr.rectangle([uv[0] - 12, uv[1] - 14, uv[0] + 12, uv[1] + 14], fill=rgb)
+                buf = io.BytesIO(); img.save(buf, "PNG"); self.shots.append(round(math.degrees(self.head), 1))
+                return buf.getvalue(), 640, 480, HFOV, pos, R
+
+        s = HumanoidSession(log_dir=False, backend=Cam()); s.load_scene("bathroom")
+        (sx, sy), yaw = s._table_front(2)
+        s.nao.set_pose(sx, sy, yaw)
+        s.sim = "webots"                                               # head turns are used only with Webots joints
+        s._walk_to_table_front = lambda n: {"status": "ok"}
+        s._back_to_table_stand = lambda n: {}
+        r = s._table_camera_census(2, list(house.CHOCOLATE_COLOURS))
+        self.assertEqual(r["status"], "ok")
+        d = r["data"]
+        self.assertGreaterEqual(len(d["pictures"]), 2)
+        self.assertEqual(d["slots_not_in_view"], [])
+        got = {x["slot"]: x["colour"] for x in d["seen"]}
+        self.assertEqual(got, names)                                   # every box, each slot judged from one picture
+        self.assertEqual(len(d["seen"]), len(names))                   # no slot counted twice
+        self.assertEqual(s.nao.head, 0.0)                              # head turned back

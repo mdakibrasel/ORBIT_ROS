@@ -1,0 +1,201 @@
+{
+ "started_utc": "20261208T070809Z",
+ "hold_exit_code": 0,
+ "held": {
+  "setup_boxes_reset_to_home": {
+   "red_chocolate_box_41": {
+    "from": [
+     6.9929,
+     6.338,
+     0.0125
+    ],
+    "to": [
+     1.08,
+     4.36,
+     0.375
+    ]
+   }
+  },
+  "carry_state_set": true,
+  "seconds": 396.9,
+  "connector_locked": true,
+  "boxes": [
+   {
+    "center": [
+     1.099,
+     4.285,
+     0.456
+    ],
+    "to_hand_m": 0.042
+   },
+   {
+    "center": [
+     9.86,
+     6.44,
+     0.375
+    ],
+    "to_hand_m": 9.0
+   },
+   {
+    "center": [
+     3.72,
+     4.64,
+     0.375
+    ],
+    "to_hand_m": 2.623
+   },
+   {
+    "center": [
+     7.73,
+     4.36,
+     0.375
+    ],
+    "to_hand_m": 6.608
+   }
+  ],
+  "pose": {
+   "x": 1.007,
+   "y": 4.044,
+   "yaw_deg": 92.2,
+   "fallen": false,
+   "room": "living_room"
+  },
+  "all_boxes": {
+   "red_chocolate_box_41": [
+    1.0381,
+    4.2378,
+    0.4576
+   ],
+   "blue_chocolate_box_42": [
+    1.17,
+    4.36,
+    0.375
+   ],
+   "green_chocolate_box_43": [
+    1.26,
+    4.36,
+    0.375
+   ],
+   "orange_chocolate_box_44": [
+    1.35,
+    4.36,
+    0.375
+   ],
+   "purple_chocolate_box_45": [
+    1.44,
+    4.36,
+    0.375
+   ],
+   "yellow_chocolate_box_46": [
+    1.53,
+    4.36,
+    0.375
+   ],
+   "red_chocolate_box_48": [
+    9.86,
+    6.44,
+    0.375
+   ],
+   "blue_chocolate_box_49": [
+    9.86,
+    6.35,
+    0.375
+   ],
+   "green_chocolate_box_50": [
+    9.86,
+    6.26,
+    0.375
+   ],
+   "orange_chocolate_box_51": [
+    9.86,
+    6.17,
+    0.375
+   ],
+   "purple_chocolate_box_52": [
+    9.86,
+    6.08,
+    0.375
+   ],
+   "yellow_chocolate_box_53": [
+    9.86,
+    5.99,
+    0.375
+   ],
+   "red_chocolate_box_55": [
+    3.72,
+    4.64,
+    0.375
+   ],
+   "blue_chocolate_box_56": [
+    3.63,
+    4.64,
+    0.375
+   ],
+   "green_chocolate_box_57": [
+    3.54,
+    4.64,
+    0.375
+   ],
+   "orange_chocolate_box_58": [
+    3.45,
+    4.64,
+    0.375
+   ],
+   "purple_chocolate_box_59": [
+    3.36,
+    4.64,
+    0.375
+   ],
+   "yellow_chocolate_box_60": [
+    3.27,
+    4.64,
+    0.375
+   ],
+   "red_chocolate_box_62": [
+    7.73,
+    4.36,
+    0.375
+   ],
+   "blue_chocolate_box_63": [
+    7.82,
+    4.36,
+    0.375
+   ],
+   "green_chocolate_box_64": [
+    7.91,
+    4.36,
+    0.375
+   ],
+   "orange_chocolate_box_65": [
+    8.0,
+    4.36,
+    0.375
+   ],
+   "purple_chocolate_box_66": [
+    8.09,
+    4.36,
+    0.375
+   ],
+   "yellow_chocolate_box_67": [
+    8.18,
+    4.36,
+    0.375
+   ]
+  }
+ },
+ "released_at_scene_start": true,
+ "box_left_hand": true,
+ "released_boxes": [
+  "red chocolate box"
+ ],
+ "boxes_compared": 24,
+ "boxes_moved_more_than_5mm": {
+  "red_chocolate_box_41": 0.4754
+ },
+ "only_the_held_box_moved": true,
+ "test_grasp_after": {
+  "status": "ok",
+  "message": "the test prop was lifted with finger contact",
+  "lift_m": 0.06454273478811823
+ }
+}

@@ -139,7 +139,6 @@ def _verify_impl(kind, args, result, session):
     if kind == "upright":
         return (bool(p) and not p["fallen"], f"fallen={None if not p else p['fallen']}")
     if kind == "moved":
-        d = (result or {}).get("data") or {}
         return (status == "ok", f"status={status}")       # distance is checked by the live tool-check; here we trust the status + pose
     if kind == "in_room":
         want = str(args.get("room"))

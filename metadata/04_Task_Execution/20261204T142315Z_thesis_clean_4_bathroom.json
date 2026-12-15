@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/04_Task_Execution/20261204T142315Z_thesis_clean_4_bathroom.png",
+  "copied_from_thesis_figure": "docs/report/figures/clean_4_bathroom.png",
+  "original_source": "results_experiments/retest_20261204T132626Z/screenshots/retest_20261204T132626Z_T006_clean_house_026_entered_room_20261204T142315Z.png",
+  "used_in_thesis": true,
+  "timestamp_from": "source run",
+  "sha256": "413780687d670f7d8b41445255fd8af0be6d3140a5a802634733920b7a78c9c5",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

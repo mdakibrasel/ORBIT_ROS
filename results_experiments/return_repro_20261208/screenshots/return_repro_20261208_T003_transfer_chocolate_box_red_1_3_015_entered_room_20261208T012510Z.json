@@ -1,0 +1,39 @@
+{
+ "experiment_id": "return_repro_20261208",
+ "task_id": "T003_transfer_chocolate_box_red_1_3",
+ "stage": "entered_room",
+ "timestamp_utc": "20261208T012510Z",
+ "simulation_time_s": 1160.96,
+ "robot_pose": {
+  "x": 5.006,
+  "y": 4.58,
+  "yaw_deg": 97.1,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "room kitchen",
+ "table": null,
+ "focus": [
+  5.002,
+  4.582
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  3.795,
+  5.918,
+  1.4
+ ],
+ "look_at": [
+  5.002,
+  4.582,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 132.1,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

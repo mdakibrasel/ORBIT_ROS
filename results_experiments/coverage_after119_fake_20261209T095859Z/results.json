@@ -1,0 +1,322 @@
+{
+ "pattern": "full",
+ "sim": "fake",
+ "label": "after119",
+ "rooms": {
+  "living_room": {
+   "status": "ok",
+   "message": "swept the living room (98% floor coverage; requires 90%)",
+   "wall_s": 38.1,
+   "sim_s": null,
+   "motions": null,
+   "house_coverage": 0.346,
+   "skipped_sweep_points": 202,
+   "this_room": {
+    "reachable_cells": 422,
+    "cleaned_cells": 414,
+    "coverage": 0.981,
+    "cleaned_m2": 16.56,
+    "missed_m2": 0.32,
+    "missed_cells_xy": [
+     [
+      0.9,
+      0.7
+     ],
+     [
+      1.1,
+      0.7
+     ],
+     [
+      2.9,
+      2.1
+     ],
+     [
+      3.1,
+      2.1
+     ],
+     [
+      3.3,
+      2.1
+     ],
+     [
+      3.5,
+      2.1
+     ],
+     [
+      3.5,
+      4.1
+     ],
+     [
+      4.7,
+      1.1
+     ]
+    ]
+   }
+  },
+  "kitchen": {
+   "status": "ok",
+   "message": "swept the kitchen (97% floor coverage; requires 90%)",
+   "wall_s": 30.5,
+   "sim_s": null,
+   "motions": null,
+   "house_coverage": 0.292,
+   "skipped_sweep_points": 164,
+   "this_room": {
+    "reachable_cells": 350,
+    "cleaned_cells": 340,
+    "coverage": 0.9714,
+    "cleaned_m2": 13.6,
+    "missed_m2": 0.4,
+    "missed_cells_xy": [
+     [
+      1.3,
+      7.3
+     ],
+     [
+      2.9,
+      5.5
+     ],
+     [
+      2.9,
+      7.3
+     ],
+     [
+      3.1,
+      7.3
+     ],
+     [
+      3.3,
+      4.9
+     ],
+     [
+      3.3,
+      7.3
+     ],
+     [
+      3.5,
+      7.3
+     ],
+     [
+      3.9,
+      7.3
+     ],
+     [
+      4.3,
+      7.3
+     ],
+     [
+      4.5,
+      7.3
+     ]
+    ]
+   }
+  },
+  "bedroom": {
+   "status": "ok",
+   "message": "swept the bedroom (99% floor coverage; requires 90%)",
+   "wall_s": 13.9,
+   "sim_s": null,
+   "motions": null,
+   "house_coverage": 0.167,
+   "skipped_sweep_points": 169,
+   "this_room": {
+    "reachable_cells": 200,
+    "cleaned_cells": 198,
+    "coverage": 0.99,
+    "cleaned_m2": 7.92,
+    "missed_m2": 0.08,
+    "missed_cells_xy": [
+     [
+      9.3,
+      2.9
+     ],
+     [
+      9.3,
+      3.3
+     ]
+    ]
+   }
+  },
+  "bathroom": {
+   "status": "ok",
+   "message": "swept the bathroom (98% floor coverage; requires 90%)",
+   "wall_s": 17.2,
+   "sim_s": null,
+   "motions": null,
+   "house_coverage": 0.182,
+   "skipped_sweep_points": 90,
+   "this_room": {
+    "reachable_cells": 223,
+    "cleaned_cells": 218,
+    "coverage": 0.9776,
+    "cleaned_m2": 8.72,
+    "missed_m2": 0.2,
+    "missed_cells_xy": [
+     [
+      6.1,
+      4.9
+     ],
+     [
+      6.1,
+      5.1
+     ],
+     [
+      6.1,
+      5.5
+     ],
+     [
+      6.1,
+      5.9
+     ],
+     [
+      9.7,
+      6.7
+     ]
+    ]
+   }
+  }
+ },
+ "house": {
+  "status": "ok",
+  "message": "house cleaning complete (full sweep, 98% of the free floor covered)",
+  "wall_s": 111.7,
+  "sim_s": null,
+  "motions": null,
+  "rooms": {
+   "living_room": {
+    "reachable_cells": 422,
+    "cleaned_cells": 419,
+    "coverage": 0.9929,
+    "cleaned_m2": 16.76,
+    "missed_m2": 0.12,
+    "missed_cells_xy": [
+     [
+      3.1,
+      2.1
+     ],
+     [
+      3.5,
+      2.1
+     ],
+     [
+      3.5,
+      4.1
+     ]
+    ]
+   },
+   "kitchen": {
+    "reachable_cells": 350,
+    "cleaned_cells": 344,
+    "coverage": 0.9829,
+    "cleaned_m2": 13.76,
+    "missed_m2": 0.24,
+    "missed_cells_xy": [
+     [
+      1.5,
+      5.5
+     ],
+     [
+      1.7,
+      7.3
+     ],
+     [
+      2.9,
+      4.7
+     ],
+     [
+      3.1,
+      7.3
+     ],
+     [
+      4.1,
+      7.3
+     ],
+     [
+      4.3,
+      7.3
+     ]
+    ]
+   },
+   "bedroom": {
+    "reachable_cells": 200,
+    "cleaned_cells": 191,
+    "coverage": 0.955,
+    "cleaned_m2": 7.64,
+    "missed_m2": 0.36,
+    "missed_cells_xy": [
+     [
+      6.1,
+      2.7
+     ],
+     [
+      6.1,
+      3.3
+     ],
+     [
+      6.9,
+      4.3
+     ],
+     [
+      7.3,
+      1.3
+     ],
+     [
+      8.9,
+      4.3
+     ],
+     [
+      9.3,
+      3.1
+     ],
+     [
+      9.3,
+      3.3
+     ],
+     [
+      9.3,
+      3.5
+     ],
+     [
+      9.3,
+      4.1
+     ]
+    ]
+   },
+   "bathroom": {
+    "reachable_cells": 223,
+    "cleaned_cells": 217,
+    "coverage": 0.9731,
+    "cleaned_m2": 8.68,
+    "missed_m2": 0.24,
+    "missed_cells_xy": [
+     [
+      6.1,
+      4.9
+     ],
+     [
+      6.1,
+      5.1
+     ],
+     [
+      6.1,
+      5.5
+     ],
+     [
+      6.1,
+      5.7
+     ],
+     [
+      6.1,
+      5.9
+     ],
+     [
+      9.3,
+      6.9
+     ]
+    ]
+   }
+  },
+  "house_coverage": 0.98,
+  "skipped_sweep_points": 628
+ }
+}

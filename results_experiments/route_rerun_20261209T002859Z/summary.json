@@ -1,0 +1,45 @@
+{
+ "started_utc": "20261209T002859Z",
+ "source_run": "results_experiments/box_routes_20261208T203853Z",
+ "routes_requested": [],
+ "guard_checks": [
+  [
+   "red",
+   true
+  ]
+ ],
+ "tidy": [
+  [
+   "yellow",
+   1,
+   false
+  ],
+  [
+   "blue",
+   1,
+   false
+  ],
+  [
+   "purple",
+   1,
+   false
+  ]
+ ],
+ "routes": [],
+ "final_off_slot": {},
+ "boxes_off_table_end": [],
+ "grasp_attempts": 3,
+ "camera_final": {
+  "correct": 24,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": [
+   2,
+   4,
+   3,
+   1
+  ]
+ }
+}

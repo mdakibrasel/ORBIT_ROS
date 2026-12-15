@@ -22,7 +22,7 @@ from the house map (perception "map", not image recognition). `look` returns the
 see it. The FakeNao backend is a kinematic stand-in used by the tests; it says nothing about how the real NAO walks.
 """
 from __future__ import annotations
-import base64, itertools, json, math, os, sys, threading, time, uuid
+import base64, copy, itertools, json, math, os, sys, threading, time, uuid
 from orbit_ros.nao.toolspec import Arg, ToolSpec
 from . import house
 
@@ -77,6 +77,12 @@ VISION_NAV = os.environ.get("ORBIT_VISION_NAV", "1") != "0"   # check every walk
 SONAR_HALF_CONE_DEG = 30                    # half-width of the sonar cone ahead (NAO's two chest sonars together)
 SONAR_OBS_MAX_W = 0.45                      # widest obstacle remembered from one echo (m): a far echo must not close a corridor
 SONAR_STOP = 0.8                            # an unmapped thing closer than this in front of the robot stops a forward step
+# Each chest sonar's field, degrees from the heading (NAO proto: Sonar/Left yawed +25.8 deg, aperture 1.04 rad = +-29.8 deg,
+# so -4 .. +55.6; Sonar/Right mirrored), +5 deg margin. Until 2026-12-08 the guard explained echoes only with map rays
+# within +-45 deg: a mapped table 50 deg to the side answered the left sonar and was taken for an unknown obstacle (live:
+# box_routes4 route 2 -> 4 stopped 0.66 m from table 4 with the box in the hand; fix log #102).
+SONAR_MOUNT_YAW_DEG, SONAR_HALF_APERTURE_DEG = 25.8, 29.8
+SONAR_FIELD_DEG = {"left": (-10, 60), "right": (-60, 10), "ahead": (-60, 60)}   # "ahead": only the nearest echo is known
 LED_NAMES = ("ChestBoard/Led", "Face/Led/Left", "Face/Led/Right", "Ears/Led/Left", "Ears/Led/Right", "LFoot/Led", "RFoot/Led")
 COMMAND_EYE_LEDS = ("Face/Led/Left", "Face/Led/Right")
 COMMAND_AUX_LEDS = ("ChestBoard/Led", "LFoot/Led", "RFoot/Led")
@@ -105,7 +111,9 @@ HUMANOID_TOOLS = {s.name: s for s in (
     ToolSpec("side_step", "motion", {"direction": Arg("enum", values=("left", "right"))}, ("not_stopped", "upright"), side_effect=True),
     ToolSpec("go_to", "macro", {"x": Arg("any", doc="metres"), "y": Arg("any", doc="metres")}, ("not_stopped", "upright"), side_effect=True),
     ToolSpec("go_to_room", "macro", {"room": Arg("enum", values=tuple(house.ROOMS))}, ("not_stopped", "upright"), side_effect=True),
-    ToolSpec("go_to_object", "macro", {"name": Arg("enum", values=tuple(sorted({it["label"] for it in house.ITEMS})))}, ("not_stopped", "upright"), side_effect=True),
+    ToolSpec("go_to_object", "macro", {"name": Arg("enum", values=tuple(sorted({it["label"] for it in house.ITEMS}))),
+                                       "distance": Arg("enum", values=("near", "view"), required=False)},
+             ("not_stopped", "upright"), side_effect=True),
     ToolSpec("visit_tables", "macro", {"route": Arg("any", doc="ordered table numbers, e.g. [1, 3, 1, 4, 1, 2, 1]; 1..20 entries")},
              ("not_stopped", "upright"), side_effect=True),
     ToolSpec("go_to_table", "macro", {"table": Arg("int", min=1, max=len(house.TABLES),
@@ -150,6 +158,8 @@ HUMANOID_TOOLS = {s.name: s for s in (
                                                      "from_table": Arg("int", min=1, max=len(house.TABLES)),
                                                      "to_table": Arg("int", min=1, max=len(house.TABLES)),
                                                      "experimental": Arg("enum", values=(True,), doc="must be true; simulation-only")},
+             ("not_stopped", "upright"), side_effect=True),
+    ToolSpec("survey_boxes", "macro", {"table": Arg("int", min=1, max=len(house.TABLES), required=False)},
              ("not_stopped", "upright"), side_effect=True),
     ToolSpec("greet", "effector", {}, ("not_stopped", "upright"), side_effect=True, retry_safe=True),
     ToolSpec("join_tv_watching", "macro", {}, ("not_stopped", "upright"), side_effect=True),
@@ -255,8 +265,6 @@ def validate_humanoid_call(tool, args, stopped: bool, fallen: bool, posture: str
     if tool in ("smooth_motion", "move_joints", "reach_point", "test_grasp",
                 "transfer_chocolate_box", "lie_down", "recover_missing_boxes") and args.get("experimental") is not True:
         out.append(f"{tool}.experimental must be true")
-    if tool == "transfer_chocolate_box" and args.get("from_table") == args.get("to_table"):
-        out.append("transfer_chocolate_box.from_table and to_table must be different")
     if tool == "reach_point":
         for key in ("x", "y", "z"):
             value = args.get(key)
@@ -285,6 +293,22 @@ def validate_humanoid_call(tool, args, stopped: bool, fallen: bool, posture: str
     return out
 
 def _wrap(a): return (a + 180.0) % 360.0 - 180.0
+
+
+def recovery_summary(table, missing_count, recovered, unconfirmed):
+    """One-line result of recover_missing_boxes. A failed attempt names its reason and the table the box is measured on
+    afterwards (fix log #145): live 15 Dec (plan_repair10) the box was set down in its home slot on table 1 but turned
+    37 deg, the message said only "recovered: none", and the planner then moved table 2's own red box to table 3."""
+    names = ", ".join(r["object"] for r in recovered if r["status"] == "ok") or "none"
+    text = f"table {table}: {missing_count} box(es) missing; recovered: {names}"
+    for r in recovered:
+        if r["status"] != "ok":
+            where = (r.get("measured_after") or [None])[0]
+            text += (f"; {r['object']} not verified: {r.get('message')}; it is now measured "
+                     + (f"on table {where}" if where is not None else "off every table"))
+    if unconfirmed:
+        text += f"; not recovered: {', '.join(u['object'] for u in unconfirmed)}"
+    return text
 
 # --------------------------------------------------------------------------------------------------------------- backends
 class FakeNao:
@@ -334,11 +358,9 @@ class FakeNao:
     def brush_pos(self):
         c, s = math.cos(math.radians(self.yaw)), math.sin(math.radians(self.yaw)); return self.x + BRUSH_D * c, self.y + BRUSH_D * s
 
-    def sonar(self):
-        """Distance to the nearest obstacle ahead within the sonar cone (including ones the house map does not know), None
-        beyond 2.5 m. (Until 2026-12-05 a single ray straight ahead: a box a few cm off the axis was found only by bumping.)"""
+    def _sonar_field(self, lo, hi):
         best = None
-        for a in range(-SONAR_HALF_CONE_DEG, SONAR_HALF_CONE_DEG + 1, 5):
+        for a in range(lo, hi + 1, 5):
             c, s = math.cos(math.radians(self.yaw + a)), math.sin(math.radians(self.yaw + a))
             for k in range(1, 51):
                 d = k * 0.05
@@ -346,6 +368,17 @@ class FakeNao:
                 if any(abs(self.x + d * c - o["x"]) <= o["sx"] / 2 and abs(self.y + d * s - o["y"]) <= o["sy"] / 2 for o in self.obstacles):
                     best = d; break
         return best
+    def sonar_sides(self):
+        """Each chest sonar: distance to the nearest obstacle in its field (the NAO's: left -4 .. +56 deg from the heading,
+        right mirrored; including obstacles the house map does not know), None beyond 2.5 m."""
+        m, h = SONAR_MOUNT_YAW_DEG, SONAR_HALF_APERTURE_DEG
+        return {"left": self._sonar_field(int(round(m - h)), int(round(m + h))),
+                "right": self._sonar_field(int(round(-m - h)), int(round(-m + h)))}
+    def sonar(self):
+        """Distance to the nearest obstacle seen by either chest sonar, None beyond 2.5 m. (Until 2026-12-05 a single ray
+        straight ahead: a box a few cm off the axis was found only by bumping; until 2026-12-08 one +-30 deg cone.)"""
+        vals = [v for v in self.sonar_sides().values() if v is not None]
+        return min(vals) if vals else None
 
 class WebotsNao:
     """Webots NAO as an extern Supervisor controller (world webots/worlds/orbit_house.wbt)."""
@@ -548,7 +581,7 @@ class WebotsNao:
             for motor, sensor in zip(motors, sensors):
                 value = sensor.getValue()
                 if math.isfinite(value):
-                    motor.setPosition(value)
+                    set_motor_position(motor, value)
                 else:
                     invalid.append(motor.getName())
             self.step()
@@ -585,7 +618,7 @@ class WebotsNao:
                 u = tick / ticks
                 blend = u * u * u * (10 + u * (-15 + 6 * u))
                 for motor, a, b in zip(motors, previous, targets):
-                    motor.setPosition(a + (b - a) * blend)
+                    set_motor_position(motor, a + (b - a) * blend)
                 self.step()
             previous = targets
         for _ in range(max(1, math.ceil(0.5 * 1000 / self.dt))):
@@ -606,7 +639,7 @@ class WebotsNao:
         errors = [abs(a - b) for a, b in zip(measured, previous)]
         if self.node.getOrientation()[8] < 0.5 or (not allow_contact_stop and max(errors, default=0) > 0.08):
             for motor, value in zip(motors, measured):
-                motor.setPosition(value)
+                set_motor_position(motor, value)
             self.step()
             worst = max(range(len(errors)), key=errors.__getitem__) if errors else None
             return {"status": "failed", "message": "trajectory did not reach its targets or the robot fell",
@@ -822,7 +855,7 @@ class WebotsNao:
             reason = monitor() if monitor is not None else None
             if reason:
                 for name in ARM_JOINTS:
-                    self.sup.getDevice(name).setPosition(actual[name]["position_rad"])
+                    set_motor_position(self.sup.getDevice(name), actual[name]["position_rad"])
                 return {"status": "failed", "message": reason}
             origin, rotation = self.node.getPosition(), self.node.getOrientation()
             predicted = world_from_local(grasp_center([actual[name]["position_rad"] for name in ARM_JOINTS]))
@@ -966,6 +999,12 @@ class WebotsNao:
     # sideways pinch + connector lock ---------------------------------------------------------------------------------
     PINCH_LIFT_PITCH = 0.35     # shoulder pitch taken off the grasp pose to raise the hand ~8 cm above the box
     THUMB_DURING_DESCENT = 0.5  # the open thumb sticks ~3.5 cm out on the palm side and would hit the box on the way down
+    # test_grasp holds the prop by finger friction alone (no connector). The closure stops at the first opposing contacts,
+    # when the finger motors are commanded only 0.1 rad past the contact; live (7 Dec) the prop then slipped out during the
+    # lift or stayed on its stand in 5 of 8 attempts. After contact the fingers are commanded this much further closed
+    # (motor force rises with the position error) and the lift is slower. 0.0 restores the old behaviour (A/B test).
+    GRASP_TEST_SQUEEZE_RAD = 0.3
+    GRASP_TEST_LIFT_S = 3.0
 
     def hand_connector(self):
         """The active connector in the right hand slot (see house.HAND_CONNECTOR)."""
@@ -1116,6 +1155,19 @@ class WebotsNao:
             return None
 
         connector_node = self.sup.getFromDevice(connector._tag)
+        # Diagnostics of this grasp (fix log #104): hand and box poses at each phase, their offset in the robot frame
+        # and in the hand's own frame, finger contacts per side at every closing step. Kept even when the grasp fails
+        # part-way (self.last_grasp_diag is read by the session after the call). Observation only.
+        diag = {"phases": {}, "close_steps": []}
+        self.last_grasp_diag = diag
+
+        def snap(label):
+            try:
+                diag["phases"][label] = self._grasp_snapshot(box, connector_node, finger_ids)
+            except Exception as exc:                    # diagnostics never break the grasp
+                diag["phases"][label] = {"error": f"{type(exc).__name__}: {exc}"[:120]}
+
+        snap("start")
         if connector.isLocked():
             connector.unlock()
         result = self.move_arm_to(above, stopped, monitor=watch)
@@ -1127,6 +1179,7 @@ class WebotsNao:
             if result["status"] != "ok":
                 return result
         phase["name"] = "close"
+        snap("after_approach")
         after_approach = self._robot_relative(self._box_center(box))      # diagnostics: which phase moved the box
         contacts = []
         for target_angle in (0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0):
@@ -1137,8 +1190,10 @@ class WebotsNao:
             if result["status"] != "ok":
                 return result
             contacts = self._grasp_contacts(box, finger_ids)
+            diag["close_steps"].append({"finger_target_rad": target_angle, **self._contact_sides(contacts)})
             if self._opposing_grasp_contacts(contacts):
                 break
+        snap("after_close")
         if not self._opposing_grasp_contacts(contacts):
             hand = connector_node.getPosition(); box_now = self._box_center(box)
             here = self._robot_relative(box_now), self._robot_relative(hand)
@@ -1177,20 +1232,144 @@ class WebotsNao:
             lift = self._box_center(box)[2] - initial[2]
         except ValueError as exc:
             return {"status": "failed", "message": str(exc), "_carry_monitor": carry_monitor}
+        snap("after_lift")
         if lift < 0.025:
             return {"status": "failed", "message": "the chocolate box was not lifted clear of the tabletop",
                     "data": {"lift_m": lift}, "_carry_monitor": carry_monitor}
         phase["name"] = "carry"
         return {"status": "ok", "message": "chocolate box gripped from both sides, locked to the hand and lifted",
-                "data": {"lift_m": round(lift, 3), "finger_contacts": contacts, "connector_locked": True,
+                # the same geometry a miss reports, so hits and misses can be compared (fix log #104)
+                "data": {"box_target_robot_frame_m": [round(v, 3) for v in (rel[0], rel[1], rel[2] - GRASP_HEIGHT_OFFSET)],
+                         "box_after_approach_robot_frame_m": [round(v, 3) for v in after_approach],
+                         "box_held_robot_frame_m": [round(v, 3) for v in held_rel],
+                         "lift_m": round(lift, 3), "finger_contacts": contacts, "connector_locked": True,
                          "hand_yaw_deg": round(float(np.degrees(np.arctan2(axis[1], axis[0]))), 1)},
                 "_carry_monitor": carry_monitor}
 
-    def release_held_box(self):
-        """Unlock the hand connector (best effort, for recovery paths)."""
+    STRAY_BOX_RADIUS_M = 0.10
+
+    def release_stray_box(self, stopped=lambda: False):
+        """Scene start: a chocolate box still in the right hand from an earlier process (fix log #79). The carry state
+        lived in that process, so a new session did not know the hand was closed around a box; Webots keeps the finger
+        targets, so the box stayed clamped (connector unlocked) and spoiled the next grasp. A box whose centre is within
+        STRAY_BOX_RADIUS_M of the grasp centre is let go only when a TABLE top is under it (house.landing_surface): connector
+        unlocked, fingers opened, the measured position before and after returned. Over anything else (the floor, a bed,
+        the station deck) it is NOT let go (fix log #102, live 8 Dec: released over the bedroom floor, the blue box of table
+        3 fell there and the NAO's hand cannot reach the floor): it is returned with "kept_in_hand" and the session adopts
+        it (adopt_held_box) and carries it home. None when no box is in the hand."""
+        try:
+            hand = self._right_grasp_center()
+            nodes = self._named_root_nodes()
+        except (ValueError, AttributeError):
+            return None
+        near = []
+        self._stray_names = {}
+        for index, item in enumerate(house.ITEMS):
+            if not item["label"].endswith(" chocolate box"): continue
+            node = nodes.get(f"{item['label'].replace(' ', '_')}_{index}")
+            if node is None: continue
+            try: center = self._box_center(node)
+            except ValueError: continue
+            if math.dist(center, hand) <= self.STRAY_BOX_RADIUS_M:
+                near.append((item["label"], node, center, math.dist(center, hand)))
+                self._stray_names[id(node)] = f"{item['label'].replace(' ', '_')}_{index}"
+        if not near:
+            return None
+        # near the hand is not enough (a box on a table beside a hanging hand): it must touch a finger, or be at a height
+        # where nothing in the house can hold it up (live 8 Dec: a box wedged against the palm at z 0.18 m touched no
+        # finger, so it was never released and rode along in the hand through two later scene starts)
+        finger_ids = self._finger_node_ids([f"RPhalanx{i}" for i in range(1, 9)])
+        self.node.getContactPoints(True)
+        for _label, node, _c, _d in near: node.getContactPoints()
+        self.step(2)
+        found = [(label, node, c, d) for label, node, c, d in near
+                 if self._grasp_contacts(node, finger_ids) or house.box_support(*c) is None]
+        if not found:
+            return None
+        kept = [(label, node, c, d, house.landing_surface(*c)) for label, node, c, d in found]
+        if any(not str(land).startswith("table ") for *_, land in kept):
+            return [{"box": label, "name": self._stray_names.get(id(node)), "kept_in_hand": True,
+                     "distance_to_hand_m": round(d, 3), "before": [round(v, 3) for v in c], "would_land_on": land,
+                     "still_in_hand": True} for label, node, c, d, land in kept]
+        self.release_held_box(force=True)        # the lock, if any, was made by another process: isLocked() cannot see it
+        # open the clamped fingers in steps the joint-trajectory limit accepts (0.35 rad per call; live 8 Dec,
+        # stray_box_live: one 0 -> 1.0 rad call raised "RPhalanx7 change exceeds 0.35 radians" inside load_scene)
+        names = [f"RPhalanx{i}" for i in range(1, 9)]
+        try:
+            pos = self.joint_positions()
+            start = {n: float(pos[n]["position_rad"]) for n in names if n in pos and pos[n].get("position_rad") is not None}
+        except Exception:
+            start = {}
+        start = {n: start.get(n, 0.0) for n in names}
+        steps = max(1, math.ceil(max(abs(1.0 - v) for v in start.values()) / 0.3))
+        for k in range(1, steps + 1):
+            self.move_joints({n: start[n] + (1.0 - start[n]) * k / steps for n in names}, 0.4, stopped,
+                             allow_contact_stop=True)
+        self.step(max(1, math.ceil(1000 / self.dt)))                 # 1 s: the box settles where it falls
+        out = []
+        for label, node, before, dist in found:
+            try: after = self._box_center(node)
+            except ValueError: after = None
+            out.append({"box": label, "distance_to_hand_m": round(dist, 3), "before": [round(v, 3) for v in before],
+                        "after": None if after is None else [round(v, 3) for v in after],
+                        "still_in_hand": after is not None and math.dist(after, self._right_grasp_center()) <= self.STRAY_BOX_RADIUS_M})
+        return out
+
+    def adopt_held_box(self, box, stopped=lambda: False):
+        """Take over a chocolate box that is in the right hand but was gripped by an EARLIER process (fix log #102), so
+        this session can carry it under the same safety monitor as a box it lifted itself. The earlier lock is a physical
+        joint this process cannot see (isLocked() reads the world file's FALSE, #92): it is re-made here (unlock, lock at
+        once, while the fingers still clamp the box), then the hold is measured (finger contacts, connector presence,
+        box-in-hand offset) and the right arm is held while walking. Raises ValueError when the box cannot be locked."""
+        import numpy as np
+        from .reach_kinematics import ARM_JOINTS, hand_frame
+        connector = self.hand_connector()
+        connector_node = self.sup.getFromDevice(connector._tag)
+        finger_ids = self._finger_node_ids([f"RPhalanx{i}" for i in range(1, 9)])
+        self.node.getContactPoints(True); box.getContactPoints()
+        self.step(2)
+        contacts = self._grasp_contacts(box, finger_ids)
+        if not connector.getPresence():
+            raise ValueError("the box in the hand is outside the hand connector's reach; it cannot be locked for carrying")
+        connector.unlock(); self.step(1)
+        connector.lock(); self.step(2)
+        if not connector.isLocked():
+            raise ValueError("the hand connector did not lock onto the box in the hand")
+        center = self._box_center(box)
+        angles = self.arm_angles()
+        g, axis, palm = hand_frame(tuple(angles[name] for name in ARM_JOINTS))
+        basis = np.column_stack((axis, palm, np.cross(axis, palm)))
+        self.held_box_coeffs = tuple(np.linalg.solve(basis, np.asarray(self._robot_relative(center)) - g).tolist())
+        limit = max(house.CONNECTOR_DISTANCE, math.dist(connector_node.getPosition(), center)) + 0.01
+        self.begin_carry()
+
+        def watch():
+            if stopped():
+                return "chocolate-box transfer cancelled at a safe motion boundary"
+            if self.node.getOrientation()[8] < 0.5:
+                return "the robot fell while carrying the chocolate box"
+            try:
+                now = self._box_center(box)
+            except ValueError:
+                return "chocolate box pose became invalid"
+            if not connector.isLocked():
+                return "the hand connector released the chocolate box"
+            if math.dist(connector_node.getPosition(), now) > limit:
+                return "the chocolate box shifted away from the right hand"
+            return None
+
+        self._carry_monitor = watch
+        return {"monitor": watch, "finger_contacts": contacts, "connector_locked": True,
+                "box_center": [round(v, 4) for v in center], "upright": self.node and box.getOrientation()[8] >= 0.9}
+
+    def release_held_box(self, force=False):
+        """Unlock the hand connector (best effort, for recovery paths). `force`: unlock even when this controller believes
+        the connector is open. isLocked() is this process's view, initialised from the world file (FALSE); a lock made by
+        an EARLIER process is still a physical joint in Webots but reads unlocked here, so only an unconditional unlock()
+        frees it (live 8 Dec, fix log #92: the red box rode along with the robot through three scene-start placements)."""
         try:
             connector = self.hand_connector()
-            if connector.isLocked():
+            if force or connector.isLocked():
                 connector.unlock()
                 self.step(2)
         except ValueError:
@@ -1346,8 +1525,23 @@ class WebotsNao:
                     "data": {"box_center": [round(c, 4) for c in center], "checks": checks,
                              "box_speed_mps": round(math.hypot(*v[:3]), 4), "box_upright_cos": round(r[8], 4)},
                     "_released": True}
+        # The layout check: the box must stand in the slot it was put into (centre within SLOT_TOLERANCE_M of the slot
+        # centre) and lie along the table. A box resting elsewhere on the table is safe but breaks the fixed row, so it
+        # is reported as a failed placement with its measured position, never as success.
+        from .table_manipulation import SLOT_TOLERANCE_M, SLOT_YAW_TOLERANCE_DEG, yaw_off_table_deg
+        r = box.getOrientation()
+        error = math.dist(center[:2], goal[:2])
+        yaw_off = yaw_off_table_deg(math.degrees(math.atan2(r[3], r[0])), table_item)
+        layout = {"placement_error_m": round(error, 4), "yaw_off_table_deg": round(yaw_off, 1)}
+        if error > SLOT_TOLERANCE_M or yaw_off > SLOT_YAW_TOLERANCE_DEG:
+            return {"status": "failed",
+                    "message": (f"the box was released on the table but not in its slot: {error * 1000:.1f} mm from the slot "
+                                f"centre (limit {SLOT_TOLERANCE_M * 1000:.0f} mm), turned {yaw_off:.1f} degrees from the table "
+                                f"axis (limit {SLOT_YAW_TOLERANCE_DEG:.0f})"),
+                    "data": {"box_center": [round(v, 4) for v in center], "slot_target": [round(goal[0], 4), round(goal[1], 4)],
+                             **layout, "table_supported": True}, "_released": True}
         return {"status": "ok", "message": "chocolate box placed and released on the destination table",
-                "data": {"box_center": [round(v, 4) for v in center], "placement_error_m": round(math.dist(center[:2], goal[:2]), 4),
+                "data": {"box_center": [round(v, 4) for v in center], **layout,
                          "table_supported": True}, "_released": True}
 
     def _named_root_nodes(self):
@@ -1381,7 +1575,10 @@ class WebotsNao:
             raise ValueError(f"table {number} does not match the current house layout; reload the generated world")
         return item, node
 
-    def chocolate_box_records(self, nodes=None):
+    def chocolate_box_records(self, nodes=None, allow_tipped=False):
+        """Every chocolate box with its pose. A tipped box raises ValueError unless `allow_tipped`; then it is returned
+        with "tipped": True, so one fallen box elsewhere does not block every transfer (live 8 Dec, box_routes3: a red box
+        knocked off table 2 made every later transfer in the house fail in under a second, fix log #96)."""
         nodes = nodes or self._named_root_nodes()
         records = []
         metadata = {(box["colour"], round(box["x"], 3), round(box["y"], 3)): box
@@ -1419,11 +1616,13 @@ class WebotsNao:
             position, rotation = node.getPosition(), node.getOrientation()
             if not all(math.isfinite(v) for v in (*position, *rotation)):
                 raise ValueError(f"{label} has an invalid Webots pose")
-            if rotation[8] < 0.9:
+            tipped = rotation[8] < 0.9
+            if tipped and not allow_tipped:
                 raise ValueError(f"{label} is tipped over and cannot be safely grasped")
             center = [position[i] + rotation[3 * i + 2] * house.CHOCOLATE_BOX_HEIGHT / 2 for i in range(3)]
             records.append({"name": name, "item": item, "node": node, "colour": colour,
-                            "initial_table": original["table"], "position": position, "center": center})
+                            "initial_table": original["table"], "position": position, "center": center,
+                            "tipped": tipped})
         return records
 
     def _grasp_contact_debug(self, prop):
@@ -1436,6 +1635,40 @@ class WebotsNao:
             nearby.append({"node_id": contact.node_id, "name": field.getSFString() if field else None,
                            "point": contact.point})
         return {"robot_contacts_near_prop": nearby, "prop_contacts": [p.point for p in prop.getContactPoints()]}
+
+    FINGER_SIDE = ("RPhalanx1", "RPhalanx2", "RPhalanx3", "RPhalanx4", "RPhalanx5", "RPhalanx6")
+    THUMB_SIDE = ("RPhalanx7", "RPhalanx8")
+
+    @classmethod
+    def _contact_sides(cls, contacts):
+        return {"finger_side": [c for c in contacts if c in cls.FINGER_SIDE],
+                "thumb_side": [c for c in contacts if c in cls.THUMB_SIDE]}
+
+    def _grasp_snapshot(self, box, connector_node, finger_ids):
+        """Hand (connector) and box pose, world and robot frame, and the box relative to the hand: in the robot frame
+        (forward, left, up) and in the hand frame (the connector's own x, y, z axes)."""
+        def rpy(R):                                       # row-major 3x3 -> roll, pitch, yaw in degrees (ZYX)
+            return [round(math.degrees(v), 1) for v in (math.atan2(R[7], R[8]),
+                                                         math.asin(max(-1.0, min(1.0, -R[6]))),
+                                                         math.atan2(R[3], R[0]))]
+        Rr = self.node.getOrientation()
+        def to_robot(R):                                  # Rr^T R
+            return [sum(Rr[3 * k + i] * R[3 * k + j] for k in range(3)) for i in range(3) for j in range(3)]
+        hp, hR = connector_node.getPosition(), connector_node.getOrientation()
+        bp, bR = self._box_center(box), box.getOrientation()
+        d = [bp[i] - hp[i] for i in range(3)]
+        in_hand = [sum(hR[3 * k + j] * d[k] for k in range(3)) for j in range(3)]
+        rel_robot = [a - b for a, b in zip(self._robot_relative(bp), self._robot_relative(hp))]
+        contacts = self._grasp_contacts(box, finger_ids)
+        return {"hand_world": [round(v, 4) for v in hp], "hand_robot": [round(v, 4) for v in self._robot_relative(hp)],
+                "hand_rpy_robot_deg": rpy(to_robot(hR)),
+                "box_world": [round(v, 4) for v in bp], "box_robot": [round(v, 4) for v in self._robot_relative(bp)],
+                "box_rpy_world_deg": rpy(bR), "box_upright_cos": round(bR[8], 4),
+                "box_minus_hand_robot_m": [round(v, 4) for v in rel_robot],
+                "box_minus_hand_in_hand_frame_m": [round(v, 4) for v in in_hand],
+                "hand_box_distance_m": round(math.dist(bp, hp), 4),
+                "lateral_offset_m": round(rel_robot[1], 4), "forward_offset_m": round(rel_robot[0], 4),
+                **self._contact_sides(contacts)}
 
     @staticmethod
     def _opposing_grasp_contacts(contacts):
@@ -1556,9 +1789,19 @@ class WebotsNao:
             return {"status": "failed", "message": "opposing finger contacts with the test prop were not detected",
                     "data": {"finger_contacts": contacts, "lift_m": 0.0,
                              "placed_at": center, "prop_position": prop.getPosition(), "samples": samples}}
+        if self.GRASP_TEST_SQUEEZE_RAD > 0:
+            positions = self.joint_positions()
+            squeeze = {name: max(0.0, positions[name]["position_rad"] - self.GRASP_TEST_SQUEEZE_RAD) for name in fingers}
+            result = self.move_joints(squeeze, 0.8, stopped, allow_contact_stop=True)
+            if result["status"] != "ok": return result
+            contacts = self._grasp_contacts(prop, finger_ids)
+            if not self._opposing_grasp_contacts(contacts):
+                return {"status": "failed", "message": "the fingers lost the test prop while squeezing",
+                        "data": {"finger_contacts": contacts, "lift_m": 0.0, "prop_removed_after_test": True}}
         positions = self.joint_positions()
         shoulder = positions["RShoulderPitch"]["position_rad"]
-        result = self.move_joints({"RShoulderPitch": shoulder - 0.3}, 2.0, stopped)
+        lift_s = self.GRASP_TEST_LIFT_S if self.GRASP_TEST_SQUEEZE_RAD > 0 else 2.0
+        result = self.move_joints({"RShoulderPitch": shoulder - 0.3}, lift_s, stopped)
         if result["status"] != "ok": return result
         lift = prop.getPosition()[2] - initial[2]
         for _ in range(max(1, math.ceil(0.5 * 1000 / self.dt))):
@@ -1702,7 +1945,7 @@ class WebotsNao:
                     if stopped(): return self._freeze(motors, sensors, "cancelled", f"{routine.name} cancelled")
                     self.step()
                 for motor, name in zip(motors, names):
-                    if name in pose: motor.setPosition(min(max(pose[name], motor.getMinPosition()), motor.getMaxPosition()))
+                    if name in pose: set_motor_position(motor, pose[name])
             for _ in range(int(1.0 / dt)): self.step()
             return {"status": "ok", "message": f"{routine.name} complete", "data": {"duration_s": round(self.sup.getTime() - t0, 2)}}
         times, keyed = [0.0], [start]
@@ -1759,7 +2002,7 @@ class WebotsNao:
                     n = int(2.0 / dt)
                     for j in range(1, n + 1):
                         u = j / n; b = u * u * u * (10 + u * (-15 + 6 * u))
-                        for motor, a, z in zip(motors, current, start): motor.setPosition(a + (z - a) * b)
+                        for motor, a, z in zip(motors, current, start): set_motor_position(motor, a + (z - a) * b)
                         self.step()
                     result["message"] += "; returned to the start pose"
                 result["fell"] = self.body_axes()[0] < 0.5
@@ -1776,7 +2019,7 @@ class WebotsNao:
     def _freeze(self, motors, sensors, status, message):
         for motor, sensor in zip(motors, sensors):
             value = sensor.getValue()
-            if math.isfinite(value): motor.setPosition(value)
+            if math.isfinite(value): set_motor_position(motor, value)
         self.step()
         return {"status": status, "message": message}
 
@@ -1856,11 +2099,11 @@ class WebotsNao:
                 if self.sup.getTime() - t0 > 30: raise RuntimeError(f"motion {motion} did not finish within 30 s of simulated time")
             for m, a in zip(motors, angles):
                 if m.getName() not in self._held_arm_joints and m.getName() not in skip_arms:
-                    m.setPosition(a)
+                    set_motor_position(m, a)
             if swing:
                 lead = angles[swing["lhip"]] - angles[swing["rhip"]]     # > 0: right leg ahead (hip pitch is negative forward)
                 for motor, rest, sign in swing["arms"]:
-                    motor.setPosition(rest + sign * self.ARM_SWING_GAIN * lead)
+                    set_motor_position(motor, rest + sign * self.ARM_SWING_GAIN * lead)
         self.step(1 if motion == "forward" else 10)       # the walking cycle already ends by easing into the standing pose
         self._last_motion_end = (motion, self.sup.getTime())
         # No supervisor correction: a turn that did not turn or a step that did not move is only counted. The caller
@@ -1883,6 +2126,13 @@ class WebotsNao:
         vals = [d.getValue() for d in self.sonars]
         vals = [v for v in vals if 0.0 < v < 2.5]
         return min(vals) if vals else None
+    def sonar_sides(self):
+        """{"left": metres or None, "right": ...}: each chest sonar on its own (None: nothing within 2.5 m or no device)."""
+        out = {"left": None, "right": None}
+        for d in self.sonars:
+            v = d.getValue(); side = "left" if d.getName().endswith("Left") else "right"
+            out[side] = v if 0.0 < v < 2.5 else None
+        return out
     def set_led(self, device, value):
         led = self.sup.getDevice(device)
         if led is None:
@@ -1955,16 +2205,21 @@ class WebotsNao:
             self.sup.setLabel(self.OVERLAY_LABEL_ID + 10 + k, text, x + 0.0012, y + 0.0025, 0.034, 0x000000, 0.25, "Lucida Console")
             self.sup.setLabel(self.OVERLAY_LABEL_ID + k, text, x, y, 0.034, 0xFFFF66, 0.0, "Lucida Console")
 
-    def camera_view(self):
-        """One top-camera picture with the camera's real pose: (png, width, height, hfov, position, R)."""
-        cam = self.sup.getDevice("CameraTop")
+    def camera_view(self, name="CameraTop"):
+        """One picture of a head camera (CameraTop, or CameraBottom: the lower one, tilted down) with the camera's real
+        pose: (png, width, height, hfov, position, R)."""
+        cam = self.sup.getDevice(name)
         if cam is None: return None
         cam.enable(self.dt); self.step(2)
-        path = os.path.join(ROOT, "results_mcp", "nao_camera.png"); os.makedirs(os.path.dirname(path), exist_ok=True)
+        path = os.path.join(ROOT, "results_mcp", "nao_camera.png" if name == "CameraTop" else "nao_camera_bottom.png")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         cam.saveImage(path, 100)
         node = self.sup.getFromDevice(cam._tag)
         view = (cam.getWidth(), cam.getHeight(), cam.getFov(), node.getPosition(), node.getOrientation())
-        self._camera_to_overlay_rate(cam)
+        if name == "CameraBottom" and self.floor_cam is not None:    # still watching the floor: keep its walking rate
+            cam.enable(self.dt * self.FLOOR_CAM_PERIOD_STEPS)
+        else:
+            self._camera_to_overlay_rate(cam)
         with open(path, "rb") as f: return (f.read(), *view)
 
     def camera_png(self):
@@ -1977,6 +2232,17 @@ class WebotsNao:
         # a 640x480 camera rendered every step slows the whole simulation: back to the overlay rate until the next picture
         self._camera_to_overlay_rate(self.cam); self.cam = None
         with open(path, "rb") as f: return f.read()
+
+
+def set_motor_position(motor, value):
+    """Command a Webots position motor, clamped to its own limits. A position sensor can read a rounding error outside
+    the range (RPhalanx7 measured -2.7e-12 rad with the limit at 0); commanding that value, or an interpolation starting
+    from it, made Webots print a motor-limit warning on every step (fix log #106). Webots uses min = max = 0 for "no
+    limits": such motors are not clamped. Requested targets are still validated strictly where they are planned."""
+    lo, hi = motor.getMinPosition(), motor.getMaxPosition()
+    if lo != 0.0 or hi != 0.0:
+        value = min(max(value, lo), hi)
+    motor.setPosition(value)
 
 def find_motion_dir() -> str:
     """Webots' NAO motion files: WEBOTS_HOME/projects/robots/softbank/nao/motions (or webots/motions in this folder)."""
@@ -2094,6 +2360,8 @@ class HumanoidSession:
         self.cleaning = {"mode": "vacuum", "paused": False, "rooms": [], "cells": 0, "active": False}
         self.posture = "standing"                    # standing | sitting | lying_back | lying_front (motion_library)
         self.log_path = None
+        if log_dir is None and os.environ.get("ORBIT_SESSION_LOG_DIR"):
+            log_dir = os.environ["ORBIT_SESSION_LOG_DIR"]   # the test suite: audit logs and memory in a temporary folder
         if log_dir is not False:
             d = log_dir or os.path.join(ROOT, "results_mcp")
             try:
@@ -2299,6 +2567,7 @@ class HumanoidSession:
         self.sonar_obs = []
         self.vision_nav, self.vision_frames, self.last_vision, self.dismissed_echoes = VISION_NAV, 0, None, 0
         self._dbg = {"target": None, "route": [], "next": None, "task": None, "plan": []}
+        self.grasp_attempts = []                 # measured geometry of every chocolate-box grasp attempt (diagnostics)
         self.last_plan, self._plan_pattern = None, "full"
         self._landmarks = {}
         self._paused_task = None
@@ -2333,7 +2602,21 @@ class HumanoidSession:
             self._carry_monitor = None
         if scene not in house.ROOMS: raise ValueError(f"unknown room {scene!r}; choose from {sorted(house.ROOMS)}")
         x, y, yaw = house.ROOMS[scene][0]
+        released = None
         try:
+            stray = getattr(self.nao, "release_stray_box", None)
+            if stray is not None and not self._carry_state:
+                released = stray(lambda: self.stopped)        # a box left in the hand by an earlier process (#79)
+                if not isinstance(released, list): released = None
+                if released and any(b.get("kept_in_hand") for b in released):
+                    # over the floor it is not let go (#102): carry it home first, the robot is not moved while it holds it
+                    self._log({"event": "stray_box_kept_in_hand", "boxes": released})
+                    held = self._return_box_from_earlier_process(scene, released)
+                    if self._carry_state is not None or held.get("still_in_hand_unlocked"):
+                        return self._scene_with_box_in_hand(held)
+                    released = None
+                    self._held_box_returned = held
+                elif released: self._log({"event": "stray_box_released", "boxes": released})
             self.nao.start(x, y, yaw)
             relax = getattr(self.nao, "relax_arms", None)
             if relax is not None and not self.nao.pose()[3]:
@@ -2361,8 +2644,63 @@ class HumanoidSession:
             self.camera("follow")                  # display camera tracks the robot's work (ORBIT_CAMERA=manual/free or
                                                    # camera mode 'free': the user's view is left alone)
         out = {"scene": scene, "simulator": self.nao.name, "house_m": list(self.room), "rooms": sorted(house.ROOMS), "pose": self._pose()}
+        if released: out["released_box_from_earlier_process"] = released
+        returned = getattr(self, "_held_box_returned", None)
+        if returned: out["box_from_earlier_process_carried_home"] = returned; self._held_box_returned = None
         self._mem("position", room=out["pose"]["room"], x=out["pose"]["x"], y=out["pose"]["y"], yaw=out["pose"]["yaw_deg"], note=f"start of scene {scene}")
         self._log({"event": "load_scene", **out}); return out
+
+    def _return_box_from_earlier_process(self, scene, found):
+        """A box an earlier process left in the right hand over the floor (release_stray_box kept it, fix log #102): the
+        session is set up around the robot's CURRENT pose (it is not moved while holding the box), the box is adopted
+        (adopt_held_box: re-locked and watched like a box this session lifted) and carried back to its original position on
+        its home table (return_chocolate_box), or to a free slot of that table when the position is taken. Nothing is
+        teleported. Returns what happened; the carry state stays set when the box could not be put down."""
+        b = next(b for b in found if b.get("kept_in_hand"))
+        px, py, pyaw, _ = self.nao.pose()
+        self.scene, self.start_pose = scene, (px, py, pyaw)
+        self._attach_existing, self._recovery_locked, self.connection_state = False, False, "CONNECTED"
+        self.posture = "standing"
+        self._reset()
+        out = {"box": b["box"], "name": b.get("name"), "held_at": b.get("before"), "would_land_on": b.get("would_land_on")}
+        try:
+            nodes = self.nao._named_root_nodes()
+            record = next((r for r in self.nao.chocolate_box_records(nodes, allow_tipped=True) if r["name"] == b.get("name")), None)
+            if record is None:
+                raise ValueError(f"no house record for {b.get('name')}")
+            adopted = self.nao.adopt_held_box(record["node"], lambda: self.stopped)
+        except ValueError as exc:
+            out.update(status="failed", still_in_hand_unlocked=True,
+                       message=f"the {b['box']} is in the hand but cannot be locked for carrying ({exc}); it was not let go "
+                               "over the floor and the robot was not moved")
+            self._log({"event": "held_box_adopt_failed", **out}); return out
+        self._carry_monitor = adopted.pop("monitor")
+        self._carry_state = {"record": record, "colour": record["colour"], "from_table": record["initial_table"],
+                             "rest_arm": None, "adopted": True}
+        out["adopted"] = adopted
+        home = record["initial_table"]
+        r = self._t_return_chocolate_box(record["colour"], True, home_table=home)
+        if r["status"] != "ok" and self._carry_state is not None and not self.stopped:
+            # its original position may be taken: any free slot of its home table (the same box, still held)
+            r2 = self._t_transfer_chocolate_box(record["colour"], home, home, True, box_name=record["name"])
+            out["first_attempt"] = {"status": r["status"], "message": r.get("message")}
+            r = r2
+        table_now, bx, by, upright = self._box_location(record["node"]) if self._carry_state is None else (None, None, None, None)
+        out.update(status=r["status"], message=r.get("message"), placement_error_m=(r.get("data") or {}).get("placement_error_m"),
+                   measured_table=table_now, measured_xy=None if bx is None else [round(bx, 4), round(by, 4)],
+                   upright=upright, still_held=self._carry_state is not None)
+        self._log({"event": "held_box_carried_home" if r["status"] == "ok" else "held_box_return_failed", **out})
+        return out
+
+    def _scene_with_box_in_hand(self, held):
+        """load_scene when the box from an earlier process could not be put down: the robot stays where it stands and
+        keeps holding it (never let go over the floor); a later transfer or return_chocolate_box can finish the job."""
+        self._show()
+        out = {"scene": self.scene, "simulator": self.nao.name, "house_m": list(self.room), "rooms": sorted(house.ROOMS),
+               "pose": self._pose(), "box_from_earlier_process_still_held": held,
+               "warning": f"the robot still holds the {held['box']} from an earlier process and was not moved to the start "
+                          f"of the scene: {held.get('message')}"}
+        self._log({"event": "load_scene_with_box_in_hand", **out}); return out
 
     def _ensure(self):
         if self.scene is not None:
@@ -2435,6 +2773,7 @@ class HumanoidSession:
     def _robot_call(self, tool, args=None) -> dict:
         args = {} if args is None else args
         call = {"tool": tool, "args": args}
+        self._call_t0 = time.monotonic()           # wall time of the call, logged with its result (dashboard)
         self.view_focus = None                     # display camera: a new call starts in the walking view
         self.calls["total"] += 1
         if self.calls["total"] > self.max_calls:
@@ -2474,7 +2813,11 @@ class HumanoidSession:
             # the on-screen status describes THIS call while it runs (it used to show the previous task until the end)
             self._dbg["task"] = {"tool": tool, "args": dict(args), "status": "running", "message": ""}
             self._dbg["plan"] = []                     # a finished plan's progress line belongs to the previous task
+            # ... and so do its walk target and route: the overlay showed "task: transfer ... from_table 4, to_table 1"
+            # beside "target: table 2" (the previous transfer's destination) until this call's first walk set a new one.
+            self._dbg.update(target=None, route=[], next=None)
             self._show()
+            if self.sim == "webots": self._live_session_status(force=True)
         if shots:
             self._shoot(shots, "before", args)
             if os.environ.get("ORBIT_EXPERIMENT_VIDEO", "").strip() in ("1", "true", "yes"):
@@ -2626,17 +2969,29 @@ class HumanoidSession:
 
     def _sonar_check(self, pose):
         """The sonar sees something close ahead that the map does not explain: remember it as an obstacle and refuse the step."""
-        d = self.nao.sonar() if hasattr(self.nao, "sonar") else None
-        if d is None or d >= SONAR_STOP: return None
-        cone = [self._ray(pose["x"], pose["y"], pose["yaw_deg"] + a)[0] for a in range(-45, 46, 5)]      # the sonar beam is wide: a wall, door jamb or furniture off-axis answers too
-        if any(e is not None and e <= d + 0.3 for e in cone): return None            # the map explains it: the guard already judged it
+        try: sides = self.nao.sonar_sides()
+        except Exception: sides = None
+        if not isinstance(sides, dict):                                                 # a backend that only reports the nearest echo
+            sides = {"ahead": self.nao.sonar() if hasattr(self.nao, "sonar") else None}
+        unexplained = {}
+        for side, d in sides.items():
+            if d is None or d >= SONAR_STOP: continue
+            lo, hi = SONAR_FIELD_DEG.get(side, SONAR_FIELD_DEG["ahead"])
+            # each sonar's beam is wide: a wall, door jamb or furniture anywhere in ITS field answers too (fix log #102)
+            cone = [self._ray(pose["x"], pose["y"], pose["yaw_deg"] + a)[0] for a in range(lo, hi + 1, 5)]
+            if any(e is not None and e <= d + 0.3 for e in cone): continue               # the map explains it: the guard already judged it
+            unexplained[side] = d
+        if not unexplained: return None
+        d = min(unexplained.values())
         v = self.last_vision
         if v and v["motion"] == self.motions and v["obstacle"] is None and v["clear_m"] >= d + 0.15:
             # The camera looked down the same corridor from this pose a moment ago and saw open floor past the echo: the
             # wide sonar beam answered from something beside the path (live: the coffee table). Counted, not hidden.
             self.dismissed_echoes += 1
             return None
-        yaw = math.radians(pose["yaw_deg"])
+        # only one sonar answers: the echo lies in its field, so it is remembered along that sonar's axis, not straight ahead
+        off = {"left": SONAR_MOUNT_YAW_DEG, "right": -SONAR_MOUNT_YAW_DEG}.get(next(iter(unexplained)), 0.0) if len(unexplained) == 1 else 0.0
+        yaw = math.radians(pose["yaw_deg"] + off)
         ex, ey = pose["x"] + (d + 0.1) * math.cos(yaw), pose["y"] + (d + 0.1) * math.sin(yaw)
         for x1, y1, x2, y2 in house.WALLS:                                              # an echo beside a mapped wall or door jamb is the wall, not a new obstacle
             px, py = min(max(ex, min(x1, x2)), max(x1, x2)), min(max(ey, min(y1, y2)), max(y1, y2))
@@ -2993,10 +3348,25 @@ class HumanoidSession:
         if self.sim != "webots":
             return {"status": "rejected", "message": "chocolate-box transfer requires Webots physics"}
         self.nao.last_manipulation_contact = None
+        try: before = {o["name"] for o in self._off_table_boxes()}
+        except ValueError: before = None
         result = self._transfer_chocolate_box(colour, from_table, to_table, spot_override=spot, box_name=box_name)
         contact = self.nao.last_manipulation_contact
         if result["status"] != "ok" and contact is not None:
             result["data"] = {**(result.get("data") or {}), "contact": contact}
+        # automatic drop detection (fix log #102): any box that is newly off its table (other than the one held) is reported
+        if before is not None:
+            try: after = self._off_table_boxes()
+            except ValueError: after = []
+            dropped = [o for o in after if o["name"] not in before and o["where"] != "held in the robot's hand"]
+            if dropped:
+                self._log({"event": "box_dropped", "tool": "transfer_chocolate_box", "boxes": dropped})
+                note = "; ".join(f"the {o['object']} is now {o['where']} at ({o['xyz'][0]}, {o['xyz'][1]})" for o in dropped)
+                result = {**result, "data": {**(result.get("data") or {}), "dropped_boxes": dropped}}
+                if result["status"] == "ok":
+                    result = {**result, "status": "failed", "message": f"{result['message']}, but {note}"}
+                else:
+                    result = {**result, "message": f"{result['message']}; {note}"}
         return result
 
     # object-location memory ---------------------------------------------------------------------------------------------
@@ -3027,7 +3397,10 @@ class HumanoidSession:
         return f"{record['colour']} box of table {record['initial_table']}"
 
     def _seed_object_memory(self, records, nodes):
-        """Record every box not yet remembered at its measured position: that first sighting is its original position."""
+        """Record every box not yet remembered at its measured position: that first sighting is its original position.
+        A box first seen OFF every table (in the hand, on the floor) gets the house map's position on its own table as its
+        original position (fix log #102: a new process found the blue box of table 3 in the hand and could not return it,
+        because nothing was remembered for it); its current place is recorded as measured, status unverified."""
         mem, sim = self._object_memory(), self.nao.name
         for record in records:
             obj = self._object_id(record)
@@ -3035,6 +3408,10 @@ class HumanoidSession:
                 table, x, y, _ = self._box_location(record["node"], nodes)
                 if table is not None:
                     mem.object_record(obj, "on_table", sim=sim, table=table, x=x, y=y)
+                elif record.get("item") is not None and record.get("initial_table") is not None:
+                    c = record["center"]
+                    mem.object_record(obj, "unverified", sim=sim, table=None, x=c[0], y=c[1],
+                                      picked_from=(record["initial_table"], record["item"]["x"], record["item"]["y"]))
 
     def _t_object_locations(self):
         """Remembered and measured location of every chocolate box, and the free/occupied box slots of every table."""
@@ -3046,9 +3423,9 @@ class HumanoidSession:
     def _object_locations(self):
         if self.sim != "webots":
             return {"status": "rejected", "message": "object locations are tracked in Webots only"}
-        from .table_manipulation import free_table_spots
+        from .table_manipulation import free_table_spots, slot_index, table_slots
         nodes = self.nao._named_root_nodes()
-        records = self.nao.chocolate_box_records(nodes)
+        records = self.nao.chocolate_box_records(nodes, allow_tipped=True)
         self._seed_object_memory(records, nodes)
         mem, sim = self._object_memory(), self.nao.name
         boxes, tables = [], {n: {"occupied": [], "free_slots": []} for n in range(1, len(house.TABLES) + 1)}
@@ -3064,47 +3441,240 @@ class HumanoidSession:
                           "remembered": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items() if k not in ("sim", "t")},
                           "memory_matches_simulation": consistent})
             if table is not None:
-                tables[table]["occupied"].append({"object": obj, "xy": [round(x, 3), round(y, 3)]})
+                r = record["node"].getOrientation()
+                tables[table]["occupied"].append({"object": obj, "xy": [round(x, 3), round(y, 3)],
+                                                  "yaw_deg": round(math.degrees(math.atan2(r[3], r[0])), 1)})
         for number in tables:
             item, _ = self.nao.table_node(number, nodes)
             size = house.box_world_size(item)
             occupied = [{"x": o["xy"][0], "y": o["xy"][1], "sx": size[0], "sy": size[1]} for o in tables[number]["occupied"]]
             tables[number]["free_slots"] = [[round(a, 3), round(b, 3)] for a, b in free_table_spots(item, occupied)]
-        return {"status": "ok", "message": "chocolate box locations (measured now, compared with memory)",
-                "data": {"boxes": boxes, "tables": tables}}
+            # Per-slot inventory of the fixed eight-slot row, from the same measurement
+            occupied_named = [{**o, "object": src["object"], "yaw_deg": src["yaw_deg"]}
+                              for o, src in zip(occupied, tables[number]["occupied"])]
+            slots, off_slot = table_slots(item, occupied_named)
+            tables[number]["slots"] = slots
+            tables[number]["off_slot"] = [o["object"] for o in off_slot]
+            tables[number]["full"] = not tables[number]["free_slots"]
+            for o in tables[number]["occupied"]:
+                o["slot"] = slot_index(item, o["xy"])
+        off = self._off_table_boxes(records)
+        msg = "chocolate box locations (measured now, compared with memory)"
+        if off:
+            msg += "; NOT on a table: " + "; ".join(f"{o['object']} {o['where']} at ({o['xyz'][0]}, {o['xyz'][1]})" for o in off)
+        return {"status": "ok", "message": msg, "data": {"boxes": boxes, "tables": tables, "off_table": off}}
+
+    # A box lying on the floor is out of the NAO's reach: the sideways pinch (the only grip measured live to hold a box)
+    # puts a held box's centre at least 0.152 m below the robot origin (arm hanging straight down beside the thigh,
+    # reach_kinematics), i.e. about 0.15 m above the floor when standing (origin 0.306 m); a box on the floor has its
+    # centre at 0.0125 m (fix log #102). Updated from the live measurement in drop_diagnosis_live.py.
+    LOWEST_PINCH_BOX_Z_M = 0.154
+
+    def _off_table_boxes(self, records=None):
+        """Every chocolate box that is not standing upright on a table, measured now (fix log #102): on the floor, in the
+        robot's hand, in the air, or tipped over (on a table or elsewhere). [] when all boxes stand on tables."""
+        if records is None:
+            records = self.nao.chocolate_box_records(self.nao._named_root_nodes(), allow_tipped=True)
+        held_name = self._carry_state["record"]["name"] if self._carry_state is not None else None
+        out = []
+        for r in records:
+            c = self.nao._box_center(r["node"])
+            support = house.box_support(*c)
+            upright = not r.get("tipped")
+            on_table = isinstance(support, str) and support.startswith("table ")
+            if on_table and upright: continue
+            if r["name"] == held_name: where = "held in the robot's hand"
+            elif support == "floor": where = "on the floor" + ("" if upright else ", lying on its side")
+            elif on_table: where = f"tipped over on {support}"
+            elif support is None: where = "in the air (in or against the robot's hand)"
+            else: where = f"on the {support}" + ("" if upright else ", tipped")
+            out.append({"object": self._object_id(r), "name": r["name"], "colour": r["colour"], "home_table": r["initial_table"],
+                        "where": where, "support": support, "upright": upright, "xyz": [round(v, 3) for v in c],
+                        "room": house.room_of(c[0], c[1])})
+        return out
 
     def _table_camera_census(self, number, colours):
-        """Walk to the viewing stand in front of table `number` (0.55 m from its edge: the whole row of slots is in the top
-        camera's view), take one real camera picture, and count the boxes of each colour the camera sees ON the table's
-        slots: a colour blob counts only if its centre is where a slot of this table appears in the image."""
+        """Walk to the viewing stand in front of table `number`, correct the position (`_back_to_table_stand`), point the
+        head at the slot row and take a real camera picture; count the boxes of each colour the camera sees ON the
+        table's slots: a colour blob counts only if its centre is where a slot of this table appears in the image.
+        Slots whose projection is not inside the picture (with a margin of a box) get another picture with the head
+        turned toward them (one per side), and are judged from that one (live 8 Dec: end slots 0 and 7 repeatedly fell at or just past the
+        frame edge, so a placed box was "not confirmed"). Each slot is judged from exactly one picture."""
         walk = self._walk_to_table_front(number)
         if walk["status"] != "ok":
             return {**walk, "message": f"could not reach table {number} to look at it: {walk['message']}"}
-        view = self.nao.camera_view() if hasattr(self.nao, "camera_view") else None
-        if view is None:
-            return {"status": "failed", "message": "no camera picture available"}
-        png, width, height, fov, cam_pos, cam_R = view
+        back = self._back_to_table_stand(number)
         from .camera_detection import CameraDetector
         from .vision_nav import project_point
         if not hasattr(self, "_camera_detector"): self._camera_detector = CameraDetector()
-        found = self._camera_detector.detect_box_colours(png, list(colours))["detections"]
         item = next(it for it in house.ITEMS if it["label"] == f"table {number}")
-        slots = []
-        for k, offset in enumerate(house.TABLE_BOX_SLOTS):
-            x, y = house.table_slot_xy(item, offset)
-            uv = project_point(cam_pos, cam_R, (x, y, house.CHOCOLATE_BOX_CENTER_Z), width, height, fov)
-            if uv is not None: slots.append((k, uv))
-        tolerance = max(10.0, width / 40.0)
+        slot_xy = [house.table_slot_xy(item, offset) for offset in house.TABLE_BOX_SLOTS]
+
+        def picture(head_deg):
+            turned = 0.0
+            if head_deg and self.sim == "webots" and hasattr(self.nao, "move_joints"):
+                if self._turn_head(head_deg, 0.0, lambda: self.stopped): turned = head_deg
+                else: self._turn_head(0.0, head_deg, lambda: False)
+            try:
+                view = self.nao.camera_view() if hasattr(self.nao, "camera_view") else None
+            finally:
+                if turned: self._turn_head(0.0, turned, lambda: False)
+            if view is None: return None
+            png, width, height, fov, cam_pos, cam_R = view
+            margin = max(12.0, width / 50.0)
+            inside = {}
+            for k, (x, y) in enumerate(slot_xy):
+                uv = project_point(cam_pos, cam_R, (x, y, house.CHOCOLATE_BOX_CENTER_Z), width, height, fov)
+                if uv is not None and margin <= uv[0] <= width - margin and 0 <= uv[1] <= height: inside[k] = uv
+            found = self._camera_detector.detect_box_colours(png, list(colours))["detections"]
+            return {"png": png, "width": width, "inside": inside, "blobs": found, "head_yaw_deg": round(turned, 1)}
+
+        aim = self._row_aim_deg(number)
+        first = picture(aim)
+        if first is None:
+            return {"status": "failed", "message": "no camera picture available"}
+        pictures = [first]
+        missing = [k for k in range(len(slot_xy)) if k not in first["inside"]]
+        if missing:                                   # look toward the slots the first picture did not hold: one more
+            p = self._pose()                          # picture per side (both ends can be missing at once)
+            def bearing(k):
+                return _wrap(math.degrees(math.atan2(slot_xy[k][1] - p["y"], slot_xy[k][0] - p["x"])) - p["yaw_deg"])
+            for side in ([k for k in missing if bearing(k) > aim], [k for k in missing if bearing(k) <= aim]):
+                if not side: continue
+                b = sum(bearing(k) for k in side) / len(side)
+                extra = picture(max(-self.ROW_LOOK_MAX_DEG, min(self.ROW_LOOK_MAX_DEG, b)))
+                if extra is not None: pictures.append(extra)
+        judged = {}                                   # slot -> index of the picture it is judged from
+        for i, pic in enumerate(pictures):
+            for k in pic["inside"]:
+                judged.setdefault(k, i)
         counts, seen = {c: 0 for c in colours}, []
-        for d in found:
-            x0, y0, x1, y1 = d["bbox_xyxy"]; cu, cv = (x0 + x1) / 2, (y0 + y1) / 2
-            near = min(slots, key=lambda s: math.hypot(s[1][0] - cu, s[1][1] - cv), default=None)
-            if near is not None and math.hypot(near[1][0] - cu, near[1][1] - cv) <= tolerance:
-                counts[d["colour"]] = counts.get(d["colour"], 0) + 1
-                seen.append({"colour": d["colour"], "slot": near[0], "pixel": [round(cu), round(cv)]})
-        evidence = os.path.join(ROOT, "results_mcp", f"table_{number}_census.png")
-        with open(evidence, "wb") as f: f.write(png)
-        return {"status": "ok", "data": {"counts": counts, "seen": seen, "slots_in_view": len(slots), "image": evidence}}
+        for i, pic in enumerate(pictures):
+            tolerance = max(10.0, pic["width"] / 40.0)
+            mine = [(k, uv) for k, uv in pic["inside"].items() if judged.get(k) == i]
+            for d in pic["blobs"]:
+                x0, y0, x1, y1 = d["bbox_xyxy"]; cu, cv = (x0 + x1) / 2, (y0 + y1) / 2
+                near = min(mine, key=lambda s: math.hypot(s[1][0] - cu, s[1][1] - cv), default=None)
+                if near is not None and math.hypot(near[1][0] - cu, near[1][1] - cv) <= tolerance:
+                    counts[d["colour"]] = counts.get(d["colour"], 0) + 1
+                    seen.append({"colour": d["colour"], "slot": near[0], "pixel": [round(cu), round(cv)], "picture": i})
+        images = []
+        for i, pic in enumerate(pictures):
+            path = os.path.join(ROOT, "results_mcp", f"table_{number}_census" + (f"_{i + 1}" if i else "") + ".png")
+            with open(path, "wb") as f: f.write(pic["png"])
+            images.append(path)
+        back["head_yaw_deg"] = [pic["head_yaw_deg"] for pic in pictures]
+        return {"status": "ok", "data": {"counts": counts, "seen": seen, "slots_in_view": len(judged),
+                                         "slots_not_in_view": [k for k in range(len(slot_xy)) if k not in judged],
+                                         "image": images[0], "images": images, "blobs": first["blobs"],
+                                         "pictures": [{"image": images[i], "blobs": pic["blobs"],
+                                                       "head_yaw_deg": pic["head_yaw_deg"],
+                                                       "slots": sorted(k for k, j in judged.items() if j == i)}
+                                                      for i, pic in enumerate(pictures)],
+                                         "stand": back}}
+
+    ROW_AIM_MIN_DEG, ROW_AIM_MAX_DEG = 1.5, 25.0
+
+    def _row_bearing(self, number):
+        """Bearing (deg, left positive) from the robot's heading to the centre of table `number`'s slot row."""
+        item = next(it for it in house.ITEMS if it["label"] == f"table {number}")
+        pts = [house.table_slot_xy(item, o) for o in house.TABLE_BOX_SLOTS]
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        p = self._pose()
+        return _wrap(math.degrees(math.atan2(cy - p["y"], cx - p["x"])) - p["yaw_deg"])
+
+    ROW_LOOK_MAX_DEG = 45.0
+
+    def _row_aim_deg(self, number):
+        """Head yaw (deg) that points the camera at the centre of table `number`'s slot row: the row fills the 61 deg
+        view with almost no margin, so a few degrees of body heading (turns stop within 11 deg) or the row's offset from
+        the table centre (the badge) push an end slot out of the picture (live 8 Dec, survey_check: purple in slot 6 of
+        table 3 just outside the right edge). The head turns precisely; 0 below ROW_AIM_MIN_DEG or without head joints."""
+        if self.sim != "webots" or not hasattr(self.nao, "move_joints"):
+            return 0.0
+        bearing = self._row_bearing(number)
+        if abs(bearing) < self.ROW_AIM_MIN_DEG:
+            return 0.0
+        return max(-self.ROW_AIM_MAX_DEG, min(self.ROW_AIM_MAX_DEG, bearing))
+
+    STAND_TOO_CLOSE_M = -0.07           # step back while less than 0.07 m behind the stand (one step lands 0.05-0.15 m)
+    STAND_LATERAL_M = 0.08              # off the stand sideways by more than this: side-step first
+
+    def _stand_offset(self, number):
+        """(depth, lateral) of the robot relative to table `number`'s viewing stand, in the stand's frame: depth > 0 is
+        PAST the stand toward the table, lateral > 0 is to the left when facing the table (m)."""
+        (sx, sy), yaw = self._table_front(number)
+        p = self._pose()
+        c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        dx, dy = p["x"] - sx, p["y"] - sy
+        return dx * c + dy * s, -dx * s + dy * c
+
+    def _stand_depth(self, number):
+        return self._stand_offset(number)[0]
+
+    def _back_to_table_stand(self, number, max_steps=4):
+        """The census picture needs the viewing stand (0.55 m from the edge, centred on the row: the whole row in view),
+        but a walk "arrives" within 0.3 m. Live 8 Dec (box_routes, fix log #93): a robot that had just placed a box stood
+        0.17-0.22 m past the stand and the row ran off the bottom and side of the frame (slots missed on tables 2 and 4);
+        in the initial survey the robot stood to one side of table 1 and slot 0 (red) was outside the picture. Side-step
+        until within STAND_LATERAL_M of the row's centre line, step back until no more than STAND_TOO_CLOSE_M past the
+        stand (too far is harmless), then face the table again."""
+        depth0, lateral0 = self._stand_offset(number)
+        side = back = 0
+        for _ in range(max_steps):
+            depth, lateral = self._stand_offset(number)
+            if abs(lateral) <= self.STAND_LATERAL_M or self.stopped: break
+            motion = "side_right" if lateral > 0 else "side_left"
+            if self._motion(motion)["status"] != "ok" and self._motion(motion + "_short")["status"] != "ok": break
+            side += 1
+        for _ in range(max_steps):
+            depth, lateral = self._stand_offset(number)
+            if depth <= self.STAND_TOO_CLOSE_M or self.stopped: break
+            if self._motion("backward")["status"] != "ok" and self._motion("backward_short")["status"] != "ok": break
+            back += 1
+        if side or back:
+            self._face_heading(self._table_front(number)[1], f"table {number}")
+        depth, lateral = self._stand_offset(number)
+        return {"past_stand_before_m": round(depth0, 3), "past_stand_after_m": round(depth, 3),
+                "lateral_before_m": round(lateral0, 3), "lateral_after_m": round(lateral, 3),
+                "steps_back": back, "side_steps": side}
+
+    def _t_survey_boxes(self, table=None):
+        """Identify the boxes on the tables by camera: walk to each table's viewing stand (one table, or all four nearest
+        first), take one top-camera picture and report the colour seen in each of the table's slots (colour segmentation;
+        a blob counts only where a slot appears in the image). Nothing is read from the simulator's box positions."""
+        p = self._pose()
+        numbers = [table] if table is not None else [n for n, *_ in sorted(
+            house.TABLES, key=lambda t: math.hypot(t[2] - p["x"], t[3] - p["y"]))]
+        tables, failed = [], []
+        for number in numbers:
+            if self.stopped:
+                failed.append({"table": number, "message": "stopped"}); break
+            census = self._table_camera_census(number, list(house.CHOCOLATE_COLOURS))
+            if census["status"] != "ok":
+                failed.append({"table": number, "message": census.get("message")}); continue
+            d = census["data"]
+            by_slot = {}
+            for s in d["seen"]: by_slot.setdefault(s["slot"], []).append(s["colour"])
+            slots = [{"slot": k, "colour": cs[0] if len(cs) == 1 else None, **({"conflict": cs} if len(cs) > 1 else {})}
+                     for k, cs in sorted(by_slot.items())]
+            tables.append({"table": number, "room": next(r for n, r, *_ in house.TABLES if n == number),
+                           "boxes": slots, "counts": {c: n for c, n in d["counts"].items() if n},
+                           "slots_in_view": d["slots_in_view"], "slots_not_in_view": d.get("slots_not_in_view", []),
+                           "image": os.path.relpath(d["image"], ROOT).replace("\\", "/")})
+            if self.sim == "webots":
+                from orbit_ros import auto_evidence
+                for i, pic in enumerate(d.get("pictures") or [{"image": d["image"], "blobs": d.get("blobs", [])}]):
+                    auto_evidence.annotate_detection(open(pic["image"], "rb").read(), {
+                        "method": "colour segmentation", "detections": pic.get("blobs", []),
+                        "context": {"tool": "survey_boxes", "table": number, "boxes": slots, "picture": i + 1,
+                                    "head_yaw_deg": pic.get("head_yaw_deg"), "slots_judged": pic.get("slots")}},
+                        tag=f"survey_table_{number}" + (f"_view{i + 1}" if i else ""))
+        seen = sum(len(t["boxes"]) for t in tables)
+        status = "ok" if tables and not failed else ("failed" if not tables else "partial")
+        return {"status": status, "message": f"camera survey of {len(tables)} table(s): {seen} box(es) identified"
+                + (f"; not surveyed: {', '.join(str(f['table']) for f in failed)}" if failed else ""),
+                "data": {"tables": tables, "not_surveyed": failed, "perception": "image"}}
 
     def _t_recover_missing_boxes(self, table, experimental):
         """Find boxes missing from `table` and bring each back from wherever it really is (see _recover_missing_boxes)."""
@@ -3127,7 +3697,7 @@ class HumanoidSession:
             return {"status": "rejected", "message": "a chocolate box is being held; place it first"}
         from .table_manipulation import free_table_spots
         nodes = self.nao._named_root_nodes()
-        records = self.nao.chocolate_box_records(nodes)
+        records = self.nao.chocolate_box_records(nodes, allow_tipped=True)     # a box lying on its side is reported, not fatal
         self._seed_object_memory(records, nodes)
         mem, sim = self._object_memory(), self.nao.name
         measured = {r["name"]: self._box_location(r["node"], nodes) for r in records}
@@ -3157,7 +3727,11 @@ class HumanoidSession:
             if counts.get(record["colour"], 0) != expected:
                 why.append(f"the camera sees {counts.get(record['colour'], 0)} {record['colour']} box(es) on table {table}, "
                            f"the measurement {expected}")
-            if cur is None: why.append("it is not standing on any table")
+            if cur is None and house.box_support(*self.nao._box_center(record["node"])) == "floor":
+                why.append(f"it lies on the floor at ({x:.2f}, {y:.2f}); the NAO's right hand cannot reach the floor (the "
+                           f"lowest box centre its pinch reaches is {self.LOWEST_PINCH_BOX_Z_M:.2f} m, a box on the floor is at "
+                           "0.0125 m); a person has to put it back")
+            elif cur is None: why.append("it is not standing on any table")
             elif not upright: why.append("it is tipped over")
             if why: unconfirmed.append({**entry, "not_recovered_because": why})
             else: confirmed.append((record, row, cur, entry))
@@ -3168,12 +3742,14 @@ class HumanoidSession:
             item = next(it for it in house.ITEMS if it["label"] == f"table {table}")
             size = house.box_world_size(item)
             others = []
-            for r in self.nao.chocolate_box_records(self.nao._named_root_nodes()):
+            for r in self.nao.chocolate_box_records(self.nao._named_root_nodes(), allow_tipped=True):
                 if r["name"] == record["name"]: continue
                 t, bx, by, _ = self._box_location(r["node"])
                 if t == table: others.append({"x": bx, "y": by, "sx": size[0], "sy": size[1]})
             home = (row["home_x"], row["home_y"])
-            home_free = all(abs(o["x"] - home[0]) >= size[0] + 0.004 or abs(o["y"] - home[1]) >= size[1] + 0.004 for o in others)
+            # its home slot counts as free only with the same finger clearance every placement needs (it used to accept
+            # any spot the box did not overlap, so a box could be set down 4 mm from an off-slot neighbour)
+            home_free = any(math.dist(home, p) <= 1e-3 for p in free_table_spots(item, others))
             if home_free: spot, where_to = home, "its original position"
             else:
                 free = sorted(free_table_spots(item, others), key=lambda p: math.hypot(p[0] - home[0], p[1] - home[1]))
@@ -3190,10 +3766,8 @@ class HumanoidSession:
                               "measured_after": [after_table, round(ax, 3), round(ay, 3)]})
             if not verified: break                       # do not continue on an unverified state
         complete = (len(recovered) == len(confirmed) and all(r["status"] == "ok" for r in recovered) and not unconfirmed)
-        names = ", ".join(r["object"] for r in recovered if r["status"] == "ok") or "none"
         return {"status": "ok" if complete else "failed",
-                "message": f"table {table}: {len(missing)} box(es) missing; recovered: {names}"
-                           + (f"; not recovered: {', '.join(u['object'] for u in unconfirmed)}" if unconfirmed else ""),
+                "message": recovery_summary(table, len(missing), recovered, unconfirmed),
                 "data": {"recovered": recovered, "not_recovered": unconfirmed, "camera": census["data"]}}
 
     def _t_return_chocolate_box(self, colour, experimental, home_table=None):
@@ -3207,7 +3781,7 @@ class HumanoidSession:
         if self.sim != "webots":
             return {"status": "rejected", "message": "returning a chocolate box requires Webots physics"}
         nodes = self.nao._named_root_nodes()
-        records = self.nao.chocolate_box_records(nodes)
+        records = self.nao.chocolate_box_records(nodes, allow_tipped=True)     # a tipped box elsewhere must not block this
         self._seed_object_memory(records, nodes)
         mem, sim = self._object_memory(), self.nao.name
         candidates = []
@@ -3243,8 +3817,7 @@ class HumanoidSession:
         return result
 
     def _transfer_chocolate_box(self, colour, from_table, to_table, spot_override=None, box_name=None):
-        if from_table == to_table and spot_override is None:
-            return {"status": "rejected", "message": "source and destination tables must be different"}
+        same_table = from_table == to_table and spot_override is None   # moved to another free slot of its own table
         carry_data = {"carrying": True, "colour": colour, "from_table": from_table, "to_table": to_table}
         try:
             from .table_manipulation import find_approach, free_table_spots
@@ -3252,7 +3825,7 @@ class HumanoidSession:
             nodes = self.nao._named_root_nodes()
             source_item, _ = self.nao.table_node(from_table, nodes)
             destination_item, destination_node = self.nao.table_node(to_table, nodes)
-            records = self.nao.chocolate_box_records(nodes)
+            records = self.nao.chocolate_box_records(nodes, allow_tipped=True)   # tipped boxes: obstacles, never picked
             self._seed_object_memory(records, nodes)
             mem, mem_sim = self._object_memory(), self.nao.name
             protected_nodes = [
@@ -3281,28 +3854,106 @@ class HumanoidSession:
                 candidates = [
                     record for record in records
                     if record["colour"] == colour and (box_name is None or record["name"] == box_name)
+                    and not record.get("tipped")
                     and on_table(record["center"], source_item, house.box_world_size(source_item))
                     and abs(record["center"][2] - house.CHOCOLATE_BOX_CENTER_Z) <= 0.025
                 ]
                 if len(candidates) != 1:
                     return {"status": "rejected", "message": (
                         f"expected one {colour} box on table {from_table}, found {len(candidates)}; "
-                        "the source must be unambiguous and the box must be upright")}
+                        "the source must be unambiguous and the box must be upright"
+                        # tell the planner which tool can help (fix log #142): asking again cannot succeed
+                        + ("" if candidates else f". If the box was moved to another table, recover_missing_boxes(table={from_table}, "
+                                                 "experimental=true) finds it and brings it back first"))}
                 record = candidates[0]
                 rest_arm = self.nao.arm_angles()
 
-            def approach_to(target, table_item):
+            def approach_to(target, table_item, yaw_offset=0.0):
                 positions = self.nao.joint_positions()
                 from .reach_kinematics import ARM_JOINTS
                 limits = [(positions[name]["min_rad"], positions[name]["max_rad"]) for name in ARM_JOINTS]
                 pose = self._pose()
                 return find_approach(target, table_item, self._boxes(), (pose["x"], pose["y"]),
                                      positions, limits, self.CLEAR_TIGHT,
-                                     robot_z=self.nao.node.getPosition()[2])
+                                     robot_z=self.nao.node.getPosition()[2], yaw_offset_deg=yaw_offset)
+
+            dest_size = house.box_world_size(destination_item)
+
+            def destination_occupied(moving):
+                """Boxes measured on the destination table now (Supervisor), except the one being moved; on its own table
+                the slot it was picked from counts as taken (it must go to ANOTHER slot)."""
+                taken = []
+                if same_table:
+                    taken.append({"x": moving["center"][0], "y": moving["center"][1], "sx": dest_size[0], "sy": dest_size[1]})
+                for other in records:
+                    if other["node"].getId() == moving["node"].getId():
+                        continue
+                    center = self.nao._box_center(other["node"])
+                    if on_table(center, destination_item, dest_size):
+                        taken.append({"x": center[0], "y": center[1], "sx": dest_size[0], "sy": dest_size[1]})
+                return taken
 
             if not carrying:
+                from .table_manipulation import slot_index as _slot_index, yaw_off_table_deg, SLOT_YAW_TOLERANCE_DEG
+                # Already where it was asked to go (in the slot AND straight, as a placement must be): nothing is moved.
+                _r = record["node"].getOrientation()
+                if (spot_override is not None and from_table == to_table
+                        and yaw_off_table_deg(math.degrees(math.atan2(_r[3], _r[0])), destination_item) <= SLOT_YAW_TOLERANCE_DEG
+                        and _slot_index(destination_item, record["center"]) is not None
+                        and _slot_index(destination_item, record["center"]) == _slot_index(destination_item, spot_override)):
+                    return {"status": "ok", "message": f"the {colour} box already stands in that slot of table {to_table}; not moved",
+                            "data": {"colour": colour, "from_table": from_table, "to_table": to_table, "moved": False,
+                                     "slot": _slot_index(destination_item, record["center"]),
+                                     "placed_at": [round(record["center"][0], 3), round(record["center"][1], 3)]}}
+                # A full destination is found BEFORE anything is picked up (it used to be found only with the box in
+                # the hand, which then had to be carried back).
+                if spot_override is None and not free_table_spots(destination_item, destination_occupied(record)):
+                    return {"status": "rejected",
+                            "message": f"table {to_table} has no free slot (all eight slots are taken or blocked); "
+                                       "nothing was picked up",
+                            "data": {"colour": colour, "from_table": from_table, "to_table": to_table, "reason": "destination_full"}}
+                # A box standing close on the robot's RIGHT of the one to pick is under the right wrist while the hand
+                # comes down (live 8 Dec, box_routes5b: a missed grasp left blue 4.5 cm from red in slot 0 of table 2;
+                # all four red pickups then touched blue with RWristYaw in the approach phase). Refused before moving.
+                from .table_manipulation import pickup_wrist_neighbours, pickup_forearm_neighbours
+                src_size = house.box_world_size(source_item)
+                src_others = []
+                for other in records:
+                    if other["node"].getId() == record["node"].getId():
+                        continue
+                    c = self.nao._box_center(other["node"])
+                    if on_table(c, source_item, src_size):
+                        src_others.append({"x": c[0], "y": c[1], "object": self._object_id(other)})
+                blockers = pickup_wrist_neighbours(record["center"], src_others, self._table_front(from_table)[1])
+                if blockers:
+                    b = blockers[0]
+                    return {"status": "rejected",
+                            "message": (f"the {b['object']} stands {b['distance_m'] * 100:.1f} cm from the {colour} box on the "
+                                        f"robot's right, where the right wrist comes down; move that box into a free slot "
+                                        f"first; nothing was moved"),
+                            "data": {"colour": colour, "from_table": from_table, "to_table": to_table,
+                                     "reason": "wrist_side_neighbour", "blocking": blockers}}
+                from .table_manipulation import pickup_yaw_offset
+                square_yaw = self._table_front(from_table)[1]
                 for attempt in range(self.GRASP_ATTEMPTS):
-                    source_approach = approach_to(record["center"], source_item)
+                    # Pickup stance yaw (fix log #117): stand turned so that the box meets the fingers at the angle at
+                    # which every measured grasp held; measured again before each attempt (a miss can turn the box).
+                    _r = record["node"].getOrientation()
+                    source_box_yaw = math.degrees(math.atan2(_r[3], _r[0]))
+                    pick_offset = pickup_yaw_offset(source_item, source_box_yaw)
+                    pick_note = None
+                    if pick_offset and pickup_wrist_neighbours(record["center"], src_others, square_yaw + pick_offset):
+                        pick_offset, pick_note = 0.0, "wrist_side_neighbour_when_turned"
+                    if pick_offset and pickup_forearm_neighbours(record["center"], src_others, square_yaw + pick_offset):
+                        pick_offset, pick_note = 0.0, "forearm_side_neighbour_when_turned"   # fix log #122
+                    source_approach = approach_to(record["center"], source_item, pick_offset) if pick_offset else None
+                    if pick_offset and source_approach is None:
+                        pick_offset, pick_note = 0.0, "no_reachable_turned_stance"
+                    if source_approach is None:
+                        source_approach = approach_to(record["center"], source_item)
+                    self._log({"event": "pickup_stance_yaw", "colour": colour, "table": from_table, "attempt": attempt + 1,
+                               "box_yaw_deg": round(source_box_yaw, 1), "stance_offset_deg": round(pick_offset, 1),
+                               "fallback": pick_note})
                     if source_approach is None:
                         return {"status": "rejected",
                                 "message": f"no safe, reachable front approach to the {colour} box on table {from_table}"}
@@ -3326,6 +3977,16 @@ class HumanoidSession:
                                                            arm_seed=source_approach.arm_solution)
                     self._stage("grasp_" + ("lifted" if grasped["status"] == "ok" else "failed"), table=from_table,
                                 colour=colour, focus=record["center"][:2], message=grasped.get("message"))
+                    # every grasp attempt with its measured geometry, for live diagnosis of misses (fix log #104)
+                    self.grasp_attempts.append({"colour": colour, "table": from_table, "attempt": attempt + 1,
+                                                "status": grasped["status"], "message": grasped.get("message"),
+                                                "pickup_stance_offset_deg": round(pick_offset, 1),
+                                                "pickup_stance_fallback": pick_note,
+                                                **{k: v for k, v in (grasped.get("data") or {}).items()
+                                                   if k.endswith("_robot_frame_m") or k in ("lift_m", "arm_rad")},
+                                                "finger_contacts": len((grasped.get("data") or {}).get("finger_contacts") or []),
+                                                "diagnostics": copy.deepcopy(getattr(self.nao, "last_grasp_diag", None))})
+                    self._log({"event": "grasp_attempt", **self.grasp_attempts[-1]})
                     carry_monitor = grasped.pop("_carry_monitor", None)
                     if carry_monitor is not None:
                         self._carry_monitor = carry_monitor
@@ -3346,6 +4007,15 @@ class HumanoidSession:
                     if self.stopped or not undisturbed or attempt + 1 >= self.GRASP_ATTEMPTS:
                         if attempt:
                             grasped["message"] = f"{grasped['message']} (after {attempt + 1} attempts)"
+                        # where the missed box stands now: a box nudged off its slot breaks the row and can block
+                        # the next pickup beside it, so the caller is told (fix log #104)
+                        from .table_manipulation import slot_index as _slot_now
+                        k_now = _slot_now(source_item, now) if on_table(now, source_item, house.box_world_size(source_item)) else None
+                        grasped["data"] = {**(grasped.get("data") or {}), "box_now": [round(v, 4) for v in now],
+                                           "box_moved_in_last_attempt_m": round(math.dist(now[:2], record["center"][:2]), 4),
+                                           "box_slot_now": k_now, "box_off_slot": k_now is None}
+                        if k_now is None and undisturbed:
+                            grasped["message"] += "; the box was nudged off its slot and should be moved into a free slot"
                         return grasped
                     record = {**record, "center": now}
                     self._log({"event": "grasp_retry", "colour": colour, "table": from_table, "reason": grasped["message"]})
@@ -3356,14 +4026,15 @@ class HumanoidSession:
                 if backed["status"] != "ok":
                     return {**backed, "data": {**backed.get("data", {}), **carry_data}}
 
-            occupied = []
-            dest_size = house.box_world_size(destination_item)
-            for other in records:
-                if other["node"].getId() == record["node"].getId():
-                    continue
-                center = self.nao._box_center(other["node"])
-                if on_table(center, destination_item, dest_size):
-                    occupied.append({"x": center[0], "y": center[1], "sx": dest_size[0], "sy": dest_size[1]})
+            occupied = destination_occupied(record)          # measured again now, after the pickup
+            # Placement yaw compensation (fix log #111): the box is rigid in the locked hand; stand turned by the opposite
+            # of its yaw relative to the robot so that it is released along the table.
+            from .table_manipulation import placement_yaw_offset
+            _r = record["node"].getOrientation()
+            held_box_yaw = math.degrees(math.atan2(_r[3], _r[0]))
+            yaw_offset = placement_yaw_offset(destination_item, held_box_yaw, self._pose()["yaw_deg"])
+            yaw_compensation = {"held_box_yaw_deg": round(held_box_yaw, 1), "stance_offset_deg": round(yaw_offset, 1),
+                                "applied": bool(yaw_offset)}
             destination_options = []
             if spot_override is not None:
                 sx, sy = dest_size
@@ -3374,19 +4045,56 @@ class HumanoidSession:
                     return {"status": "failed" if self._carry_state else "rejected",
                             "message": f"the requested position on table {to_table} is occupied or off the table; "
                                        "no box was displaced", **({"data": carry_data} if self._carry_state else {})}
-            for spot in ([tuple(spot_override)] if spot_override is not None else free_table_spots(destination_item, occupied)):
-                approach = approach_to((*spot, house.CHOCOLATE_BOX_CENTER_Z), destination_item)
+            # Deterministic slot choice (slot_choice_key): the first free slot of the fixed row without a box under the
+            # wrist, lowest index first; only if no such slot is reachable, the next one in the same order. It used to be
+            # the slot with the fewest neighbours and the shortest walk, which spread boxes over the row run by run.
+            from .table_manipulation import slot_choice_key, slot_index
+            occupied_idx = {k for k in (slot_index(destination_item, (o["x"], o["y"])) for o in occupied) if k is not None}
+            if spot_override is not None:
+                candidates_xy = [tuple(spot_override)]
+            else:
+                candidates_xy = sorted(free_table_spots(destination_item, occupied),
+                                       key=lambda p: slot_choice_key(slot_index(destination_item, p), occupied_idx))
+            from .table_manipulation import pickup_forearm_neighbours, turned_approach
+            for spot in candidates_xy:
+                # The turned placement stance brings a right-hand slot neighbour under the forearm exactly as the turned
+                # pickup stance does (fix log #127; live 9 Dec mcp_grasp_subset2: return red to slot 0 of table 1 at
+                # +31.2 deg, RWristYaw touched blue in slot 1 while placing). Such a slot is placed from the square stance.
+                turned_blocked = bool(yaw_offset) and bool(pickup_forearm_neighbours(
+                    spot, occupied, self._table_front(to_table)[1] + yaw_offset))
+                approach = None
+                if yaw_offset and not turned_blocked:
+                    # the full turn, or else the largest smaller turn that passes the same checks (fix log #137)
+                    approach, used = turned_approach(
+                        lambda off: approach_to((*spot, house.CHOCOLATE_BOX_CENTER_Z), destination_item, off), yaw_offset,
+                        lambda off: bool(pickup_forearm_neighbours(spot, occupied, self._table_front(to_table)[1] + off)))
+                    if approach is not None and used != yaw_offset:
+                        yaw_compensation.update(used_offset_deg=round(used, 1), remaining_deg=round(yaw_offset - used, 1),
+                                                reason="full turn has no safe stance for this slot; largest safe turn used")
+                elif not turned_blocked:
+                    approach = approach_to((*spot, house.CHOCOLATE_BOX_CENTER_Z), destination_item)
+                if turned_blocked:
+                    approach = approach_to((*spot, house.CHOCOLATE_BOX_CENTER_Z), destination_item)
+                    if approach is not None:
+                        yaw_compensation.update(applied=False, reason="forearm_side_neighbour_when_turned; square stance used")
+                elif approach is None and yaw_offset:
+                    approach = approach_to((*spot, house.CHOCOLATE_BOX_CENTER_Z), destination_item)
+                    if approach is not None:
+                        yaw_compensation.update(applied=False,
+                                                reason="no safe turned stance for this slot; square stance used")
                 if approach is not None:
-                    length = sum(math.hypot(b[0] - a[0], b[1] - a[1])
-                                 for a, b in zip(approach.path, approach.path[1:]))
-                    destination_options.append((length, approach, spot))
+                    destination_options.append((approach, spot))
+                    break                                   # the first reachable slot in the fixed order
             if not destination_options:
                 return {"status": "failed",
                         "message": "the box is held safely, but table "
                         f"{to_table} has no clear reachable placement; retry the same transfer with another destination",
                         "data": carry_data}
-            _, destination_approach, spot = min(destination_options, key=lambda option: option[0])
-            reached = self._front_approach(destination_approach, f"table {to_table}")
+            destination_approach, spot = destination_options[0]
+            dest_slot = slot_index(destination_item, spot)
+            self._log({"event": "placement_yaw_compensation", "colour": colour, "to_table": to_table, **yaw_compensation})
+            carry_data = {**carry_data, "yaw_compensation": yaw_compensation}
+            reached = self._destination_front_approach(destination_approach, f"table {to_table}")
             if reached["status"] != "ok":
                 return {**reached, "data": {**reached.get("data", {}), **carry_data}}
             self._stage("at_destination_table", table=to_table, colour=colour, focus=list(spot))
@@ -3428,10 +4136,13 @@ class HumanoidSession:
             if placed["status"] == "ok":
                 placed["data"] = {**placed.get("data", {}), "colour": colour,
                                   "from_table": from_table, "to_table": to_table,
-                                  "placed_at": [round(spot[0], 3), round(spot[1], 3)]}
-                placed["message"] = f"transferred the {colour} chocolate box from table {from_table} to table {to_table}"
+                                  "placed_at": [round(spot[0], 3), round(spot[1], 3)], "slot": dest_slot}
+                placed["message"] = (f"moved the {colour} chocolate box to another slot on table {to_table}" if same_table
+                                     else f"transferred the {colour} chocolate box from table {from_table} to table {to_table}")
+                placed["data"]["picked_at"] = [round(record["center"][0], 4), round(record["center"][1], 4)]
             elif self._carry_state:
                 placed["data"] = {**placed.get("data", {}), **carry_data}
+            placed["data"] = {**(placed.get("data") or {}), "yaw_compensation": yaw_compensation}
             return placed
         except ValueError as exc:
             return {"status": "failed" if self._carry_state else "rejected",
@@ -3461,7 +4172,8 @@ class HumanoidSession:
             visual = self._t_choose_box_colour(colour, table, expect_xy=expect)
             if visual["status"] != "ok":
                 return {"status": "failed",
-                        "message": f"camera could not confirm the {colour} box on table {table}: {visual['message']}"}
+                        "message": f"camera could not confirm the {colour} box on table {table}: {visual['message']}",
+                        "data": {"camera_check": visual.get("data")}}
             if not self.selected_box or self.selected_box.get("table") != table:
                 return {"status": "failed", "message": f"camera did not associate the {colour} box with table {table}"}
         if raise_hand:
@@ -3470,6 +4182,27 @@ class HumanoidSession:
                 return raised
             self.nao.hold_right_arm()
         return self._settle_front(approach, label)
+
+    def _destination_front_approach(self, approach, label):
+        """_front_approach at the destination table, with the box held. A settle that ran out of steps is retried once
+        from a fresh approach, as at the source (fix log #49, #144): step back with the box (the same _back_off that
+        follows every pickup), walk to the pre-position again, re-face and settle anew. Nothing is released or touched;
+        the 16-step settle limit and the reach band are unchanged. Live 14 Dec (plan_repair9, table 1): 6 of the 16 steps
+        closed the 0.45 m pre-position gap and a 0.25 m sideways offset; the fine steps then needed two 3-step forward
+        corrections (2 x backward_short + forward, net 11 mm); after step 14 the box was 1 mm past the band's landing
+        margin, and the second correction ran out of steps (offline replay, FIX_LOG #144)."""
+        reached = None
+        for attempt in range(self.GRASP_ATTEMPTS):
+            reached = self._front_approach(approach, label)
+            if (reached["status"] == "ok" or not (reached.get("data") or {}).get("settle_exhausted")
+                    or self.stopped or attempt + 1 >= self.GRASP_ATTEMPTS):
+                return reached
+            backed = self._back_off(label)
+            if backed["status"] != "ok":
+                return {**backed, "data": {**(backed.get("data") or {}),
+                                           "settle_trace": (reached.get("data") or {}).get("settle_trace")}}
+            self._log({"event": "approach_retry", "table": label, "holding_box": True, "reason": reached["message"]})
+        return reached
 
     def _face_heading(self, yaw_deg, label, tolerance=11):
         pose = self._pose()
@@ -3980,25 +4713,98 @@ class HumanoidSession:
                 budget -= 1
                 for _, (sx, sy) in stands[:3]:
                     done_stands.add((round(sx, 2), round(sy, 2)))
-                    r = self._clean_walk((sx, sy), f"uncleaned spot ({cx:.1f}, {cy:.1f}) in the {room.replace('_', ' ')}",
-                                         arrival_tolerance=0.2)    # _bring_plate_over closes the rest with short guarded steps
-                    if r["status"] == "ok" and math.hypot(self._pose()["x"] - sx, self._pose()["y"] - sy) > self.GAP_STAND_TOL:
-                        # a second, precise approach onto the stand; refused or failing it, go on from where the robot is
-                        r2 = self._clean_walk((sx, sy), f"the stand for ({cx:.1f}, {cy:.1f})", arrival_tolerance=self.GAP_STAND_TOL)
-                        if r2["status"] != "ok" and (self.stopped or self._pose()["fallen"] or r2["status"] == "error"): return r2
-                    if r["status"] == "ok":
-                        # face along stand -> cell, not robot -> cell: the robot may stop up to 0.2 m off the stand, and the
-                        # stand was chosen so the plate is clear on that heading; the offset is closed with side steps below
-                        faced = self._face_heading(math.degrees(math.atan2(cy - sy, cx - sx)), "the uncleaned spot")
-                        if faced["status"] != "ok" and (self.stopped or self._pose()["fallen"]): return faced
-                        self._brush_pass()
-                        ended = self._bring_plate_over(cell, cx, cy)
-                        if ended is not None: return ended
-                        if cell in self.covered: break           # else: try the next stand, from another side
-                        continue
-                    if self.stopped or self._pose()["fallen"] or r["status"] == "error": return r
-                    self.sweep_skipped += 1
+                    ended = self._gap_stand_pass(cell, cx, cy, sx, sy, room, boxes)
+                    if ended is not None: return ended
+                    if cell in self.covered: break               # else: try the next stand, from another side
+        if not self.cleaning["active"]:
+            self._lower_brush_where_clear(boxes, tries=6)       # the next room's rows clean with the brush down
         return None
+
+    GAP_NEAR_STAND_M = 0.35                   # gap fill: a walk stopped this close to its stand still gets the pass
+
+    def _plate_clear_over(self, x, y, yaw_deg, cx, cy, room, boxes):
+        """True when, with the robot at (x, y) facing yaw_deg, the plate is clear of walls and furniture (BRUSH_MARGIN) and the
+        cell centre (cx, cy) lies under it."""
+        a = math.radians(yaw_deg); dx, dy = cx - x, cy - y
+        f = dx * math.cos(a) + dy * math.sin(a) - BRUSH_D; l = -dx * math.sin(a) + dy * math.cos(a)
+        if abs(f) > BRUSH_HALF_LEN or abs(l) > BRUSH_HALF_W: return False
+        return self._PLATE._plate_gap(x, y, a, self.room, boxes, [])[0] >= BRUSH_MARGIN
+
+    def _clear_headings(self, x, y, cx, cy, room, boxes, prefer=()):
+        """Headings (deg) from (x, y) that put the cell centre (cx, cy) under the plate with the whole plate clear: the preferred
+        ones first, then every 3 degrees across the angle over which the cell stays under the plate's width."""
+        d = math.hypot(cx - x, cy - y)
+        if not BRUSH_D - BRUSH_HALF_LEN <= d <= BRUSH_D + BRUSH_HALF_LEN: return []
+        direct = math.degrees(math.atan2(cy - y, cx - x))
+        span = math.degrees(math.asin(min(1.0, (BRUSH_HALF_W - 0.01) / max(d, 1e-6))))
+        cands = list(prefer) + [direct + k * 3.0 for k in range(0, int(span / 3.0) + 1)] + \
+                [direct - k * 3.0 for k in range(1, int(span / 3.0) + 1)]
+        return [h for h in cands if self._plate_clear_over(x, y, h, cx, cy, room, boxes)]
+
+    def _gap_stand_pass(self, cell, cx, cy, sx, sy, room, boxes):
+        """One gap-fill stand (fix log #119). The walk to the stand cleans on the way (brush down, as before); a walk the guard
+        stops because the plate would touch something is repeated with the brush lifted. At the stand the brush is lifted for
+        the turn, and lowered only at a pose where the whole plate is clear (BRUSH_MARGIN) with the cell under it, so nothing
+        is counted through a wall or a cupboard. The heading is searched across every angle that keeps the cell under the
+        plate; when none is clear at the reached pose (the robot lands a few cm off a stand that sits at the clearance
+        limit), short brush-up steps toward the stand are made and the search repeated. Before: the robot turned to one
+        fixed heading with the plate down and the guard refused the turn or the last steps (kinematic model, bedroom: 8 of
+        8 missed cells). -> None, or the result that ends the task (fall, stop, error)."""
+        label = f"uncleaned spot ({cx:.1f}, {cy:.1f}) in the {room.replace('_', ' ')}"
+        r = self._clean_walk((sx, sy), label, arrival_tolerance=0.2)
+        if self.stopped or self._pose()["fallen"] or r["status"] == "error": return r
+        if cell in self.covered: return None                    # cleaned on the way there
+        lowered = False
+        self._set_cleaning_active(False)
+        try:
+            p = self._pose()
+            if r["status"] != "ok" or math.hypot(p["x"] - sx, p["y"] - sy) > self.GAP_STAND_TOL:
+                r2 = self._walk_path((sx, sy), f"the stand for ({cx:.1f}, {cy:.1f}) (brush lifted)",
+                                     arrival_tolerance=self.GAP_STAND_TOL)
+                if self.stopped or self._pose()["fallen"] or r2["status"] == "error": return r2
+            stand_heading = math.degrees(math.atan2(cy - sy, cx - sx))
+            for _ in range(4):
+                p = self._pose()
+                if math.hypot(p["x"] - sx, p["y"] - sy) > self.GAP_NEAR_STAND_M: break
+                for heading in self._clear_headings(p["x"], p["y"], cx, cy, room, boxes, prefer=(stand_heading,))[:4]:
+                    faced = self._face_heading(heading, "the uncleaned spot", tolerance=self.EDGE_HEADING_TOL)
+                    if faced["status"] != "ok":
+                        if self.stopped or self._pose()["fallen"]: return faced
+                        continue
+                    q = self._pose()
+                    if not self._plate_clear_over(q["x"], q["y"], q["yaw_deg"], cx, cy, room, boxes): continue
+                    self._set_cleaning_active(True); lowered = True
+                    self._brush_pass()
+                    return self._bring_plate_over(cell, cx, cy)
+                # no clear heading here: one short step toward the stand (brush up), then search again
+                a = math.radians(p["yaw_deg"]); dx, dy = sx - p["x"], sy - p["y"]
+                f, l = dx * math.cos(a) + dy * math.sin(a), -dx * math.sin(a) + dy * math.cos(a)
+                if max(abs(f), abs(l)) < 0.02: break
+                move = ("side_left_short" if l > 0 else "side_right_short") if abs(l) >= abs(f) else \
+                       ("forward_short" if f > 0 else "backward_short")
+                m = self._motion(move, reach_overrides=self.TABLE_SETTLE_REACH)
+                if m["status"] != "ok":
+                    if self.stopped or self._pose()["fallen"] or m["status"] == "error": return m
+                    break
+            self.sweep_skipped += 1
+            return None
+        finally:
+            if not lowered and not self.stopped and not self._pose()["fallen"]:
+                self._lower_brush_where_clear(boxes)
+
+    def _lower_brush_where_clear(self, boxes, tries=3):
+        """Put the brush back down for the rest of the cleaning job, but only at a pose where the whole plate is clear: if it
+        is not, back off in short guarded steps (brush up) first. Coverage is never counted while the brush is up."""
+        for _ in range(tries + 1):
+            q = self._pose()
+            if self._PLATE._plate_gap(q["x"], q["y"], math.radians(q["yaw_deg"]), self.room, boxes, [])[0] >= BRUSH_MARGIN:
+                self._set_cleaning_active(True)
+                return True
+            m = self._motion("backward_short", reach_overrides=self.TABLE_SETTLE_REACH)
+            if m["status"] != "ok" and (self.stopped or self._pose()["fallen"]): return False
+        self.gap_brush_left_up = getattr(self, "gap_brush_left_up", 0) + 1
+        self._log({"event": "brush_left_up", "pose": self._pose()})
+        return False
 
     def _sweep_room(self, room, pattern, offset=0.0):
         """Sweep one room with the selected floor brush. -> None when done, else the result that ends the task."""
@@ -4331,7 +5137,11 @@ class HumanoidSession:
         return {"status": "ok", "message": "camera picture from the NAO's top camera", "_image": base64.b64encode(png).decode(), "_mime": "image/png"}
 
     def _t_detect_objects(self):
-        png = self.nao.camera_png()
+        view = None
+        if self.sim == "webots" and hasattr(self.nao, "camera_view"):
+            try: view = self.nao.camera_view("CameraTop")     # the picture with the camera's measured pose
+            except Exception: view = None
+        png = view[0] if view else self.nao.camera_png()
         if png is None:
             return {"status": "failed", "message": "no camera picture in this simulator (only in Webots)"}
         from .camera_detection import CameraDetector
@@ -4341,6 +5151,21 @@ class HumanoidSession:
             data = self._camera_detector.detect(png)
         except Exception as exc:
             return {"status": "error", "message": f"camera detection failed: {type(exc).__name__}: {exc}"}
+        if view is not None:
+            # scene representation (orbit_ros.nao.scene_graph): 3D only from the house map or a ray cast on its geometry,
+            # room, relationships, track ids. Observed, not reached: nothing here moves the robot.
+            try:
+                from .scene_graph import SceneGraph
+                if not hasattr(self, "_scene_graph"): self._scene_graph = SceneGraph()
+                _png, w, h, fov, pos, R = view
+                data = {**data, "scene": self._scene_graph.update(data["detections"], pos, R, w, h, fov, time.time()),
+                        "camera_pose": {"position_m": [round(v, 4) for v in pos], "orientation": [round(v, 6) for v in R], "hfov_rad": round(fov, 5)}}
+            except Exception as exc:
+                data = {**data, "scene": None, "scene_error": f"{type(exc).__name__}: {exc}"}
+        if self.sim == "webots":                       # evidence: the frame with the detector's own boxes (never raises)
+            from orbit_ros import auto_evidence
+            shot = auto_evidence.annotate_detection(png, data)
+            if shot: data = {**data, "evidence_image": os.path.relpath(shot, auto_evidence.ROOT).replace("\\", "/")}
         return {"status": "ok", "message": f"{len(data['detections'])} image detection(s)", "data": data}
 
     def _t_set_led(self, device, value):
@@ -4543,6 +5368,18 @@ class HumanoidSession:
                 self._log({"event": "replan", "target": self._dbg["target"], "n": replans, "reason": r["message"], "pose": self._pose(), **self._obstacle_view()})
                 if r["status"] == "vetoed" and replans >= 2: self._run("backward", trail)      # back away from the obstacle, then plan again
                 continue                                             # a bump or sonar detection added an obstacle, or a step drifted: plan again from here
+            if (r["status"] == "failed" and "degrees instead of" in r["message"] and replans < 6
+                    and not self._pose()["fallen"] and not self.stopped):
+                # A turn that came out short with the robot upright (fix log #78). Live twice at the same spot, about 10 cm
+                # from the corner of the 4 mm station deck (#51: 0.1 of -20 degrees; 8 Dec, carrying a box: -9.7 of -20):
+                # a sweeping sole catches the deck's edge. One guarded step back frees the feet; then plan again from the
+                # measured pose (the turn is repeated by the path follower, never assumed).
+                replans += 1; self.replans += 1; self.replan_log.append(r["message"]); del self.replan_log[:-20]
+                self._log({"event": "replan", "target": self._dbg["target"], "n": replans, "reason": r["message"],
+                           "recovery": "short turn: step back, plan again", "pose": self._pose()})
+                back = self._run("backward", trail)
+                if back["status"] in ("ok", "failed", "vetoed") and not self._pose()["fallen"]:
+                    continue
             r["message"] = f"stopped on the way to {label} after {len(trail)} motions: {r['message']}"; r["trail"] = trail; r["goal"] = (goal[0], goal[1], 0.45); r["replans"] = replans; return r
 
     def _run(self, motion, trail, clearance_overrides=None, reach_overrides=None):
@@ -4632,9 +5469,54 @@ class HumanoidSession:
                         if r["status"] != "ok": return r
                         continue
                 if last and arrival_tolerance < 0.3:                  # a precise approach (table manipulation) must really arrive
+                    # Heading off the waypoint by less than the walk's turn threshold can point the step's reach at nearby
+                    # furniture although the waypoint itself is clear (fix log #126, live slot_layout3 9 Dec: 0.123 m from the
+                    # pre-position, heading 17.5 deg right of it, both steps vetoed by the washing machine; after a 20 deg turn
+                    # toward it the short step passes). Turn toward the waypoint once, only when the turn and the short step
+                    # after it both pass the guard. A short step that is already safe comes first (fix log #138, live 14 Dec:
+                    # the turn led from a heading where it was safe to one where it was vetoed).
+                    short_blocked = self.guard.check("forward_short", (p["x"], p["y"], p["yaw_deg"]), self.room,
+                                                     self.known_obstacles(), self.zones, clearance_overrides, reach_overrides)
+                    if short_blocked and i not in steered:
+                        # under 10 deg off the nearest multiple of 20 is 0: then one 20 deg turn toward it (live
+                        # return_check2 9 Dec: 9.7 deg off, 0.142 m short; after turn_left_20 forward_short passes)
+                        turns = self.turn_motions(b) or (self.turn_motions(math.copysign(20.0, b)) if abs(b) >= 5 else ())
+                        yaw, blocked = p["yaw_deg"], not turns
+                        for m in turns:
+                            blocked = blocked or bool(self.guard.check(m, (p["x"], p["y"], yaw), self.room,
+                                                                       self.known_obstacles(), self.zones))
+                            yaw += TURN_DEG[m]
+                        if not blocked and not self.guard.check("forward_short", (p["x"], p["y"], yaw), self.room,
+                                                                self.known_obstacles(), self.zones, clearance_overrides,
+                                                                reach_overrides):
+                            steered.add(i)
+                            for m in turns:
+                                r = self._run(m, trail, clearance_overrides, reach_overrides)
+                                if r["status"] != "ok": return r
+                            continue
+                        # The robot already faces the waypoint (or the turn toward it is vetoed) and the line itself is
+                        # blocked: one 20 deg turn to either side, then the short step, when both pass the guard and the step
+                        # still ends closer to the waypoint (fix log #141, live 14 Dec: 0.148 and 0.133 m short of table 3).
+                        options = []
+                        for m in ("turn_left_20", "turn_right_20"):
+                            yaw = p["yaw_deg"] + TURN_DEG[m]
+                            left = math.hypot(dx - self.SHORT_STEP_M * math.cos(math.radians(yaw)),
+                                              dy - self.SHORT_STEP_M * math.sin(math.radians(yaw)))
+                            if (left < d - 0.02
+                                    and not self.guard.check(m, (p["x"], p["y"], p["yaw_deg"]), self.room,
+                                                             self.known_obstacles(), self.zones)
+                                    and not self.guard.check("forward_short", (p["x"], p["y"], yaw), self.room,
+                                                             self.known_obstacles(), self.zones, clearance_overrides,
+                                                             reach_overrides)):
+                                options.append((round(left, 2), m != "turn_left_20", m))
+                        if options:
+                            steered.add(i)
+                            for m in (min(options)[2], "forward_short"):
+                                r = self._run(m, trail, clearance_overrides, reach_overrides)
+                                if r["status"] != "ok": return r
+                            continue
                     # A full step's 0.4 m reach can poke past the stance toward nearby furniture; a short step may still fit.
-                    if not self.guard.check("forward_short", (p["x"], p["y"], p["yaw_deg"]), self.room,
-                                            self.known_obstacles(), self.zones, clearance_overrides, reach_overrides):
+                    if not short_blocked:
                         r = self._run("forward_short", trail, clearance_overrides, reach_overrides)
                         if r["status"] != "ok": return r
                         continue
@@ -4643,12 +5525,41 @@ class HumanoidSession:
                 i += 1; continue                                     # a full step would overshoot: this waypoint is as close as is safe
             if deadline is not None and time.monotonic() >= deadline:
                 return {"status": "failed", "message": "time budget expired"}
-            gait = self._gait_for(p, d, b, last, arrival_tolerance, clearance_overrides, reach_overrides)
+            run = (self._straight_run((p["x"], p["y"]), waypoints, i, arrival_tolerance)
+                   if self.LONG_STRIDE_LOOKAHEAD else d)
+            gait = self._gait_for(p, run, b, last, arrival_tolerance, clearance_overrides, reach_overrides)
             r = self._run(gait, trail, clearance_overrides, reach_overrides)
             if r["status"] != "ok": return r
         return None
 
+    SHORT_STEP_M = 0.042         # measured length of forward_short (table_manipulation.SETTLE_STEPS)
     LONG_STRIDE_MIN_M = 0.9      # the long stride only when at least this much straight walking remains to the waypoint
+    STRAIGHT_RUN_LATERAL_M = 0.05  # waypoints within this of the line from the robot count as the same straight run
+    LONG_STRIDE_LOOKAHEAD = False  # off until validated live (tools/live/speed_benchmark_live.py --walk); then on
+
+    @classmethod
+    def _straight_run(cls, xy, waypoints, i, arrival_tolerance=0.3):
+        """Straight distance the robot can walk from `xy` through waypoints[i], waypoints[i+1], ... while they all lie
+        within STRAIGHT_RUN_LATERAL_M of one line from the robot (speed, 9 Dec). In narrow places the planner keeps a
+        waypoint every 0.1 m (its shortcut needs extra room), so the distance to the next waypoint alone was rarely the
+        LONG_STRIDE_MIN_M the long stride needs, even on a long straight stretch. Only the choice of stride uses this; the
+        heading checks still use the next waypoint. A precise final approach (arrival_tolerance < 0.3) is not extended
+        into: its last waypoint ends the run."""
+        x, y = xy
+        wx, wy = waypoints[i]
+        best = math.hypot(wx - x, wy - y)
+        last_k = len(waypoints) - 1
+        for k in range(i + 1, len(waypoints)):
+            if k == last_k and arrival_tolerance < 0.3:
+                break
+            ex, ey = waypoints[k]
+            L = math.hypot(ex - x, ey - y)
+            if L <= best: break
+            ux, uy = (ex - x) / L, (ey - y) / L
+            if any(abs((qx - x) * uy - (qy - y) * ux) > cls.STRAIGHT_RUN_LATERAL_M for qx, qy in waypoints[i:k]):
+                break
+            best = L
+        return best
 
     def _gait_for(self, p, d, bearing, last, arrival_tolerance, clearance_overrides=None, reach_overrides=None):
         """Adaptive pace for the next forward stride. Carrying a box or the precise final approach to a table: the normal
@@ -4711,6 +5622,82 @@ class HumanoidSession:
                 if best: break
             if best: break
         return (best[1], best[2]) if best else None
+
+    # Top camera as measured in Webots: 640 x 480 frames, horizontal field of view FOV_DEG, about 0.51 m above the floor
+    # when standing. Used to choose where to stand so the camera frames a whole item (go_to_object distance="view").
+    TOP_CAMERA_H_M = 0.51
+    TOP_CAMERA_ASPECT = 480 / 640
+    VIEW_MIN_FROM_FACE_M, VIEW_MAX_FROM_FACE_M = 0.7, 3.0
+
+    @classmethod
+    def view_distance(cls, width, height):
+        """Distance from the near face of an item at which the top camera frames it: its width inside the horizontal field
+        of view, its top inside the vertical one (up to 2.2 m away for tall items) and its foot on the floor in view; 10 %
+        margin. -> metres."""
+        hh = math.radians(FOV_DEG) / 2
+        vh = math.atan(math.tan(hh) * cls.TOP_CAMERA_ASPECT)
+        d_width = (width / 2) / math.tan(hh)
+        d_top = max(0.0, height - cls.TOP_CAMERA_H_M) / math.tan(vh)
+        d_foot = cls.TOP_CAMERA_H_M / math.tan(vh)
+        return min(cls.VIEW_MAX_FROM_FACE_M, 1.1 * max(d_width, min(d_top, 2.2), d_foot))
+
+    VIEW_OCCLUDER_MIN_H_M = 0.45      # furniture at least this tall hides what is behind it from the 0.51 m camera
+
+    @classmethod
+    def _view_occluded(cls, x, y, item):
+        """True when another piece of furniture at least VIEW_OCCLUDER_MIN_H_M tall stands on the line from (x, y) to the
+        item's centre. Furniture the item stands on (a television on its stand) is part of the view; a neighbour that only
+        touches it (the armchair beside the sofa) still hides it."""
+        dx, dy = item["x"] - x, item["y"] - y
+        for o in house.ITEMS:
+            if o is item or not o["obstacle"] or o.get("sz", 0.0) < cls.VIEW_OCCLUDER_MIN_H_M: continue
+            ox1, oy1, ox2, oy2 = o["x"] - o["sx"] / 2, o["y"] - o["sy"] / 2, o["x"] + o["sx"] / 2, o["y"] + o["sy"] / 2
+            if ox1 <= item["x"] <= ox2 and oy1 <= item["y"] <= oy2: continue         # the item stands on it
+            t0, t1 = 0.0, 1.0                                                          # segment against box (slab test)
+            for p, d, q1, q2 in ((x, dx, ox1, ox2), (y, dy, oy1, oy2)):
+                if abs(d) < 1e-12:
+                    if not (q1 <= p <= q2): t0, t1 = 1.0, 0.0
+                    continue
+                a, b = (q1 - p) / d, (q2 - p) / d
+                t0, t1 = max(t0, min(a, b)), min(t1, max(a, b))
+            if t0 < t1: return True
+        return False
+
+    def _object_view_spot(self, name, start=None):
+        """Where to stand to see the nearest item with that name whole (live 8 Dec: from the spot go_to_object uses, 0.3-0.5 m
+        from the item, the top camera saw only upholstery or one face, and YOLO recognised 2 of 8 items). Points around the
+        item at the distance view_distance() asks for along each direction (its projected width), in the same room, with no
+        wall or tall furniture in between; ranked by how far short of that distance they are, then by how squarely they face
+        the item's broad side (a television seen edge-on shows nothing), then by the walk; the first with a planned path wins.
+        -> (spot, item, view) or None; view records the wanted and chosen distances."""
+        p = self._pose(); start = start or (p["x"], p["y"])
+        obstacles = self._boxes()
+        for it in sorted((i for i in house.ITEMS if i["label"] == name), key=lambda i: math.hypot(i["x"] - start[0], i["y"] - start[1])):
+            cx, cy, sx, sy = it["x"], it["y"], it["sx"], it["sy"]       # the item's own box: footprint() would merge
+            room = house.room_of(it["x"], it["y"])                          # touching furniture (sofa + armchair)
+            candidates = []
+            for k in range(36):
+                phi = 2 * math.pi * k / 36
+                ux, uy = math.cos(phi), math.sin(phi)                       # direction from the item to the robot
+                width = abs(sx * uy) + abs(sy * ux)                         # extent across the line of sight
+                half_depth = (abs(sx * ux) + abs(sy * uy)) / 2              # centre to near face along it
+                want = self.view_distance(width, it.get("sz", 1.0))
+                d = want
+                while d >= self.VIEW_MIN_FROM_FACE_M - 1e-9:
+                    gx, gy = cx + ux * (half_depth + d), cy + uy * (half_depth + d)
+                    inside = any(abs(gx - o["x"]) < o["sx"] / 2 + self.CLEAR_TIGHT and abs(gy - o["y"]) < o["sy"] / 2 + self.CLEAR_TIGHT
+                                 for o in obstacles)
+                    if (not inside and house.room_of(gx, gy) == room and not house.blocks_view(gx, gy, it["x"], it["y"])
+                            and not self._view_occluded(gx, gy, it)):
+                        broadside = round(1.0 - min(1.0, width / max(sx, sy)), 1)   # 0: the broad side faces the camera
+                        candidates.append((round(want - d, 2), broadside, math.hypot(gx - start[0], gy - start[1]), (gx, gy), want, d))
+                    d -= 0.15
+            for shortfall, _broad, _dist, goal, want, d in sorted(candidates, key=lambda c: c[:3])[:40]:    # bounded planning work
+                for clearance in (self.CLEAR, self.CLEAR_TIGHT):
+                    if house.plan_path(start, goal, obstacles, clearance) is not None:
+                        return goal, it, {"wanted_from_face_m": round(want, 2), "chosen_from_face_m": round(d, 2),
+                                          "shortfall_m": shortfall}
+        return None
 
     def _at_table_front(self, number, tolerance=0.35):
         spot, yaw = self._table_front(number); p = self._pose()
@@ -4803,9 +5790,69 @@ class HumanoidSession:
                 return False
         return True
 
+    BOX_PROJECTION_CAMERAS = ("CameraTop", "CameraBottom")
+
+    def _confirm_box_by_projection(self, colour, table, expect_xy):
+        """Confirm the box at its measured position with the top camera, then the lower (bottom) one: the box centre is
+        projected into each image with that camera's real pose; a colour blob counts if its centre lies within
+        max(12 px, 1.5 box widths) of that pixel and it is at most 2.2 box widths + 4 px wide at the camera's distance.
+        -> the choose_box_colour success result, or None (with self._projection_checks for the failure evidence)."""
+        if not hasattr(self.nao, "camera_view"): return None
+        from .camera_detection import CameraDetector
+        from .vision_nav import project_point
+        if not hasattr(self, "_camera_detector"): self._camera_detector = CameraDetector()
+        box = next((b for b in house.CHOCOLATE_BOXES if b["colour"] == colour and b["table"] == table), None)
+        if box is None: return None
+        point = (expect_xy[0], expect_xy[1], expect_xy[2] if len(expect_xy) > 2 else house.CHOCOLATE_BOX_CENTER_Z)
+        checks = []
+        for name in self.BOX_PROJECTION_CAMERAS:
+            try:
+                view = self.nao.camera_view(name)
+            except TypeError:                              # a backend whose camera_view has only the top camera
+                view = self.nao.camera_view() if name == "CameraTop" else None
+            if view is None: continue
+            png, width, height, fov, cam_pos, cam_R = view
+            uv = project_point(cam_pos, cam_R, point, width, height, fov)
+            check = {"camera": name, "projected_px": None if uv is None else [round(uv[0], 1), round(uv[1], 1)]}
+            checks.append(check)
+            if uv is None or not (0 <= uv[0] < width and 0 <= uv[1] < height):
+                check["result"] = "box outside this camera's image"; continue
+            f = (width / 2.0) / math.tan(fov / 2.0)
+            box_px = max(house.CHOCOLATE_BOX_SIZE) * f / max(math.dist(cam_pos, point), 0.1)
+            tol = max(12.0, 1.5 * box_px)
+            blobs = self._camera_detector.detect_box_colours(png, (colour,))["detections"]
+            best = None
+            for d in blobs:
+                x0, y0, x1, y1 = d["bbox_xyxy"]
+                off = math.hypot((x0 + x1) / 2 - uv[0], (y0 + y1) / 2 - uv[1])
+                if off <= tol and x1 - x0 <= 2.2 * box_px + 4 and (best is None or off < best[0]):
+                    best = (off, d)
+            check.update(blobs=len(blobs), box_px=round(box_px, 1), tolerance_px=round(tol, 1),
+                         result="confirmed" if best else "no blob of the box's size at the projected pixel")
+            if self.sim == "webots":
+                from orbit_ros import auto_evidence
+                auto_evidence.annotate_detection(png, {"method": "colour segmentation", "image_width": width,
+                                                       "image_height": height, "detections": blobs,
+                                                       "context": {"tool": "choose_box_colour", "check": check,
+                                                                   "colour": colour, "table": table, "expect": list(point)}},
+                                                 tag=f"boxcolour_{'top' if name == 'CameraTop' else 'bottom'}_projection")
+            if best:
+                off, d = best
+                selected = {**box, "perception": "image", "bbox_xyxy": d["bbox_xyxy"], "camera": name,
+                            "pixel_offset": round(off, 1), "pixel_area": d["pixel_area"]}
+                self.selected_box = selected
+                return {"status": "ok", "message": f"visually selected the {colour} chocolate box on table {table} "
+                                                   f"({box['room'].replace('_', ' ')}) with the "
+                                                   f"{'top' if name == 'CameraTop' else 'bottom'} camera",
+                        "data": {"selected": dict(selected), "distance_m": round(math.dist(cam_pos, point), 2),
+                                 "perception": "image", "method": "colour segmentation, projected box position",
+                                 "checks": checks}}
+        self._projection_checks = checks
+        return None
+
     def _t_choose_box_colour(self, colour, table=None, expect_xy=None):
         """Select a visible chocolate box by camera colour and associate it with the nearest visible mapped table."""
-        self.selected_box = None
+        self.selected_box = None; self._projection_checks = None
         p = self._pose()
         head_deg = self._aim_head_at_box(colour, table, expect_xy, p)
         try:
@@ -4839,7 +5886,7 @@ class HumanoidSession:
         if table is not None and not any(item["number"] == table for item in visible_tables):
             return {"status": "failed", "message": f"table {table} is not in the camera view; face it and try again"}
 
-        matches = []
+        matches, considered = [], []
         image_width = image["image_width"]
         focal_px = image_width / (2 * math.tan(math.radians(FOV_DEG / 2)))
         for detection in image["detections"]:
@@ -4859,14 +5906,36 @@ class HumanoidSession:
                 else:
                     ref_b, limit = visible["bearing"], 20
                     box_px = max(house.CHOCOLATE_BOX_SIZE) * focal_px / max(visible["distance"] - 0.3, 0.3)
+                bearing_error = abs(_wrap(ref_b - image_bearing))
+                considered.append({"bbox_xyxy": detection["bbox_xyxy"], "table": visible["number"],
+                                   "image_bearing_deg": round(image_bearing, 1), "reference_bearing_deg": round(ref_b, 1),
+                                   "bearing_limit_deg": limit, "width_px": x2 - x1, "max_width_px": round(2.2 * box_px + 4, 1),
+                                   "rejected": "too wide" if x2 - x1 > 2.2 * box_px + 4
+                                               else ("bearing" if bearing_error > limit else None)})
                 if x2 - x1 > 2.2 * box_px + 4:
                     continue
-                bearing_error = abs(_wrap(ref_b - image_bearing))
                 if bearing_error <= limit:
                     matches.append((visible["distance"], bearing_error, detection, visible, image_bearing))
+        if not matches and expect_xy is not None and table is not None:
+            # live 8 Dec (return_rerun_20261208): right after placing the box on table 3 the top-camera check failed at
+            # 0.46 m although the box stood on the table. The bearing test above ignores where the camera really is and
+            # only the top camera was asked. Check again with both head cameras, projecting the measured box with each
+            # camera's real pose: a blob of the box's size must sit where the box appears.
+            confirmed = self._confirm_box_by_projection(colour, table, expect_xy)
+            if confirmed is not None:
+                return confirmed
         if not matches:
+            if self.sim == "webots":              # evidence: the frame and why each blob was rejected (never raises)
+                from orbit_ros import auto_evidence
+                auto_evidence.annotate_detection(png, {**image, "context": {
+                    "tool": "choose_box_colour", "colour": colour, "table": table, "expect_xy": expect_xy,
+                    "pose": p, "view_yaw_deg": round(view_yaw, 1), "head_yaw_deg": head_deg, "considered": considered,
+                    "projection_checks": self._projection_checks}},
+                    tag="boxcolour_failed")
             return {"status": "failed", "message": f"no visible {colour} chocolate box was detected"
-                    + (f" on table {table}" if table is not None else "; face a table and try again")}
+                    + (f" on table {table}" if table is not None else "; face a table and try again"),
+                    "data": {"colour_blobs": len(image["detections"]), "considered": considered,
+                             "projection_checks": self._projection_checks}}
 
         distance, _, detection, visible, image_bearing = min(matches, key=lambda item: (item[0], item[1]))
         box = next(item for item in house.CHOCOLATE_BOXES
@@ -4881,8 +5950,20 @@ class HumanoidSession:
                              item["table"] for item in house.CHOCOLATE_BOXES
                              if item["colour"] == colour and item["table"] != box["table"])}}
 
-    def _t_go_to_object(self, name):
-        """Walk next to the nearest item with that name (see _object_spot) and face it."""
+    def _t_go_to_object(self, name, distance="near"):
+        """Walk next to the nearest item with that name (see _object_spot) and face it. distance="view" stops instead where
+        the top camera can see the whole item (see _object_view_spot), for detect_objects."""
+        if distance == "view":
+            found = self._object_view_spot(name)
+            if found is None: return {"status": "rejected", "message": f"no reachable free place to view a {name} from"}
+            spot, item, view = found
+            r = self._reach_object(spot, item, name)
+            if r["status"] == "ok":
+                q = r["data"] or self._pose()
+                cx, cy = item["x"], item["y"]
+                r["message"] = r.get("message", "") + f"; viewing distance {math.hypot(cx - q['x'], cy - q['y']):.2f} m"
+                r["data"] = {**q, "view": {**view, "distance_to_centre_m": round(math.hypot(cx - q["x"], cy - q["y"]), 3)}}
+            return r
         found = self._object_spot(name)
         if found is None: return {"status": "rejected", "message": f"no reachable free place next to a {name}"}
         return self._reach_object(*found, name)
@@ -4905,7 +5986,10 @@ class HumanoidSession:
     def _finish(self, call, res):
         res.setdefault("data", None)
         self.calls[res["status"]] = self.calls.get(res["status"], 0) + 1
-        self._log({"event": "call", "call": call, **{k: v for k, v in res.items() if not k.startswith("_")}})
+        t0 = getattr(self, "_call_t0", None)
+        self._log({"event": "call", "call": call, **{k: v for k, v in res.items() if not k.startswith("_")},
+                   **({"wall_s": round(time.monotonic() - t0, 2)} if t0 is not None else {})})
+        if getattr(self, "sim", None) == "webots": self._live_session_status(force=True)
         self._log_coverage(call)
         self._remember(call, res)
         self._trace(call, res)
@@ -5684,7 +6768,48 @@ class HumanoidSession:
                                                                        for n, s in HUMANOID_TOOLS.items()},
                 "rooms": sorted(house.ROOMS), "safety": "every motion passes the argument check and the humanoid safety guard"}
 
+    def _live_session_status(self, pose=None, force=False):
+        """Robot status for the dashboard when no home dock runs in this session (live scripts build the MCP server
+        without it; with a dock, HomeDock.publish writes a fuller record). Uses only values the session already holds
+        (the pose comes from the event being logged; the robot is not queried). Battery is None: there is no battery
+        model without the dock. Never raises."""
+        if getattr(self, "dock", None) is not None: return
+        try:
+            from orbit_ros import live_status
+            if pose: self._live_pose = pose
+            pose = getattr(self, "_live_pose", None) or {}
+            task = (getattr(self, "_dbg", None) or {}).get("task") or {}
+            running = task.get("status") == "running"
+            last = getattr(self, "last_task", None) or {}
+            carry = getattr(self, "_carry_state", None)
+            fallen = bool(pose.get("fallen"))
+            live_status.write_status({
+                "phase": "error" if fallen else ("busy" if running else "idle"), "dock_state": None,
+                "dock_note": "home dock off in this session (no battery model)", "battery_pct": None,
+                "seconds_to_full": None, "docked": None, "task": task.get("tool") if running else None,
+                "task_result": None if running else last.get("status"), "error": None, "fallen": fallen,
+                "returning": False, "in_flight": int(running),
+                "xy": [round(pose["x"], 3), round(pose["y"], 3)] if "x" in pose and "y" in pose else None,
+                "yaw_deg": pose.get("yaw_deg"), "room": pose.get("room"),
+                "motions_total": int(getattr(self, "motions", 0) or 0),
+                "carrying": None if carry is None else {"colour": carry.get("colour"), "from_table": carry.get("from_table")},
+                "stopped": bool(getattr(self, "stopped", False)), "scene": getattr(self, "scene", None),
+                "posture": getattr(self, "posture", None), "connection_state": getattr(self, "connection_state", None),
+                "port": None, "tool_count": None, "tool_source": None,
+                "command": {"tool": task.get("tool"), "args": json.dumps(task.get("args") or {}, default=str)[:200]} if running else None,
+                "result": None if running or not last else {"tool": last.get("tool"),
+                                                            "args": json.dumps(last.get("args") or {}, default=str)[:200],
+                                                            "status": last.get("status"), "message": task.get("message")},
+                "source": "session",
+            }, force=force)
+        except Exception:
+            pass
+
     def _log(self, rec):
+        if getattr(self, "sim", None) == "webots":           # live dashboard feed (orbit_ros/live_status.py); never raises
+            from orbit_ros import live_status
+            live_status.event(rec.get("event", "session"), **{k: v for k, v in rec.items() if k != "event"})
+            self._live_session_status(rec.get("pose"))
         if not self.log_path: return
         try:
             with open(self.log_path, "a", encoding="utf-8") as f: f.write(json.dumps({"t": round(time.time(), 3), **rec}, default=str) + "\n")

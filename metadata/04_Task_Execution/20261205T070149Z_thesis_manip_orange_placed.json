@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/04_Task_Execution/20261205T070149Z_thesis_manip_orange_placed.png",
+  "copied_from_thesis_figure": "docs/report/figures/manip_orange_placed.png",
+  "original_source": "results_experiments/matrix_before_grasp_fix_20261205T060708Z/screenshots/matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_033_after_ok_20261205T070149Z.png",
+  "used_in_thesis": true,
+  "timestamp_from": "source run",
+  "sha256": "b03d3bef0733a322ee8cfc0efc49afc91efbf8f9687dd9af7c51fce974ae6dfe",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\05_Safety_and_Recovery\\20261202T220356270600Z_table4-to-table1-live-transfer_failure.png",
+  "timestamp": "20261202T220356270600Z",
+  "experiment_id": "ee4f5670a27648c2a277db8407f503d5",
+  "scenario": "table4-to-table1-live-transfer",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "transfer_chocolate_box",
+  "execution_status": "rejected",
+  "robot_pose": {
+    "x": 7.305,
+    "y": 3.747,
+    "yaw_deg": 176.9,
+    "fallen": false,
+    "room": "bedroom"
+  },
+  "simulation_time_s": 228.6,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "status": "rejected",
+    "message": "target is outside the supported right-arm reach",
+    "data": null
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  },
+  "moved_to_central": "2026-12-09 (from orbit_ros/screenshots, the capture location before the 2026-12-04 root fix)"
+}

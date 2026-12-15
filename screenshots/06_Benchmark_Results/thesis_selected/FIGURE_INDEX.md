@@ -1,0 +1,3 @@
+<!-- moved 2026-12-09 from Final_Report/figures/ (removed). The two images listed below are kept in the central folder as screenshots/06_Benchmark_Results/20261208T041306Z_thesis_dec8_grasp_ab.png and screenshots/06_Benchmark_Results/20261208T041306Z_thesis_dec8_nav_television.png (byte-identical). -->
+- `pid_grasp_ab_live_13448__experiment_grasp_ab_20261208T032926Z.png` <- `graphs/runs/pid_grasp_ab_live_13448/experiment_grasp_ab_20261208T032926Z.png` (copied 2026-12-08 04:11 UTC; real data)
+- `pid_yolo_live_10492__008_go_to_object.png` <- `graphs/runs/pid_yolo_live_10492/navigation/008_go_to_object.png` (copied 2026-12-08 04:11 UTC; real data)

@@ -1,0 +1,39 @@
+{
+ "experiment_id": "route_rerun",
+ "task_id": "T001_survey_boxes",
+ "stage": "entered_room",
+ "timestamp_utc": "20261209T003714Z",
+ "simulation_time_s": 7398.22,
+ "robot_pose": {
+  "x": 4.961,
+  "y": 4.534,
+  "yaw_deg": 86.5,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "room kitchen",
+ "table": null,
+ "focus": [
+  4.956,
+  4.538
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "robot",
+ "camera": [
+  4.016,
+  6.073,
+  1.4
+ ],
+ "look_at": [
+  4.956,
+  4.538,
+  0.32
+ ],
+ "distance_m": 1.8,
+ "bearing_deg": 121.5,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

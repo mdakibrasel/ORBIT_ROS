@@ -39,9 +39,16 @@
  * at the same speed whatever the real-time factor.
  * Every segment eases toward its target colour (time constant 0.25 s): no hard switching, no flashing.
  *
- * Monitor (the original screen: 512 x 320 Display on 0.40 x 0.25 m, house.STATION_MONITOR_SIZE / STATION_DISPLAY_PX)
- *   The dashboard is composed on a 768 x 480 canvas (W x H) and reduced by exactly 1.5 with area averaging in linear
- *   light to the 512 x 320 Display (DW x DH): the layout keeps its proportions and text gets 1.5x supersampled edges.
+ * Monitor (0.40 x 0.25 m, house.STATION_MONITOR_SIZE; 1536 x 960 Display, house.STATION_DISPLAY_PX)
+ *   The dashboard is laid out in 768 x 480 layout pixels (W x H) and drawn directly at SC = 2 device pixels per layout
+ *   pixel into a 1536 x 960 frame buffer that is the Display, pixel for pixel (PW x PH): no resampling anywhere.
+ *   Glyphs are rasterised by FreeType at the device size (station_font.h); shapes are antialiased analytically at the
+ *   device resolution; every pixel is composited in linear light, so antialiased edges keep the stroke weight.
+ *   Before 2026-12-08 (fix log #101) a 768 x 480 canvas was averaged down by a fractional 1.5 onto a 512 x 320 Display
+ *   that the 3D view showed with nearest-neighbour texels and no mipmaps: soft, smeared stems up close, blocky texels
+ *   when zoomed and shimmering from afar; the smallest text was 8-9 device pixels high and some grey text had a
+ *   contrast ratio near 3:1. The screen now uses mipmapped, filtered textures (house.py), larger type, brighter secondary
+ *   colours and no glow halos.
  *   Screens: overview (power, system status, available MCP tools) when charging, full or standby; command (tool,
  *   arguments, elapsed time, measured progress or an activity bar that claims no amount); result for 15 s (status,
  *   message, duration, latest full test run and the tests naming the tool); fault (robot fallen, dock service error,
@@ -57,13 +64,15 @@
  * Test mode (environment of the Webots process): ORBIT_STATION_SELFTEST=<dir> cycles through test states (long task
  * names, 0-100 %, every phase) instead of reading customData, and saves each screen as <dir>/station_<nn>.png copied
  * back from the Display (wb_display_image_copy / wb_display_image_save), i.e. what Webots actually shows.
- * ORBIT_STATION_LOG=<file> appends a one-line heartbeat every simulated second (diagnostics).
+ * ORBIT_STATION_LOG=<file> appends a one-line heartbeat every simulated second (diagnostics): the phase shown and the
+ * mean and largest time to compose and send one frame in that second (process CPU clock).
  */
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <webots/display.h>
 #include <webots/robot.h>
 #include <webots/supervisor.h>
@@ -75,10 +84,11 @@
 #define N_IN 32  /* house.STATION_INNER_SEGMENTS */
 #define N_EXTRA 5 /* halo, accent, backdrop strips, rim lines + deck accents, energy core */
 #define STEP 40
-#define W 768  /* composition canvas */
+#define W 768  /* layout width and height (all drawing coordinates) */
 #define H 480
-#define DW 512 /* Display: W / 1.5 */
-#define DH 320 /* Display: H / 1.5 */
+#define SC STF_SCALE /* device pixels per layout pixel (tools/make_station_font.py SCALE) */
+#define PW (W * SC) /* frame buffer = Display, device pixels (house.STATION_DISPLAY_PX) */
+#define PH (H * SC)
 #define M 24 /* outer margin */
 #define BAND 16
 
@@ -315,16 +325,18 @@ static void drive(double cur[3], const double tgt[3], double last[3], WbFieldRef
 }
 
 /* ================================================================== frame buffer */
-static uint32_t fb[H][W];
+static uint32_t fb[PH][PW]; /* device pixels, design (sRGB) colours */
 static int measuring = 0; /* when set, drawing calls only measure */
 
 #define C_BG 0x070B10
 #define C_BG2 0x0D151E
 #define C_CARD 0x0E1822
 #define C_EDGE 0x1F2E3C
-#define C_TEXT 0xE9F0F6
-#define C_SUB 0x93A2B0
-#define C_DIM 0x5D6B78
+/* WCAG contrast ratio on the card colour C_CARD (computed 2026-12-08): C_TEXT 16.5:1 (was E9F0F6, 15.6:1), C_SUB
+ * 10.3:1 (was 93A2B0, 6.9:1), C_DIM 6.4:1 (was 5D6B78, 3.3:1; 7.0:1 on the footer's background); C_LABEL 9.5:1 */
+#define C_TEXT 0xF2F6FA
+#define C_SUB 0xB9C6D2
+#define C_DIM 0x8E9CAA
 #define C_CYAN 0x3DD6F5
 #define C_GREEN 0x36D49A
 #define C_AMBER 0xF5B451
@@ -339,64 +351,124 @@ static int mix(int a, int b, double u) {
   return (r << 16) | (g << 8) | bl;
 }
 
-static inline void blend(int x, int y, int col, double a) {
-  if (measuring || x < 0 || y < 0 || x >= W || y >= H || a <= 0) return;
+/* linear-light compositing: sRGB design value -> linear (S2L) and back (L2S, 4096 steps). Blending the sRGB values
+ * directly (as before) darkens every partly covered edge pixel of light text on a dark ground, so strokes looked thin
+ * and grey; blending light keeps their weight and their edges sharp. */
+static float S2L[256];
+static unsigned char L2S[4096];
+static void init_srgb(void) {
+  for (int v = 0; v < 256; v++) {
+    double c = v / 255.0;
+    S2L[v] = (float)(c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4));
+  }
+  for (int k = 0; k < 4096; k++) {
+    double l = k / 4095.0, c = l <= 0.0031308 ? 12.92 * l : 1.055 * pow(l, 1 / 2.4) - 0.055;
+    L2S[k] = (unsigned char)lround(c * 255.0);
+  }
+}
+static inline uint32_t lmix(uint32_t dst, int col, float a) {
+  uint32_t out = 0xFF000000u;
+  for (int sh = 16; sh >= 0; sh -= 8) {
+    float l = S2L[(dst >> sh) & 255] + (S2L[(col >> sh) & 255] - S2L[(dst >> sh) & 255]) * a;
+    out |= (uint32_t)L2S[(int)(l * 4095.0f + 0.5f)] << sh;
+  }
+  return out;
+}
+/* one device pixel */
+static inline void dblend(int x, int y, int col, double a) {
+  if (measuring || x < 0 || y < 0 || x >= PW || y >= PH || a <= 0) return;
   if (a >= 1) {
     fb[y][x] = 0xFF000000u | (uint32_t)col;
     return;
   }
-  fb[y][x] = 0xFF000000u | (uint32_t)mix((int)(fb[y][x] & 0xFFFFFF), col, a);
+  fb[y][x] = lmix(fb[y][x], col, (float)a);
+}
+/* one layout pixel (SC x SC device pixels) */
+static inline void blend(int x, int y, int col, double a) {
+  for (int j = 0; j < SC; j++)
+    for (int i = 0; i < SC; i++) dblend(x * SC + i, y * SC + j, col, a);
 }
 
-static void fill(int x, int y, int w, int h, int col, double a) {
-  for (int j = y; j < y + h; j++)
-    for (int i = x; i < x + w; i++) blend(i, j, col, a);
+static void fill(int x, int y, int w, int h, int col, double a) { /* layout rectangle */
+  for (int j = y * SC; j < (y + h) * SC; j++)
+    for (int i = x * SC; i < (x + w) * SC; i++) dblend(i, j, col, a);
 }
 static void hline(int x0, int x1, int y, int col, double a) { fill(x0, y, x1 - x0, 1, col, a); }
 
-/* rounded rectangle coverage of pixel centre (px, py): antialiased corners */
+/* Shapes take layout coordinates and are rasterised at the device resolution: coverage of each device pixel centre
+ * (px, py) is computed analytically in device pixels (one-pixel-wide antialiased edge), so edges are sharp at SC x. */
+/* rounded rectangle coverage of device pixel centre (px, py), rectangle in device pixels */
 static double rr_cover(double px, double py, double x, double y, double w, double h, double r) {
   double cx = px < x + r ? x + r : (px > x + w - r ? x + w - r : px);
   double cy = py < y + r ? y + r : (py > y + h - r ? y + h - r : py);
-  double d = hypot(px - cx, py - cy) - r;
+  double dx = px - cx, dy = py - cy;
+  double d = (dx == 0 ? fabs(dy) : (dy == 0 ? fabs(dx) : hypot(dx, dy))) - r; /* hypot only in the corners */
   if (px < x || py < y || px > x + w || py > y + h) d = fmax(d, 0.5);
   return d <= -0.5 ? 1.0 : (d >= 0.5 ? 0.0 : 0.5 - d);
 }
 static void rrect(int x, int y, int w, int h, int r, int col, double a) {
-  for (int j = y; j < y + h; j++)
-    for (int i = x; i < x + w; i++) {
-      double c = rr_cover(i + 0.5, j + 0.5, x, y, w, h, r);
-      if (c > 0) blend(i, j, col, a * c);
+  double X = x * SC, Y = y * SC, Wd = w * SC, Hd = h * SC, R = r * SC;
+  /* fully covered run of each row (coverage exactly 1, same result as rr_cover): filled directly, so the analytic
+   * coverage is computed only at the edges and in the corners (2026-12-08: the 1536 x 960 frame took ~25 ms to compose,
+   * most of it rr_cover over card interiors) */
+  uint32_t solid = 0xFF000000u | (uint32_t)col;
+  for (int j = y * SC; j < (y + h) * SC; j++) {
+    double py = j + 0.5;
+    int lo, hi; /* [lo, hi): covered 1.0 */
+    if (R >= 0.5 && py - Y >= 1.0 && Y + Hd - py >= 1.0) { /* (R < 0.5: rr_cover gives the inside 0.5 + R, not 1) */
+      double inset = 1.0;          /* straight left/right edges: inside by >= 1 px */
+      if (py < Y + R || py > Y + Hd - R) inset = R + 1.0; /* corner rows: keep the whole corner analytic */
+      lo = (int)ceil(X + inset - 0.5), hi = (int)floor(X + Wd - inset - 0.5) + 1;
+    } else lo = hi = (x + w) * SC;
+    if (lo < x * SC) lo = x * SC;
+    if (hi > (x + w) * SC) hi = (x + w) * SC;
+    if (hi < lo) hi = lo;
+    for (int i = x * SC; i < (x + w) * SC; i++) {
+      if (i == lo && hi > lo) {
+        if (!measuring && j >= 0 && j < PH) {
+          int i0 = lo < 0 ? 0 : lo, i1 = hi > PW ? PW : hi;
+          if (a >= 1)
+            for (int k = i0; k < i1; k++) fb[j][k] = solid;
+          else if (a > 0)
+            for (int k = i0; k < i1; k++) fb[j][k] = lmix(fb[j][k], col, (float)a);
+        }
+        i = hi - 1;
+        continue;
+      }
+      double c = rr_cover(i + 0.5, j + 0.5, X, Y, Wd, Hd, R);
+      if (c > 0) dblend(i, j, col, a * c);
     }
-}
-static void rrect_line(int x, int y, int w, int h, int r, int col, double a) { /* 1 px outline */
-  for (int j = y; j < y + h; j++)
-    for (int i = x; i < x + w; i++) {
-      double o = rr_cover(i + 0.5, j + 0.5, x, y, w, h, r);
-      double n = rr_cover(i + 0.5, j + 0.5, x + 1, y + 1, w - 2, h - 2, r > 1 ? r - 1 : 0);
-      if (o - n > 0) blend(i, j, col, a * (o - n));
-    }
-}
-static void glow(int x, int y, int w, int h, int r, int col, double a, int spread) { /* soft outer glow */
-  for (int k = spread; k >= 1; k--) {
-    double u = 1.0 - (double)k / (spread + 1);
-    rrect_line(x - k, y - k, w + 2 * k, h + 2 * k, r + k, col, a * u * u);
   }
 }
+static void rrect_line(int x, int y, int w, int h, int r, int col, double a) { /* outline one layout pixel wide */
+  double X = x * SC, Y = y * SC, Wd = w * SC, Hd = h * SC, R = r * SC, Ri = R > SC ? R - SC : 0;
+  for (int j = y * SC; j < (y + h) * SC; j++)
+    for (int i = x * SC; i < (x + w) * SC; i++) {
+      if (i >= X + R + SC && i < X + Wd - R - SC && j >= Y + SC && j < Y + Hd - SC) { /* inside: skip the run */
+        i = (int)(X + Wd - R - SC) - 1;
+        continue;
+      }
+      double o = rr_cover(i + 0.5, j + 0.5, X, Y, Wd, Hd, R);
+      double n = rr_cover(i + 0.5, j + 0.5, X + SC, Y + SC, Wd - 2 * SC, Hd - 2 * SC, Ri);
+      if (o - n > 0) dblend(i, j, col, a * (o - n));
+    }
+}
 static void disc(double cx, double cy, double r, int col, double a) {
+  cx *= SC, cy *= SC, r *= SC;
   for (int j = (int)(cy - r - 1); j <= (int)(cy + r + 1); j++)
     for (int i = (int)(cx - r - 1); i <= (int)(cx + r + 1); i++) {
       double d = hypot(i + 0.5 - cx, j + 0.5 - cy) - r;
       double c = d <= -0.5 ? 1 : (d >= 0.5 ? 0 : 0.5 - d);
-      if (c > 0) blend(i, j, col, a * c);
+      if (c > 0) dblend(i, j, col, a * c);
     }
 }
 static void ring(double cx, double cy, double r, double th, int col, double a) {
-  for (int j = (int)(cy - r - 2); j <= (int)(cy + r + 2); j++)
-    for (int i = (int)(cx - r - 2); i <= (int)(cx + r + 2); i++) {
+  cx *= SC, cy *= SC, r *= SC, th *= SC;
+  for (int j = (int)(cy - r - th); j <= (int)(cy + r + th); j++)
+    for (int i = (int)(cx - r - th); i <= (int)(cx + r + th); i++) {
       double d = fabs(hypot(i + 0.5 - cx, j + 0.5 - cy) - r) - th / 2;
       double c = d <= -0.5 ? 1 : (d >= 0.5 ? 0 : 0.5 - d);
-      if (c > 0) blend(i, j, col, a * c);
+      if (c > 0) dblend(i, j, col, a * c);
     }
 }
 
@@ -414,18 +486,25 @@ static const StfFont *font_any(int px, int bold, int big) {
 }
 static const StfFont *font(int px, int bold) { return font_any(px, bold, 0); }
 
-static int tw(const StfFont *f, const char *s, int track) { /* width in px, track = extra px between characters */
+/* Text: positions and widths in layout pixels; glyphs (device pixels) are drawn 1:1 at the device position. */
+static int tw(const StfFont *f, const char *s, int track) { /* width in layout px, track = extra px between characters */
   int a = 0, n = 0;
   for (; *s; s++, n++) {
     unsigned char u = (unsigned char)*s;
     if (u < 32 || u > 126) u = '?';
     a += f->g[u - 32].adv64;
   }
-  return (a + 63) / 64 + (n > 1 ? (n - 1) * track : 0);
+  return (a + 64 * SC - 1) / (64 * SC) + (n > 1 ? (n - 1) * track : 0);
 }
+#ifndef TEXT_HOOK /* tools/station_render_offline.c records every drawn string's ink box (device px) to check overlaps */
+#define TEXT_HOOK(s, x0, y0, x1, y1)
+#endif
 static int text(const StfFont *f, const char *s, int x, int cap_y, int col, double a, int track) { /* cap_y: top of capitals */
-  int y_top = cap_y - (f->ascent - f->cap);
-  int pen64 = x * 64;
+  int y_top = cap_y * SC - (f->pascent - f->pcap);
+  int pen64 = x * SC * 64;
+  int bx0 = 1 << 30, by0 = 1 << 30, bx1 = -(1 << 30), by1 = -(1 << 30);
+  const char *s0 = s;
+  (void)s0;
   for (; *s; s++) {
     unsigned char u = (unsigned char)*s;
     if (u < 32 || u > 126) u = '?';
@@ -435,11 +514,18 @@ static int text(const StfFont *f, const char *s, int x, int cap_y, int col, doub
     for (int j = 0; j < g->h; j++)
       for (int i = 0; i < g->w; i++) {
         unsigned char v = src[j * g->w + i];
-        if (v) blend(gx + i, gy + j, col, a * v / 255.0);
+        if (v) dblend(gx + i, gy + j, col, a * v / 255.0);
       }
-    pen64 += g->adv64 + track * 64;
+    if (g->w && g->h) {
+      if (gx < bx0) bx0 = gx;
+      if (gy < by0) by0 = gy;
+      if (gx + g->w > bx1) bx1 = gx + g->w;
+      if (gy + g->h > by1) by1 = gy + g->h;
+    }
+    pen64 += g->adv64 + track * SC * 64;
   }
-  return (pen64 + 63) / 64 - x;
+  if (!measuring && bx1 > bx0 && a > 0) TEXT_HOOK(s0, bx0, by0, bx1, by1);
+  return (pen64 + 64 * SC - 1) / (64 * SC) - x;
 }
 static void ctext(const StfFont *f, const char *s, int cx, int cap_y, int col, double a, int track) {
   text(f, s, cx - tw(f, s, track) / 2, cap_y, col, a, track);
@@ -526,7 +612,7 @@ static void fit_vc(const char *s, int x, int y0, int box_h, int px_max, int px_m
 }
 
 /* ================================================================== components */
-#define C_LABEL 0x7F95AA /* section headings: brighter than C_DIM, tracked capitals */
+#define C_LABEL 0xA9BFD3 /* section headings: tracked bold capitals (9.5:1 on C_CARD; was 7F95AA, 5.8:1) */
 #define C_TRACK 0x15212C /* empty bar / battery cell */
 #define LINK_STALE_S 5.0 /* no new state from the session for this long while simulated time runs: a real link fault */
 
@@ -536,16 +622,22 @@ static int level_colour(double pct) {
   return C_GREEN;
 }
 
+#ifndef CARD_HOOK /* tools/station_render_offline.c: card boxes, to check that no text crosses a card edge */
+#define CARD_HOOK(x, y, w, h)
+#endif
 static void card(int x, int y, int w, int h, int accent, double accent_a) {
-  rrect(x, y, w, h, 10, C_CARD, 0.94);
+  if (!measuring) CARD_HOOK(x * SC, y * SC, (x + w) * SC, (y + h) * SC);
+  rrect(x, y, w, h, 10, C_CARD, 1.0);
   rrect_line(x, y, w, h, 10, C_EDGE, 1.0);
   for (int i = 0; i < 72 && i < w - 28; i++) blend(x + 14 + i, y, accent, accent_a * (1.0 - i / 72.0)); /* accent */
 }
 
 /* a section heading: bold, tracked capitals; returns its width */
-static int label(const char *s, int x, int cap_y) { return text(font(13, 1), s, x, cap_y, C_LABEL, 1.0, 2); }
+/* type sizes (layout px; 2026-12-08, fix log #101): headings 15 bold, values and body 17-18, footer 15, nothing below
+ * 15 (before: 12-13 px headings, footer and fallbacks) */
+static int label(const char *s, int x, int cap_y) { return text(font(15, 1), s, x, cap_y, C_LABEL, 1.0, 2); }
 static void label_right(const char *s, int x_right, int cap_y, int col) {
-  const StfFont *f = font(13, 1);
+  const StfFont *f = font(15, 1);
   text(f, s, x_right - tw(f, s, 1), cap_y, col, 1.0, 1);
 }
 
@@ -579,7 +671,7 @@ static void battery(int x, int y, int w, int h, double pct, int col, double t, i
       if (px < ix || px >= lit_end) continue;
       double a = 0.5 - 0.5 * cos(2 * M_PI * i / 40.0);
       for (int j = iy; j < iy + ih; j++)
-        if ((fb[j][px] & 0xFFFFFF) != C_TRACK) blend(px, j, 0xFFFFFF, 0.28 * a);
+        if ((fb[j * SC][px * SC] & 0xFFFFFF) != C_TRACK) blend(px, j, 0xFFFFFF, 0.28 * a);
     }
   }
 }
@@ -612,8 +704,8 @@ static void progress_bar(int x, int y, int w, int h, double frac, int col, doubl
 }
 
 static void pill(const char *s, int x_right, int cy, int col, double pulse) { /* header status, right-aligned */
-  const StfFont *f = font(14, 1);
-  int w = tw(f, s, 1) + 46, h = 32, x = x_right - w, y = cy - h / 2;
+  const StfFont *f = font(16, 1);
+  int w = tw(f, s, 1) + 46, h = 34, x = x_right - w, y = cy - h / 2;
   rrect(x, y, w, h, 16, col, 0.14);
   rrect_line(x, y, w, h, 16, col, 0.6);
   disc(x + 17, cy, 8.0, col, 0.14 * pulse);
@@ -623,16 +715,16 @@ static void pill(const char *s, int x_right, int cy, int col, double pulse) { /*
 
 #define HEAD_H 70
 static void header(const char *chip, int chip_col, double pulse) {
-  for (int y = 0; y < H; y++) { /* background: vertical gradient, faint scan lines */
-    int c = mix(C_BG2, C_BG, (double)y / H);
-    if (y % 4 == 0) c = mix(c, 0x000000, 0.12);
-    for (int x = 0; x < W; x++) fb[y][x] = 0xFF000000u | (uint32_t)c;
+  for (int y = 0; y < PH; y++) { /* background: plain vertical gradient (the scan lines of before 2026-12-08 made */
+    int c = mix(C_BG2, C_BG, (double)y / PH); /* a moire pattern behind the text at a distance) */
+    uint32_t p = 0xFF000000u | (uint32_t)c;
+    if (y < HEAD_H * SC) p = lmix(p, 0x0A1119, 0.85f); /* header band (= fill(0, 0, W, HEAD_H, 0x0A1119, 0.85)), */
+    for (int x = 0; x < PW; x++) fb[y][x] = p;          /* blended once per row: the ground is one colour per row */
   }
-  fill(0, 0, W, HEAD_H, 0x0A1119, 0.85);
   ring(M + 16, 35, 13.0, 2.2, C_CYAN, 0.9); /* emblem: an orbit with a satellite */
   disc(M + 16, 35, 4.2, C_CYAN, 1.0);
   disc(M + 25, 25.5, 3.0, C_TEXT, 1.0);
-  const StfFont *ft = font(24, 1), *fs = font(14, 1);
+  const StfFont *ft = font(26, 1), *fs = font(15, 1);
   int x = M + 42 + text(ft, "ORBIT ROS", M + 42, 35 - ft->cap / 2, C_TEXT, 1.0, 1);
   fill(x + 14, 24, 1, 22, C_EDGE, 1.0);
   text(fs, "ROBOT OPERATIONS", x + 28, 35 - fs->cap / 2, C_SUB, 1.0, 3);
@@ -644,14 +736,14 @@ static void header(const char *chip, int chip_col, double pulse) {
 
 #define FOOT_Y 448
 static void footer(const char *left, const char *right) {
-  const StfFont *f = font(13, 0);
+  const StfFont *f = font(15, 0);
   hline(M, W - M, FOOT_Y, C_EDGE, 0.9);
   char l[160], r[120];
   printable(r, sizeof r, right ? right : "");
   int rw = tw(f, r, 0);
   ellipsize(l, sizeof l, left ? left : "", f, W - 2 * M - rw - 24);
-  text(f, l, M, FOOT_Y + 11, C_DIM, 1.0, 0);
-  text(f, r, W - M - rw, FOOT_Y + 11, C_DIM, 1.0, 0);
+  text(f, l, M, FOOT_Y + 10, C_DIM, 1.0, 0);
+  text(f, r, W - M - rw, FOOT_Y + 10, C_DIM, 1.0, 0);
 }
 
 /* word-wrapped paragraph, at most max_lines (the last one shortened with "..."); returns the number of lines drawn */
@@ -711,7 +803,7 @@ static void fit1(const char *s, int x, int cap_y, int px_max, int px_min, int bo
 
 /* label on the left, value right-aligned (bold), one row of a facts list */
 static void kv_row(const char *k, const char *v, int x, int w, int cap_y, int vcol, int dot) {
-  const StfFont *fk = font(15, 0), *fv = font(15, 1);
+  const StfFont *fk = font(17, 0), *fv = font(17, 1);
   text(fk, k, x, cap_y, C_SUB, 1.0, 0);
   char val[160];
   int kw = tw(fk, k, 0) + 24;
@@ -723,7 +815,7 @@ static void kv_row(const char *k, const char *v, int x, int w, int cap_y, int vc
 
 /* tool chips in rows; "+N more" when they do not all fit */
 static void chips(const char *csv, int total, int x, int y, int w, int rows) {
-  const StfFont *f = font(14, 1);
+  const StfFont *f = font(16, 1);
   char names[24][48];
   int n = 0;
   const char *p = csv;
@@ -784,16 +876,16 @@ static void battery_strip(int y, int h, double pct, const char *note, const char
   x += 72 + 16;
   char num[16];
   snprintf(num, sizeof num, "%.0f%%", pct < 0 ? 0 : pct);
-  const StfFont *f = font(26, 1);
+  const StfFont *f = font(28, 1);
   int nw = tw(f, "100%", 0);
   text(f, num, x, y + h / 2 - f->cap / 2, C_TEXT, 1.0, 0);
   x += nw + 16;
   fill(x, y + 16, 1, h - 32, C_EDGE, 1.0);
   x += 18;
-  const StfFont *ff = font(14, 1);
+  const StfFont *ff = font(15, 1);
   int fw = facts && *facts ? tw(ff, facts, 0) : 0;
   if (fw) text(ff, facts, W - M - 20 - fw, y + h / 2 - ff->cap / 2, C_SUB, 1.0, 0);
-  fit_vc(note, x, y, h, 16, 13, 0, W - M - 20 - x - (fw ? fw + 20 : 0), C_SUB, 1.0, 0);
+  fit_vc(note, x, y, h, 18, 15, 0, W - M - 20 - x - (fw ? fw + 20 : 0), C_SUB, 1.0, 0);
 }
 
 static double fade_in(double age) { return age < 0.45 ? age / 0.45 : 1.0; }
@@ -806,13 +898,13 @@ static void screen_waiting(const State *st, const char *chip, const char *title,
   card(M, TOP_Y, cw, 250, C_SUB, 0.7);
   label("ORBIT SESSION", M + 24, TOP_Y + 24);
   fit(title, W / 2, TOP_Y + 74, 32, 20, 1, cw - 60, C_TEXT, fa, 1);
-  para(body, M + 48, TOP_Y + 134, 17, 0, cw - 96, 4, C_SUB, fa);
+  para(body, M + 48, TOP_Y + 134, 18, 0, cw - 96, 4, C_SUB, fa);
   if (st->reg[0]) {
     card(M, 350, cw, 86, C_DIM, 0.6);
     label("REGRESSION TESTS", M + 24, 370);
     char line[160];
     snprintf(line, sizeof line, "Latest full run%s%s: %s", st->regt[0] ? " " : "", st->regt, st->reg);
-    fit(line, M + 24, 400, 17, 13, 1, cw - 48, strstr(st->reg, "failed") ? C_AMBER : C_TEXT, 1.0, 0);
+    fit(line, M + 24, 400, 18, 15, 1, cw - 48, strstr(st->reg, "failed") ? C_AMBER : C_TEXT, 1.0, 0);
   }
   footer("ORBIT ROS home station", st->pct >= 0 ? "last battery reading shown when a session reports it" : "");
 }
@@ -843,14 +935,14 @@ static void screen_fault(const State *st, double t, double fa, double pct, const
     todo = "The dock retries on its own and clears this when it works again. If it stays, restart the MCP server.";
   }
   fit1(title, M + 4, TOP_Y + 4, 32, 20, 1, cw - 8, C_RED, fa);
-  card(M, TOP_Y + 50, cw, 122, C_RED, 1.0);
-  glow(M, TOP_Y + 50, cw, 122, 10, C_RED, 0.22 * (0.6 + 0.4 * pulse), 4);
-  label("WHAT HAPPENED", M + 24, TOP_Y + 70);
-  para(what, M + 24, TOP_Y + 98, 17, 0, cw - 48, 3, C_TEXT, fa);
-  card(M, TOP_Y + 184, cw, 92, C_AMBER, 0.8);
+  card(M, TOP_Y + 48, cw, 126, C_RED, 1.0);
+  rrect_line(M, TOP_Y + 48, cw, 126, 10, C_RED, 0.55 + 0.35 * pulse); /* pulsing red edge, no blur halo */
+  label("WHAT HAPPENED", M + 24, TOP_Y + 68);
+  para(what, M + 24, TOP_Y + 94, 17, 0, cw - 48, 3, C_TEXT, fa);
+  card(M, TOP_Y + 184, cw, 102, C_AMBER, 0.8);
   label("WHAT TO DO", M + 24, TOP_Y + 204);
-  para(todo, M + 24, TOP_Y + 232, 15, 0, cw - 48, 2, C_SUB, fa);
-  battery_strip(374, 64, pct, "Charging suspended until the fault clears.",
+  para(todo, M + 24, TOP_Y + 230, 17, 0, cw - 48, 2, C_SUB, fa);
+  battery_strip(382, 56, pct, "Charging suspended until the fault clears.",
                 !strcmp(kind, "link") ? "LAST KNOWN VALUE" : "", t, 0);
   char l[64];
   snprintf(l, sizeof l, st->port[0] ? "Webots controller port %s" : "ORBIT ROS home station", st->port);
@@ -881,7 +973,7 @@ static void screen_overview(const State *st, double t, double fa, const char *ph
     duration(d, sizeof d, st->eta);
     snprintf(sub, sizeof sub, "%s to full", d);
   } else copy_field(sub, sizeof sub, docked ? "Docked and aligned" : "Not on the charging ring");
-  text(font(15, 0), sub, M + 22, TOP_Y + 52 + big->cap + 46, C_SUB, fa, 0);
+  text(font(17, 0), sub, M + 22, TOP_Y + 52 + big->cap + 44, C_SUB, fa, 0);
   battery(M + 22, TOP_Y + ph_ - 50, pw - 44, 30, pct, full ? C_GREEN : level_colour(pct), t, charging);
   /* system */
   int sx = M + pw + 14, sw = W - M - sx;
@@ -913,7 +1005,7 @@ static void screen_overview(const State *st, double t, double fa, const char *ph
     label_right(v, W - M - 22, ty + 20, C_LABEL);
   }
   if (st->tl[0]) chips(st->tl, st->nt, M + 22, ty + 42, W - 2 * M - 44, 2);
-  else fit("The session has not reported its tools yet.", M + 22, ty + 56, 15, 13, 0, W - 2 * M - 44, C_SUB, 1.0, 0);
+  else fit("The session has not reported its tools yet.", M + 22, ty + 56, 17, 15, 0, W - 2 * M - 44, C_SUB, 1.0, 0);
   char l[64];
   snprintf(l, sizeof l, st->port[0] ? "Webots controller port %s" : "ORBIT ROS home station", st->port);
   footer(l, docked ? (full ? "ready for the next command" : "charging on the ring") : "waiting for a command");
@@ -926,7 +1018,7 @@ static void screen_command(const State *st, double t, double fa, const char *ph,
   header(ret ? "RETURNING" : (rec ? "COMMAND RECEIVED" : "EXECUTING"), acc, pulse);
   const int cw = W - 2 * M;
   card(M, TOP_Y, cw, 148, acc, 1.0);
-  glow(M, TOP_Y, cw, 148, 10, acc, 0.18 * (0.6 + 0.4 * pulse), 4);
+  rrect_line(M, TOP_Y, cw, 148, 10, acc, 0.45 + 0.35 * pulse); /* pulsing accent edge, no blur halo */
   label(ret ? "RETURNING TO THE STATION" : "CURRENT COMMAND", M + 22, TOP_Y + 22);
   if (st->has_t0 && !ret) {
     char d[32], e[48];
@@ -935,11 +1027,11 @@ static void screen_command(const State *st, double t, double fa, const char *ph,
     label_right(e, W - M - 22, TOP_Y + 22, C_SUB);
   }
   const char *tool = ret ? "go_to_station" : (st->task[0] ? st->task : "(unnamed command)");
-  fit1(tool, M + 22, TOP_Y + 56, 36, 18, 1, cw - 44, acc, fa);
+  fit1(tool, M + 22, TOP_Y + 56, 36, 20, 1, cw - 44, acc, fa);
   char a[200];
   if (ret) copy_field(a, sizeof a, "idle return: walking back to the charging ring");
   else snprintf(a, sizeof a, "%s", st->args[0] ? st->args : "no arguments");
-  fit1(a, M + 22, TOP_Y + 112, 17, 13, 0, cw - 44, C_SUB, fa);
+  fit1(a, M + 22, TOP_Y + 110, 18, 15, 0, cw - 44, C_SUB, fa);
   /* progress */
   int py = TOP_Y + 160;
   card(M, py, cw, 112, acc, 0.8);
@@ -950,7 +1042,7 @@ static void screen_command(const State *st, double t, double fa, const char *ph,
   label_right(right, W - M - 22, py + 20, st->has_prog ? C_TEXT : C_SUB);
   progress_bar(M + 22, py + 46, cw - 44, 16, st->has_prog ? st->prog : -1.0, acc, t);
   const char *pl = st->pl[0] ? st->pl : (rec ? "accepted, starting" : "running (no measurable progress for this command)");
-  fit1(pl, M + 22, py + 80, 17, 13, 1, cw - 44, C_TEXT, 1.0);
+  fit1(pl, M + 22, py + 80, 18, 15, 1, cw - 44, C_TEXT, 1.0);
   /* battery and facts */
   char facts[96] = "";
   if (st->has_mo) snprintf(facts, sizeof facts, "MOTIONS %d", st->mo);
@@ -979,7 +1071,7 @@ static void screen_result(const State *st, double t, double fa, double pct, doub
   }
   header(ok ? "COMPLETED" : "ENDED", acc, 1.0);
   const int cw = W - 2 * M;
-  card(M, TOP_Y, cw, 148, acc, 1.0);
+  card(M, TOP_Y, cw, 128, acc, 1.0);
   label("LAST COMMAND RESULT", M + 22, TOP_Y + 22);
   if (st->has_rdur) {
     char d[32], e[48];
@@ -987,24 +1079,24 @@ static void screen_result(const State *st, double t, double fa, double pct, doub
     snprintf(e, sizeof e, "TOOK %s", d);
     label_right(e, W - M - 22, TOP_Y + 22, C_SUB);
   }
-  fit1(word, M + 22, TOP_Y + 54, 40, 24, 1, cw - 44, acc, fa);
+  fit1(word, M + 22, TOP_Y + 48, 40, 24, 1, cw - 44, acc, fa);
   char line[220];
   snprintf(line, sizeof line, "%s%s%s", st->rtool[0] ? st->rtool : (st->task[0] ? st->task : "(unnamed command)"),
            st->rargs[0] ? "   " : "", st->rargs);
-  fit1(line, M + 22, TOP_Y + 110, 18, 13, 1, cw - 44, C_TEXT, fa);
-  int my = TOP_Y + 160;
-  card(M, my, cw, 86, acc, 0.6);
+  fit1(line, M + 22, TOP_Y + 94, 20, 15, 1, cw - 44, C_TEXT, fa);
+  int my = TOP_Y + 140;
+  card(M, my, cw, 100, acc, 0.6);
   label("RESULT MESSAGE", M + 22, my + 20);
-  para(st->rmsg[0] ? st->rmsg : "The tool returned no message.", M + 22, my + 46, 16, 0, cw - 44, 2,
+  para(st->rmsg[0] ? st->rmsg : "The tool returned no message.", M + 22, my + 46, 17, 0, cw - 44, 2,
        st->rmsg[0] ? C_TEXT : C_SUB, fa);
-  int ry = my + 98;
+  int ry = my + 112;
   card(M, ry, cw, FOOT_Y - 10 - ry, C_CYAN, 0.6);
   label("REGRESSION TESTS", M + 22, ry + 20);
   if (st->regt[0]) label_right(st->regt, W - M - 22, ry + 20, C_SUB);
   snprintf(line, sizeof line, "Latest full run: %s", st->reg[0] ? st->reg : "not reported");
-  fit1(line, M + 22, ry + 46, 17, 13, 1, cw - 44,
+  fit1(line, M + 22, ry + 46, 18, 15, 1, cw - 44,
       !st->reg[0] || strstr(st->reg, "no full") ? C_SUB : (strstr(st->reg, "failed") ? C_AMBER : C_GREEN), 1.0);
-  fit1(st->regtool[0] ? st->regtool : "no tool-specific tests reported", M + 22, ry + 72, 15, 12, 0, cw - 44, C_SUB, 1.0);
+  fit1(st->regtool[0] ? st->regtool : "no tool-specific tests reported", M + 22, ry + 72, 16, 15, 0, cw - 44, C_SUB, 1.0);
   char left[64], right[64];
   snprintf(left, sizeof left, "Battery %.0f %%, not charging", pct < 0 ? 0 : pct);
   int left_s = (int)ceil(15.0 - age);
@@ -1054,53 +1146,38 @@ static void compose(const State *st, double t, double age, const char *ph, doubl
  * The pixels are therefore linearised (v^gamma, default 2.2) before they are sent; ORBIT_STATION_GAMMA=1 turns this
  * off (the Display overlay then shows the design colours, the 3D screen is washed out). */
 static float lin_lut[256]; /* design value -> value sent to the Display (0..255, linearised) */
+static unsigned char sent_lut[256]; /* the same, rounded */
 static void init_gamma(void) {
   const char *g = getenv("ORBIT_STATION_GAMMA");
   double gm = g ? atof(g) : 2.2;
   if (gm < 0.5 || gm > 3.0) gm = 2.2;
-  for (int v = 0; v < 256; v++) lin_lut[v] = (float)(255.0 * pow(v / 255.0, gm));
+  for (int v = 0; v < 256; v++) {
+    lin_lut[v] = (float)(255.0 * pow(v / 255.0, gm));
+    sent_lut[v] = (unsigned char)lroundf(lin_lut[v]);
+  }
 }
-/* 1.5x area reduction: every 3 canvas pixels map onto 2 Display pixels with weights (1, 0.5) and (0.5, 1), in both
- * directions. The average is taken in the linearised values that are sent, i.e. in light, so thin strokes keep their
- * brightness. */
-static const float RW[2][2] = {{1.0f, 0.5f}, {0.5f, 1.0f}};
-static void reduce(int ox, int oy, float out[3]) {
-  int ix = (ox / 2) * 3 + (ox & 1), iy = (oy / 2) * 3 + (oy & 1);
-  float acc[3] = {0, 0, 0};
-  for (int j = 0; j < 2; j++)
-    for (int i = 0; i < 2; i++) {
-      uint32_t p = fb[iy + j][ix + i];
-      float wgt = RW[oy & 1][j] * RW[ox & 1][i];
-      acc[0] += wgt * lin_lut[(p >> 16) & 255];
-      acc[1] += wgt * lin_lut[(p >> 8) & 255];
-      acc[2] += wgt * lin_lut[p & 255];
-    }
-  for (int c = 0; c < 3; c++) out[c] = acc[c] / 2.25f;
-}
-static uint32_t out_fb[DH][DW], shown_fb[DH][DW];
-static uint32_t band_buf[DW * BAND];
+static uint32_t shown_fb[PH][PW]; /* what the Display holds (design colours) */
+static uint32_t band_buf[PW * BAND];
 static int first_frame = 1;
-static void flush(WbDeviceTag d) {
-  for (int y = 0; y < DH; y++)
-    for (int x = 0; x < DW; x++) {
-      float c[3];
-      reduce(x, y, c);
-      out_fb[y][x] = 0xFF000000u | ((uint32_t)lroundf(c[0]) << 16) | ((uint32_t)lroundf(c[1]) << 8) | (uint32_t)lroundf(c[2]);
-    }
-  for (int b = 0; b < DH; b += BAND) {
-    int bh = b + BAND <= DH ? BAND : DH - b;
-    int x0 = DW, x1 = -1;
+static void flush(WbDeviceTag d) { /* the frame buffer is the Display, pixel for pixel: send the changed bands */
+  for (int b = 0; b < PH; b += BAND) {
+    int bh = b + BAND <= PH ? BAND : PH - b;
+    int x0 = PW, x1 = -1;
     for (int y = b; y < b + bh; y++)
-      for (int x = 0; x < DW; x++)
-        if (first_frame || out_fb[y][x] != shown_fb[y][x]) {
+      for (int x = 0; x < PW; x++)
+        if (first_frame || fb[y][x] != shown_fb[y][x]) {
           if (x < x0) x0 = x;
           if (x > x1) x1 = x;
         }
     if (x1 < 0) continue;
     int w = x1 - x0 + 1;
     for (int y = 0; y < bh; y++) {
-      for (int x = 0; x < w; x++) band_buf[y * w + x] = out_fb[b + y][x0 + x];
-      memcpy(&shown_fb[b + y][x0], &out_fb[b + y][x0], (size_t)w * 4);
+      for (int x = 0; x < w; x++) {
+        uint32_t p = fb[b + y][x0 + x];
+        band_buf[y * w + x] = 0xFF000000u | ((uint32_t)sent_lut[(p >> 16) & 255] << 16) |
+                              ((uint32_t)sent_lut[(p >> 8) & 255] << 8) | sent_lut[p & 255];
+      }
+      memcpy(&shown_fb[b + y][x0], &fb[b + y][x0], (size_t)w * 4);
     }
     WbImageRef img = wb_display_image_new(d, w, bh, band_buf, WB_IMAGE_BGRA);
     if (img) {
@@ -1137,6 +1214,7 @@ static const char *TEST_STATES[] = {
 int main(void) {
   wb_robot_init();
   init_gamma();
+  init_srgb();
   WbDeviceTag display = wb_robot_get_device("station display");
   for (int k = 0; k < N_SEG; k++) {
     char def[16];
@@ -1180,7 +1258,8 @@ int main(void) {
   double tgt[N_SEG][3], otgt[N_OUT][3], itgt[N_IN][3], etgt[N_EXTRA][3];
   int test_i = -1, saved = -1;
   char custom_buf[2048] = "", seen_buf[2048] = "";
-  double seen_t = 0.0;
+  double seen_t = 0.0, draw_sum = 0.0, draw_max = 0.0; /* compose + send time per frame (heartbeat log) */
+  int draw_n = 0;
   while (wb_robot_step(STEP) != -1) {
     double t = wb_robot_get_time();
     if (selftest) {
@@ -1245,13 +1324,17 @@ int main(void) {
       }
     }
     if (display && t - last_draw >= 0.1) {
+      clock_t c0 = clock();
       compose(&st, t, t - shown_since, shown, shown_pct, link_age);
       flush(display);
+      double ms = 1000.0 * (double)(clock() - c0) / CLOCKS_PER_SEC;
+      draw_sum += ms, draw_n++;
+      if (ms > draw_max) draw_max = ms;
       last_draw = t;
       if (selftest && test_i != saved && t - shown_since > 1.2) { /* self-test: save each screen from the Display */
         char path[512];
         snprintf(path, sizeof path, "%s/station_%02d.png", selftest, test_i);
-        WbImageRef img = wb_display_image_copy(display, 0, 0, DW, DH);
+        WbImageRef img = wb_display_image_copy(display, 0, 0, PW, PH);
         if (img) {
           wb_display_image_save(display, img, path);
           wb_display_image_delete(display, img);
@@ -1262,9 +1345,11 @@ int main(void) {
     if (hb_path && t - last_hb >= 1.0) {
       FILE *hf = fopen(hb_path, "a");
       if (hf) {
-        fprintf(hf, "t=%.1f phase=%s\n", t, shown);
+        fprintf(hf, "t=%.1f phase=%s draw_ms_mean=%.1f draw_ms_max=%.1f frames=%d\n", t, shown,
+                draw_n ? draw_sum / draw_n : 0.0, draw_max, draw_n);
         fclose(hf);
       }
+      draw_sum = draw_max = 0.0, draw_n = 0;
       last_hb = t;
     }
   }

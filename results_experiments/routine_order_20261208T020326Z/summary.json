@@ -1,0 +1,1033 @@
+{
+ "summary": {
+  "B_after_dance_1": {
+   "tai_chi": "ok",
+   "sit_down": "ok",
+   "stand_up": "ok",
+   "smooth_motion": "ok",
+   "test_grasp": "failed"
+  },
+  "B_after_dance_2": {
+   "tai_chi": "ok",
+   "sit_down": "ok",
+   "stand_up": "ok",
+   "smooth_motion": "ok",
+   "test_grasp": "ok"
+  },
+  "B_after_dance_3": {
+   "tai_chi": "ok",
+   "sit_down": "ok",
+   "stand_up": "ok",
+   "smooth_motion": "ok",
+   "test_grasp": "ok"
+  },
+  "B_after_dance_4": {
+   "tai_chi": "ok",
+   "sit_down": "ok",
+   "stand_up": "ok",
+   "smooth_motion": "ok",
+   "test_grasp": "ok"
+  }
+ },
+ "rows": {
+  "B_after_dance_1": [
+   {
+    "condition": "B_after_dance_1",
+    "command": "load_scene",
+    "args": {
+     "scene": "living_room"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": null,
+    "message": null,
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     0.0,
+     0.0
+    ],
+    "data": null
+   },
+   {
+    "condition": "B_after_dance_1",
+    "command": "go_to_room",
+    "args": {
+     "room": "bedroom"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "reached the bedroom after 43 motions",
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     23.6,
+     26.3
+    ],
+    "data": {
+     "x": 6.938,
+     "y": 2.669,
+     "yaw_deg": 54.6,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_1",
+    "command": "dance",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "dance complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.6,
+     25.2
+    ],
+    "data": {
+     "duration_s": 12.5,
+     "max_tilt_deg": 0.4,
+     "min_support_margin_m": 0.059,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_1",
+    "command": "tai_chi",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "tai_chi complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.4,
+     24.0
+    ],
+    "data": {
+     "duration_s": 51.5,
+     "max_tilt_deg": 41.9,
+     "min_support_margin_m": -0.031,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_1",
+    "command": "sit_down",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "sit_down complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.03,
+     "RHipRoll": -0.04,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.505,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.4,
+     24.9
+    ],
+    "data": {
+     "duration_s": 3.2,
+     "max_tilt_deg": 0.8,
+     "min_support_margin_m": 0.059,
+     "posture": "sitting"
+    }
+   },
+   {
+    "condition": "B_after_dance_1",
+    "command": "stand_up",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "standing again",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -1.04,
+     "RHipPitch": -1.043,
+     "LKneePitch": 2.08,
+     "RKneePitch": 2.08,
+     "LAnklePitch": -1.04,
+     "RAnklePitch": -1.04,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     25.3,
+     25.3
+    ],
+    "data": {
+     "x": 6.91,
+     "y": 2.698,
+     "yaw_deg": 48.1,
+     "fallen": false,
+     "room": "bedroom",
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_1",
+    "command": "smooth_motion",
+    "args": {
+     "motion": "turn_left_20",
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "turn_left_20",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -0.52,
+     "RHipPitch": -0.52,
+     "LKneePitch": 1.04,
+     "RKneePitch": 1.04,
+     "LAnklePitch": -0.52,
+     "RAnklePitch": -0.52,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     24.0,
+     21.3
+    ],
+    "data": {
+     "x": 6.905,
+     "y": 2.708,
+     "yaw_deg": 65.5,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_1",
+    "command": "test_grasp",
+    "args": {
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": true,
+    "status": "failed",
+    "message": "trajectory did not reach its targets or the robot fell",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.002,
+     "RHipRoll": -0.067,
+     "LHipPitch": -0.532,
+     "RHipPitch": -0.525,
+     "LKneePitch": 1.05,
+     "RKneePitch": 1.05,
+     "LAnklePitch": -0.525,
+     "RAnklePitch": -0.525,
+     "LAnkleRoll": 0.018,
+     "RAnkleRoll": 0.018
+    },
+    "foot_forces_after_N": [
+     30.1,
+     20.3
+    ],
+    "data": {
+     "max_error_rad": 0.2948419438145406,
+     "worst_joint": "RShoulderPitch",
+     "worst_joint_target_rad": 0.493,
+     "worst_joint_measured_rad": 0.788
+    }
+   }
+  ],
+  "B_after_dance_2": [
+   {
+    "condition": "B_after_dance_2",
+    "command": "load_scene",
+    "args": {
+     "scene": "living_room"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": null,
+    "message": null,
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     25.8,
+     24.7
+    ],
+    "data": null
+   },
+   {
+    "condition": "B_after_dance_2",
+    "command": "go_to_room",
+    "args": {
+     "room": "bedroom"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "reached the bedroom after 44 motions",
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     23.6,
+     26.3
+    ],
+    "data": {
+     "x": 6.961,
+     "y": 2.658,
+     "yaw_deg": 52.8,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_2",
+    "command": "dance",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "dance complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.6,
+     25.2
+    ],
+    "data": {
+     "duration_s": 12.5,
+     "max_tilt_deg": 0.4,
+     "min_support_margin_m": 0.059,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_2",
+    "command": "tai_chi",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "tai_chi complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.4,
+     24.1
+    ],
+    "data": {
+     "duration_s": 51.5,
+     "max_tilt_deg": 41.9,
+     "min_support_margin_m": -0.038,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_2",
+    "command": "sit_down",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "sit_down complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.03,
+     "RHipRoll": -0.039,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.504,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.3,
+     25.0
+    ],
+    "data": {
+     "duration_s": 3.2,
+     "max_tilt_deg": 0.8,
+     "min_support_margin_m": 0.059,
+     "posture": "sitting"
+    }
+   },
+   {
+    "condition": "B_after_dance_2",
+    "command": "stand_up",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "standing again",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -1.04,
+     "RHipPitch": -1.043,
+     "LKneePitch": 2.08,
+     "RKneePitch": 2.08,
+     "LAnklePitch": -1.04,
+     "RAnklePitch": -1.04,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     25.2,
+     25.3
+    ],
+    "data": {
+     "x": 6.937,
+     "y": 2.689,
+     "yaw_deg": 48.8,
+     "fallen": false,
+     "room": "bedroom",
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_2",
+    "command": "smooth_motion",
+    "args": {
+     "motion": "turn_left_20",
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "turn_left_20",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -0.52,
+     "RHipPitch": -0.52,
+     "LKneePitch": 1.04,
+     "RKneePitch": 1.04,
+     "LAnklePitch": -0.52,
+     "RAnklePitch": -0.52,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     24.1,
+     21.4
+    ],
+    "data": {
+     "x": 6.932,
+     "y": 2.7,
+     "yaw_deg": 66.3,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_2",
+    "command": "test_grasp",
+    "args": {
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "the test prop was lifted with finger contact",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.001,
+     "RHipRoll": -0.066,
+     "LHipPitch": -0.531,
+     "RHipPitch": -0.525,
+     "LKneePitch": 1.05,
+     "RKneePitch": 1.05,
+     "LAnklePitch": -0.525,
+     "RAnklePitch": -0.525,
+     "LAnkleRoll": 0.018,
+     "RAnkleRoll": 0.018
+    },
+    "foot_forces_after_N": [
+     25.1,
+     25.0
+    ],
+    "data": {
+     "finger_contacts": [
+      "RPhalanx1",
+      "RPhalanx2",
+      "RPhalanx3",
+      "RPhalanx4",
+      "RPhalanx5",
+      "RPhalanx7",
+      "RPhalanx8"
+     ],
+     "lift_m": 0.060232075026157295,
+     "prop_removed_after_test": true
+    }
+   }
+  ],
+  "B_after_dance_3": [
+   {
+    "condition": "B_after_dance_3",
+    "command": "load_scene",
+    "args": {
+     "scene": "living_room"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": null,
+    "message": null,
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     25.8,
+     24.7
+    ],
+    "data": null
+   },
+   {
+    "condition": "B_after_dance_3",
+    "command": "go_to_room",
+    "args": {
+     "room": "bedroom"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "reached the bedroom after 46 motions",
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     23.6,
+     26.3
+    ],
+    "data": {
+     "x": 6.846,
+     "y": 2.748,
+     "yaw_deg": 73.8,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_3",
+    "command": "dance",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "dance complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.6,
+     25.2
+    ],
+    "data": {
+     "duration_s": 12.5,
+     "max_tilt_deg": 0.4,
+     "min_support_margin_m": 0.059,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_3",
+    "command": "tai_chi",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "tai_chi complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     26.4,
+     23.3
+    ],
+    "data": {
+     "duration_s": 51.5,
+     "max_tilt_deg": 41.9,
+     "min_support_margin_m": -0.036,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_3",
+    "command": "sit_down",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "sit_down complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.504,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.8,
+     24.0
+    ],
+    "data": {
+     "duration_s": 3.2,
+     "max_tilt_deg": 0.9,
+     "min_support_margin_m": 0.059,
+     "posture": "sitting"
+    }
+   },
+   {
+    "condition": "B_after_dance_3",
+    "command": "stand_up",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "standing again",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -1.04,
+     "RHipPitch": -1.049,
+     "LKneePitch": 2.08,
+     "RKneePitch": 2.08,
+     "LAnklePitch": -1.04,
+     "RAnklePitch": -1.04,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     25.3,
+     25.2
+    ],
+    "data": {
+     "x": 6.813,
+     "y": 2.753,
+     "yaw_deg": 66.9,
+     "fallen": false,
+     "room": "bedroom",
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_3",
+    "command": "smooth_motion",
+    "args": {
+     "motion": "turn_left_20",
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "turn_left_20",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -0.52,
+     "RHipPitch": -0.52,
+     "LKneePitch": 1.04,
+     "RKneePitch": 1.04,
+     "LAnklePitch": -0.52,
+     "RAnklePitch": -0.52,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     25.1,
+     25.0
+    ],
+    "data": {
+     "x": 6.804,
+     "y": 2.762,
+     "yaw_deg": 85.0,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_3",
+    "command": "test_grasp",
+    "args": {
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "the test prop was lifted with finger contact",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.016,
+     "RHipRoll": -0.022,
+     "LHipPitch": -0.525,
+     "RHipPitch": -0.525,
+     "LKneePitch": 1.05,
+     "RKneePitch": 1.05,
+     "LAnklePitch": -0.525,
+     "RAnklePitch": -0.525,
+     "LAnkleRoll": 0.018,
+     "RAnkleRoll": 0.018
+    },
+    "foot_forces_after_N": [
+     25.8,
+     24.8
+    ],
+    "data": {
+     "finger_contacts": [
+      "RPhalanx1",
+      "RPhalanx2",
+      "RPhalanx3",
+      "RPhalanx4",
+      "RPhalanx5",
+      "RPhalanx6",
+      "RPhalanx7",
+      "RPhalanx8"
+     ],
+     "lift_m": 0.063866095849892,
+     "prop_removed_after_test": true
+    }
+   }
+  ],
+  "B_after_dance_4": [
+   {
+    "condition": "B_after_dance_4",
+    "command": "load_scene",
+    "args": {
+     "scene": "living_room"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": null,
+    "message": null,
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     25.8,
+     24.7
+    ],
+    "data": null
+   },
+   {
+    "condition": "B_after_dance_4",
+    "command": "go_to_room",
+    "args": {
+     "room": "bedroom"
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "reached the bedroom after 44 motions",
+    "stance_settled": null,
+    "legs_before": null,
+    "foot_forces_after_N": [
+     23.6,
+     26.3
+    ],
+    "data": {
+     "x": 6.961,
+     "y": 2.665,
+     "yaw_deg": 53.0,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_4",
+    "command": "dance",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "dance complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.6,
+     25.2
+    ],
+    "data": {
+     "duration_s": 12.5,
+     "max_tilt_deg": 0.4,
+     "min_support_margin_m": 0.059,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_4",
+    "command": "tai_chi",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "tai_chi complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.032,
+     "RHipRoll": -0.034,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.503,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.5,
+     24.0
+    ],
+    "data": {
+     "duration_s": 51.5,
+     "max_tilt_deg": 41.9,
+     "min_support_margin_m": -0.065,
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_4",
+    "command": "sit_down",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "sit_down complete",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": -0.031,
+     "RHipRoll": -0.038,
+     "LHipPitch": -0.509,
+     "RHipPitch": -0.505,
+     "LKneePitch": 1.039,
+     "RKneePitch": 1.039,
+     "LAnklePitch": -0.539,
+     "RAnklePitch": -0.54,
+     "LAnkleRoll": 0.032,
+     "RAnkleRoll": 0.032
+    },
+    "foot_forces_after_N": [
+     25.7,
+     24.3
+    ],
+    "data": {
+     "duration_s": 3.2,
+     "max_tilt_deg": 0.9,
+     "min_support_margin_m": 0.059,
+     "posture": "sitting"
+    }
+   },
+   {
+    "condition": "B_after_dance_4",
+    "command": "stand_up",
+    "args": {},
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "standing again",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -1.04,
+     "RHipPitch": -1.048,
+     "LKneePitch": 2.08,
+     "RKneePitch": 2.08,
+     "LAnklePitch": -1.04,
+     "RAnklePitch": -1.04,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     25.3,
+     25.3
+    ],
+    "data": {
+     "x": 6.938,
+     "y": 2.696,
+     "yaw_deg": 45.9,
+     "fallen": false,
+     "room": "bedroom",
+     "posture": "standing"
+    }
+   },
+   {
+    "condition": "B_after_dance_4",
+    "command": "smooth_motion",
+    "args": {
+     "motion": "turn_left_20",
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "turn_left_20",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.0,
+     "RHipRoll": -0.0,
+     "LHipPitch": -0.52,
+     "RHipPitch": -0.52,
+     "LKneePitch": 1.04,
+     "RKneePitch": 1.04,
+     "LAnklePitch": -0.52,
+     "RAnklePitch": -0.52,
+     "LAnkleRoll": 0.0,
+     "RAnkleRoll": -0.0
+    },
+    "foot_forces_after_N": [
+     24.1,
+     21.6
+    ],
+    "data": {
+     "x": 6.934,
+     "y": 2.707,
+     "yaw_deg": 63.4,
+     "fallen": false,
+     "room": "bedroom"
+    }
+   },
+   {
+    "condition": "B_after_dance_4",
+    "command": "test_grasp",
+    "args": {
+     "experimental": true
+    },
+    "call_ok": true,
+    "is_error": false,
+    "status": "ok",
+    "message": "the test prop was lifted with finger contact",
+    "stance_settled": null,
+    "legs_before": {
+     "LHipRoll": 0.001,
+     "RHipRoll": -0.064,
+     "LHipPitch": -0.531,
+     "RHipPitch": -0.525,
+     "LKneePitch": 1.05,
+     "RKneePitch": 1.05,
+     "LAnklePitch": -0.525,
+     "RAnklePitch": -0.525,
+     "LAnkleRoll": 0.018,
+     "RAnkleRoll": 0.018
+    },
+    "foot_forces_after_N": [
+     25.8,
+     24.8
+    ],
+    "data": {
+     "finger_contacts": [
+      "RPhalanx1",
+      "RPhalanx2",
+      "RPhalanx3",
+      "RPhalanx4",
+      "RPhalanx5",
+      "RPhalanx6",
+      "RPhalanx7",
+      "RPhalanx8"
+     ],
+     "lift_m": 0.06144527276884354,
+     "prop_removed_after_test": true
+    }
+   }
+  ]
+ }
+}

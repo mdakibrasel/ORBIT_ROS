@@ -1,8 +1,8 @@
 """The latest regression result, read from the test reports the test runner writes (logs/tests_<stamp>_<pid>.json).
 
 Used by the station monitor (home_dock.HomeDock): it shows only what a real report says. A report counts as a full run when
-every collected test was executed (no NOT RUN or BLOCKED entries) and it holds at least MIN_FULL tests; partial runs (-k, a
-single file) are ignored. No report -> None, and the monitor says that no full run was found.
+every collected test was executed (no NOT RUN or BLOCKED entries), it holds at least MIN_FULL tests and its recorded
+command line selected the whole suite; partial runs (-k/-m, a single file or folder such as tests/nao) are ignored. No report -> None, and the monitor says that no full run was found.
 """
 import glob, json, os, re, time
 
@@ -10,6 +10,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LOGS = os.path.join(ROOT, "logs")
 MIN_FULL = 300
 _cache = {"key": None, "value": None, "checked": 0.0}
+_VALUE_OPTS = {"-p", "-k", "-m", "-c", "-o", "-W", "-n", "--tb", "--maxfail", "--timeout", "--rootdir", "--basetemp",
+               "--deselect", "--ignore", "--durations"}
+_WHOLE = {"tests", "tests/", "tests\\", ".", "./"}
+
+
+def selects_whole_suite(args):
+    """False when the pytest arguments name a path below tests/ or a ::test id: such a run never collects the other tests,
+    so nothing in the report shows them missing. -k, -m and --deselect need no rule here: the tests they deselect are
+    recorded as NOT RUN, and a full run must have none (so `pytest -m "not live"`, which deselects nothing, is full).
+    True for `pytest`, `pytest tests -q -x` and the like; reports without recorded args (older runner) count as whole."""
+    if not args: return True
+    skip = False
+    for a in args:
+        a = str(a)
+        if skip: skip = False; continue
+        if a in _VALUE_OPTS: skip = True; continue
+        if a.startswith("-"): continue
+        if a.rstrip("/\\") in ("tests", ".", ""): continue
+        return False                                   # a positional path or node id below the suite
+    return True
 
 
 def latest_full_run(logs=LOGS, max_files=60):
@@ -23,6 +43,7 @@ def latest_full_run(logs=LOGS, max_files=60):
         c = d.get("counts") or {}
         total = sum(int(v) for v in c.values() if isinstance(v, (int, float)))
         if total < MIN_FULL or c.get("NOT RUN", 0) or c.get("BLOCKED", 0): continue
+        if not selects_whole_suite(d.get("args")): continue
         return {"path": p, "started": d.get("started", ""), "total": total, "passed": int(c.get("PASSED", 0)),
                 "failed": int(c.get("FAILED", 0)), "skipped": int(c.get("SKIPPED", 0)),
                 "tests": [(t.get("nodeid", ""), t.get("status", "")) for t in d.get("tests", []) if isinstance(t, dict)]}

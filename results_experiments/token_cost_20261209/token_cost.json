@@ -1,0 +1,300 @@
+{
+ "db": "logs\\llm_usage.db",
+ "pricing": "configs\\pricing.json",
+ "currency": "USD",
+ "note": "paid-tier price applied to every ok call; refused calls cost nothing",
+ "by_model": {
+  "groq openai/gpt-oss-120b": {
+   "requests": 687,
+   "ok": 237,
+   "refused": 450,
+   "input_tokens": 887118,
+   "output_tokens": 94575,
+   "cost_usd": 0.35989719000000003,
+   "cost_unknown_calls": 0,
+   "pids": [
+    2244,
+    3668,
+    4044,
+    4056,
+    4812,
+    5300,
+    7416,
+    8772,
+    10600,
+    10720,
+    12512,
+    13508,
+    13892,
+    14440,
+    15280,
+    15516,
+    15632,
+    15836,
+    16388,
+    18244,
+    20520,
+    20628,
+    21940,
+    24472
+   ]
+  },
+  "gemini gemini-3.8-flash": {
+   "requests": 402,
+   "ok": 2,
+   "refused": 400,
+   "input_tokens": 4506,
+   "output_tokens": 458,
+   "cost_usd": 0.005097,
+   "cost_unknown_calls": 0,
+   "pids": [
+    4044,
+    8616,
+    9436,
+    9976,
+    13348
+   ]
+  },
+  "gemini gemini-3.6-flash": {
+   "requests": 1,
+   "ok": 1,
+   "refused": 0,
+   "input_tokens": 359,
+   "output_tokens": 672,
+   "cost_usd": 0.0,
+   "cost_unknown_calls": 1,
+   "pids": [
+    15548
+   ]
+  }
+ },
+ "by_day": {
+  "2026-12-06": {
+   "requests": 50,
+   "ok": 39,
+   "refused": 11,
+   "input_tokens": 76856,
+   "output_tokens": 6417,
+   "cost_usd": 0.02991855000000001,
+   "cost_unknown_calls": 0,
+   "pids": [
+    2244,
+    7416,
+    10600,
+    13508,
+    13892,
+    15280,
+    15632,
+    20520,
+    20628,
+    24472
+   ]
+  },
+  "2026-12-07": {
+   "requests": 11,
+   "ok": 9,
+   "refused": 2,
+   "input_tokens": 36402,
+   "output_tokens": 2912,
+   "cost_usd": 0.014080180000000001,
+   "cost_unknown_calls": 0,
+   "pids": [
+    3668,
+    12512
+   ]
+  },
+  "2026-12-08": {
+   "requests": 15,
+   "ok": 11,
+   "refused": 4,
+   "input_tokens": 33017,
+   "output_tokens": 2460,
+   "cost_usd": 0.012642210000000001,
+   "cost_unknown_calls": 0,
+   "pids": [
+    5300,
+    15516,
+    15836
+   ]
+  },
+  "2026-12-09": {
+   "requests": 1014,
+   "ok": 181,
+   "refused": 833,
+   "input_tokens": 745708,
+   "output_tokens": 83916,
+   "cost_usd": 0.3083532499999999,
+   "cost_unknown_calls": 1,
+   "pids": [
+    4044,
+    4056,
+    4812,
+    8616,
+    8772,
+    9436,
+    9976,
+    10720,
+    13348,
+    14440,
+    15548,
+    16388,
+    18244,
+    21940
+   ]
+  }
+ },
+ "total": {
+  "requests": 1090,
+  "ok": 240,
+  "refused": 850,
+  "input_tokens": 891983,
+  "output_tokens": 95705,
+  "cost_usd": 0.36499419,
+  "cost_unknown_calls": 1,
+  "pids": [
+   2244,
+   3668,
+   4044,
+   4056,
+   4812,
+   5300,
+   7416,
+   8616,
+   8772,
+   9436,
+   9976,
+   10600,
+   10720,
+   12512,
+   13348,
+   13508,
+   13892,
+   14440,
+   15280,
+   15516,
+   15548,
+   15632,
+   15836,
+   16388,
+   18244,
+   20520,
+   20628,
+   21940,
+   24472
+  ]
+ },
+ "runs": {
+  "plan_repair_20261208T032619Z": {
+   "window_utc": [
+    "2026-12-08T03:26:19+00:00",
+    "2026-12-08T03:26:32+00:00"
+   ],
+   "by_model": {
+    "groq openai/gpt-oss-120b": {
+     "requests": 3,
+     "ok": 2,
+     "refused": 1,
+     "input_tokens": 8209,
+     "output_tokens": 741,
+     "cost_usd": 0.0032350800000000004,
+     "cost_unknown_calls": 0,
+     "pids": [
+      15836
+     ]
+    }
+   }
+  },
+  "plan_repair_20261209T055321Z": {
+   "window_utc": [
+    "2026-12-09T05:53:21+00:00",
+    "2026-12-09T05:55:59+00:00"
+   ],
+   "by_model": {
+    "groq openai/gpt-oss-120b": {
+     "requests": 4,
+     "ok": 3,
+     "refused": 1,
+     "input_tokens": 12753,
+     "output_tokens": 2240,
+     "cost_usd": 0.005798890000000001,
+     "cost_unknown_calls": 0,
+     "pids": [
+      21940
+     ]
+    }
+   }
+  },
+  "plan_repair_20261209T095403Z": {
+   "window_utc": [
+    "2026-12-09T09:54:03+00:00",
+    "2026-12-09T09:57:08+00:00"
+   ],
+   "by_model": {
+    "groq openai/gpt-oss-120b": {
+     "requests": 2,
+     "ok": 2,
+     "refused": 0,
+     "input_tokens": 8373,
+     "output_tokens": 1744,
+     "cost_usd": 0.00400133,
+     "cost_unknown_calls": 0,
+     "pids": [
+      8772
+     ]
+    }
+   }
+  },
+  "plan_repair_20261209T142216Z": {
+   "window_utc": [
+    "2026-12-09T14:22:16+00:00",
+    "2026-12-09T14:25:23+00:00"
+   ],
+   "by_model": {
+    "groq openai/gpt-oss-120b": {
+     "requests": 4,
+     "ok": 3,
+     "refused": 1,
+     "input_tokens": 12835,
+     "output_tokens": 2951,
+     "cost_usd": 0.0063307599999999995,
+     "cost_unknown_calls": 0,
+     "pids": [
+      16388
+     ]
+    }
+   }
+  },
+  "multilingual_20261209T132329Z": {
+   "window_utc": [
+    "2026-12-09T13:23:29+00:00",
+    "2026-12-09T14:46:05+00:00"
+   ],
+   "by_model": {
+    "groq openai/gpt-oss-120b": {
+     "requests": 432,
+     "ok": 121,
+     "refused": 311,
+     "input_tokens": 508385,
+     "output_tokens": 55146,
+     "cost_usd": 0.20692071000000004,
+     "cost_unknown_calls": 0,
+     "pids": [
+      4044
+     ]
+    },
+    "gemini gemini-3.8-flash": {
+     "requests": 392,
+     "ok": 0,
+     "refused": 392,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "cost_unknown_calls": 0,
+     "pids": [
+      4044
+     ]
+    }
+   }
+  }
+ }
+}

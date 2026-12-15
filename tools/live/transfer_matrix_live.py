@@ -29,7 +29,11 @@ def reset_boxes():
 reset_boxes()                       # setup once: every box at its world-file home
 _spec = sys.argv[1]           # a JSON list, or @file holding it (quotes survive no Windows process launcher)
 if _spec.startswith("@"): _spec = open(_spec[1:], encoding="utf-8").read()
-for entry in json.loads(_spec):
+_entries = json.loads(_spec)
+from orbit_ros import live_status
+_exp = live_status.Experiment("transfer_" + os.environ["ORBIT_EXPERIMENT_SHOTS"], f"transfer matrix ({len(_entries)} steps)",
+                              planned=len(_entries), out_dir=os.environ["ORBIT_EXPERIMENT_SHOTS"])
+for entry in _entries:
     t0 = time.time()
     if entry[1] == "return":
         colour, a, b = entry[0], "?", "home"
@@ -39,10 +43,13 @@ for entry in json.loads(_spec):
         r = s.robot_call("transfer_chocolate_box", {"colour": colour, "from_table": a, "to_table": b, "experimental": True})
     d = r.get("data") or {}
     keep = {k: d[k] for k in ("placed_at", "placement_error_m", "box_center", "settle_trace", "lift_m", "hand_yaw_deg") if k in d}
+    _exp.cycle(f"{colour} {a}->{b}", r["status"] == "ok", group="return" if entry[1] == "return" else "transfer",
+               detail={"status": r["status"], "message": r.get("message"), "placement_error_m": d.get("placement_error_m")})
     print(json.dumps({"pair": [a, b], "colour": colour, "status": r["status"], "message": r.get("message"), "secs": round(time.time() - t0), **keep, **({"data": {k: v for k, v in d.items() if k not in keep}} if r["status"] != "ok" else {})}, default=str)[:1500], flush=True)
     print(json.dumps({"state_after": {"pose": s._pose(), "warning": r.get("warning"), "bumps": [(b.get("label"), b["x"], b["y"]) for b in s.bumps],
                       "sensed": [(o["label"], o["x"], o["y"]) for o in s.sonar_obs], "carrying": s._carry_state is not None,
                       "posture": getattr(s, "posture", None)}}, default=str), flush=True)
     if entry[1] == "return" or r["status"] == "ok":
         loc = s.robot_call("object_locations", {})
-        print(json.dumps([{"o": b_["object"], "m": b_["measured"], "home": [b_["remembered"].get("home_table"), b_["remembered"].get("home_x"), b_["remembered"].get("home_y")], "ok": b_["memory_matches_simulation"]} for b_ in loc["data"]["boxes"] if b_["remembered"].get("moves") or b_["measured"]["held"]], default=str), flush=True)
+        print(json.dumps([{"o": b_["object"], "m": b_["measured"], "home": [b_["remembered"].get("home_table"), b_["remembered"].get("home_x"), b_["remembered"].get("home_y")], "ok": b_["memory_matches_simulation"]} for b_ in loc["data"]["boxes"] if b_["remembered"].get("moves") or (b_["measured"] or {}).get("held")], default=str), flush=True)
+_exp.finish()

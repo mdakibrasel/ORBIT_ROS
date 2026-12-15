@@ -5,7 +5,10 @@ import os
 import sys
 from pathlib import Path
 
+import time
+
 from google import genai
+from google.genai import types
 from orbit_mcp_server import _Client
 
 
@@ -33,10 +36,13 @@ def generate_summary(gemini, contents):
         print(f"\nTrying Gemini model: {model}")
 
         try:
+            t0 = time.time()
             response = gemini.models.generate_content(
                 model=model,
                 contents=contents,
             )
+            from gemini_mcp_autonomous import record_usage
+            record_usage(model, response, time.time() - t0)
 
             if not response.text:
                 raise RuntimeError(
@@ -61,9 +67,13 @@ def generate_summary(gemini, contents):
                 )
             )
 
+            # Overloaded / rate-limited after the SDK's own retries (HTTP 429/5xx; Google's troubleshooting page)
+            # also falls back to the next stable model.
+            busy = isinstance(exc, genai.errors.APIError) and exc.code in (408, 429, 500, 502, 503, 504)
+
             # Fall back only for model availability errors.
             if (
-                model_unavailable
+                (model_unavailable or busy)
                 and index < len(MODEL_CANDIDATES) - 1
             ):
                 print(
@@ -193,7 +203,7 @@ def main():
         # Send the read-only results to Gemini for summarization.
         print("\n=== GEMINI SUMMARY ===")
 
-        gemini = genai.Client(api_key=api_key)
+        gemini = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=120_000, retry_options=types.HttpRetryOptions(attempts=5, initial_delay=1.0, max_delay=60.0, exp_base=2.0, jitter=1.0, http_status_codes=[408, 429, 500, 502, 503, 504])))
 
         summary_prompt = (
             "You are summarizing read-only telemetry from an "

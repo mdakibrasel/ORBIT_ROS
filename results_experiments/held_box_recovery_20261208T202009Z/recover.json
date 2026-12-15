@@ -1,0 +1,71 @@
+{
+ "box": "blue_chocolate_box_56",
+ "box_before_load_scene": [
+  4.0569,
+  5.0874,
+  0.4555,
+  0.94
+ ],
+ "load_scene": {
+  "scene": "living_room",
+  "simulator": "webots",
+  "pose": {
+   "x": 5.449,
+   "y": 3.451,
+   "yaw_deg": 180.1,
+   "fallen": false,
+   "room": "living_room"
+  },
+  "box_from_earlier_process_carried_home": {
+   "box": "blue chocolate box",
+   "name": "blue_chocolate_box_56",
+   "held_at": [
+    4.057,
+    5.087,
+    0.455
+   ],
+   "would_land_on": "floor",
+   "adopted": {
+    "finger_contacts": [
+     "RPhalanx2",
+     "RPhalanx8"
+    ],
+    "connector_locked": true,
+    "box_center": [
+     4.0569,
+     5.0874,
+     0.4515
+    ],
+    "upright": true
+   },
+   "status": "ok",
+   "message": "returned the blue box of table 3 to its original position on table 3",
+   "placement_error_m": 0.0003,
+   "measured_table": 3,
+   "measured_xy": [
+    3.6298,
+    4.6402
+   ],
+   "upright": true,
+   "still_held": false
+  }
+ },
+ "box_after": [
+  3.6298,
+  4.6402,
+  0.375,
+  1.0
+ ],
+ "other_boxes_moved_from_setup_m": {},
+ "box_support_after": "table 3",
+ "off_table_after": [],
+ "checks": {
+  "box_was_in_the_hand_over_the_floor_at_start": true,
+  "box_never_on_the_floor": true,
+  "box_back_on_table_3": true,
+  "box_upright": true,
+  "no_other_box_moved": true,
+  "no_box_off_a_table": true,
+  "hand_released": true
+ }
+}

@@ -68,7 +68,7 @@ class MetaToolAgent:
         self.llm = llm
         self.memory = memory if memory is not None else getattr(session, "memory", None)
         self.cfg = config or Config()
-        self.tr = Trace(trace_path)
+        self.tr = Trace(trace_path, live=getattr(session, "sim", None) == "webots")
         self.guard = LoopGuard(budget=self.cfg.budget)
         self.said = []
         self.hud = hud or (lambda **k: None)
@@ -271,6 +271,8 @@ class MetaToolAgent:
         pad.set_plan(plan)
         from .voting import plan_key
         self._goal_key = plan_key(plan)
+        self._goal_struct = dict(plan.goal_struct or {})
+        self._goal_steps = [{"args": dict(st.args or {})} for st in plan.steps]   # they name the destination (#143)
         try:
             order = plan.topo_order()
         except ValueError as e:
@@ -322,7 +324,13 @@ class MetaToolAgent:
                 return self._cancelled(plan, s)
             if s.on_fail == "skip":
                 s.status = "skipped"; i += 1; continue
-            if s.on_fail == "abort":
+            # "abort" stops the plan after a step that acted and failed. A step REFUSED before anything moved (status
+            # rejected: the plan's picture of the world was wrong, e.g. the box is no longer where the plan assumed)
+            # is repaired regardless: aborting gains no safety there, and the repaired plan is validated and
+            # drift-checked like any other (live plan_repair_20261208T032619Z: the model marked its only step "abort",
+            # the box had been moved, and the run aborted with 0 repairs; fix log #105).
+            rejected_before_acting = (s.result or {}).get("status") == "rejected"
+            if s.on_fail == "abort" and not rejected_before_acting:
                 return self._finish(plan, "aborted", False)
             # repair
             if self.cfg.allow_repair and self.llm is not None and self.llm.available() and self._repairs < self.cfg.budget.repairs:
@@ -476,12 +484,17 @@ class MetaToolAgent:
             if self.pad: self.pad.replan(reason, kind, False, f"planner refused: {new.refusal_reason}")
             return None
         if self.cfg.drift_guard and self._goal_key and new.goal_struct:
-            from .voting import plan_key
+            from .voting import plan_key, same_goal
             k_new = plan_key(new)
-            # same verb and targets (constraints may be refined by what was observed)
-            if (k_new[0], k_new[1]) != (self._goal_key[0], self._goal_key[1]) and self._goal_key[0]:
+            # same verb, object and destination (constraints may be refined, and the source may change with the world:
+            # fix log #112)
+            if self._goal_key[0] and not same_goal(getattr(self, "_goal_struct", {}), new.goal_struct, new.steps,
+                                                        getattr(self, "_goal_steps", None)):
                 self.counters["drift_rejected"] += 1
-                self.tr.event("drift_rejected", original=list(self._goal_key[:2]), proposed=list(k_new[:2]))
+                # the rejected steps are logged too: plan_repair4 (9 Dec) could not be judged without them (#128)
+                self.tr.event("drift_rejected", original=list(self._goal_key[:2]), proposed=list(k_new[:2]),
+                              proposed_goal_struct=new.goal_struct,
+                              proposed_steps=[{"id": st.id, "tool": st.tool, "args": st.args} for st in new.steps])
                 if self.pad: self.pad.replan(reason, kind, False, f"goal drift rejected: {k_new[:2]} != {self._goal_key[:2]}")
                 return None
         issues = validate(new, self.registry, facts, done_ids=done_ids)
@@ -492,8 +505,15 @@ class MetaToolAgent:
         # splice: keep done steps, append the new ones with fresh ids, bump revision
         done_steps = [st for st in plan.steps if st.status == "done"]
         existing = {st.id for st in plan.steps}
+        new_ids = {st.id for st in new.steps}
+        rename = {}
         for st in new.steps:
-            if st.id in existing: st.id = f"{st.id}_r{self._repairs}"
+            if st.id in existing:
+                rename[st.id] = f"{st.id}_r{self._repairs}"
+                st.id = rename[st.id]
+        # a dependency names a step of the repaired plan when it has that id, else a done step of the old plan (fix log #120)
+        for st in new.steps:
+            st.after = [rename.get(a, a) if a in new_ids else a for a in st.after]
         merged = Plan(goal=plan.goal, goal_struct=plan.goal_struct, feasible=True, steps=done_steps + new.steps,
                       done_when=plan.done_when, revision=plan.revision + 1)
         self.tr.event("plan", plan=merged.to_dict(), spliced=True)

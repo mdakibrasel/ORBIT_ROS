@@ -1,0 +1,9 @@
+{
+ "carry_state_set": false,
+ "seconds": 2.0,
+ "transfer_result": {
+  "status": "rejected",
+  "message": "red chocolate box is tipped over and cannot be safely grasped",
+  "data": null
+ }
+}

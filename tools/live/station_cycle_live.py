@@ -30,9 +30,10 @@ print("world start", summary["world_start_pose"], flush=True)
 
 field = nao.sup.getFromDef("ORBIT_STATION").getField("customData")
 _orig_publish = hd.HomeDock.publish
-def publish(self):
+def publish(self, *args, **kwargs):
+    # forwards every argument: HomeDock.stop() calls publish(phase="closed") (fix log #113)
     before = field.getSFString()
-    _orig_publish(self)
+    _orig_publish(self, *args, **kwargs)
     after = field.getSFString()
     if after != before: log.append({"sim_t": round(nao.sup.getTime(), 2), "customData": after, "state": self.state})
 hd.HomeDock.publish = publish

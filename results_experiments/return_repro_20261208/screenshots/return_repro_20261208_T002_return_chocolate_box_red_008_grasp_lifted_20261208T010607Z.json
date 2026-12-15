@@ -1,0 +1,39 @@
+{
+ "experiment_id": "return_repro_20261208",
+ "task_id": "T002_return_chocolate_box_red",
+ "stage": "grasp_lifted",
+ "timestamp_utc": "20261208T010607Z",
+ "simulation_time_s": 598.9,
+ "robot_pose": {
+  "x": 3.253,
+  "y": 4.897,
+  "yaw_deg": 277.0,
+  "fallen": false,
+  "room": "kitchen"
+ },
+ "note": "chocolate box gripped from both sides, locked to the hand and lifted",
+ "table": 3,
+ "focus": [
+  3.1801152064940363,
+  4.639923202692022
+ ],
+ "image": {
+  "width": 1314,
+  "height": 627,
+  "bytes": 2476307
+ },
+ "framing": "table 3",
+ "camera": [
+  4.676,
+  4.75,
+  1.3
+ ],
+ "look_at": [
+  3.217,
+  4.768,
+  0.42
+ ],
+ "distance_m": 1.46,
+ "bearing_deg": 335,
+ "source": "Webots Supervisor.exportImage (unedited)"
+}

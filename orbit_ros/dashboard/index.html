@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT ROS – Live Monitor</title>
+<style>
+:root{
+  --scale:1;
+  --bg:#0b1118; --panel:#131c27; --panel2:#182331; --line:#2a3a4d;
+  --text:#eef3f9; --muted:#b6c3d3; --dim:#8b9ab0;
+  --ok:#3ddc84; --bad:#ff5d5d; --warn:#ffb84d; --info:#5cc8ff; --run:#b48cff;
+  --mono:"Cascadia Mono","Consolas","DejaVu Sans Mono",monospace;
+  --sans:"Segoe UI","Inter","DejaVu Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:calc(17px * var(--scale)); -webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.4;
+     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{position:sticky;top:0;z-index:5;background:#0e1620;border-bottom:1px solid var(--line);
+       display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.7rem 1.2rem}
+h1{font-size:1.45rem;margin:0;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+h1 small{font-weight:500;color:var(--muted);font-size:.95rem;margin-left:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;flex:1 1 30rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.28rem .7rem;border-radius:999px;background:var(--panel2);
+      border:1px solid var(--line);font-size:.95rem;font-weight:600;white-space:nowrap}
+.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--dim);flex:none}
+.dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)} .dot.warn{background:var(--warn)} .dot.run{background:var(--run)}
+.controls{display:flex;flex-wrap:wrap;gap:.4rem}
+button,select,input{font:inherit;font-size:.95rem;color:var(--text);background:var(--panel2);border:1px solid var(--line);
+       border-radius:.45rem;padding:.35rem .75rem;cursor:pointer}
+button:hover{border-color:var(--info)} button:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+button.on{background:#1f3550;border-color:var(--info)}
+input[type=search]{cursor:text;min-width:12rem}
+main{padding:1rem 1.2rem 2rem;display:grid;gap:1rem;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr))}
+section{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.1rem;min-width:0}
+section.wide{grid-column:1/-1}
+h2{font-size:1.12rem;margin:0 0 .75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;
+   display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+h2 .src{text-transform:none;letter-spacing:0;font-weight:500;font-size:.85rem;color:var(--dim)}
+.kv{display:grid;grid-template-columns:minmax(8.5rem,auto) 1fr;gap:.35rem 1rem;align-items:baseline}
+.kv .k{color:var(--muted);font-size:1rem}
+.kv .v{font-size:1.08rem;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.big{font-size:2.1rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.6rem;margin-bottom:.8rem}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:.6rem;padding:.6rem .75rem;min-width:0}
+.tile .lbl{font-size:.9rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.tile .big{overflow-wrap:anywhere}
+.tile .big.txt{font-size:1.55rem;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+section .body h2{margin-top:1.1rem}
+.big .na{font-size:1.45rem;white-space:nowrap}
+.tile.ok{border-color:#2a6d4a} .tile.ok .big{color:var(--ok)}
+.tile.bad{border-color:#7a2f35} .tile.bad .big{color:var(--bad)}
+.tile.warn .big{color:var(--warn)} .tile.zero .big{color:var(--text)}
+.na{color:var(--dim);font-style:italic;font-weight:500}
+.ok-t{color:var(--ok)} .bad-t{color:var(--bad)} .warn-t{color:var(--warn)} .run-t{color:var(--run)} .info-t{color:var(--info)}
+.bar{height:.85rem;background:#0c131b;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:.35rem 0 .2rem}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2fb673,#3ddc84)}
+.bar.lowbatt>i{background:linear-gradient(90deg,#d64545,#ff7a5d)}
+.note{font-size:.95rem;color:var(--muted);margin:.45rem 0 0}
+.banner{grid-column:1/-1;border-radius:.6rem;padding:.7rem 1rem;font-size:1.05rem;font-weight:600;display:none}
+.banner.show{display:block} .banner.warn{background:#3a2b10;border:1px solid #7a5a1c;color:#ffd79a}
+.banner.bad{background:#3a1418;border:1px solid #7a2f35;color:#ffc2c2}
+.tablewrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:.55rem}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+th,td{padding:.42rem .6rem;text-align:left;vertical-align:top;border-bottom:1px solid #223144}
+th{position:sticky;top:0;background:#1a2635;color:var(--muted);font-weight:700;white-space:nowrap;z-index:1}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.wrap{overflow-wrap:anywhere;min-width:14rem}
+td.t{font-family:var(--mono);font-size:.92rem;white-space:nowrap;color:var(--muted)}
+tr.fail td{background:rgba(255,93,93,.07)} tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+tr.rec td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
+.badge{display:inline-block;padding:.08rem .5rem;border-radius:.35rem;font-weight:700;font-size:.9rem;white-space:nowrap;
+       background:#223144;color:var(--text)}
+.badge.ok{background:#16402b;color:#8ff0bd} .badge.bad{background:#4a1b20;color:#ffb3b3}
+.badge.warn{background:#46350f;color:#ffd58a} .badge.run{background:#32255a;color:#d6c2ff}
+.logbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.6rem}
+#log{max-height:min(60vh,42rem)}
+.cycles{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.cyc{min-width:2.3rem;text-align:center;padding:.15rem .35rem;border-radius:.35rem;font-weight:700;font-size:.92rem;
+     font-variant-numeric:tabular-nums}
+.cyc.ok{background:#16402b;color:#8ff0bd} .cyc.bad{background:#4a1b20;color:#ffb3b3}
+footer{padding:0 1.2rem 1.5rem;color:var(--dim);font-size:.9rem}
+:fullscreen body, body.fs{background:#081018}
+@media (max-width:700px){ header{padding:.6rem .8rem} main{padding:.8rem} .kv{grid-template-columns:1fr} }
+@media (min-width:2200px){ main{grid-template-columns:repeat(4,minmax(0,1fr))} section.wide{grid-column:1/-1} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ORBIT ROS <small>Live Monitor</small></h1>
+  <div class="chips" id="chips" aria-live="polite"></div>
+  <div class="controls">
+    <button id="pause" title="Stop/continue updating (P)">Pause</button>
+    <button id="smaller" title="Smaller text (-)" aria-label="Smaller text">A−</button>
+    <button id="reset" title="Default text size (0)">100%</button>
+    <button id="bigger" title="Larger text (+)" aria-label="Larger text">A+</button>
+    <button id="fs" title="Full screen (F)">Full screen</button>
+    <select id="export" aria-label="Export">
+      <option value="">Export…</option>
+      <option value="/export/events.csv">Events (CSV)</option>
+      <option value="/export/snapshot.json">Snapshot (JSON)</option>
+      <option value="/export/summary.json">Experiment summary (JSON)</option>
+    </select>
+  </div>
+</header>
+<main>
+  <div class="banner" id="banner"></div>
+
+  <section id="robot"><h2>NAO robot <span class="src">dock / session state</span></h2><div class="body"></div></section>
+  <section id="command"><h2>Command &amp; task <span class="src">running call, last result</span></h2><div class="body"></div></section>
+  <section id="system"><h2>Webots &amp; MCP <span class="src">process table, runtime record</span></h2><div class="body"></div></section>
+  <section id="llm"><h2>AI provider &amp; tokens <span class="src">logs/llm_usage.db, last 24 h</span></h2><div class="body"></div></section>
+
+  <section id="experiment"><h2>Experiment / stress test <span class="src">logs/live/experiment.json</span></h2><div class="body"></div></section>
+  <section id="tests"><h2>Regression tests <span class="src">logs/tests_*.json</span></h2><div class="body"></div></section>
+  <section id="manip" class="wide"><h2>Grasp, transfer, placement &amp; recovery <span class="src">measured call results</span></h2><div class="body"></div></section>
+
+  <section id="logs" class="wide">
+    <h2>Live log <span class="src" id="logsrc">logs/live/events.jsonl</span></h2>
+    <div class="logbar" role="toolbar" aria-label="Log filter">
+      <button data-f="all" class="on">All</button><button data-f="call">MCP calls</button>
+      <button data-f="llm">LLM</button><button data-f="recovery">Recovery</button>
+      <button data-f="experiment">Experiment</button><button data-f="errors">Errors</button>
+      <button data-f="motion">Motions</button>
+      <input type="search" id="q" placeholder="Search log…" aria-label="Search log">
+      <button id="follow" class="on" title="Keep the newest entry in view">Follow newest</button>
+      <span class="note" id="logcount"></span>
+    </div>
+    <div class="tablewrap" id="log"><table><thead><tr><th>Time (UTC)</th><th>Source</th><th>Type</th><th>Event</th>
+      <th>Status</th><th>Details</th><th class="num">Wall s</th></tr></thead><tbody id="logbody"></tbody></table></div>
+  </section>
+</main>
+<footer id="foot">Read-only: the dashboard reads files and the process table; it never connects to Webots or the robot.</footer>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; };
+const NA = (why) => { const s = el("span", "na", "no data"); if (why) s.title = why; return s; };
+const isNA = v => v === null || v === undefined || v === "";
+const val = (v, unit) => isNA(v) ? NA() : document.createTextNode(unit ? `${v} ${unit}` : String(v));
+const STATUS_CLS = s => { s = String(s || "").toLowerCase();
+  if (["ok","passed","finished","running_ok","charging","full","connected","true"].includes(s)) return "ok";
+  if (["failed","error","fallen","rejected","vetoed","cancelled","false","stopped","errored"].some(x => s.startsWith(x))) return "bad";
+  if (["retry","busy","warning","stale","returning","pending"].some(x => s.startsWith(x))) return "warn";
+  if (["running","executing","planning","accepted","queued"].some(x => s.startsWith(x))) return "run";
+  return ""; };
+const badge = s => isNA(s) ? NA() : el("span", "badge " + STATUS_CLS(s), s);
+const fmtAge = s => isNA(s) ? "?" : s < 60 ? `${Math.round(s)} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`;
+const utcTime = e => isNA(e) ? "" : new Date(e * 1000).toISOString().slice(11, 19);
+function kv(rows){ const d = el("div","kv"); for (const [k, v] of rows){ d.append(el("div","k",k)); const c = el("div","v");
+  if (v instanceof Node) c.append(v); else c.append(val(v)); d.append(c);} return d; }
+function tile(label, value, cls, text){ const t = el("div","tile " + (cls||"")); t.append(el("div","lbl",label));
+  const b = el("div","big" + (text ? " txt" : "")); if (isNA(value)) b.append(NA()); else { b.textContent = value; b.title = String(value); } t.append(b); return t; }
+function table(cols, rows, rowCls){ const w = el("div","tablewrap"), t = el("table"), th = el("thead"), tr = el("tr");
+  for (const c of cols){ const h = el("th", c.num ? "num" : "", c.h); tr.append(h);} th.append(tr); t.append(th);
+  const tb = el("tbody"); for (const r of rows){ const row = el("tr", rowCls ? rowCls(r) : "");
+    for (const c of cols){ const td = el("td", (c.num ? "num " : "") + (c.cls || "")); const v = c.f(r);
+      if (v instanceof Node) td.append(v); else if (isNA(v)) td.append(NA()); else td.textContent = String(v); row.append(td);}
+    tb.append(row);} t.append(tb); w.append(t); return w; }
+function setBody(id, ...nodes){ const b = $(`#${id} .body`); b.replaceChildren(...nodes); }
+function chip(label, cls, title){ const c = el("span","chip"); c.append(el("span","dot " + (cls||"")), el("span","",label)); if (title) c.title = title; return c; }
+
+// ---------------------------------------------------------------- rendering
+function renderChips(s){
+  const w = s.webots || {}, st = s.status || {}, mcp = (s.mcp && s.mcp.servers) || [];
+  const chips = [];
+  chips.push(!w.available ? chip("Webots: no record", "", w.reason) :
+             chip(`Webots ${w.running ? "running" : "not running"}${w.port ? " · port " + w.port : ""}${w.running && w.listening === false ? " · not listening" : ""}`,
+                  w.running ? (w.listening === false ? "warn" : "ok") : "bad"));
+  chips.push(!st.available ? chip("Robot process: none publishing", "", st.reason) :
+             chip(st.live ? `Robot: ${st.component} (pid ${st.pid})${st.quiet ? " · quiet " + fmtAge(st.age_s) : ""}` : `Robot: process ended ${fmtAge(st.age_s)} ago`, st.live ? "ok" : "warn"));
+  chips.push(s.mcp === null ? chip("MCP: unknown", "", "psutil missing") :
+             chip(mcp.length ? `MCP server ×${mcp.length}${mcp[0].parent ? " · client " + mcp[0].parent : ""}` : "MCP server: not running", mcp.length ? "ok" : ""));
+  if (st.available && st.live && st.phase) chips.push(chip(`Phase: ${st.phase}`, STATUS_CLS(st.phase) || "run"));
+  $("#chips").replaceChildren(...chips);
+  const ban = $("#banner"); ban.className = "banner";
+  if (st.available && !st.live){ ban.textContent = `The robot process (${st.component}, pid ${st.pid}) has ended; its last status is ${fmtAge(st.age_s)} old. Robot values below are the last known state, not live.`; ban.className = "banner warn show"; }
+  if (st.live && st.fallen){ ban.textContent = "The robot has fallen."; ban.className = "banner bad show"; }
+}
+
+function renderRobot(s){
+  const st = s.status || {};
+  if (!st.available) return setBody("robot", el("p","note", st.reason || "no live status"));
+  const batt = st.battery_pct, hasBatt = !isNA(batt);
+  let bar = el("span");
+  if (hasBatt){ bar = el("div","bar" + (batt < 20 ? " lowbatt" : "")); const fill = el("i"); fill.style.width = `${Math.max(0, Math.min(100, batt))}%`; bar.append(fill); }
+  const tiles = el("div","tiles");
+  tiles.append(tile("Battery", hasBatt ? `${batt.toFixed(1)} %` : null, hasBatt && batt < 20 ? "bad" : ""),
+               tile("Phase", st.phase, STATUS_CLS(st.phase), 1), tile("Posture", st.posture, st.fallen ? "bad" : "", 1));
+  const pos = st.xy ? `x ${st.xy[0].toFixed(2)}  y ${st.xy[1].toFixed(2)} m` : null;
+  setBody("robot", tiles, bar, kv([
+    ["Connection", badge(st.connection_state)], ["Dock", st.dock_note ? el("span","na", st.dock_note) : (st.docked ? `docked, ${st.dock_state}` : st.dock_state)],
+    ["To full", isNA(st.seconds_to_full) ? null : `${Math.round(st.seconds_to_full / 60)} min (simulated)`],
+    ["Room", st.room], ["Position", pos], ["Heading", isNA(st.yaw_deg) ? null : `${st.yaw_deg}°`], ["Scene", st.scene],
+    ["Carrying", st.carrying ? `${st.carrying.colour} box from table ${st.carrying.from_table}` : "nothing"],
+    ["Motions", st.motions_total], ["Stop latch", st.stopped ? badge("stopped") : "clear"],
+    ["Simulated time", isNA(st.sim_time_s) ? null : `${st.sim_time_s.toFixed(1)} s`],
+    ["Updated", `${st.written_utc ? st.written_utc.slice(11, 19) : "?"} UTC (${fmtAge(st.age_s)} ago)`]]));
+}
+
+function renderCommand(s){
+  const st = s.status || {};
+  if (!st.available) return setBody("command", el("p","note","no live status"));
+  const parts = [];
+  const c = st.command;
+  if (c){
+    parts.push(el("div","big run-t", c.tool));
+    const p = parseFloat(c.progress);
+    if (!isNaN(p)){ const b = el("div","bar"); const i = el("i"); i.style.width = `${Math.round(p * 100)}%`; b.append(i); parts.push(b); }
+    parts.push(kv([["Arguments", c.args], ["Progress", isNaN(p) ? (c.progress_label || null) : `${Math.round(p * 100)} %  ${c.progress_label || ""}`],
+                   ["Motions", c.motions], ["Started", isNA(c.started_sim_s) ? null : `${Number(c.started_sim_s).toFixed(1)} s (simulated)`]]));
+  } else parts.push(el("p","note","No command running."));
+  const r = st.result;
+  if (r){ parts.push(el("h2","", "Last result"));
+    parts.push(kv([["Tool", r.tool], ["Arguments", r.args], ["Status", badge(r.status)], ["Message", r.message],
+                   ["Duration", isNA(r.duration_sim_s) ? null : `${Number(r.duration_sim_s).toFixed(1)} s (simulated)`]])); }
+  const lastCall = (s.events || []).filter(e => e.kind === "call").slice(-1)[0];
+  if (lastCall) parts.push(el("p","note", `Last MCP call ${lastCall.ts ? lastCall.ts.slice(11,19) : ""} UTC: ${lastCall.title} → ${lastCall.status}${isNA(lastCall.wall_s) ? "" : ` in ${lastCall.wall_s} s`}`));
+  setBody("command", ...parts);
+}
+
+function renderSystem(s){
+  const w = s.webots || {}, mcp = s.mcp, st = s.status || {};
+  const parts = [kv([
+    ["Webots", !w.available ? NA(w.reason) : badge(w.running ? "running" : "not running")],
+    ["Port", w.port], ["Listening", isNA(w.listening) ? null : (w.listening ? "yes" : "no")], ["World", w.world],
+    ["MCP tools (live)", st.live ? st.tool_count : null], ["Tool source", st.live ? st.tool_source : null],
+    ["Robot tools (manifest)", mcp && mcp.registry ? mcp.registry.count : null]])];
+  const procs = s.processes;
+  if (procs === null) parts.push(el("p","note","Process table not available (psutil missing)."));
+  else if (!procs.length) parts.push(el("p","note","No ORBIT process running (MCP server, chat or live script)."));
+  else parts.push(table([{h:"Process",f:r=>r.kind},{h:"Script",f:r=>r.script},{h:"PID",f:r=>r.pid,num:1},
+                         {h:"Client / parent",f:r=>r.parent},{h:"Running for",f:r=>fmtAge(Date.now()/1000 - r.started_epoch)}], procs));
+  setBody("system", ...parts);
+}
+
+function renderLLM(s){
+  const L = s.llm || {};
+  if (!L.available) return setBody("llm", el("p","note", L.reason || "no data"));
+  const parts = [];
+  const l = L.latest;
+  if (l){
+    const tiles = el("div","tiles");
+    tiles.append(tile("Provider", l.provider, "", 1), tile("Key", l.key_id || null, "", 1), tile("Last tokens", l.total_tokens, ""),
+                 tile("Latency", isNA(l.latency_s) ? null : `${l.latency_s.toFixed(2)} s`));
+    parts.push(tiles, kv([["Model", l.model], ["Status", badge(l.status)], ["Operation", l.operation],
+                          ["Time", `${new Date(l.t * 1000).toISOString().replace("T"," ").slice(0,19)} UTC (${fmtAge(Date.now()/1000 - l.t)} ago)`],
+                          ["Tokens", `${l.prompt_tokens ?? "?"} prompt + ${l.completion_tokens ?? "?"} completion${l.estimated ? " (estimated)" : ""}`]]));
+  } else parts.push(el("p","note","No LLM request recorded."));
+  if ((L.by_model || []).length)
+    parts.push(el("h2","","Last 24 h by model and key"), table([
+      {h:"Provider / model",f:r=>`${r.provider} / ${r.model}`,cls:"wrap"},{h:"Key",f:r=>r.key_id||null},
+      {h:"Requests",f:r=>r.requests,num:1},{h:"Errors",f:r=>r.errors,num:1},{h:"Tokens",f:r=>r.total_tokens,num:1},
+      {h:"Avg latency",f:r=>isNA(r.avg_latency_s)?null:`${r.avg_latency_s.toFixed(2)} s`,num:1}], L.by_model, r => r.errors ? "fail" : ""));
+  else parts.push(el("p","note","No LLM request in the last 24 h (0 requests)."));
+  setBody("llm", ...parts);
+}
+
+function renderExperiment(s){
+  const E = s.experiment || {}, c = E.current;
+  if (!c) return setBody("experiment", el("p","note","No experiment has reported progress yet."), historyTable(E.history));
+  const tiles = el("div","tiles");
+  const rate = isNA(c.success_rate) ? null : `${Math.round(c.success_rate * 100)} %`;
+  tiles.append(tile("Cycles", c.planned ? `${c.done} / ${c.planned}` : c.done), tile("Passed", c.passed, c.passed ? "ok" : "zero"),
+               tile("Failed", c.failed, c.failed ? "bad" : "zero"), tile("Success", rate, isNA(rate) ? "" : (c.failed ? "warn" : "ok")));
+  const parts = [el("div","big", c.title), kv([["Status", badge(c.status)], ["ID", c.id], ["Started", c.started_utc],
+                 ["Updated", c.updated_utc], ["Results folder", c.out_dir]]), tiles];
+  const groups = Object.entries(c.groups || {});
+  if (groups.length) parts.push(table([{h:"Group",f:r=>r[0]},{h:"Done",f:r=>r[1].done,num:1},{h:"Passed",f:r=>r[1].passed,num:1},
+      {h:"Failed",f:r=>r[1].failed,num:1},{h:"Success",f:r=>r[1].done?`${Math.round(100*r[1].passed/r[1].done)} %`:null,num:1}], groups, r => r[1].failed ? "fail" : ""));
+  const cyc = el("div","cycles");
+  for (const r of (c.cycles || []).slice(-40)){ const b = el("span","cyc " + (r.ok ? "ok" : "bad"), r.n); b.title = `${r.label}${r.group ? " (" + r.group + ")" : ""}: ${r.ok ? "passed" : "failed"} ${r.utc}`; cyc.append(b); }
+  parts.push(cyc, historyTable(E.history));
+  setBody("experiment", ...parts);
+}
+function historyTable(h){ if (!h || !h.length) return el("span");
+  const d = el("div"); d.append(el("h2","","Recorded experiments"), table([{h:"Experiment",f:r=>r.title,cls:"wrap"},{h:"Status",f:r=>badge(r.status)},
+    {h:"Done",f:r=>r.done,num:1},{h:"Passed",f:r=>r.passed,num:1},{h:"Failed",f:r=>r.failed,num:1}], h.slice(0, 8), r => r.failed ? "fail" : "")); return d; }
+
+function renderTests(s){
+  const T = s.tests || {};
+  if (!T.available) return setBody("tests", el("p","note", T.reason || "no data"));
+  const r = (T.reports || [])[0], parts = [];
+  if (r){
+    const tiles = el("div","tiles");
+    tiles.append(tile("Passed", r.PASSED, r.PASSED ? "ok" : "zero"), tile("Failed", r.FAILED, r.FAILED ? "bad" : "zero"),
+                 tile("Skipped", r.SKIPPED, r.SKIPPED ? "warn" : "zero"), tile("Blocked", r.BLOCKED, r.BLOCKED ? "bad" : "zero"),
+                 tile("Not run", r["NOT RUN"], r["NOT RUN"] ? "warn" : "zero"));
+    parts.push(el("p","note", `Latest report: ${r.file} · ${r.total} tests · started ${r.started || "?"}${isNA(r.duration_s) ? "" : " · " + Math.round(r.duration_s) + " s"}`),
+               el("p","note", `Selection: ${r.args ? "pytest " + r.args : "pytest (no arguments recorded)"} — ${r.whole_suite === false ? "PARTIAL run (selected tests only)" : r.whole_suite ? "whole suite" : "scope unknown"}`), tiles);
+    if (r.failed_tests.length) parts.push(table([{h:"Failed or blocked test",f:x=>x,cls:"wrap"}], r.failed_tests, () => "fail"));
+  }
+  const f = T.latest_full_run;
+  parts.push(kv([["Latest full run", f ? `${f.passed} / ${f.total} passed${f.failed ? ", " + f.failed + " failed" : ""}` : null],
+                 ["Full run started", f ? f.started : null], ["Report", f ? f.file : null]]));
+  if ((T.reports || []).length > 1) parts.push(el("h2","","Recent reports"), table([{h:"Report",f:x=>x.file,cls:"wrap"},
+     {h:"Total",f:x=>x.total,num:1},{h:"Passed",f:x=>x.PASSED,num:1},{h:"Failed",f:x=>x.FAILED,num:1},
+     {h:"Blocked",f:x=>x.BLOCKED,num:1},{h:"Not run",f:x=>x["NOT RUN"],num:1}], T.reports.slice(0, 6), x => x.FAILED || x.BLOCKED ? "fail" : ""));
+  setBody("tests", ...parts);
+}
+
+function renderManip(s){
+  const M = s.manipulation;
+  if (!M) return setBody("manip", el("p","note","No live event log yet."));
+  const rt = M.retries_in_window || {};
+  const tiles = el("div","tiles");
+  tiles.append(tile("Grasp retries", rt.grasp_retry ?? null, rt.grasp_retry ? "warn" : "zero"),
+               tile("Approach retries", rt.approach_retry ?? null, rt.approach_retry ? "warn" : "zero"),
+               tile("Replans", rt.replan ?? null, rt.replan ? "warn" : "zero"));
+  const rows = (M.rows || []).slice().reverse();
+  const mm = v => isNA(v) ? null : `${(v * 1000).toFixed(1)} mm`, cm = v => isNA(v) ? null : `${(v * 100).toFixed(1)} cm`;
+  setBody("manip", el("p","note","Counts and rows cover the events currently loaded (newest window of the log)."), tiles,
+    rows.length ? table([{h:"Time",f:r=>r.ts?r.ts.slice(11,19):null,cls:"t"},{h:"Tool",f:r=>r.tool},
+      {h:"Arguments",f:r=>Object.entries(r.args||{}).filter(([k])=>k!=="experimental").map(([k,v])=>`${k}=${v}`).join(", ") || "none",cls:"wrap"},
+      {h:"Status",f:r=>badge(r.status)},{h:"Placement error",f:r=>mm(r.placement_error_m),num:1},{h:"Lift",f:r=>cm(r.lift_m),num:1},
+      {h:"Finger contacts",f:r=>r.finger_contacts?r.finger_contacts.join(" "):null},
+      {h:"Box at (x, y)",f:r=>r.box_center?`${r.box_center[0].toFixed(3)}, ${r.box_center[1].toFixed(3)}`:null},
+      {h:"Message",f:r=>r.message,cls:"wrap"},{h:"Wall s",f:r=>r.wall_s,num:1}], rows, r => STATUS_CLS(r.status) === "bad" ? "fail" : "")
+    : el("p","note","No grasp, transfer, return or recovery call in the loaded events."));
+}
+
+// ---------------------------------------------------------------- live log
+const LOG = {rows: [], seen: new Set(), filter: "all", q: "", follow: true, max: 3000};
+function logMatch(r){
+  const f = LOG.filter;
+  if (f === "errors" && STATUS_CLS(r.status) !== "bad") return false;
+  if (!["all","errors"].includes(f) && r.category !== f) return false;
+  if (f === "all" && r.category === "motion") return false;          // motions only on their own tab (they are many)
+  if (LOG.q){ const t = `${r.title} ${r.text} ${r.status} ${r.component}`.toLowerCase(); if (!t.includes(LOG.q)) return false; }
+  return true;
+}
+function logRow(r){
+  const tr = el("tr", STATUS_CLS(r.status) === "bad" ? "fail" : (r.category === "recovery" ? "rec" : ""));
+  tr.append(el("td","t", r.ts ? r.ts.slice(11, 23) : ""), el("td","", r.component || ""), el("td","", r.category),
+            el("td","wrap", r.title));
+  const st = el("td"); st.append(badge(r.status)); tr.append(st);
+  tr.append(el("td","wrap", r.text || ""), el("td","num", isNA(r.wall_s) ? "" : r.wall_s));
+  return tr;
+}
+function renderLog(full){
+  const body = $("#logbody");
+  const box = $("#log");
+  const shown = LOG.rows.filter(logMatch);
+  const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  if (full){ body.replaceChildren(...shown.slice(-1000).map(logRow)); }
+  $("#logcount").textContent = `${shown.length} of ${LOG.rows.length} events loaded${shown.length > 1000 ? " (newest 1000 shown)" : ""}`;
+  if (LOG.follow && (atBottom || full)) box.scrollTop = box.scrollHeight;
+}
+function addEvents(evs){
+  let added = 0;
+  for (const r of evs || []){ const key = `${r.epoch}|${r.pid}|${r.kind}|${r.title}`; if (LOG.seen.has(key)) continue;
+    LOG.seen.add(key); LOG.rows.push(r); added++; }
+  if (LOG.rows.length > LOG.max){ LOG.rows.splice(0, LOG.rows.length - LOG.max); }
+  if (added) renderLog(true);
+}
+
+// ---------------------------------------------------------------- loop
+let paused = false, lastOk = 0;
+async function tick(){
+  if (paused) return;
+  try{
+    const r = await fetch(`/api/snapshot?events=${LOG.rows.length ? 300 : 1500}`, {cache: "no-store"});
+    const s = await r.json();
+    if (s.error) throw new Error(s.error);
+    renderChips(s); renderRobot(s); renderCommand(s); renderSystem(s); renderLLM(s); renderExperiment(s); renderTests(s); renderManip(s);
+    if (s.events === null) { $("#logcount").textContent = "No live event log yet (logs/live/events.jsonl)."; }
+    else addEvents(s.events);
+    if (!lastOk && location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    lastOk = Date.now();
+    $("#foot").textContent = `Updated ${new Date().toISOString().slice(11,19)} UTC · read-only: files and the process table only; it never connects to Webots or the robot.`;
+  }catch(err){
+    const b = $("#banner"); b.textContent = `Dashboard server not reachable or failed: ${err.message}. Showing the last data received${lastOk ? " " + fmtAge((Date.now()-lastOk)/1000) + " ago" : ""}.`;
+    b.className = "banner bad show";
+  }
+}
+setInterval(tick, 1000); tick();
+
+// ---------------------------------------------------------------- controls
+const SCALES = [0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8, 2.0];
+const URLP = new URLSearchParams(location.search);          // ?scale=1.4&filter=motion (links, kiosk screens)
+let si = SCALES.indexOf(parseFloat(URLP.get("scale") || localStorage.getItem("orbitScale") || "1"));
+if (si < 0) si = SCALES.indexOf(1);
+function applyScale(){ document.documentElement.style.setProperty("--scale", SCALES[si]); $("#reset").textContent = `${Math.round(SCALES[si]*100)}%`; localStorage.setItem("orbitScale", SCALES[si]); }
+applyScale();
+$("#smaller").onclick = () => { si = Math.max(0, si - 1); applyScale(); };
+$("#bigger").onclick = () => { si = Math.min(SCALES.length - 1, si + 1); applyScale(); };
+$("#reset").onclick = () => { si = SCALES.indexOf(1); applyScale(); };
+$("#pause").onclick = () => { paused = !paused; $("#pause").textContent = paused ? "Resume" : "Pause"; $("#pause").classList.toggle("on", paused); if (!paused) tick(); };
+function toggleFs(){ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(e => { document.body.classList.toggle("fs"); }); }
+$("#fs").onclick = toggleFs;
+document.addEventListener("fullscreenchange", () => { $("#fs").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"; $("#fs").classList.toggle("on", !!document.fullscreenElement); });
+$("#export").onchange = e => { if (e.target.value) { window.location.href = e.target.value; e.target.value = ""; } };
+for (const b of document.querySelectorAll(".logbar button[data-f]")) b.onclick = () => {
+  LOG.filter = b.dataset.f; for (const x of document.querySelectorAll(".logbar button[data-f]")) x.classList.toggle("on", x === b); renderLog(true); };
+if (URLP.get("filter")) { const fb = document.querySelector(`.logbar button[data-f="${CSS.escape(URLP.get("filter"))}"]`); if (fb) fb.click(); }
+$("#q").oninput = e => { LOG.q = e.target.value.trim().toLowerCase(); renderLog(true); };
+$("#follow").onclick = () => { LOG.follow = !LOG.follow; $("#follow").classList.toggle("on", LOG.follow); if (LOG.follow) renderLog(true); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "f" || e.key === "F") toggleFs();
+  else if (e.key === "+" || e.key === "=") $("#bigger").click();
+  else if (e.key === "-") $("#smaller").click();
+  else if (e.key === "0") $("#reset").click();
+  else if (e.key === "p" || e.key === "P") $("#pause").click();
+});
+</script>
+</body>
+</html>

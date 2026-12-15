@@ -1,0 +1,19 @@
+{
+ "tag": "fast",
+ "started_utc": "2026-12-08T20:09:22Z",
+ "station_exe_sha256": "5f687ba2c6b9f995b07d656fc8aca9c89b1c85f9ec27d6802cac29c2db932865",
+ "windows": [
+  0.506,
+  0.424,
+  0.44,
+  0.452,
+  0.742,
+  0.42
+ ],
+ "dock_state": "charging",
+ "dock_state_end": "charging",
+ "mean": 0.497,
+ "min": 0.42,
+ "max": 0.742,
+ "stdev": 0.124
+}

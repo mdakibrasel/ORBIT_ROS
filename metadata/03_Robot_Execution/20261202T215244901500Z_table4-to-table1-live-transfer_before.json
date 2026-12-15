@@ -1,0 +1,29 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261202T215244901500Z_table4-to-table1-live-transfer_before.png",
+  "timestamp": "20261202T215244901500Z",
+  "experiment_id": "f24027cbc3524c01adbb46c042f2540a",
+  "scenario": "table4-to-table1-live-transfer",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "transfer_chocolate_box",
+  "execution_status": "BEFORE",
+  "robot_pose": {
+    "x": 7.0,
+    "y": 2.9,
+    "yaw_deg": 360.0,
+    "fallen": false,
+    "room": "bedroom"
+  },
+  "simulation_time_s": 0.2,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": null,
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  },
+  "moved_to_central": "2026-12-09 (from orbit_ros/screenshots, the capture location before the 2026-12-04 root fix)"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/01_Webots_Environment/20261206T081555Z_thesis_dock2_standby.png",
+  "copied_from_thesis_figure": "docs/report/figures/dock2_standby.png",
+  "original_source": null,
+  "used_in_thesis": true,
+  "timestamp_from": "file time",
+  "sha256": "171f9c472eed8c63c186c1d77c8cd1e5e2afc5316edccabd07b9f10da9690e26",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

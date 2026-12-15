@@ -1,0 +1,31 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots\\03_Robot_Execution\\20261204T121247893300Z_live-evidence_snapshot.png",
+  "timestamp": "20261204T121247893300Z",
+  "experiment_id": "86ac76811a6a46e08e87581c538205ca",
+  "scenario": "live-evidence",
+  "instruction": null,
+  "llm_provider": null,
+  "llm_model": null,
+  "mcp_tool": "capture_evidence",
+  "execution_status": "LIVE VERIFIED",
+  "robot_pose": {
+    "x": 4.797,
+    "y": 3.093,
+    "yaw_deg": 173.9,
+    "fallen": false,
+    "room": "living_room"
+  },
+  "simulation_time_s": 29.96,
+  "capture_method": "Webots Supervisor.exportImage",
+  "source": "live Webots Supervisor",
+  "result": {
+    "evidence_label": "live-evidence"
+  },
+  "image": {
+    "width": 1314,
+    "height": 627,
+    "bytes": 2476307
+  },
+  "moved_to_central": "2026-12-09 (from orbit_ros/screenshots, the capture location before the 2026-12-04 root fix)"
+}

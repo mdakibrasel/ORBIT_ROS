@@ -1,0 +1,62 @@
+{
+ "started_utc": "20261208T042319Z",
+ "dashboard_port": 8765,
+ "calls": [
+  {
+   "tool": "connection_status",
+   "wall_s": 0.2,
+   "status": null,
+   "message": null
+  },
+  {
+   "tool": "go_to_room",
+   "wall_s": 198.4,
+   "status": "ok",
+   "message": "reached the kitchen after 34 motions"
+  },
+  {
+   "tool": "detect_objects",
+   "wall_s": 11.9,
+   "status": "ok",
+   "message": "0 image detection(s)"
+  },
+  {
+   "tool": "dock_status",
+   "wall_s": 0.1,
+   "status": "ok",
+   "message": "undocked, battery 76.5 %"
+  }
+ ],
+ "screenshots": [
+  [
+   "after_connection_status",
+   true
+  ],
+  [
+   "during_go_to_room",
+   true
+  ],
+  [
+   "during_go_to_room_2",
+   true
+  ],
+  [
+   "after_go_to_room",
+   true
+  ],
+  [
+   "after_detect_objects",
+   true
+  ],
+  [
+   "after_dock_status",
+   true
+  ]
+ ],
+ "server": {
+  "name": "orbit-ros",
+  "title": "ORBIT ROS NAO humanoid (Webots)",
+  "version": "1.00"
+ },
+ "tools_listed": 103
+}

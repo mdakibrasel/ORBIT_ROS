@@ -79,8 +79,9 @@ Status: {status}
   - `bib/mybib.bib` is the bibliography, typeset with plainnat and natbib.
   - `figures/` holds every figure the report includes.
   - `thesis.pdf` is the compiled report built from exactly this source.
-- `evidence/`: curated copies of genuine experiment outputs (Webots screenshots, NAO camera frames, plots of logged data,
-  logs). `evidence/EVIDENCE_INDEX.md` gives, for every file, what it shows, its evidence level and its original path.
+- `evidence/`: curated copies of genuine experiment records (logs, JSON results); their images (Webots screenshots, NAO
+  camera frames, plots of logged data) are in the central `screenshots/` folder. `evidence/EVIDENCE_INDEX.md` gives, for
+  every file, where it is, what it shows, its evidence level and its original path.
 - `results/`: the raw result files and logs the report cites (Appendix A.1), and the scripts it names, under their
   original repository paths.
 - `MANIFEST.txt`: every file with its size and sha256.

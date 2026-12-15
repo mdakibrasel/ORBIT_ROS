@@ -149,6 +149,18 @@ class WebotsDiscoveryTests(unittest.TestCase):
         self.assertIn("Get-NetTCPConnection -State Listen -LocalPort $Port", src)
         self.assertNotIn("-LocalPort 1235", src)
 
+    def test_server_start_keeps_the_webots_console(self):
+        # fix log #118: the server start launched Webots without --stdout/--stderr, so motor-limit warnings (#106) were
+        # lost; every Webots start in the launcher now writes the console to logs\webots\
+        with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
+            src = fh.read()
+        starts = [line for line in src.splitlines() if "Start-Process -FilePath $exe" in line]
+        self.assertTrue(starts)
+        for line in starts:
+            self.assertIn('"--stdout", "--stderr"', line)
+        self.assertIn("-RedirectStandardOutput", src)
+        self.assertIn('logs\\webots', src)
+
     def test_launcher_port_follows_parameter_or_controller_url(self):
         with open(os.path.join(ROOT, "START_STOP_ORBIT.ps1"), encoding="utf-8") as fh:
             src = fh.read()

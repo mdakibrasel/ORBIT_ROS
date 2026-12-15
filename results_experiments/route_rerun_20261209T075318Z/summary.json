@@ -1,0 +1,71 @@
+{
+ "started_utc": "20261209T075318Z",
+ "source_run": "results_experiments/box_routes_20261208T203853Z",
+ "routes_requested": [
+  [
+   2,
+   1,
+   "blue"
+  ],
+  [
+   2,
+   2,
+   "purple"
+  ],
+  [
+   2,
+   2,
+   "red"
+  ],
+  [
+   2,
+   3,
+   "red"
+  ],
+  [
+   2,
+   4,
+   "red"
+  ],
+  [
+   1,
+   4,
+   "yellow"
+  ]
+ ],
+ "guard_checks": [],
+ "tidy": [],
+ "routes": [
+  [
+   [
+    2,
+    1
+   ],
+   "blue",
+   1,
+   "rejected",
+   false
+  ]
+ ],
+ "final_off_slot": {
+  "red_chocolate_box_41": [
+   "red",
+   1,
+   [
+    1.08,
+    4.3599,
+    0.375
+   ]
+  ]
+ },
+ "boxes_off_table_end": [],
+ "grasp_attempts": 0,
+ "camera_final": {
+  "correct": 0,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "boxes_on_tables": 24,
+  "tables_surveyed": []
+ }
+}

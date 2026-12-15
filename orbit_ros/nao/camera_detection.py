@@ -8,6 +8,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODEL_PATH = os.path.join(ROOT, "results_mcp", "yolov8n.pt")
+# ORBIT_DETECTOR_MODEL selects other weights (e.g. the household detector trained by tools/vision/train_detector.py);
+# unset, the stock COCO yolov8n is used as before.
+MODEL_PATH = os.environ.get("ORBIT_DETECTOR_MODEL") or MODEL_PATH
 
 
 # Colour name -> (hue ranges in degrees or None for colourless, min saturation, max saturation, min value, max value).
@@ -163,7 +166,7 @@ class CameraDetector:
                 "confidence": round(float(box.conf.item()), 4),
                 "bbox_xyxy": [round(float(value), 2) for value in box.xyxy[0].tolist()],
             })
-        return {"source": "nao_top_camera", "perception": "image", "model": "yolov8n",
+        return {"source": "nao_top_camera", "perception": "image", "model": os.path.splitext(os.path.basename(MODEL_PATH))[0],
                 "image_width": image.width, "image_height": image.height, "detections": detections}
 
 

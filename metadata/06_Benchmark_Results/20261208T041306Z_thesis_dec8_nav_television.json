@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/06_Benchmark_Results/20261208T041306Z_thesis_dec8_nav_television.png",
+  "copied_from_thesis_figure": "docs/report/figures/dec8_nav_television.png",
+  "original_source": "orbit_ros/auto_evidence.py -> tools/evidence/nav_maps.py",
+  "used_in_thesis": false,
+  "timestamp_from": "file time",
+  "sha256": "fcd243a293ca4ea627355c255bedfc0df226a931592a28ea69c40a263f7c8d02",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

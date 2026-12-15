@@ -1,0 +1,10 @@
+{
+  "schema": "orbit.screenshot_metadata/v1",
+  "screenshot": "screenshots/01_Webots_Environment/20261206T040542Z_thesis_frying_pan.png",
+  "copied_from_thesis_figure": "docs/report/figures/frying_pan.png",
+  "original_source": null,
+  "used_in_thesis": false,
+  "timestamp_from": "file time",
+  "sha256": "8c6b0529fd8a3b0aa9f260d650cfdc37538ba08431eb8b91283227bdb52f1def",
+  "note": "copied 2026-12-09 so the central screenshot folder holds every project image; the thesis keeps its own copy in docs/report/figures/ as the LaTeX build input"
+}

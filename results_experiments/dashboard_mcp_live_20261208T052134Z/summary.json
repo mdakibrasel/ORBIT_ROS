@@ -1,0 +1,19 @@
+{
+ "started_utc": "20261208T052134Z",
+ "dashboard_port": 8765,
+ "calls": [
+  {
+   "tool": "connection_status",
+   "wall_s": 0.3,
+   "status": null,
+   "message": null
+  }
+ ],
+ "screenshots": [],
+ "server": {
+  "name": "orbit-ros",
+  "title": "ORBIT ROS NAO humanoid (Webots)",
+  "version": "1.00"
+ },
+ "tools_listed": 104
+}

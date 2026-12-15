@@ -1,0 +1,477 @@
+{
+ "sim_t": 27495.24,
+ "robot": {
+  "x": 9.016,
+  "y": 6.207,
+  "yaw_deg": 1.7,
+  "fallen": false,
+  "room": "bathroom",
+  "right_grasp_center": [
+   9.09,
+   6.0969,
+   0.1959
+  ]
+ },
+ "boxes": [
+  {
+   "name": "red_chocolate_box_41",
+   "colour": "red",
+   "world_home": [
+    1.08,
+    4.36
+   ],
+   "center": [
+    1.08,
+    4.3599,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 1",
+   "room": "living_room",
+   "dist_to_hand_m": 8.198,
+   "off_table": false
+  },
+  {
+   "name": "blue_chocolate_box_42",
+   "colour": "blue",
+   "world_home": [
+    1.17,
+    4.36
+   ],
+   "center": [
+    1.17,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 1",
+   "room": "living_room",
+   "dist_to_hand_m": 8.11,
+   "off_table": false
+  },
+  {
+   "name": "green_chocolate_box_43",
+   "colour": "green",
+   "world_home": [
+    1.26,
+    4.36
+   ],
+   "center": [
+    3.3599,
+    4.6405,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 3",
+   "room": "kitchen",
+   "dist_to_hand_m": 5.915,
+   "off_table": false
+  },
+  {
+   "name": "orange_chocolate_box_44",
+   "colour": "orange",
+   "world_home": [
+    1.35,
+    4.36
+   ],
+   "center": [
+    9.8559,
+    5.8069,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 2",
+   "room": "bathroom",
+   "dist_to_hand_m": 0.835,
+   "off_table": false
+  },
+  {
+   "name": "purple_chocolate_box_45",
+   "colour": "purple",
+   "world_home": [
+    1.44,
+    4.36
+   ],
+   "center": [
+    1.4399,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 1",
+   "room": "living_room",
+   "dist_to_hand_m": 7.847,
+   "off_table": false
+  },
+  {
+   "name": "yellow_chocolate_box_46",
+   "colour": "yellow",
+   "world_home": [
+    1.53,
+    4.36
+   ],
+   "center": [
+    1.53,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 1",
+   "room": "living_room",
+   "dist_to_hand_m": 7.759,
+   "off_table": false
+  },
+  {
+   "name": "red_chocolate_box_48",
+   "colour": "red",
+   "world_home": [
+    9.86,
+    6.44
+   ],
+   "center": [
+    9.8545,
+    6.3445,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 2",
+   "room": "bathroom",
+   "dist_to_hand_m": 0.82,
+   "off_table": false
+  },
+  {
+   "name": "blue_chocolate_box_49",
+   "colour": "blue",
+   "world_home": [
+    9.86,
+    6.35
+   ],
+   "center": [
+    1.7102,
+    4.3589,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 1",
+   "room": "living_room",
+   "dist_to_hand_m": 7.584,
+   "off_table": false
+  },
+  {
+   "name": "green_chocolate_box_50",
+   "colour": "green",
+   "world_home": [
+    9.86,
+    6.26
+   ],
+   "center": [
+    9.86,
+    6.26,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 2",
+   "room": "bathroom",
+   "dist_to_hand_m": 0.804,
+   "off_table": false
+  },
+  {
+   "name": "orange_chocolate_box_51",
+   "colour": "orange",
+   "world_home": [
+    9.86,
+    6.17
+   ],
+   "center": [
+    9.86,
+    6.17,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 2",
+   "room": "bathroom",
+   "dist_to_hand_m": 0.791,
+   "off_table": false
+  },
+  {
+   "name": "purple_chocolate_box_52",
+   "colour": "purple",
+   "world_home": [
+    9.86,
+    6.08
+   ],
+   "center": [
+    9.8414,
+    6.1263,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 2",
+   "room": "bathroom",
+   "dist_to_hand_m": 0.77,
+   "off_table": false
+  },
+  {
+   "name": "yellow_chocolate_box_53",
+   "colour": "yellow",
+   "world_home": [
+    9.86,
+    5.99
+   ],
+   "center": [
+    3.0902,
+    4.6402,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 3",
+   "room": "kitchen",
+   "dist_to_hand_m": 6.176,
+   "off_table": false
+  },
+  {
+   "name": "red_chocolate_box_55",
+   "colour": "red",
+   "world_home": [
+    3.72,
+    4.64
+   ],
+   "center": [
+    3.72,
+    4.64,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 3",
+   "room": "kitchen",
+   "dist_to_hand_m": 5.567,
+   "off_table": false
+  },
+  {
+   "name": "blue_chocolate_box_56",
+   "colour": "blue",
+   "world_home": [
+    3.63,
+    4.64
+   ],
+   "center": [
+    8.4915,
+    3.4942,
+    0.0125
+   ],
+   "R22": -0.0,
+   "upright": false,
+   "support": "floor",
+   "room": "bedroom",
+   "dist_to_hand_m": 2.677,
+   "off_table": true,
+   "photos": [
+    "blue_chocolate_box_56_top.png",
+    "blue_chocolate_box_56_side.png"
+   ]
+  },
+  {
+   "name": "green_chocolate_box_57",
+   "colour": "green",
+   "world_home": [
+    3.54,
+    4.64
+   ],
+   "center": [
+    3.54,
+    4.64,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 3",
+   "room": "kitchen",
+   "dist_to_hand_m": 5.74,
+   "off_table": false
+  },
+  {
+   "name": "orange_chocolate_box_58",
+   "colour": "orange",
+   "world_home": [
+    3.45,
+    4.64
+   ],
+   "center": [
+    3.45,
+    4.64,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 3",
+   "room": "kitchen",
+   "dist_to_hand_m": 5.827,
+   "off_table": false
+  },
+  {
+   "name": "purple_chocolate_box_59",
+   "colour": "purple",
+   "world_home": [
+    3.36,
+    4.64
+   ],
+   "center": [
+    1.2595,
+    4.3591,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 1",
+   "room": "living_room",
+   "dist_to_hand_m": 8.023,
+   "off_table": false
+  },
+  {
+   "name": "yellow_chocolate_box_60",
+   "colour": "yellow",
+   "world_home": [
+    3.27,
+    4.64
+   ],
+   "center": [
+    3.27,
+    4.64,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 3",
+   "room": "kitchen",
+   "dist_to_hand_m": 6.002,
+   "off_table": false
+  },
+  {
+   "name": "red_chocolate_box_62",
+   "colour": "red",
+   "world_home": [
+    7.73,
+    4.36
+   ],
+   "center": [
+    7.73,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 4",
+   "room": "bedroom",
+   "dist_to_hand_m": 2.212,
+   "off_table": false
+  },
+  {
+   "name": "blue_chocolate_box_63",
+   "colour": "blue",
+   "world_home": [
+    7.82,
+    4.36
+   ],
+   "center": [
+    7.8201,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 4",
+   "room": "bedroom",
+   "dist_to_hand_m": 2.158,
+   "off_table": false
+  },
+  {
+   "name": "green_chocolate_box_64",
+   "colour": "green",
+   "world_home": [
+    7.91,
+    4.36
+   ],
+   "center": [
+    7.91,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 4",
+   "room": "bedroom",
+   "dist_to_hand_m": 2.106,
+   "off_table": false
+  },
+  {
+   "name": "orange_chocolate_box_65",
+   "colour": "orange",
+   "world_home": [
+    8.0,
+    4.36
+   ],
+   "center": [
+    8.0,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 4",
+   "room": "bedroom",
+   "dist_to_hand_m": 2.057,
+   "off_table": false
+  },
+  {
+   "name": "purple_chocolate_box_66",
+   "colour": "purple",
+   "world_home": [
+    8.09,
+    4.36
+   ],
+   "center": [
+    8.09,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 4",
+   "room": "bedroom",
+   "dist_to_hand_m": 2.011,
+   "off_table": false
+  },
+  {
+   "name": "yellow_chocolate_box_67",
+   "colour": "yellow",
+   "world_home": [
+    8.18,
+    4.36
+   ],
+   "center": [
+    8.18,
+    4.36,
+    0.36
+   ],
+   "R22": 1.0,
+   "upright": true,
+   "support": "table 4",
+   "room": "bedroom",
+   "dist_to_hand_m": 1.968,
+   "off_table": false
+  }
+ ]
+}

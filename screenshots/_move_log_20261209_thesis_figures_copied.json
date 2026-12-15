@@ -1,0 +1,242 @@
+[
+ {
+  "from": "docs/report/figures/clean_1_kitchen.png",
+  "to": "screenshots/04_Task_Execution/20261204T140227Z_thesis_clean_1_kitchen.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/retest_20261204T132626Z/screenshots/retest_20261204T132626Z_T006_clean_house_021_entered_room_20261204T140227Z.png"
+ },
+ {
+  "from": "docs/report/figures/clean_2_living_room.png",
+  "to": "screenshots/04_Task_Execution/20261204T140347Z_thesis_clean_2_living_room.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/retest_20261204T132626Z/screenshots/retest_20261204T132626Z_T006_clean_house_022_entered_room_20261204T140347Z.png"
+ },
+ {
+  "from": "docs/report/figures/clean_3_bedroom.png",
+  "to": "screenshots/04_Task_Execution/20261204T141631Z_thesis_clean_3_bedroom.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/retest_20261204T132626Z/screenshots/retest_20261204T132626Z_T006_clean_house_023_entered_room_20261204T141631Z.png"
+ },
+ {
+  "from": "docs/report/figures/clean_4_bathroom.png",
+  "to": "screenshots/04_Task_Execution/20261204T142315Z_thesis_clean_4_bathroom.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/retest_20261204T132626Z/screenshots/retest_20261204T132626Z_T006_clean_house_026_entered_room_20261204T142315Z.png"
+ },
+ {
+  "from": "docs/report/figures/clean_5_done.png",
+  "to": "screenshots/04_Task_Execution/20261204T142725Z_thesis_clean_5_done.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/retest_20261204T132626Z/screenshots/retest_20261204T132626Z_T006_clean_house_027_after_ok_20261204T142725Z.png"
+ },
+ {
+  "from": "docs/report/figures/clean_6_stroke_brush_plate.png",
+  "to": "screenshots/04_Task_Execution/20261205T063352Z_thesis_clean_6_stroke_brush_plate.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/camera_after_20261205T063352Z/screenshots/camera_after_clean_stroke_01_t2s.png"
+ },
+ {
+  "from": "docs/report/figures/dec8_grasp_ab.png",
+  "to": "screenshots/06_Benchmark_Results/20261208T041306Z_thesis_dec8_grasp_ab.png",
+  "used_in_thesis": true,
+  "source": "orbit_ros/auto_evidence.py experiment_chart"
+ },
+ {
+  "from": "docs/report/figures/dec8_nav_television.png",
+  "to": "screenshots/06_Benchmark_Results/20261208T041306Z_thesis_dec8_nav_television.png",
+  "used_in_thesis": false,
+  "source": "orbit_ros/auto_evidence.py -> tools/evidence/nav_maps.py"
+ },
+ {
+  "from": "docs/report/figures/dec8_nav_television_v2.png",
+  "to": "screenshots/06_Benchmark_Results/20261208T214814Z_thesis_dec8_nav_television_v2.png",
+  "used_in_thesis": true,
+  "source": "tools/make_nav_figures.py -> tools/evidence/nav_maps.py"
+ },
+ {
+  "from": "docs/report/figures/dock2_charging.png",
+  "to": "screenshots/01_Webots_Environment/20261206T081554Z_thesis_dock2_charging.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock2_error.png",
+  "to": "screenshots/01_Webots_Environment/20261206T081555Z_thesis_dock2_error.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock2_full.png",
+  "to": "screenshots/01_Webots_Environment/20261206T081554Z_thesis_dock2_full.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock2_standby.png",
+  "to": "screenshots/01_Webots_Environment/20261206T081555Z_thesis_dock2_standby.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock_charging.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040534Z_thesis_dock_charging.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock_error.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040536Z_thesis_dock_error.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock_full.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040537Z_thesis_dock_full.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock_standby.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040539Z_thesis_dock_standby.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/dock_top.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040540Z_thesis_dock_top.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/frying_pan.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040542Z_thesis_frying_pan.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/house_living_room.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040544Z_thesis_house_living_room.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/latest_transfer_results.png",
+  "to": "screenshots/06_Benchmark_Results/20261208T232538Z_thesis_latest_transfer_results.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/manip_blue_lifted.png",
+  "to": "screenshots/04_Task_Execution/20261205T062905Z_thesis_manip_blue_lifted.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/matrix_before_grasp_fix_20261205T060708Z/screenshots/matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_014_grasp_lifted_20261205T062905Z.png"
+ },
+ {
+  "from": "docs/report/figures/manip_blue_placed.png",
+  "to": "screenshots/04_Task_Execution/20261205T063715Z_thesis_manip_blue_placed.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/matrix_before_grasp_fix_20261205T060708Z/screenshots/matrix_before_grasp_fix_20261205T060708Z_T003_transfer_chocolate_box_blue_1_2_018_after_ok_20261205T063715Z.png"
+ },
+ {
+  "from": "docs/report/figures/manip_green_lifted.png",
+  "to": "screenshots/04_Task_Execution/20261205T071533Z_thesis_manip_green_lifted.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/matrix_before_grasp_fix_20261205T060708Z/screenshots/matrix_before_grasp_fix_20261205T060708Z_T007_transfer_chocolate_box_green_3_4_044_grasp_lifted_20261205T071533Z.png"
+ },
+ {
+  "from": "docs/report/figures/manip_orange_lifted.png",
+  "to": "screenshots/04_Task_Execution/20261205T065417Z_thesis_manip_orange_lifted.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/matrix_before_grasp_fix_20261205T060708Z/screenshots/matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_030_grasp_lifted_20261205T065417Z.png"
+ },
+ {
+  "from": "docs/report/figures/manip_orange_placed.png",
+  "to": "screenshots/04_Task_Execution/20261205T070149Z_thesis_manip_orange_placed.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/matrix_before_grasp_fix_20261205T060708Z/screenshots/matrix_before_grasp_fix_20261205T060708Z_T005_transfer_chocolate_box_orange_2_1_033_after_ok_20261205T070149Z.png"
+ },
+ {
+  "from": "docs/report/figures/manip_red_3_carry.png",
+  "to": "screenshots/04_Task_Execution/20261205T061511Z_thesis_manip_red_3_carry.png",
+  "used_in_thesis": true,
+  "source": "results_experiments/matrix_before_grasp_fix_20261205T060708Z/screenshots/matrix_before_grasp_fix_20261205T060708Z_T001_transfer_chocolate_box_red_1_3_003_entered_room_20261205T061511Z.png"
+ },
+ {
+  "from": "docs/report/figures/nav_kitchen_map_v2.png",
+  "to": "screenshots/06_Benchmark_Results/20261208T214748Z_thesis_nav_kitchen_map_v2.png",
+  "used_in_thesis": true,
+  "source": "tools/make_nav_figures.py -> tools/evidence/nav_maps.py"
+ },
+ {
+  "from": "docs/report/figures/nav_tour_house_map.png",
+  "to": "screenshots/06_Benchmark_Results/20261208T214805Z_thesis_nav_tour_house_map.png",
+  "used_in_thesis": true,
+  "source": "tools/make_nav_figures.py -> tools/evidence/nav_maps.py"
+ },
+ {
+  "from": "docs/report/figures/perc_yolo_living_room_annotated.png",
+  "to": "screenshots/03_Robot_Execution/20261208T062532Z_thesis_perc_yolo_living_room_annotated.png",
+  "used_in_thesis": true,
+  "source": "graphs/runs/20261208T061216Z_yolo_view_live_404/camera/20261208T062532568Z_detect_annotated.png"
+ },
+ {
+  "from": "docs/report/figures/station_dashboard.png",
+  "to": "screenshots/01_Webots_Environment/20261207T192720Z_thesis_station_dashboard.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/station_dashboard_20261208.png",
+  "to": "screenshots/01_Webots_Environment/20261208T214242Z_thesis_station_dashboard_20261208.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/station_dashboard_context.png",
+  "to": "screenshots/01_Webots_Environment/20261206T081555Z_thesis_station_dashboard_context.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/station_monitor.png",
+  "to": "screenshots/01_Webots_Environment/20261206T040547Z_thesis_station_monitor.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/station_readability_after_d060.png",
+  "to": "screenshots/01_Webots_Environment/20261208T203356Z_thesis_station_readability_after_d060.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/station_readability_before_d060.png",
+  "to": "screenshots/01_Webots_Environment/20261208T203356Z_thesis_station_readability_before_d060.png",
+  "used_in_thesis": true,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/transfer_1_settled.png",
+  "to": "screenshots/04_Task_Execution/20261206T040549Z_thesis_transfer_1_settled.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/transfer_2_lifted.png",
+  "to": "screenshots/04_Task_Execution/20261206T040551Z_thesis_transfer_2_lifted.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/transfer_3_destination.png",
+  "to": "screenshots/04_Task_Execution/20261206T040553Z_thesis_transfer_3_destination.png",
+  "used_in_thesis": false,
+  "source": null
+ },
+ {
+  "from": "docs/report/figures/transfer_4_placed.png",
+  "to": "screenshots/04_Task_Execution/20261206T040554Z_thesis_transfer_4_placed.png",
+  "used_in_thesis": false,
+  "source": null
+ }
+]
