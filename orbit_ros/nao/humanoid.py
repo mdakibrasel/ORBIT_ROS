@@ -3561,6 +3561,7 @@ class HumanoidSession:
         images = []
         for i, pic in enumerate(pictures):
             path = os.path.join(ROOT, "results_mcp", f"table_{number}_census" + (f"_{i + 1}" if i else "") + ".png")
+            os.makedirs(os.path.dirname(path), exist_ok=True)          # results_mcp/ is not in a fresh clone
             with open(path, "wb") as f: f.write(pic["png"])
             images.append(path)
         back["head_yaw_deg"] = [pic["head_yaw_deg"] for pic in pictures]

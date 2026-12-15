@@ -24,6 +24,12 @@ PROVIDER_ALIASES = {"gemini": "google-gemini"}
 STAMP_RE = re.compile(r"(\d{8}T\d{6}Z)")
 
 
+
+def _rel(p):
+    """Path relative to the repository, or absolute when it lies on another drive (Windows)."""
+    try: return os.path.relpath(p, ROOT)
+    except ValueError: return os.path.abspath(p)
+
 def load_rows(db):
     c = sqlite3.connect(db)
     c.row_factory = sqlite3.Row
@@ -96,7 +102,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     table = pricing.load_pricing(a.pricing)
     rows = load_rows(a.db)
-    rep = {"db": os.path.relpath(a.db, ROOT), "pricing": os.path.relpath(a.pricing, ROOT), "currency": table["currency"],
+    rep = {"db": _rel(a.db), "pricing": _rel(a.pricing), "currency": table["currency"],
            "note": "paid-tier price applied to every ok call; refused calls cost nothing",
            "by_model": aggregate(rows, table, model_key), "by_day": aggregate(rows, table, day),
            "total": aggregate(rows, table, lambda r: "all")["all"] if rows else None, "runs": collections.OrderedDict()}

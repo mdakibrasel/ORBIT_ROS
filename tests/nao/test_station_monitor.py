@@ -69,6 +69,8 @@ def test_every_screen_renders_without_clipped_or_overlapping_text(tmp_path):
     import check_station
     if check_station.gcc() is None:
         pytest.skip("gcc (Webots msys64) not available")
+    if not os.path.isdir(os.path.join(check_station.WEBOTS, "include", "controller", "c")):
+        pytest.skip("Webots controller headers not available (Webots not installed)")
     size, screens = check_station.parse(check_station.build_and_render(str(tmp_path)))
     assert size == house.STATION_DISPLAY_PX
     assert len(screens) >= 18 and all(s["ink"] for s in screens.values())

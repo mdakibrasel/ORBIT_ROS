@@ -252,13 +252,19 @@ def draw_coverage(cov, free, trail, title, out_png, source=None):
 
 
 # --------------------------------------------------------------------------------------------------------- main
+def _rel(p):
+    """Path relative to the repository, or absolute when it lies on another drive (Windows)."""
+    try: return os.path.relpath(p, ROOT).replace("\\", "/")
+    except ValueError: return os.path.abspath(p).replace("\\", "/")
+
+
 def process(log_path, out_root, min_motions=3, tools=None):
     sid = os.path.splitext(os.path.basename(log_path))[0].replace("nao_session_", "")
     segs = segments(log_path)
     first_t = next((e.get("t") for s in segs for e in s["events"] if e.get("t")), None)
     caveat = "drawn on the current house model\n(the session predates the 4 Dec layout change)" \
         if first_t and first_t < HOUSE_MODEL_SINCE else None
-    src = os.path.relpath(log_path, ROOT).replace("\\", "/")
+    src = _rel(log_path)
     rows, free, written = [], None, []
     nav_dir = os.path.join(out_root, "graphs", "navigation", sid)
     data_dir = os.path.join(out_root, "datasets", "trajectories", sid)
