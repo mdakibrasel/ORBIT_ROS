@@ -287,8 +287,11 @@ def _generate_run(rid, events, live, out, note):
         for sub, dest in (("graphs/navigation", "navigation"), ("graphs/cleaning", "coverage"), ("datasets/trajectories", "trajectories")):
             here = os.path.join(tmp, *sub.split("/"), sid)
             if os.path.isdir(here):
-                shutil.rmtree(os.path.join(out, dest), ignore_errors=True)      # this run's own earlier generation
-                shutil.move(here, os.path.join(out, dest))
+                target = os.path.join(out, dest)
+                shutil.rmtree(target, ignore_errors=True)                     # this run's own earlier generation
+                # On Windows a file still held open (e.g. by a virus scanner) can keep the old folder: shutil.move would
+                # then nest the new one inside it and the index would name files that are not there. Merge instead.
+                shutil.copytree(here, target, dirs_exist_ok=True)
         shutil.rmtree(tmp, ignore_errors=True)
         for p in written:
             q = p.replace("\\", "/")

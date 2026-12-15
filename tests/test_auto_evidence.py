@@ -78,7 +78,7 @@ def test_concurrent_generations_of_one_run_take_turns_and_index_only_real_files(
     assert not errors and len(results) == 3
     final = json.load(open(out / "runs" / "R1" / "index.json", encoding="utf-8"))
     files = [f["file"] for f in final["figures"] if f.get("file")]
-    assert any("/navigation/" in f for f in files)
+    assert any("/navigation/" in f for f in files), [f for f in final["figures"] if f.get("error")]
     root = os.path.dirname(os.path.dirname(os.path.abspath(ae.__file__)))
     for f in files:
         assert os.path.isfile(f if os.path.isabs(f) else os.path.join(root, f)), f
