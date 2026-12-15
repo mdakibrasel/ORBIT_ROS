@@ -10,7 +10,7 @@ In the same session you can speak (press Enter on an empty line to start recordi
 command at the prompt.
 
 Windows quick start:
-    .venv\Scripts\python.exe voice_chat.py --provider groq --mode plan
+    .venv\Scripts\python.exe scripts/voice_chat.py --provider groq --mode plan
 
 The microphone recorder requires sounddevice. Groq transcription uses the
 OpenAI-compatible /audio/transcriptions endpoint. Text-to-speech uses the
@@ -28,6 +28,7 @@ import sys
 import tempfile
 import time
 import wave
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repository root (orbit_ros, orbit_mcp_server)
 import urllib.error
 import urllib.request
 

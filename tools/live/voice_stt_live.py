@@ -9,7 +9,7 @@ Output: results_experiments/voice_stt_<stamp>/ summary.json and the WAV files.
 """
 import json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, ROOT)
+sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "scripts"))
 try:
     from dotenv import load_dotenv; load_dotenv(os.path.join(ROOT, ".env"))
 except ImportError:

@@ -1,7 +1,7 @@
 """Phase 17 meta-tool upgrade checks (NO robot, NO LLM, NO Webots): deterministic code + safety invariants.
 
 Live behaviour (the NAO walking/refusing in Webots with a real provider) is covered by the @pytest.mark.live
-harnesses and is BLOCKED this session (Webots not running); see docs/PHASE17_RESEARCH_UPGRADES_REPORT.md. These are
+harnesses and is BLOCKED this session (Webots not running); see docs/archive/PHASE17_RESEARCH_UPGRADES_REPORT.md. These are
 labelled "code checks": they exercise the pure-code parts of every Phase 17 feature and the safety invariants that do
 not need a robot (a refused/deferred plan must carry zero motion steps; an injected label cannot change policy; the
 tool manifest is fail-closed)."""

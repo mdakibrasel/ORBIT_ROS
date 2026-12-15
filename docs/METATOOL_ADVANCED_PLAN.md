@@ -1,7 +1,7 @@
 # MetaTool Advanced Features: Dependency-Ordered Follow-up Plan
 
 The **core** plan-constrained MetaTool (contracts, plan model, schema, validator, provider I/O, deterministic executor, trace, MCP + chat)
-is implemented and live-verified (`docs/PHASE14_METATOOL_REPORT.md`, all 10 section-5 scenarios PASS). The 13 advanced modules are
+is implemented and live-verified (`docs/archive/PHASE14_METATOOL_REPORT.md`, all 10 section-5 scenarios PASS). The 13 advanced modules are
 deliberately NOT in the core phase. Each below is independently configurable (its own switch) and has its own live acceptance check in a
 later phase; none may bypass validation, the guard, the stop-latch, the call budget or verification.
 

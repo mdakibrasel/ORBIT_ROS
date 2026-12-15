@@ -13,7 +13,7 @@ Writes results_experiments/voice_e2e_<stamp>/.
 """
 import contextlib, glob, io, json, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, ROOT); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "scripts")); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 import voice_chat
 import subprocess
 

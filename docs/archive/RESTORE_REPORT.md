@@ -66,7 +66,7 @@ Nothing was deleted. Nothing was skipped.
 
 No active executable or config reference pointed at the experimental human world, so no production references needed changing:
 - `.vscode/mcp.json`, `run.ps1`, `start_webots.ps1`, `orbit_ros/*`, `orbit_mcp_server.py`, and the `tests/` suite reference only `orbit_house.wbt` (or no world path).
-- Remaining `orbit_house_human*` strings exist **only** in: the archive folder itself, `_work_backup/*` backups, and historical documentation (`docs/PHASE13_HUMAN_REPORT.md`, `docs/HUMAN_CONTROLLER.md`, `docs/PHASE16_VISUAL_CLARITY_REPORT.md`, `TASKS.md`, `results_live/*`). These are records of past work, not live path configuration, and were preserved.
+- Remaining `orbit_house_human*` strings exist **only** in: the archive folder itself, `_work_backup/*` backups, and historical documentation (`docs/archive/PHASE13_HUMAN_REPORT.md`, `docs/HUMAN_CONTROLLER.md`, `docs/archive/PHASE16_VISUAL_CLARITY_REPORT.md`, `TASKS.md`, `results_live/*`). These are records of past work, not live path configuration, and were preserved.
 
 ---
 

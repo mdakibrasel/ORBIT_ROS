@@ -131,4 +131,4 @@ changes a client may observe (all config-switched, defaults preserve prior behav
 
 Deliberate manifest update procedure: after intentionally adding/removing a tool, run
 `python -c "from orbit_ros.nao.humanoid import HUMANOID_TOOLS as H; from orbit_ros.metatool import tool_manifest as tm; tm.write_lock(H)"`
-and commit the new `configs/tool_manifest.lock`. Full detail: `docs/PHASE17_RESEARCH_UPGRADES_REPORT.md`.
+and commit the new `configs/tool_manifest.lock`. Full detail: `docs/archive/PHASE17_RESEARCH_UPGRADES_REPORT.md`.

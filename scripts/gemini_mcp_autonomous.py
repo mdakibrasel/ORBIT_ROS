@@ -1,6 +1,6 @@
 """Gemini plans NAO movement/cleaning over the ORBIT MCP server (Webots), runs the plan, and summarises it in Bengali.
 
-    python gemini_mcp_autonomous.py "Go to the kitchen and clean it"
+    python scripts/gemini_mcp_autonomous.py "Go to the kitchen and clean it"
 
 Checked against Google's official docs on 9 Dec 2026 (aistudio.google.com/docs/troubleshooting, /docs/models,
 googleapis.github.io/python-genai): 429/503 are retried with exponential backoff (HttpRetryOptions), JSON replies use
@@ -13,12 +13,13 @@ import os
 import sys
 import time
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repository root (orbit_ros, orbit_mcp_server)
 
 from google import genai
 from google.genai import types
 from orbit_mcp_server import _Client
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent   # repository root
 # GEMINI_MODEL from .env first (the priced model in configs/pricing.json), then the other stable Flash model.
 MODEL_CANDIDATES = ["gemini-3.8-flash", "gemini-3.6-flash"]
 MAX_ACTIONS_PER_PLAN = 6

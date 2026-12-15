@@ -8,7 +8,7 @@
    `tools` yourself.
 3. Install the recommended VS Code extensions when prompted.
 4. **API keys:** open `.env` (`code .env`) and paste your keys after the `=` signs, for example `GEMINI_API_KEY=...`. Save. Never share this file;
-   `.gitignore` keeps it out of Git. Check it with `python check_env.py` (shows set/missing, never the key).
+   `.gitignore` keeps it out of Git. Check it with `python scripts/check_env.py` (shows set/missing, never the key).
    The Webots run needs **no key**; keys are only for live-LLM runs.
 5. Allow the **ORBIT: Live controller terminal** automatic task if VS Code asks. It shows Webots startup status, every MCP robot command
    and result, and each guarded low-level motion step.

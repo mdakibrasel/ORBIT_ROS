@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (2026-12-15)
+- Code, tests and live tools of 9-15 December 2026 (placement and pickup yaw, box drop handling, plan-repair drift guard,
+  scene graph, run queue, detector training tools); offline suite 855/855.
+- Repository layout: the three main entry points (`orbit_mcp_server.py`, `orbit_chat.py`, `orbit_webots.py`) and the
+  launcher stay at the top level. The other clients and utilities moved to `scripts/` (`check_env.py`, `voice_chat.py`,
+  `orbit_dashboard.py`, `gemini_mcp_autonomous.py`, `gemini_mcp_readonly.py`, `groq_mcp_autonomous.py`): run them as
+  `python scripts/<name>.py`. Dated phase and audit reports and `TASKS.md` moved to `docs/archive/`; the spatial-oracle
+  trial results moved to `results/spatial_oracle/`. Links were updated.
+- Evidence images now live in the central `screenshots/` folder; `evidence/` keeps the index and the logs.
+- README: duplicate gallery images removed; whole-house top-down plan added.
+
 ## Documentation update (2026-12-14, after 1.0.2)
 - Added the Zenodo DOI to the README and `CITATION.cff`.
 - README corrections: plan-and-execute used 52 % more tokens than stepwise calling, not 62 % (one trial without token data had

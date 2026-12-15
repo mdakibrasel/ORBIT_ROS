@@ -1,4 +1,7 @@
-import os, tempfile
+import os, sys, tempfile
+
+# the clients and utilities in scripts/ are imported by their tests as top-level modules
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 
 # tests never write to the real LLM usage store (logs/llm_usage.db)
 os.environ.setdefault("ORBIT_USAGE_DB", os.path.join(tempfile.mkdtemp(prefix="orbit_usage_"), "usage.db"))

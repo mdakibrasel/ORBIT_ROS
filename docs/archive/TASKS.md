@@ -15,7 +15,7 @@ Environment (verified 2026-10-24):
 
 ## Phase 14 — Core plan-constrained MetaTool: live acceptance (2026-10-25) — COMPLETE (all 10 scenarios PASS)
 
-Full report: `docs/PHASE14_METATOOL_REPORT.md`; advanced follow-up: `docs/METATOOL_ADVANCED_PLAN.md`. Evidence:
+Full report: `docs/archive/PHASE14_METATOOL_REPORT.md`; advanced follow-up: `docs/METATOOL_ADVANCED_PLAN.md`. Evidence:
 `results_live/phase14_metatool_20261025/` (+ referenced `results_live/m10_20261025/`). No core module rebuilt (audit confirmed the
 MetaTool was already implemented + partially verified in prior turns); Phase 14 ran the previously-uncovered live acceptance scenarios.
 
@@ -30,7 +30,7 @@ MetaTool was already implemented + partially verified in prior turns); Phase 14 
 
 ## Phase 13 — Animated human actor + dedicated Human Controller (2026-10-25) — CORE DONE LIVE (interaction/speech = follow-up)
 
-Full report: `docs/PHASE13_HUMAN_REPORT.md`; controller design: `docs/HUMAN_CONTROLLER.md`. Live evidence:
+Full report: `docs/archive/PHASE13_HUMAN_REPORT.md`; controller design: `docs/HUMAN_CONTROLLER.md`. Live evidence:
 `results_live/phase13_20261025/human_walk/`. Protected files (`orbit_house.wbt`, `house.py`, `webots/protos/`) **untouched**.
 
 - **Asset check (honest):** installed R2025a has `Pedestrian.proto` (articulated, jointed human) and `skin_animated_humans/CharacterSkin.proto`
@@ -53,7 +53,7 @@ Full report: `docs/PHASE13_HUMAN_REPORT.md`; controller design: `docs/HUMAN_CONT
 
 ## Phase 12 — MetaTool + adaptive Webots viewpoint integration (2026-10-25) — PARTIAL (viewpoint DONE live; advanced MetaTool NOT IMPLEMENTED)
 
-Full report: `docs/PHASE12_INTEGRATION_REPORT.md` (incl. the start-of-phase status matrix + acceptance matrix). New evidence:
+Full report: `docs/archive/PHASE12_INTEGRATION_REPORT.md` (incl. the start-of-phase status matrix + acceptance matrix). New evidence:
 `results_live/p12vp_20261025b/` (viewpoint), referencing `results_live/m10_20261025/` (MetaTool, prior turn). Protected files untouched.
 
 - **Adaptive viewpoint (`orbit_ros/viewpoint.py`) — VERIFIED LIVE.** overview/follow/target/demo/reset; built-in Webots `follow`/
@@ -283,7 +283,7 @@ See `benchmarks/reports/RELIABILITY_REPORT.md` for the full scenario-by-scenario
 
 ## Phase 16 — Visual Clarity (adaptive camera + realistic human)
 
-Full report: `docs/PHASE16_VISUAL_CLARITY_REPORT.md`. Evidence: `results_live/phase16_visual_clarity_20261025T034432Z/`.
+Full report: `docs/archive/PHASE16_VISUAL_CLARITY_REPORT.md`. Evidence: `results_live/phase16_visual_clarity_20261025T034432Z/`.
 
 - Extended `orbit_ros/viewpoint.py`: 7 modes (`overview` angled bird's-eye / `follow` / `closeup` / `target` / `human` / `demo` /
   `reset` saved straight-down) + `zoom` (dolly, clamped, not FOV) + `smoothing_alpha`. Display-only contract preserved.
@@ -309,7 +309,7 @@ Full report: `docs/PHASE16_VISUAL_CLARITY_REPORT.md`. Evidence: `results_live/ph
 ## Phase 17 — Evidence-driven MetaTool upgrades (2026-10-25)
 
 Status labels: VERIFIED LIVE / CODE-CHECK ONLY / BLOCKED. Full report:
-`docs/PHASE17_RESEARCH_UPGRADES_REPORT.md`. Evidence: `results_live/phase17_20261025T140447Z/`.
+`docs/archive/PHASE17_RESEARCH_UPGRADES_REPORT.md`. Evidence: `results_live/phase17_20261025T140447Z/`.
 Backups: `_work_backup/phase17_20261025_150447/`. No protected file (`orbit_house.wbt`, `house.py`,
 `webots/protos/`, live motion path) was changed.
 

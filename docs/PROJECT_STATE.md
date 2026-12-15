@@ -15,7 +15,7 @@ NOT IMPLEMENTED, KNOWN LIMITATION.
 
 ## 2. Architecture (short)
 
-AI client (Claude Desktop / VS Code / `orbit_chat.py` / `voice_chat.py`) -> MCP server `orbit_mcp_server.py` (stdio,
+AI client (Claude Desktop / VS Code / `orbit_chat.py` / `scripts/voice_chat.py`) -> MCP server `orbit_mcp_server.py` (stdio,
 103 tools) -> `orbit_ros/nao/` session (`humanoid.py`: motion, A* navigation, transfers, cleaning, safety guard, stop
 latch; `home_dock.py`: battery, dock and dashboard state; `viewpoint.py`: display camera; `nao_memory.py`: SQLite
 memory) -> Webots extern controller on the port in `orbit_ros/ports.py` (default **21235**, URL
@@ -44,7 +44,7 @@ One MCP controller per Webots port (per-port lock `.orbit_nao_webots_<port>.lock
 | Charging dock, battery, auto return | IMPLEMENTED AND VERIFIED | `results_experiments/station_cycle_20261205T054352Z`; dock origin 0.3367 m on the new platform | — |
 | Dock RGB rings (always lit), chest glow | IMPLEMENTED AND VERIFIED | fix log #73, `dock_led_anim_20261206T072335Z`, `chest_glow_20261206T072842Z` | — |
 | Dock operations dashboard (0.40 x 0.25 m monitor, 1536 x 960 px since 8 Dec) | IMPLEMENTED AND VERIFIED | fix log #74, #75, #101; `dashboard_20261208T195546Z` 15/15 live checks on the new monitor; readability photographs 0.3-5 m before/after (`station_readability_before_20261208T194811Z`, `_after_20261208T195218Z`, `_fast_20261208T201035Z`); offline checker 18 screens, 332 strings, 0 problems | message shortening with "..." offline only; real-time factor difference not measured cleanly (single readings too noisy) |
-| Live monitoring dashboard (`orbit_dashboard.py`, web page) | IMPLEMENTED AND VERIFIED | fix log #81, #82; `tests/test_dashboard.py` 13/13; live beside real Webots runs 8 Dec, `results_experiments/dashboard_live_20261208/` (12 screenshots, sizes 800-2560 px, 150 % zoom, 160 % text, no-data state, 60,000-event load test) | browser full-screen mode itself not captured headless; battery only with the home dock |
+| Live monitoring dashboard (`scripts/orbit_dashboard.py`, web page) | IMPLEMENTED AND VERIFIED | fix log #81, #82; `tests/test_dashboard.py` 13/13; live beside real Webots runs 8 Dec, `results_experiments/dashboard_live_20261208/` (12 screenshots, sizes 800-2560 px, 150 % zoom, 160 % text, no-data state, 60,000-event load test) | browser full-screen mode itself not captured headless; battery only with the home dock |
 | Automatic visual evidence (`orbit_ros/auto_evidence.py`) | IMPLEMENTED AND VERIFIED | fix log #83; `tests/test_auto_evidence.py` 8/8; exit hook fired live for `graphs/runs/20261208T041935Z_orbit_mcp_server_15516/` and `20261208T042320Z_orbit_mcp_server_900/` (maps, timeline, annotated detection frame) | — |
 | House lighting (bedroom/bathroom shadows) | IMPLEMENTED AND VERIFIED | fix log #72 | — |
 | Port handling (#53, #65, #69-#71) | IMPLEMENTED AND VERIFIED | `port_isolation` rerun 27/27; single-source test for the port | — |

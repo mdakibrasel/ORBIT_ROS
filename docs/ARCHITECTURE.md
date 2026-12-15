@@ -119,7 +119,7 @@ physics, navigation, planning or outcomes. Modes: overview (top-down, default st
 `followType`/`followSmoothness`), target (frames NAO + target via a copied `look_at_rotation`), demo (follow + HUD). It uses the one
 existing `WebotsNao` Supervisor (no second controller); a viewpoint change is rendered by advancing the existing controller a few frames
 (`Viewpoint.render`), which does not command robot motion. Full design + live evidence: `docs/VIEWPOINT_SYSTEM.md`,
-`docs/PHASE12_INTEGRATION_REPORT.md`.
+`docs/archive/PHASE12_INTEGRATION_REPORT.md`.
 
 
 
@@ -127,7 +127,7 @@ existing `WebotsNao` Supervisor (no second controller); a viewpoint change is re
 
 New modules under `orbit_ros/metatool/` extend the plan→validate→execute→verify→repair loop. Every one has a
 configuration switch, defaults to the prior behaviour, and does **not** bypass `HumanoidSession.robot_call` or the
-`HumanoidGuard`. Full status, evidence paths and limitations: `docs/PHASE17_RESEARCH_UPGRADES_REPORT.md`.
+`HumanoidGuard`. Full status, evidence paths and limitations: `docs/archive/PHASE17_RESEARCH_UPGRADES_REPORT.md`.
 
 | Module | Role | Switch | Status |
 |---|---|---|---|
@@ -149,7 +149,7 @@ Live acceptance for all of the above is BLOCKED this session (Webots not running
 ## December 2026 additions
 
 - **Webots R2027a.** All live results since December 2026 come from R2027a (`C:\Program Files\Webots`, ucrt64 build), port 1235 until 6 December 2026 and 21235 from then on.
-- **Conversation modes** (`orbit_ros/nao/conversation.py`, used by `orbit_chat.py`, `voice_chat.py`, `START_STOP_ORBIT.ps1`):
+- **Conversation modes** (`orbit_ros/nao/conversation.py`, used by `orbit_chat.py`, `scripts/voice_chat.py`, `START_STOP_ORBIT.ps1`):
   `stepwise` (ReAct-style: the model calls tools one by one), `plan` (one `plan_and_execute` call), and `auto` (default):
   a routing step sends small talk to a plain reply, questions to the read-only sensing tools only, and physical
   instructions to `plan_and_execute`.

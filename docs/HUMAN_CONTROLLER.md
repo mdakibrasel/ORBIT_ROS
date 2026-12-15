@@ -58,4 +58,4 @@ provenance and the Cyberbotics proto license are recorded under
 
 Live status: the camera's `human` framing mode was verified live against the human world currently loaded in Webots (human node present and
 framed, NAO did not move: see the Phase-16 report). Rendering the `_realistic` candidate specifically requires loading that world in the
-Webots GUI (one extern controller per process); that GUI reload is a user step and is marked PARTIAL in `docs/PHASE16_VISUAL_CLARITY_REPORT.md`.
+Webots GUI (one extern controller per process); that GUI reload is a user step and is marked PARTIAL in `docs/archive/PHASE16_VISUAL_CLARITY_REPORT.md`.

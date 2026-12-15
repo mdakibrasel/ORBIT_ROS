@@ -1,7 +1,7 @@
 """ORBIT ROS live monitoring and experiment dashboard (local web page).
 
-    .\\.venv\\Scripts\\python.exe orbit_dashboard.py            then open http://127.0.0.1:8765
-    .\\.venv\\Scripts\\python.exe orbit_dashboard.py --port 8770 --open
+    .\\.venv\\Scripts\\python.exe scripts/orbit_dashboard.py            then open http://127.0.0.1:8765
+    .\\.venv\\Scripts\\python.exe scripts/orbit_dashboard.py --port 8770 --open
 
 Read-only: it reads the files the robot process writes (logs/live, see orbit_ros/live_status.py), the Webots runtime
 record, the process table, the LLM usage database and the pytest reports (orbit_ros/dashboard_data.py). It never
@@ -15,7 +15,7 @@ import argparse, json, os, sys, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repository root
 sys.path.insert(0, ROOT)
 from orbit_ros import dashboard_data as data
 

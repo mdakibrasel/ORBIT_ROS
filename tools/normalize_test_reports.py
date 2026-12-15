@@ -23,7 +23,7 @@ EVIDENCE_ROOTS = (
     "results_integration",
     "results_quarantine",
     "results_mcp",
-    "results_spatial_oracle",
+    "results/spatial_oracle",
 )
 ROOT_REPORT_NAMES = re.compile(
     r"(?i)(report|result|evidence|benchmark|coverage|test|(?:^|[_-])logs?(?:[_-]|$))"
@@ -82,7 +82,7 @@ def category_for(path: Path, text: str) -> tuple[str, str]:
         return "webots_live", "source is under results_live"
     if path_value.startswith("results_mcp/"):
         return "mcp", "source is under results_mcp"
-    if path_value.startswith("benchmarks/results/") or path_value.startswith("results_spatial_oracle/"):
+    if path_value.startswith("benchmarks/results/") or path_value.startswith("results/spatial_oracle/"):
         return "performance", "source is under a benchmark/oracle results root"
     value = path_value + "\n" + text[:20_000].lower()
     rules = (

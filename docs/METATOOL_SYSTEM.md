@@ -47,7 +47,7 @@ NOT yet implemented (honest): `plan_status`, `cancel_plan`, `resume_plan`, `inte
 scheduler, interrupts, skills, routing, tool_stats, explain, approval, certificate).
 
 ## Live evidence
-- All 10 core live-acceptance scenarios PASS (Phase 14, `docs/PHASE14_METATOOL_REPORT.md`): evidence under
+- All 10 core live-acceptance scenarios PASS (Phase 14, `docs/archive/PHASE14_METATOOL_REPORT.md`): evidence under
   `results_live/phase14_metatool_20261025/` (dependent-order, loop-guard, stop-latch, no-repeat, memory-context, blocked→abort) and
   `results_live/m10_20261025/` (invalid-tool reject, navigation, hazardous refusal, chat `--mode plan`).
 - Full loop: `results_live/m10_20261025/go_kitchen/` (real Groq plan → validate → `go_to_room` → verified, end room=kitchen; trace

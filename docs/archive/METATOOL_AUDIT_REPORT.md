@@ -7,7 +7,7 @@ verified live. No fabricated results; every claim below cites a command/file I r
 The MetaTool is **implemented, well-tested, and previously live-verified**: not missing and not a stub. Modules
 (`orbit_ros/metatool/`): `plan.py`, `spec.py`, `schema.py`, `validator.py`, `llm_io.py`, `prompts.py`, `guard.py`,
 `executor.py`, `trace.py`, `__init__.py`. MCP tools `validate_plan`, `execute_plan`, `plan_and_execute` are registered
-in `orbit_ros/mcp_server.py` (`_metatool`). Prior live acceptance is documented in `docs/PHASE14_METATOOL_REPORT.md`
+in `orbit_ros/mcp_server.py` (`_metatool`). Prior live acceptance is documented in `docs/archive/PHASE14_METATOOL_REPORT.md`
 with evidence packs under `results_live/phase14_metatool_20261025/` and `results_live/m10_20261025/` (I confirmed the
 packs exist and read their real `verdict.json`).
 

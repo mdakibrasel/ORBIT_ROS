@@ -4,6 +4,7 @@ import json
 import os
 import sys
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repository root (orbit_ros, orbit_mcp_server)
 
 import time
 
@@ -12,7 +13,7 @@ from google.genai import types
 from orbit_mcp_server import _Client
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent   # repository root
 
 # Try the newer model first, then fall back to the older model.
 MODEL_CANDIDATES = [

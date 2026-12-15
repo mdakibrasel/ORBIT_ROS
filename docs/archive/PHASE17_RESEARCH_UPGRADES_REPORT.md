@@ -9,8 +9,8 @@ This report states only what the project's own evidence supports. Every feature 
 
 ## 0. Audit of prerequisites (before any change)
 
-The MetaTool was already implemented, tested and previously live-accepted (see `docs/METATOOL_AUDIT_REPORT.md`,
-`docs/PHASE14_METATOOL_REPORT.md`). Confirmed present and working as prerequisites (so they were extended, not
+The MetaTool was already implemented, tested and previously live-accepted (see `docs/archive/METATOOL_AUDIT_REPORT.md`,
+`docs/archive/PHASE14_METATOOL_REPORT.md`). Confirmed present and working as prerequisites (so they were extended, not
 rebuilt): plan DAG + schema (`plan.py`, `schema.py`), static validator (`validator.py`), deterministic executor with
 per-step verification (`executor.py`, `spec.py`), repair loop + loop guard + call budget (`executor._repair`,
 `guard.py`), K-round self-refine and bounded repair, plan cache/clarification hard-triggers at the chat layer.
@@ -177,7 +177,7 @@ numbers are fabricated. Historical Phase 8–16 evidence is unchanged.
 - `tests/test_phase17_metatool.py` = **44 passed** (`results_live/phase17_20261025T140447Z/phase17_tests.txt`).
 - metatool core + runtime + phase17 = **69 passed**.
 - Full non-live suite (`pytest -m "not live"`): **one failure**, `tests/test_humanoid.py::TestHouse::
-  test_world_file_matches_house`. This is **pre-existing** (documented in `docs/METATOOL_AUDIT_REPORT.md` §6): the
+  test_world_file_matches_house`. This is **pre-existing** (documented in `docs/archive/METATOOL_AUDIT_REPORT.md` §6): the
   shipped `orbit_house.wbt` carries an angled presentation Viewpoint (`position 5.000 -3.400 12.500`) while
   `tools/make_house_world.py` generates the top-down `5.000 4.000 30.000`. No world/house/generator file was changed
   in Phase 17, so this is not a Phase 17 regression.

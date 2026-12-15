@@ -981,11 +981,11 @@ GROQ_API_KEY=...
 GROQ_MODEL=...
 ```
 
-Use `check_env.py` to check configuration without printing key values. To list
+Use `scripts/check_env.py` to check configuration without printing key values. To list
 available models or check provider access, use `tools/llm_check.py`:
 
 ```powershell
-.\.venv\Scripts\python.exe check_env.py
+.\.venv\Scripts\python.exe scripts/check_env.py
 .\.venv\Scripts\python.exe tools/llm_check.py --provider groq --list-models
 .\.venv\Scripts\python.exe tools/llm_check.py --provider groq
 ```
@@ -1198,27 +1198,27 @@ motion in the run.
 ## Project layout
 
 ```text
-START_STOP_ORBIT.ps1       Unified Windows launcher
-orbit_mcp_server.py        MCP server entry point
-orbit_chat.py              Local text-chat client
-voice_chat.py              Local voice client
+START_STOP_ORBIT.ps1       One-click Windows launcher (start / stop, chat, voice, live checks)
+orbit_mcp_server.py        MCP server entry point (Claude Desktop, VS Code and other MCP clients)
+orbit_chat.py              Text-chat client
+orbit_webots.py            Start, stop and check the Webots simulator
+scripts/                   Other clients and utilities: voice chat, dashboard, Gemini/Groq clients, check_env
 orbit_ros/
-  nao/                     Live NAO session, MCP, house, memory and evidence
+  nao/                     Live NAO session, MCP tools, house, memory and evidence
   metatool/                Planning, validation and execution
-  ports.py monitor.py      Port selection and terminal/file monitoring
-  quota.py pricing.py      LLM token/quota tracking and pricing
-tests/
-  nao/ metatool/           Unit tests (plus test_monitor, test_quota, test_pricing)
+  dashboard/               Live monitoring web page
+tests/                     Offline test suite (pytest -m "not live") and live tests
 tools/
-  live/                    Live Webots harnesses
-  llm_check.py             One-request LLM provider check
-  run_experiment.py        Manifest-driven experiment runner
-  capture_evidence.py      Webots evidence capture utility
-webots/                    Worlds, prototypes and controller assets
-manifests/                 Experiment and evidence manifests
-docs/                      Guides, reference pages and dated reports
-benchmarks/                Benchmark summaries and results
-screenshots/ metadata/     Evidence images and metadata sidecars
+  live/                    Live Webots experiment harnesses and the run queue
+  vision/                  Detector dataset, training and evaluation
+webots/                    Worlds, prototypes and controllers
+configs/ manifests/        Configuration, pricing and experiment manifests
+results/                   Summary results and figures
+results_experiments/       Dated live-experiment records (logs, JSON, key images)
+evidence/                  Curated evidence index and trial logs
+screenshots/ metadata/     Central image folder and capture sidecars
+benchmarks/                Benchmark summaries
+docs/                      Guides and reference pages; docs/archive/ holds dated phase and audit reports
 ```
 
 Start with the [documentation index](docs/README.md). Key references:

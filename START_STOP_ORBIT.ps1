@@ -293,7 +293,7 @@ function Invoke-OrbitSetup {
     if (-not (Test-Path -LiteralPath $envFile)) {
         Copy-Item (Join-Path $root ".env.example") $envFile
     }
-    & $python (Join-Path $root "check_env.py") | Out-Host
+    & $python (Join-Path $root "scripts\check_env.py") | Out-Host
 
     try {
         $exe = Find-WebotsExe -ProjectRoot $root
@@ -823,7 +823,7 @@ switch ($Mode) {
         exit $LASTEXITCODE
     }
     "voice" {
-        $voiceArgs = @("voice_chat.py", "--provider", $Provider, "--mode", "auto")   # same conversation pipeline as typed chat (auto: plan-conditioned actions)
+        $voiceArgs = @("scripts\voice_chat.py", "--provider", $Provider, "--mode", "auto")   # same conversation pipeline as typed chat (auto: plan-conditioned actions)
         if ($Model) { $voiceArgs += @("--model", $Model) }
         if ($Language) { $voiceArgs += @("--language", $Language) }
         & $python @voiceArgs

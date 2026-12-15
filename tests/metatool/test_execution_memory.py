@@ -1,5 +1,5 @@
 """Execution memory and plan conditioning of the meta-tool executor (kinematic fake robot, scripted planner: code checks
-only; the live evidence is in docs/PROJECT_AUDIT_20261204.md)."""
+only; the live evidence is in docs/archive/PROJECT_AUDIT_20261204.md)."""
 import json, os, tempfile, unittest
 
 from orbit_ros.nao.humanoid import HUMANOID_TOOLS, HumanoidSession, FakeNao

@@ -105,7 +105,7 @@ explicit approval.** I made an exploratory test edit, saw it only moved the fail
   `_archive_human_experiment_*` archive); there is no `__init__` linking them into the live `orbit_ros/`, and no
   human/resident **source** inside `orbit_ros/` or `webots/`. The only residue is the orphaned `.pyc` noted in §3.
 - **MetaTool / Phase 8–16 + Phase 17 work preserved:** all metatool modules present and importing; Phase 17 modules,
-  `configs/tool_manifest.lock`, and `docs/PHASE17_RESEARCH_UPGRADES_REPORT.md` intact; `validator` still carries
+  `configs/tool_manifest.lock`, and `docs/archive/PHASE17_RESEARCH_UPGRADES_REPORT.md` intact; `validator` still carries
   `REFUSAL_MISMATCH`; `mcp_server` still carries the opt-in manifest gate. Historical results dirs untouched.
 
 ---
@@ -178,7 +178,7 @@ and the `tools/live/` harnesses. I will not launch Webots autonomously (it could
 ### Bug fixed: world-viewpoint generator (root cause + smallest safe fix)
 **Root cause:** `tools/make_house_world.py` emitted an **angled** saved Viewpoint (`pos=(W/2,-3.4,12.5)` via
 `look_at_rotation`), but the shipped `webots/worlds/orbit_house.wbt` and the Phase-16 design
-(`docs/PHASE16_VISUAL_CLARITY_REPORT.md`: "the saved view is straight-down; the `camera()` overview mode is the angled
+(`docs/archive/PHASE16_VISUAL_CLARITY_REPORT.md`: "the saved view is straight-down; the `camera()` overview mode is the angled
 one") use the **straight-down** saved view `orientation 0 1 0 1.5708 / position 5 4 30`. So the generator diverged from
 both the shipped world and the documented design, which broke
 `tests/test_humanoid.py::TestHouse::test_world_file_matches_house` (the world↔house integrity guard) and made

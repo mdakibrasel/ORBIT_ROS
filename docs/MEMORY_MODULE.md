@@ -100,4 +100,4 @@ a raw event log, without any schema migration (the v2 store already carries even
 Invariants are unchanged: memory is advisory only; live observations and the `HumanoidGuard` always win; this module
 only READS and never migrates or writes the schema. Status: CODE-CHECK ONLY (tests in
 `tests/metatool/test_phase17_metatool.py::TestMemoryView`); live hit-rate/stale-incident metrics are BLOCKED (Webots down).
-See `docs/PHASE17_RESEARCH_UPGRADES_REPORT.md` feature 10.
+See `docs/archive/PHASE17_RESEARCH_UPGRADES_REPORT.md` feature 10.

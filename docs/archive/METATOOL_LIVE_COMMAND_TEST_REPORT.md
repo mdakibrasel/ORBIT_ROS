@@ -107,4 +107,4 @@ command testing for future runs. The non-live unit/regression suite remains **62
 None. Every command had a genuine live-test attempt and a recorded result; all 49 passed. `search_github` required and
 used real internet access (succeeded). The only environment note is the unrelated single non-live skip
 (`test_webots_missing_is_a_tool_error`) which requires a machine *without* Webots and is documented in
-`docs/CLEANUP_VERIFICATION_REPORT_20261025.md`.
+`docs/archive/CLEANUP_VERIFICATION_REPORT_20261025.md`.

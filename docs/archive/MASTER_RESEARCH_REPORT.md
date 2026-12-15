@@ -287,7 +287,7 @@ The pre-fix failed verification is preserved as an audit record.
 
 ### Primary measured evidence
 
-- System audit: `docs/COMPLETE_SYSTEM_AUDIT_20261124.md`
+- System audit: `docs/archive/COMPLETE_SYSTEM_AUDIT_20261124.md`
 - Benchmark report: `benchmarks/benchmark-results.md`
 - Phase/reliability reports: `benchmarks/reports/`
 - Navigation repetitions: `results_live/benchmark_kitchen_20261124T180157Z/summary.json`
