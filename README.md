@@ -64,8 +64,9 @@
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="screenshots/profile_gallery/10_live_full_house.png" alt="Top-down view of the ORBIT ROS house during a live run" width="900"><br>
-      <strong>Live top-down view of the house</strong>
+      <img src="screenshots/profile_gallery/12_house_plan_all_rooms.jpg" alt="Top-down plan of the whole ORBIT ROS house: kitchen, bathroom, living room and bedroom, with the NAO on its dock" width="900"><br>
+      <strong>The whole house from above: kitchen, bathroom, living room and bedroom, NAO on its dock</strong><br>
+      <sub>Stitched from 24 top-down Webots Supervisor captures (14 December 2026); unedited apart from resizing.</sub>
     </td>
   </tr>
 </table>
