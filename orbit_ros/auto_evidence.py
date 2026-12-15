@@ -55,7 +55,7 @@ def _plt():
 
 def _rel(p):
     try: return os.path.relpath(p, ROOT).replace("\\", "/")
-    except ValueError: return p
+    except ValueError: return os.path.abspath(p).replace("\\", "/")          # another drive (Windows)
 
 
 def _save(fig, path, source, layout=True):
