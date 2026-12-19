@@ -10,7 +10,7 @@ NOT IMPLEMENTED, KNOWN LIMITATION.
   Language Models to Control Robots in a Simulation Environment" (BME VIK template, English). Author: Md Akib Rasel.
 - Robot: simulated NAO humanoid in a furnished house, Webots **R2027a** only (no physical robot). ROS 2 is not integrated or used at
   run time (no ROS 2 code in the repository; ROS 2 integration is future work).
-- Project folder: `C:\Users\mdaki\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN` (earlier `ORBIT_ROS_v0.16.2_RUN`).
+- Project folder: `C:\Users\akib\Desktop\LLM_Robot_Project\ORBIT_ROS_v1.0.0_RUN` (earlier `ORBIT_ROS_v0.16.2_RUN`).
   Planned name `ORBIT_ROS_v1.00_RUN`: not yet renamed, see section 6.
 
 ## 2. Architecture (short)
